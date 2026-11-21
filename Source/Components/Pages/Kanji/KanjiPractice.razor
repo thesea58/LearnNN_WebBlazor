@@ -1,0 +1,614 @@
+@page "/kanji/practice/{KanjiId:int}"
+@layout KanjiLayout
+@rendermode InteractiveServer
+@using System.Text.Json
+@inject IKanjiService KanjiService
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<PageTitle>@(kanji is not null ? $"{kanji.Character} ({kanji.HanViet}) - Luyện viết Kanji" : "Luyện viết Kanji")</PageTitle>
+
+<div @ref="practiceRootRef" class="kj-practice-root">
+    <!-- #region: Sticky Practice Top Bar -->
+    <header class="kj-topbar">
+        <div class="kj-topbar-inner">
+            <div class="d-flex align-items-center gap-1">
+                <a href="@BackToGridUrl" class="kj-icon-btn" aria-label="Quay lại lưới Kanji">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+                @if (sequence.Count > 0 && currentSeqIndex >= 0)
+                {
+                    <span class="kj-seq-counter">@(currentSeqIndex + 1) / @sequence.Count</span>
+                }
+            </div>
+
+            <div class="d-flex align-items-center gap-1">
+                <button type="button"
+                        class="kj-icon-btn kj-icon-btn-surface"
+                        disabled="@(prevKanjiId is null)"
+                        aria-label="Chữ Kanji trước"
+                        @onclick="GoPrev">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button type="button"
+                        class="kj-icon-btn kj-icon-btn-surface"
+                        disabled="@(nextKanjiId is null)"
+                        aria-label="Chữ Kanji tiếp theo"
+                        @onclick="GoNext">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-1">
+                @if (kanji is not null)
+                {
+                    <button type="button"
+                            class="kj-icon-btn @(kanji.IsLearned ? "kj-icon-btn-accent" : "kj-icon-btn-surface")"
+                            disabled="@isBusy"
+                            aria-pressed="@kanji.IsLearned"
+                            aria-label="@(kanji.IsLearned ? "Bỏ đánh dấu đã học" : "Đánh dấu đã học")"
+                            @onclick="ToggleLearnedAsync">
+                        <i class="bi @(kanji.IsLearned ? "bi-check-circle-fill" : "bi-circle")"></i>
+                        <span class="kj-action-text">@(kanji.IsLearned ? "Đã học" : "Chưa học")</span>
+                    </button>
+
+                    <button type="button"
+                            class="kj-icon-btn"
+                            aria-label="Sửa thông tin và từ vựng chữ Kanji này"
+                            @onclick="OpenEditModalAsync">
+                        <i class="bi bi-pencil-square"></i>
+                    </button>
+                }
+            </div>
+        </div>
+    </header>
+    <!-- #endregion: Sticky Practice Top Bar -->
+
+    @if (isLoading)
+    {
+        <div class="kj-center-state">
+            <div class="spinner-border" style="color: var(--kj-accent);" role="status">
+                <span class="visually-hidden">Đang tải...</span>
+            </div>
+        </div>
+    }
+    else if (kanji is null)
+    {
+        <div class="kj-center-state">
+            <div class="kj-font-kanji" style="font-size: 3.5rem; color: var(--kj-text-muted);">無</div>
+            <p class="fw-semibold mb-3">Không tìm thấy chữ Kanji này.</p>
+            <a href="/kanji" class="kj-btn kj-btn-primary">Quay lại lưới Kanji</a>
+        </div>
+    }
+    else
+    {
+        <!-- #region: Mobile Segmented Tab Switcher (< 1024px) -->
+        <div class="kj-mobile-tabs" role="tablist" aria-label="Chế độ xem trên di động">
+            <button type="button"
+                    role="tab"
+                    aria-selected="@(mobileTab == "write" ? "true" : "false")"
+                    class="kj-mobile-tab @(mobileTab == "write" ? "active" : "")"
+                    @onclick='() => SelectMobileTabAsync("write")'>
+                <i class="bi bi-brush"></i> Luyện viết
+            </button>
+            <button type="button"
+                    role="tab"
+                    aria-selected="@(mobileTab == "vocab" ? "true" : "false")"
+                    class="kj-mobile-tab @(mobileTab == "vocab" ? "active" : "")"
+                    @onclick='() => SelectMobileTabAsync("vocab")'>
+                <i class="bi bi-book"></i> Từ vựng (@totalVocabCount)
+            </button>
+        </div>
+        <!-- #endregion: Mobile Segmented Tab Switcher -->
+
+        <main class="kj-practice-container">
+            <!-- #region: Left Column - Kanji Details, On/Kun Readings & Vocabularies -->
+            <section class="kj-detail-column @(mobileTab == "vocab" ? "mobile-show" : "mobile-hide")">
+                <div class="kj-card kj-hero-card">
+                    <div class="kj-hero-top">
+                        <div class="kj-hero-char kj-font-kanji @(kanji.IsLearned ? "is-learned" : "")">
+                            @kanji.Character
+                        </div>
+                        <div class="kj-hero-info">
+                            <div class="kj-hero-group-tag">@(kanji.KanjiGroup?.Name ?? "Kanji")</div>
+                            <h1 class="kj-hero-hanviet">@kanji.HanViet</h1>
+                            @if (!string.IsNullOrWhiteSpace(kanji.MeaningNote))
+                            {
+                                <p class="kj-hero-note">@kanji.MeaningNote</p>
+                            }
+                            <div class="kj-hero-stats">
+                                <span class="kj-stat-pill">
+                                    <i class="bi bi-pen"></i> Đã viết @kanji.WriteCount lần
+                                </span>
+                                <span class="kj-stat-pill">
+                                    <i class="bi bi-translate"></i> @totalVocabCount từ vựng
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- On-yomi Readings -->
+                <div class="kj-card">
+                    <div class="kj-section-head">
+                        <span class="kj-badge-on">音読み • Âm On</span>
+                        <span class="small" style="color: var(--kj-text-muted);">@onReadings.Count âm</span>
+                    </div>
+
+                    @if (onReadings.Count == 0)
+                    {
+                        <p class="kj-none-text">Chưa có âm On cho chữ này.</p>
+                    }
+                    else
+                    {
+                        <div class="kj-reading-blocks">
+                            @foreach (var reading in onReadings)
+                            {
+                                <div @key="reading.Id" class="kj-reading-block">
+                                    <div class="kj-reading-title-row">
+                                        <span class="kj-reading-kana kj-reading-on">@reading.Reading</span>
+                                        <button type="button"
+                                                class="kj-speak-mini"
+                                                aria-label="Nghe âm On @reading.Reading"
+                                                @onclick="() => SpeakAsync(reading.Reading)">
+                                            <i class="bi bi-volume-up-fill"></i>
+                                        </button>
+                                    </div>
+
+                                    @if (reading.Vocabularies.Count > 0)
+                                    {
+                                        <div class="kj-vocab-list">
+                                            @foreach (var vocab in reading.Vocabularies)
+                                            {
+                                                <button type="button"
+                                                        @key="vocab.Id"
+                                                        class="kj-vocab-item"
+                                                        aria-label="Phát âm @vocab.Word, đọc là @vocab.Hiragana, nghĩa @vocab.Meaning"
+                                                        @onclick="() => SpeakAsync(vocab.Word)">
+                                                    <div class="kj-vocab-main">
+                                                        <span class="kj-vocab-word kj-font-kanji">@vocab.Word</span>
+                                                        <span class="kj-vocab-hira">@vocab.Hiragana</span>
+                                                    </div>
+                                                    <div class="kj-vocab-right">
+                                                        <span class="kj-vocab-meaning">@vocab.Meaning</span>
+                                                        <i class="bi bi-volume-up kj-vocab-audio-icon" aria-hidden="true"></i>
+                                                    </div>
+                                                </button>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Kun-yomi Readings -->
+                <div class="kj-card">
+                    <div class="kj-section-head">
+                        <span class="kj-badge-kun">訓読み • Âm Kun</span>
+                        <span class="small" style="color: var(--kj-text-muted);">@kunReadings.Count âm</span>
+                    </div>
+
+                    @if (kunReadings.Count == 0)
+                    {
+                        <p class="kj-none-text">Chữ này chủ yếu dùng theo âm On (không có âm Kun phổ biến).</p>
+                    }
+                    else
+                    {
+                        <div class="kj-reading-blocks">
+                            @foreach (var reading in kunReadings)
+                            {
+                                <div @key="reading.Id" class="kj-reading-block">
+                                    <div class="kj-reading-title-row">
+                                        <span class="kj-reading-kana kj-reading-kun">@reading.Reading</span>
+                                        <button type="button"
+                                                class="kj-speak-mini"
+                                                aria-label="Nghe âm Kun @reading.Reading"
+                                                @onclick="() => SpeakAsync(reading.Reading.Replace('.', ' '))">
+                                            <i class="bi bi-volume-up-fill"></i>
+                                        </button>
+                                    </div>
+
+                                    @if (reading.Vocabularies.Count > 0)
+                                    {
+                                        <div class="kj-vocab-list">
+                                            @foreach (var vocab in reading.Vocabularies)
+                                            {
+                                                <button type="button"
+                                                        @key="vocab.Id"
+                                                        class="kj-vocab-item"
+                                                        aria-label="Phát âm @vocab.Word, đọc là @vocab.Hiragana, nghĩa @vocab.Meaning"
+                                                        @onclick="() => SpeakAsync(vocab.Word)">
+                                                    <div class="kj-vocab-main">
+                                                        <span class="kj-vocab-word kj-font-kanji">@vocab.Word</span>
+                                                        <span class="kj-vocab-hira">@vocab.Hiragana</span>
+                                                    </div>
+                                                    <div class="kj-vocab-right">
+                                                        <span class="kj-vocab-meaning">@vocab.Meaning</span>
+                                                        <i class="bi bi-volume-up kj-vocab-audio-icon" aria-hidden="true"></i>
+                                                    </div>
+                                                </button>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </section>
+            <!-- #endregion: Left Column -->
+
+            <!-- #region: Right Column - Interactive Writing Pad -->
+            <section class="kj-pad-column @(mobileTab == "write" ? "mobile-show" : "mobile-hide")">
+                <!-- Compact Identity Strip shown on mobile Writing tab -->
+                <div class="kj-mobile-kanji-banner">
+                    <div class="d-flex align-items-center gap-3 min-w-0">
+                        <span class="kj-mini-char kj-font-kanji @(kanji.IsLearned ? "is-learned" : "")">@kanji.Character</span>
+                        <div class="min-w-0">
+                            <div class="fw-bold" style="font-size: 1.05rem;">@kanji.HanViet</div>
+                            <div class="kj-mini-readings">
+                                @if (onReadings.Count > 0)
+                                {
+                                    <span style="color: var(--kj-on);">On: @string.Join(", ", onReadings.Select(r => r.Reading))</span>
+                                }
+                                @if (kunReadings.Count > 0)
+                                {
+                                    <span style="color: var(--kj-kun);">Kun: @string.Join(", ", kunReadings.Select(r => r.Reading))</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    @if (firstVocabWord is not null)
+                    {
+                        <button type="button"
+                                class="kj-icon-btn kj-icon-btn-surface"
+                                aria-label="Phát âm ví dụ tiếng Nhật"
+                                @onclick="() => SpeakAsync(firstVocabWord)">
+                            <i class="bi bi-volume-up-fill"></i>
+                        </button>
+                    }
+                </div>
+
+                <div class="kj-card kj-pad-card">
+                    <KanjiWritingPad Character="@kanji.Character"
+                                     WriteCount="@kanji.WriteCount"
+                                     SoundEnabled="@settings.SoundEnabled"
+                                     LightTheme="@settings.LightTheme"
+                                     DefaultShowGhost="@settings.ShowGhostByDefault"
+                                     DefaultShowStrokeNumbers="@settings.ShowStrokeNumbersByDefault"
+                                     OnWriteRecorded="HandleWriteRecordedAsync" />
+
+                    <label class="kj-auto-learn-toggle">
+                        <input type="checkbox" @bind="autoMarkLearnedOnWrite" />
+                        <span>Tự động đánh dấu <strong>Đã học</strong> khi ghi nhận lượt viết</span>
+                    </label>
+                </div>
+            </section>
+            <!-- #endregion: Right Column -->
+        </main>
+
+        <div class="kj-swipe-hint" aria-hidden="true">
+            <i class="bi bi-arrow-left-right"></i>
+            <span>Vuốt trái / phải để chuyển chữ Kanji</span>
+        </div>
+
+        <!-- #region: Edit Kanji Modal -->
+        <KanjiFormModal IsVisible="@showEditModal"
+                        Groups="@groups"
+                        EditingItem="@kanji"
+                        DefaultGroupId="@kanji.KanjiGroupId"
+                        OnClose="() => showEditModal = false"
+                        OnSaved="HandleKanjiEditedAsync" />
+        <!-- #endregion: Edit Kanji Modal -->
+    }
+
+    @if (!string.IsNullOrEmpty(toastMessage))
+    {
+        <div class="kj-toast kj-toast-success" role="status" aria-live="polite">
+            <i class="bi bi-check-circle-fill" style="color: var(--kj-success);"></i>
+            <span>@toastMessage</span>
+        </div>
+    }
+</div>
+
+@code {
+    #region Parameters
+
+    /// <summary>Primary ID of the Kanji item currently being practiced.</summary>
+    [Parameter]
+    public int KanjiId { get; set; }
+
+    /// <summary>Optional group context ID preserved when returning to the grid.</summary>
+    [SupplyParameterFromQuery(Name = "groupId")]
+    public int? QueryGroupId { get; set; }
+
+    /// <summary>Optional active mobile tab ("write" or "vocab") preserved when navigating between Kanji.</summary>
+    [SupplyParameterFromQuery(Name = "tab")]
+    public string? QueryTab { get; set; }
+
+    #endregion
+
+    #region Private State
+
+    private ElementReference practiceRootRef;
+    private KanjiItem? kanji;
+    private List<KanjiGridCellDto> sequence = new();
+    private List<KanjiGroupStatsDto> groups = new();
+    private int loadedKanjiId;
+    private string? lastQueryTab;
+    private bool isLoading = true;
+    private bool isBusy;
+    private bool showEditModal;
+    private bool autoMarkLearnedOnWrite = true;
+    private string mobileTab = "write";
+    private string? toastMessage;
+
+    private KanjiUserSettingsModel settings = new();
+    private IJSObjectReference? jsModule;
+    private DotNetObjectReference<KanjiPractice>? dotNetRef;
+    private CancellationTokenSource? toastCts;
+
+    private List<KanjiReading> onReadings =>
+        kanji?.Readings.Where(r => r.ReadingType.Equals("On", StringComparison.OrdinalIgnoreCase)).ToList() ?? [];
+
+    private List<KanjiReading> kunReadings =>
+        kanji?.Readings.Where(r => r.ReadingType.Equals("Kun", StringComparison.OrdinalIgnoreCase)).ToList() ?? [];
+
+    private int totalVocabCount => kanji?.Readings.Sum(r => r.Vocabularies.Count) ?? 0;
+
+    private string? firstVocabWord =>
+        kanji?.Readings.SelectMany(r => r.Vocabularies).FirstOrDefault()?.Word ?? kanji?.Character;
+
+    private int currentSeqIndex => sequence.FindIndex(c => c.Id == KanjiId);
+    private int? prevKanjiId => currentSeqIndex > 0 ? sequence[currentSeqIndex - 1].Id : null;
+    private int? nextKanjiId => (currentSeqIndex >= 0 && currentSeqIndex < sequence.Count - 1) ? sequence[currentSeqIndex + 1].Id : null;
+
+    private string BackToGridUrl =>
+        QueryGroupId.HasValue && QueryGroupId.Value > 0
+            ? $"/kanji?groupId={QueryGroupId.Value}"
+            : kanji is not null
+                ? $"/kanji?groupId={kanji.KanjiGroupId}"
+                : "/kanji";
+
+    #endregion
+
+    #region Lifecycle
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!string.IsNullOrWhiteSpace(QueryTab) &&
+            !string.Equals(lastQueryTab, QueryTab, StringComparison.OrdinalIgnoreCase))
+        {
+            lastQueryTab = QueryTab;
+            mobileTab = QueryTab.Equals("vocab", StringComparison.OrdinalIgnoreCase) ? "vocab" : "write";
+        }
+
+        if (loadedKanjiId != KanjiId)
+        {
+            loadedKanjiId = KanjiId;
+            await LoadKanjiAsync();
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./kanji-pad.js");
+            dotNetRef = DotNetObjectReference.Create(this);
+            string savedJson = await jsModule.InvokeAsync<string>("loadSettings");
+            if (!string.IsNullOrWhiteSpace(savedJson))
+            {
+                try
+                {
+                    var loaded = JsonSerializer.Deserialize<KanjiUserSettingsModel>(savedJson);
+                    if (loaded is not null) settings = loaded;
+                }
+                catch { /* ignore malformed settings */ }
+            }
+            await jsModule.InvokeVoidAsync("applyTheme", settings.LightTheme);
+            await jsModule.InvokeVoidAsync("initSwipeNavigation", practiceRootRef, dotNetRef);
+            StateHasChanged();
+        }
+    }
+
+    private async Task LoadKanjiAsync()
+    {
+        isLoading = true;
+        try
+        {
+            kanji = await KanjiService.GetKanjiDetailAsync(KanjiId);
+            if (kanji is not null)
+            {
+                sequence = await KanjiService.GetGroupKanjiSequenceAsync(kanji.KanjiGroupId);
+            }
+            else
+            {
+                sequence = new();
+            }
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    #endregion
+
+    #region User Actions
+
+    private async Task SelectMobileTabAsync(string tab)
+    {
+        mobileTab = tab.Equals("vocab", StringComparison.OrdinalIgnoreCase) ? "vocab" : "write";
+        if (jsModule is not null)
+        {
+            await jsModule.InvokeVoidAsync("syncPracticeTabInUrl", mobileTab);
+        }
+    }
+
+    private void GoPrev()
+    {
+        if (prevKanjiId is not null)
+        {
+            Navigation.NavigateTo(BuildSiblingPracticeUrl(prevKanjiId.Value));
+        }
+    }
+
+    private void GoNext()
+    {
+        if (nextKanjiId is not null)
+        {
+            Navigation.NavigateTo(BuildSiblingPracticeUrl(nextKanjiId.Value));
+        }
+    }
+
+    /// <summary>
+    /// Invoked from kanji-pad.js when the learner swipes left to advance to the next Kanji.
+    /// </summary>
+    [JSInvokable]
+    public Task OnSwipeNext()
+    {
+        if (showEditModal) return Task.CompletedTask;
+
+        if (nextKanjiId is not null)
+        {
+            Navigation.NavigateTo(BuildSiblingPracticeUrl(nextKanjiId.Value));
+        }
+        else
+        {
+            ShowToast("Đã đến chữ Kanji cuối cùng trong nhóm.");
+            StateHasChanged();
+        }
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Invoked from kanji-pad.js when the learner swipes right to go back to the previous Kanji.
+    /// </summary>
+    [JSInvokable]
+    public Task OnSwipePrev()
+    {
+        if (showEditModal) return Task.CompletedTask;
+
+        if (prevKanjiId is not null)
+        {
+            Navigation.NavigateTo(BuildSiblingPracticeUrl(prevKanjiId.Value));
+        }
+        else
+        {
+            ShowToast("Đây là chữ Kanji đầu tiên trong nhóm.");
+            StateHasChanged();
+        }
+        return Task.CompletedTask;
+    }
+
+    private string BuildSiblingPracticeUrl(int targetKanjiId)
+    {
+        int? groupId = QueryGroupId ?? kanji?.KanjiGroupId;
+        string groupParam = groupId.HasValue && groupId.Value > 0 ? $"groupId={groupId.Value}&" : string.Empty;
+        return $"/kanji/practice/{targetKanjiId}?{groupParam}tab={mobileTab}";
+    }
+
+    private async Task ToggleLearnedAsync()
+    {
+        if (isBusy || kanji is null) return;
+        isBusy = true;
+        try
+        {
+            bool newState = await KanjiService.ToggleLearnedAsync(kanji.Id);
+            kanji.IsLearned = newState;
+
+            if (settings.SoundEnabled && jsModule is not null)
+            {
+                await jsModule.InvokeVoidAsync("playFeedbackTone", newState ? "success" : "tap");
+            }
+
+            ShowToast(newState ? $"Đã đánh dấu {kanji.Character} ({kanji.HanViet}) là Đã học." : $"Đã chuyển {kanji.Character} về Chưa học.");
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task HandleWriteRecordedAsync()
+    {
+        if (isBusy || kanji is null) return;
+        isBusy = true;
+        try
+        {
+            var (newCount, isLearned) = await KanjiService.RecordWritePracticeAsync(kanji.Id, markLearned: autoMarkLearnedOnWrite);
+            kanji.WriteCount = newCount;
+            kanji.IsLearned = isLearned;
+            ShowToast($"Đã ghi nhận lần viết thứ {newCount} cho chữ {kanji.Character}!");
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task SpeakAsync(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text) || jsModule is null) return;
+        await jsModule.InvokeVoidAsync("speakJapanese", text, 0.88);
+    }
+
+    private async Task OpenEditModalAsync()
+    {
+        groups = await KanjiService.GetGroupsWithStatsAsync();
+        showEditModal = true;
+    }
+
+    private async Task HandleKanjiEditedAsync(string message)
+    {
+        showEditModal = false;
+        await LoadKanjiAsync();
+        ShowToast(message);
+    }
+
+    private void ShowToast(string message)
+    {
+        toastCts?.Cancel();
+        toastCts?.Dispose();
+        toastCts = new CancellationTokenSource();
+        var token = toastCts.Token;
+
+        toastMessage = message;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(2800, token);
+                toastMessage = null;
+                await InvokeAsync(StateHasChanged);
+            }
+            catch (TaskCanceledException) { }
+        });
+    }
+
+    #endregion
+
+    #region Disposal
+
+    public async ValueTask DisposeAsync()
+    {
+        toastCts?.Cancel();
+        toastCts?.Dispose();
+        if (jsModule is not null)
+        {
+            try
+            {
+                await jsModule.InvokeVoidAsync("destroySwipeNavigation", practiceRootRef);
+                await jsModule.DisposeAsync();
+            }
+            catch { }
+        }
+        dotNetRef?.Dispose();
+    }
+
+    #endregion
+}

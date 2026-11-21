@@ -77,7 +77,13 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │       ├── 📄 TagMastery.cs            #    Entity: Độ thành thạo theo tag
 │   │       ├── 📄 WordProgress.cs          #    Entity: Lịch trình lặp lại ngắt quãng SRS (SM-2)
 │   │       ├── 📄 AnswerLog.cs             #    Entity: Nhật ký vết học tập từng câu
-│   │       └── 📄 AiRequest.cs             #    Entity: Yêu cầu AI đa kênh & cache phản hồi
+│   │       ├── 📄 AiRequest.cs             #    Entity: Yêu cầu AI đa kênh & cache phản hồi
+│   │       ├── 📄 KanjiGroup.cs            #    Entity: Nhóm chữ Kanji (phân hệ Kanji độc lập)
+│   │       ├── 📄 KanjiItem.cs             #    Entity: Chữ Kanji, Hán Việt, trạng thái đã học & số lượt viết
+│   │       ├── 📄 KanjiReading.cs          #    Entity: Nhóm âm đọc On/Kun của chữ Kanji
+│   │       └── 📄 KanjiVocabulary.cs       #    Entity: Từ vựng ghép tiếng Nhật (Kanji, Hiragana, nghĩa Việt)
+│   │   └── 📁 Seed/                        #    Dữ liệu khởi tạo chuẩn đóng gói kèm app
+│   │       └── 📄 kanji_n4.json            #    145 chữ Kanji N4 + 364 từ vựng ghép (nạp lần đầu khi rỗng)
 │   │
 │   ├── 📁 Models/                          # 📦 ViewModels / DTOs
 │   │   ├── 📄 AlertType.cs                 #    Enum: Kiểu thông báo (Success, Warning, Error, Info)
@@ -102,6 +108,11 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │       ├── 📄 QuizQuestionDto.cs       #    DTO câu hỏi trắc nghiệm 4 đáp án
 │   │       ├── 📄 MatchCardDto.cs          #    DTO thẻ bài ghép đôi (Word Match)
 │   │       └── 📄 QuizResultDto.cs         #    DTO kết quả & đánh giá bài kiểm tra
+│   │   └── 📁 Kanji/                       #    Models & DTOs cho phân hệ học viết & từ vựng Kanji độc lập
+│   │       ├── 📄 KanjiJsonDto.cs          #    Schema JSON chuẩn kanji_n4.json & gói nhiều nhóm
+│   │       ├── 📄 KanjiFormModel.cs        #    Form model CRUD nhóm Kanji, chữ Kanji, âm đọc & từ vựng
+│   │       ├── 📄 KanjiImportModels.cs     #    Tùy chọn, xem trước & kết quả nhập hàng loạt JSON
+│   │       └── 📄 KanjiStudyModels.cs      #    DTO lưới, thống kê nhóm, câu hỏi Quiz, thứ tự nét KanjiVG & cài đặt
 │   │
 │   ├── 📁 Services/                        # ⚡ Business Logic Layer
 │   │   ├── 📄 IVocabularyService.cs        #    Interface – Contract cho vocabulary CRUD
@@ -112,6 +123,10 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │   ├── 📄 MasteryTrackingService.cs    #    Implementation – Xử lý log & công thức Dampened Accuracy
 │   │   ├── 📄 IStudyService.cs             #    Interface – Hoạt động học từ, sinh game, quiz & log vết
 │   │   ├── 📄 StudyService.cs              #    Implementation – Xáo trộn, sinh distractors, cập nhật SRS game
+│   │   ├── 📄 IKanjiService.cs             #    Interface – Nghiệp vụ phân hệ Kanji (nhóm, tiến độ, CRUD, JSON, quiz)
+│   │   ├── 📄 KanjiService.cs              #    Implementation – Xử lý Kanji SQLite, nhập/xuất JSON & seed N4
+│   │   ├── 📄 IKanjiStrokeService.cs       #    Interface – Lấy và lưu đệm thứ tự nét KanjiVG
+│   │   ├── 📄 KanjiStrokeService.cs        #    Implementation – Tải/cache SVG KanjiVG với fallback ngoại tuyến
 │   │   └── 📁 Ai/                          #    Services & Executors tích hợp AI
 │   │       ├── 📄 ILenientJsonParser.cs    #    Interface parser JSON khoan dung
 │   │       ├── 📄 LenientJsonParser.cs     #    Implementation parser JSON tự sửa lỗi cú pháp & prompt sửa
@@ -130,6 +145,7 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │   ├── 📁 Layout/                      #    Layout components
 │   │   │   ├── 📄 MainLayout.razor         #    Layout chính của ứng dụng
 │   │   │   ├── 📄 MainLayout.razor.css     #    Scoped CSS cho MainLayout
+│   │   │   ├── 📄 KanjiLayout.razor        #    Layout độc lập riêng cho phân hệ Kanji (/kanji/*)
 │   │   │   ├── 📄 MobileBottomNav.razor    #    Thanh điều hướng đáy màn hình cho mobile (<1024px)
 │   │   │   ├── 📄 MobileBottomNav.razor.css #   Scoped CSS cho MobileBottomNav
 │   │   │   ├── 📄 NavMenu.razor            #    Thanh điều hướng (Home, Study, Words, Topics, AI Inbox)
@@ -157,6 +173,13 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │   │   └── 📁 Words/                   #    Pages quản lý từ vựng
 │   │   │       ├── 📄 WordList.razor       #    Trang danh sách từ vựng (bảng, tìm kiếm, lọc, phân trang, toggle)
 │   │   │       └── 📄 WordFormModal.razor  #    Modal form thêm/sửa từ vựng với validation
+│   │   │   └── 📁 Kanji/                   #    Pages phân hệ học viết & từ vựng Kanji độc lập (/kanji/*)
+│   │   │       ├── 📄 KanjiHome.razor      #    Lưới Kanji tối giản dark-mode, tô màu tiến độ, tìm kiếm & cài đặt (/kanji)
+│   │   │       ├── 📄 KanjiPractice.razor  #    Chi tiết Kanji (On/Kun, từ vựng, TTS JP) & luyện viết (/kanji/practice/{id})
+│   │   │       ├── 📄 KanjiWritingPad.razor #   Bảng vẽ HTML5 Canvas + hướng dẫn thứ tự nét KanjiVG tái sử dụng
+│   │   │       ├── 📄 KanjiStudy.razor     #    Ôn tập Flashcard, Trắc nghiệm 4 đáp án & Luyện viết từ trí nhớ (/kanji/study)
+│   │   │       ├── 📄 KanjiManage.razor    #    Quản lý nhóm, CRUD chữ/từ vựng & Nhập/Xuất hàng loạt JSON (/kanji/manage)
+│   │   │       └── 📄 KanjiFormModal.razor #    Modal thêm/sửa chữ Kanji cùng danh sách động âm On/Kun & từ vựng
 │   │   └── 📁 Shared/                      #    Shared/reusable UI components
 │   │       ├── 📄 AlertMessage.razor       #    Component thông báo kết quả (auto-dismiss)
 │   │       ├── 📄 ConfirmDeleteModal.razor #    Modal xác nhận xóa tái sử dụng cho các trang
@@ -172,6 +195,7 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │   ├── 📄 20261008..._AddPersonalizationCoreAndSrs.cs
 │   │   ├── 📄 20261008..._AddAiInfrastructure.cs
 │   │   ├── 📄 20261008..._AddTrapTypeToAnswerLog.cs
+│   │   ├── 📄 20261121..._AddKanjiModule.cs
 │   │   └── 📄 AppDbContextModelSnapshot.cs
 │   │
 │   ├── 📁 Properties/                      # ⚙️ Project properties
@@ -191,6 +215,8 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │       ├── 📄 study.css                    #    CSS 3D flip card, matching game, scramble, quiz
 │       ├── 📄 study.js                     #    JS Interop phát âm Web Speech API & audio effects
 │       ├── 📄 ai-bridge.js                 #    JS Interop clipboard 1-chạm & mở tab chatbot
+│       ├── 📄 kanji.css                    #    CSS chủ đề tối/sáng riêng cho phân hệ Kanji (chỉ nạp ở KanjiLayout)
+│       ├── 📄 kanji-pad.js                 #    ES Module Canvas vẽ nét, hoạt ảnh KanjiVG, phát âm ja-JP & tải JSON
 │       ├── 📄 favicon.png                  #    Favicon
 │       └── 📁 lib/                         #    Third-party client libraries
 │           └── 📁 bootstrap/              #    Bootstrap 5
@@ -214,6 +240,7 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │       ├── 📄 BlazorResilienceTests.cs     # Kiểm thử tính kiên cường kết nối Blazor Server & offline (Task 24.10)
 │       ├── 📄 MobilePerformanceTests.cs   # Kiểm thử hiệu năng mobile, nén Brotli/Gzip và Web Vitals LCP/CLS (Task 24.11)
 │       ├── 📄 MobileAccessibilityTests.cs # Kiểm thử trợ năng mobile: lang=vi, focus-visible, aria-label nút icon (Task 24.12)
+│       ├── 📄 KanjiModuleTests.cs          # Kiểm thử E2E phân hệ Kanji độc lập (lưới, tiến độ, canvas viết, ôn tập, nhập JSON)
 │       ├── 📁 Helpers/                     # Tiện ích test (Blazor readiness, Image comparison, Overflow check)
 │       └── 📁 Baselines/                   # 20 ảnh chụp màn hình PC chuẩn cho 10 routes
 │
@@ -380,6 +407,7 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 | 2026-10-19 | Fix – Flashcard Mobile Content & Controls | `Source/wwwroot/study.css`, `Tests/LearnNN_WebBlazor.Tests/StudyMobileTests.cs` | Sửa lỗi nội dung ví dụ trong thẻ Flashcard bị cụm nút SRS che khuất trên mobile: chuyển cụm nút SRS sang cuộn tự nhiên bên dưới thẻ (bỏ sticky), cấu hình thẻ co giãn theo nội dung với CSS Grid overlay, max-height 58vh kèm overflow-y auto phòng bị, bảo toàn 100% desktop baseline |
 | 2026-10-19 | Style – Quiz Mobile Compact Spacing | `Source/Components/Pages/Study/QuizPractice.razor`, `Source/wwwroot/study.css` | Tối ưu công thái học trắc nghiệm trên di động: thu gọn khoảng cách thừa giữa topbar, progress bar, card padding, typography và các nút lựa chọn A/B/C/D, giúp hiển thị trọn vẹn câu hỏi và đáp án trên màn hình điện thoại mà không cần scroll |
 | 2026-10-19 | Fix – Study Hub Mobile Touch on iOS 16 Web App | `Source/Components/Pages/Study/StudyHub.razor`, `Source/wwwroot/study.css`, `Source/Components/Layout/ReconnectModal.razor.css`, `start-mobile.ps1`, `Tests/LearnNN_WebBlazor.Tests/StudyMobileTests.cs` | Khắc phục triệt để lỗi không ấn được trò chơi học bài trên iPhone 11 Pro / iOS 16: cho phép chạm toàn bộ thẻ card (.study-mode-card), bọc :hover trong @media (hover: hover) loại bỏ lỗi double-tap hover bug của WebKit, thêm min-touch-target >= 44px trên mobile, cảnh báo khi bộ lọc có 0 từ, sửa cú pháp CSS nesting trong ReconnectModal.razor.css, cấu hình devtunnel anonymous access cho Blazor WebSockets, sửa lỗi encoding UTF-8 BOM cho start-mobile.ps1 trong PowerShell 5.1, bảo toàn 100% desktop baseline PC |
+| 2026-11-22 | Task 26 – Standalone Kanji Writing & Vocabulary Module | `[NEW] Source/Data/Seed/kanji_n4.json`, `[NEW] Source/Data/Entities/Kanji*.cs`, `Source/Data/AppDbContext.cs`, `Source/Migrations/*AddKanjiModule*`, `[NEW] Source/Models/Kanji/*`, `[NEW] Source/Services/IKanjiService.cs`, `KanjiService.cs`, `IKanjiStrokeService.cs`, `KanjiStrokeService.cs`, `[NEW] Source/Components/Layout/KanjiLayout.razor`, `[NEW] Source/Components/Pages/Kanji/*`, `[NEW] Source/wwwroot/kanji.css`, `kanji-pad.js`, `Source/Program.cs`, `Source/Components/_Imports.razor`, `[NEW] Tests/LearnNN_WebBlazor.Tests/KanjiModuleTests.cs`, `docs/PROJECT_MAP.md`, `docs/task/README.md` | Xây dựng phân hệ học luyện viết và từ vựng Kanji hoàn toàn độc lập tại `/kanji/*` (Layout riêng dark-slate tối giản bám sát ảnh mẫu, không ảnh hưởng trang tiếng Anh cũ & giữ 100% baseline PC): lưới Kanji tô màu tiến độ 2 trạng thái lưu SQLite, seed sẵn 145 chữ N4 từ `kanji_n4.json`, trang chi tiết On/Kun & từ vựng có phát âm `ja-JP`, bảng vẽ Canvas độ phân giải cao kèm thứ tự nét KanjiVG (fallback ngoại tuyến), ôn tập Flashcard/Quiz/Writing Drill, quản lý nhóm, CRUD chữ/từ vựng và nhập/xuất hàng loạt JSON (1 nhóm & nhiều nhóm) |
 
 
 

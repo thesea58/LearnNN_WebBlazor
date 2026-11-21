@@ -1,0 +1,47 @@
+@inherits LayoutComponentBase
+
+<HeadContent>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</HeadContent>
+
+<link rel="stylesheet" href="kanji.css" />
+
+<div class="kanji-shell">
+    <ErrorBoundary @ref="errorBoundary">
+        <ChildContent>
+            @Body
+        </ChildContent>
+        <ErrorContent Context="ex">
+            <div class="kj-container" style="padding-top: 3rem;">
+                <div class="kj-card" role="alert">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-exclamation-triangle-fill fs-4" style="color: var(--kj-danger);"></i>
+                        <h5 class="fw-bold mb-0">Đã xảy ra lỗi trong không gian học Kanji</h5>
+                    </div>
+                    <p class="mb-3" style="color: var(--kj-text-secondary); font-size: 0.92rem;">
+                        Không thể tải nội dung vừa yêu cầu. Bạn có thể thử lại hoặc quay về lưới Kanji chính.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="kj-btn kj-btn-primary" @onclick="() => errorBoundary?.Recover()">
+                            <i class="bi bi-arrow-clockwise"></i> Thử lại
+                        </button>
+                        <a href="/kanji" class="kj-btn">
+                            <i class="bi bi-grid-3x3-gap"></i> Về lưới Kanji
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </ErrorContent>
+    </ErrorBoundary>
+</div>
+
+@code {
+    private ErrorBoundary? errorBoundary;
+
+    protected override void OnParametersSet()
+    {
+        errorBoundary?.Recover();
+    }
+}

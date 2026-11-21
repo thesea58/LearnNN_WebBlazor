@@ -1,0 +1,405 @@
+@inject IKanjiService KanjiService
+
+@if (IsVisible)
+{
+    <div class="kj-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kanjiFormModalTitle">
+        <div class="kj-modal-dialog">
+            <!-- #region: Sticky Modal Header -->
+            <div class="kj-modal-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="kj-modal-kanji-badge kj-font-kanji">@(string.IsNullOrWhiteSpace(formModel.Character) ? "漢" : formModel.Character)</span>
+                    <div>
+                        <h2 id="kanjiFormModalTitle" class="h6 fw-bold mb-0">
+                            @(IsEditMode ? "Chỉnh sửa chữ Kanji" : "Thêm chữ Kanji mới")
+                        </h2>
+                        <small style="color: var(--kj-text-muted);">Nhập chữ Hán, âm Hán Việt, âm On/Kun và từ vựng ghép</small>
+                    </div>
+                </div>
+                <button type="button"
+                        class="kj-icon-btn"
+                        disabled="@isSaving"
+                        aria-label="Đóng biểu mẫu"
+                        @onclick="HandleCloseAsync">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <!-- #endregion: Sticky Modal Header -->
+
+            <!-- #region: Scrollable Form Body -->
+            <div class="kj-modal-body">
+                @if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    <div class="kj-form-error" role="alert">
+                        <i class="bi bi-exclamation-circle-fill"></i>
+                        <span>@errorMessage</span>
+                    </div>
+                }
+
+                <div class="kj-form-grid">
+                    <div class="kj-field kj-field-full">
+                        <label class="kj-label" for="kjGroupSelect">Nhóm Kanji</label>
+                        <select id="kjGroupSelect" class="kj-select" @bind="formModel.KanjiGroupId">
+                            @foreach (var grp in Groups)
+                            {
+                                <option @key="grp.Id" value="@grp.Id">@grp.Name (@grp.TotalKanji chữ)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="kj-field">
+                        <label class="kj-label" for="kjCharInput">Chữ Kanji *</label>
+                        <input id="kjCharInput"
+                               type="text"
+                               maxlength="10"
+                               class="kj-input kj-font-kanji kj-char-input"
+                               placeholder="VD: 明"
+                               @bind="formModel.Character"
+                               @bind:event="oninput" />
+                    </div>
+
+                    <div class="kj-field">
+                        <label class="kj-label" for="kjHanVietInput">Âm Hán Việt *</label>
+                        <input id="kjHanVietInput"
+                               type="text"
+                               maxlength="100"
+                               class="kj-input"
+                               placeholder="VD: MINH"
+                               @bind="formModel.HanViet" />
+                    </div>
+
+                    <div class="kj-field kj-field-full">
+                        <label class="kj-label" for="kjNoteInput">Ghi chú nghĩa / Mẹo nhớ (tùy chọn)</label>
+                        <input id="kjNoteInput"
+                               type="text"
+                               maxlength="300"
+                               class="kj-input"
+                               placeholder="VD: Nhật (mặt trời) + Nguyệt (mặt trăng) = Sáng sủa"
+                               @bind="formModel.MeaningNote" />
+                    </div>
+
+                    <div class="kj-field kj-field-full">
+                        <label class="kj-check-row">
+                            <input type="checkbox" @bind="formModel.IsLearned" />
+                            <span>Đánh dấu đã học (hiển thị màu cam san hô trên lưới)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- #region: Dynamic Readings & Vocabularies -->
+                <div class="kj-readings-header">
+                    <h3 class="kj-section-title mb-0">Âm đọc (On / Kun) &amp; Từ vựng ghép</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="kj-chip kj-chip-on" @onclick='() => AddReading("On")'>
+                            <i class="bi bi-plus-lg"></i> Thêm Âm On
+                        </button>
+                        <button type="button" class="kj-chip kj-chip-kun" @onclick='() => AddReading("Kun")'>
+                            <i class="bi bi-plus-lg"></i> Thêm Âm Kun
+                        </button>
+                    </div>
+                </div>
+
+                @if (formModel.Readings.Count == 0)
+                {
+                    <div class="kj-empty-readings">
+                        Chưa có âm đọc nào. Nhấn <strong>Thêm Âm On</strong> hoặc <strong>Thêm Âm Kun</strong> để bổ sung từ vựng.
+                    </div>
+                }
+                else
+                {
+                    <div class="kj-readings-stack">
+                        @foreach (var reading in formModel.Readings)
+                        {
+                            bool isOn = reading.ReadingType.Equals("On", StringComparison.OrdinalIgnoreCase);
+                            <div @key="reading.ClientKey" class="kj-reading-editor">
+                                <div class="kj-reading-editor-head">
+                                    <select class="kj-select kj-reading-type-select" @bind="reading.ReadingType" aria-label="Loại âm đọc">
+                                        <option value="On">Âm On (Katakana)</option>
+                                        <option value="Kun">Âm Kun (Hiragana)</option>
+                                    </select>
+                                    <input type="text"
+                                           class="kj-input"
+                                           placeholder="@(isOn ? "VD: メイ" : "VD: あか.るい")"
+                                           aria-label="Âm đọc"
+                                           @bind="reading.Reading" />
+                                    <button type="button"
+                                            class="kj-icon-btn kj-remove-btn"
+                                            aria-label="Xóa âm đọc này"
+                                            @onclick="() => RemoveReading(reading)">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </div>
+
+                                <div class="kj-vocab-editor-list">
+                                    @foreach (var vocab in reading.Vocabularies)
+                                    {
+                                        <div @key="vocab.ClientKey" class="kj-vocab-editor-row">
+                                            <input type="text"
+                                                   class="kj-input"
+                                                   placeholder="Từ Kanji (VD: 明日)"
+                                                   aria-label="Từ vựng Kanji"
+                                                   @bind="vocab.Word" />
+                                            <input type="text"
+                                                   class="kj-input"
+                                                   placeholder="Hiragana (VD: あした)"
+                                                   aria-label="Cách đọc Hiragana"
+                                                   @bind="vocab.Hiragana" />
+                                            <input type="text"
+                                                   class="kj-input"
+                                                   placeholder="Nghĩa tiếng Việt"
+                                                   aria-label="Nghĩa tiếng Việt"
+                                                   @bind="vocab.Meaning" />
+                                            <button type="button"
+                                                    class="kj-icon-btn kj-remove-btn"
+                                                    aria-label="Xóa từ vựng này"
+                                                    @onclick="() => RemoveVocab(reading, vocab)">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </div>
+                                    }
+
+                                    <button type="button"
+                                            class="kj-add-vocab-btn"
+                                            @onclick="() => AddVocab(reading)">
+                                        <i class="bi bi-plus-circle"></i> Thêm từ vựng cho âm này
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                <!-- #endregion: Dynamic Readings & Vocabularies -->
+            </div>
+            <!-- #endregion: Scrollable Form Body -->
+
+            <!-- #region: Sticky Modal Footer -->
+            <div class="kj-modal-footer">
+                <button type="button" class="kj-btn" disabled="@isSaving" @onclick="HandleCloseAsync">
+                    Hủy
+                </button>
+                <button type="button" class="kj-btn kj-btn-primary" disabled="@isSaving" @onclick="HandleSaveAsync">
+                    @if (isSaving)
+                    {
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        <span>Đang lưu...</span>
+                    }
+                    else
+                    {
+                        <i class="bi bi-check2-circle"></i>
+                        <span>@(IsEditMode ? "Lưu thay đổi" : "Thêm chữ Kanji")</span>
+                    }
+                </button>
+            </div>
+            <!-- #endregion: Sticky Modal Footer -->
+        </div>
+    </div>
+}
+
+@code {
+    #region Parameters
+
+    /// <summary>Controls visibility of the Kanji editor modal.</summary>
+    [Parameter]
+    public bool IsVisible { get; set; }
+
+    /// <summary>Available Kanji groups for target assignment.</summary>
+    [Parameter]
+    public List<KanjiGroupStatsDto> Groups { get; set; } = new();
+
+    /// <summary>Optional Kanji item being edited; when null, the modal opens in Create mode.</summary>
+    [Parameter]
+    public KanjiItem? EditingItem { get; set; }
+
+    /// <summary>Default selected group ID when creating a new Kanji.</summary>
+    [Parameter]
+    public int DefaultGroupId { get; set; }
+
+    /// <summary>Invoked when the modal is dismissed without saving.</summary>
+    [Parameter]
+    public EventCallback OnClose { get; set; }
+
+    /// <summary>Invoked after a Kanji is successfully created or updated, passing the status message.</summary>
+    [Parameter]
+    public EventCallback<string> OnSaved { get; set; }
+
+    #endregion
+
+    #region Private State
+
+    private KanjiFormModel formModel = new();
+    private bool isSaving;
+    private string? errorMessage;
+    private bool wasVisible;
+    private int? lastEditingId;
+
+    private bool IsEditMode => EditingItem is not null && EditingItem.Id > 0;
+
+    #endregion
+
+    #region Lifecycle
+
+    protected override void OnParametersSet()
+    {
+        bool openedNow = IsVisible && !wasVisible;
+        bool switchedTarget = IsVisible && EditingItem?.Id != lastEditingId;
+
+        if (openedNow || switchedTarget)
+        {
+            errorMessage = null;
+            InitializeFormModel();
+        }
+
+        wasVisible = IsVisible;
+        lastEditingId = EditingItem?.Id;
+    }
+
+    private void InitializeFormModel()
+    {
+        if (EditingItem is not null && EditingItem.Id > 0)
+        {
+            formModel = new KanjiFormModel
+            {
+                Id = EditingItem.Id,
+                KanjiGroupId = EditingItem.KanjiGroupId,
+                Character = EditingItem.Character,
+                HanViet = EditingItem.HanViet,
+                MeaningNote = EditingItem.MeaningNote,
+                IsLearned = EditingItem.IsLearned,
+                Readings = EditingItem.Readings
+                    .OrderBy(r => r.ReadingType == "On" ? 0 : 1)
+                    .ThenBy(r => r.DisplayOrder)
+                    .Select(r => new KanjiReadingFormModel
+                    {
+                        ReadingType = r.ReadingType,
+                        Reading = r.Reading,
+                        Vocabularies = r.Vocabularies
+                            .OrderBy(v => v.DisplayOrder)
+                            .Select(v => new KanjiVocabFormModel
+                            {
+                                Word = v.Word,
+                                Hiragana = v.Hiragana,
+                                Meaning = v.Meaning
+                            })
+                            .ToList()
+                    })
+                    .ToList()
+            };
+        }
+        else
+        {
+            int targetGroupId = DefaultGroupId > 0
+                ? DefaultGroupId
+                : (Groups.FirstOrDefault()?.Id ?? 0);
+
+            formModel = new KanjiFormModel
+            {
+                KanjiGroupId = targetGroupId,
+                Readings =
+                [
+                    new KanjiReadingFormModel
+                    {
+                        ReadingType = "On",
+                        Vocabularies = [new KanjiVocabFormModel()]
+                    },
+                    new KanjiReadingFormModel
+                    {
+                        ReadingType = "Kun",
+                        Vocabularies = [new KanjiVocabFormModel()]
+                    }
+                ]
+            };
+        }
+    }
+
+    #endregion
+
+    #region Dynamic List Actions
+
+    private void AddReading(string type)
+    {
+        formModel.Readings.Add(new KanjiReadingFormModel
+        {
+            ReadingType = type,
+            Vocabularies = [new KanjiVocabFormModel()]
+        });
+    }
+
+    private void RemoveReading(KanjiReadingFormModel reading)
+    {
+        formModel.Readings.Remove(reading);
+    }
+
+    private void AddVocab(KanjiReadingFormModel reading)
+    {
+        reading.Vocabularies.Add(new KanjiVocabFormModel());
+    }
+
+    private void RemoveVocab(KanjiReadingFormModel reading, KanjiVocabFormModel vocab)
+    {
+        reading.Vocabularies.Remove(vocab);
+    }
+
+    #endregion
+
+    #region Save & Close Actions
+
+    private async Task HandleSaveAsync()
+    {
+        if (isSaving) return;
+        errorMessage = null;
+
+        if (formModel.KanjiGroupId <= 0)
+        {
+            errorMessage = "Vui lòng chọn nhóm Kanji trước khi lưu.";
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(formModel.Character))
+        {
+            errorMessage = "Vui lòng nhập chữ Kanji.";
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(formModel.HanViet))
+        {
+            errorMessage = "Vui lòng nhập âm Hán Việt.";
+            return;
+        }
+
+        isSaving = true;
+        try
+        {
+            if (IsEditMode)
+            {
+                var (success, message) = await KanjiService.UpdateKanjiAsync(formModel);
+                if (!success)
+                {
+                    errorMessage = message;
+                    return;
+                }
+                await OnSaved.InvokeAsync(message);
+            }
+            else
+            {
+                var (success, message, _) = await KanjiService.CreateKanjiAsync(formModel);
+                if (!success)
+                {
+                    errorMessage = message;
+                    return;
+                }
+                await OnSaved.InvokeAsync(message);
+            }
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    private async Task HandleCloseAsync()
+    {
+        if (isSaving) return;
+        await OnClose.InvokeAsync();
+    }
+
+    #endregion
+}

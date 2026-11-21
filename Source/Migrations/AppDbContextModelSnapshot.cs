@@ -136,6 +136,174 @@ namespace LearnNN_WebBlazor.Migrations
                     b.ToTable("AnswerLogs");
                 });
 
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasDefaultValueSql("datetime('now')");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("DisplayOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("KanjiGroups");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Character")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasDefaultValueSql("datetime('now')");
+
+                    b.Property<int>("DisplayOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.Property<string>("HanViet")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsLearned")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(false);
+
+                    b.Property<int>("KanjiGroupId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("LearnedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MeaningNote")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("WriteCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DisplayOrder");
+
+                    b.HasIndex("IsLearned");
+
+                    b.HasIndex("KanjiGroupId");
+
+                    b.HasIndex("KanjiGroupId", "Character")
+                        .IsUnique();
+
+                    b.ToTable("KanjiItems");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiReading", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DisplayOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.Property<int>("KanjiItemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Reading")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ReadingType")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KanjiItemId");
+
+                    b.HasIndex("ReadingType");
+
+                    b.ToTable("KanjiReadings");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiVocabulary", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DisplayOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.Property<string>("Hiragana")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("KanjiReadingId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Meaning")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Word")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KanjiReadingId");
+
+                    b.ToTable("KanjiVocabularies");
+                });
+
             modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.LearnerProfile", b =>
                 {
                     b.Property<int>("Id")
@@ -652,6 +820,39 @@ namespace LearnNN_WebBlazor.Migrations
                     b.Navigation("SkillTag");
                 });
 
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiItem", b =>
+                {
+                    b.HasOne("LearnNN_WebBlazor.Data.Entities.KanjiGroup", "KanjiGroup")
+                        .WithMany("KanjiItems")
+                        .HasForeignKey("KanjiGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("KanjiGroup");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiReading", b =>
+                {
+                    b.HasOne("LearnNN_WebBlazor.Data.Entities.KanjiItem", "KanjiItem")
+                        .WithMany("Readings")
+                        .HasForeignKey("KanjiItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("KanjiItem");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiVocabulary", b =>
+                {
+                    b.HasOne("LearnNN_WebBlazor.Data.Entities.KanjiReading", "KanjiReading")
+                        .WithMany("Vocabularies")
+                        .HasForeignKey("KanjiReadingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("KanjiReading");
+                });
+
             modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.SkillTag", b =>
                 {
                     b.HasOne("LearnNN_WebBlazor.Data.Entities.SkillTag", "ParentTag")
@@ -693,6 +894,21 @@ namespace LearnNN_WebBlazor.Migrations
                         .IsRequired();
 
                     b.Navigation("Word");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiGroup", b =>
+                {
+                    b.Navigation("KanjiItems");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiItem", b =>
+                {
+                    b.Navigation("Readings");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiReading", b =>
+                {
+                    b.Navigation("Vocabularies");
                 });
 
             modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.SkillTag", b =>

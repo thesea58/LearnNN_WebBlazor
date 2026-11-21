@@ -21,6 +21,12 @@ public class AppDbContext : DbContext
     public DbSet<AnswerLog> AnswerLogs => Set<AnswerLog>();
     public DbSet<AiRequest> AiRequests => Set<AiRequest>();
 
+    // Kanji standalone module tables (isolated from English learning tables)
+    public DbSet<KanjiGroup> KanjiGroups => Set<KanjiGroup>();
+    public DbSet<KanjiItem> KanjiItems => Set<KanjiItem>();
+    public DbSet<KanjiReading> KanjiReadings => Set<KanjiReading>();
+    public DbSet<KanjiVocabulary> KanjiVocabularies => Set<KanjiVocabulary>();
+
     /// <summary>
     /// Configures entity schemas, indexes, default values, and relationships using Fluent API.
     /// </summary>
@@ -125,6 +131,55 @@ public class AppDbContext : DbContext
             entity.HasIndex(ar => ar.Status);
             entity.HasIndex(ar => ar.CreatedAt);
             entity.Property(ar => ar.CreatedAt).HasDefaultValueSql("datetime('now')");
+        });
+        #endregion
+
+        #region Kanji Module Configuration
+        modelBuilder.Entity<KanjiGroup>(entity =>
+        {
+            entity.HasIndex(g => g.Name).IsUnique();
+            entity.Property(g => g.DisplayOrder).HasDefaultValue(0);
+            entity.Property(g => g.CreatedAt).HasDefaultValueSql("datetime('now')");
+        });
+
+        modelBuilder.Entity<KanjiItem>(entity =>
+        {
+            entity.HasIndex(k => k.KanjiGroupId);
+            entity.HasIndex(k => new { k.KanjiGroupId, k.Character }).IsUnique();
+            entity.HasIndex(k => k.IsLearned);
+            entity.HasIndex(k => k.DisplayOrder);
+            entity.Property(k => k.IsLearned).HasDefaultValue(false);
+            entity.Property(k => k.WriteCount).HasDefaultValue(0);
+            entity.Property(k => k.DisplayOrder).HasDefaultValue(0);
+            entity.Property(k => k.CreatedAt).HasDefaultValueSql("datetime('now')");
+
+            entity.HasOne(k => k.KanjiGroup)
+                  .WithMany(g => g.KanjiItems)
+                  .HasForeignKey(k => k.KanjiGroupId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<KanjiReading>(entity =>
+        {
+            entity.HasIndex(r => r.KanjiItemId);
+            entity.HasIndex(r => r.ReadingType);
+            entity.Property(r => r.DisplayOrder).HasDefaultValue(0);
+
+            entity.HasOne(r => r.KanjiItem)
+                  .WithMany(k => k.Readings)
+                  .HasForeignKey(r => r.KanjiItemId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<KanjiVocabulary>(entity =>
+        {
+            entity.HasIndex(v => v.KanjiReadingId);
+            entity.Property(v => v.DisplayOrder).HasDefaultValue(0);
+
+            entity.HasOne(v => v.KanjiReading)
+                  .WithMany(r => r.Vocabularies)
+                  .HasForeignKey(v => v.KanjiReadingId)
+                  .OnDelete(DeleteBehavior.Cascade);
         });
         #endregion
 

@@ -59,6 +59,10 @@ builder.Services.AddScoped<IMasteryTrackingService, MasteryTrackingService>();
 builder.Services.AddScoped<ISrsEngineService, SrsEngineService>();
 builder.Services.AddScoped<IStudyService, StudyService>();
 
+// Standalone Kanji Learning & Writing Module services
+builder.Services.AddScoped<IKanjiService, KanjiService>();
+builder.Services.AddHttpClient<IKanjiStrokeService, KanjiStrokeService>();
+
 // AI Infrastructure & Multi-channel Executors
 builder.Services.Configure<AiOptions>(builder.Configuration.GetSection(AiOptions.SectionName));
 builder.Services.PostConfigure<AiOptions>(options =>
@@ -178,6 +182,10 @@ using (var scope = app.Services.CreateScope())
     var dbFactory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<AppDbContext>>();
     using var dbContext = dbFactory.CreateDbContext();
     dbContext.Database.Migrate();
+
+    // Seed default Kanji N4 group from Data/Seed/kanji_n4.json if Kanji tables are empty
+    var kanjiService = scope.ServiceProvider.GetRequiredService<IKanjiService>();
+    await kanjiService.SeedDefaultN4IfEmptyAsync();
 }
 
 #endregion

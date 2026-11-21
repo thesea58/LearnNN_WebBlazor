@@ -36,6 +36,7 @@
 | 23 | [Multi-View Mode (Table & Card Grid)](23_multi_view_mode/) | Chế độ xem đa dạng (Kiểu dòng & Kiểu thẻ icon), tối ưu cảm ứng Android/iPhone, phát âm TTS trực tiếp trên thẻ, lưu tùy chọn localStorage | 🔴 Cao | Task 05, 06 | ✅ Hoàn thành |
 | 24 | [Web Mobile (Responsive + PWA)](24_web_mobile/) | Tối ưu web cho điện thoại/tablet (<1024px): bottom-nav, Card view, modal, touch UX; PWA, resilience, Lighthouse. Khóa giao diện PC theo `mobile-desktop-lock.md`; chạy bằng Agy CLI ([prompt](24_web_mobile/AGENT_PROMPT.md)) trên nhánh `web_mobile` | 🔴 Cao | Task 13, 23, 25 (sau 24.01) | ✅ Hoàn thành |
 | 25 | [Blazor Architecture Refactor](25_blazor_refactor/) | Refactor toàn codebase theo chuẩn Blazor (`@key`, Dispose, JS interop, ErrorBoundary...) không đổi giao diện/hành vi PC; chạy sau 24.01 (baseline) và trước 24.02 ([prompt](25_blazor_refactor/AGENT_PROMPT.md)) | 🔴 Cao | Task 24.01 | ✅ Hoàn thành |
+| 26 | Standalone Kanji Writing & Vocabulary (`/kanji`) | Phân hệ học luyện viết & từ vựng Kanji độc lập (Layout riêng dark-slate như ảnh mẫu, SQLite tiến độ 2 trạng thái, seed sẵn 145 chữ N4 từ `kanji_n4.json`, Canvas luyện viết + thứ tự nét KanjiVG, Flashcard/Quiz/Writing Drill, quản lý nhóm & nhập/xuất hàng loạt JSON) | 🔴 Cao | — | ✅ Hoàn thành |
 
 
 ---

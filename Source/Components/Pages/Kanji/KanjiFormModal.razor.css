@@ -1,0 +1,200 @@
+.kj-modal-kanji-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--kj-accent-soft);
+    color: var(--kj-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.kj-form-error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #FCA5A5;
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+}
+
+.kj-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1.2rem;
+}
+
+.kj-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.kj-field-full {
+    grid-column: 1 / -1;
+}
+
+.kj-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--kj-text-secondary);
+}
+
+.kj-char-input {
+    font-size: 1.35rem !important;
+    text-align: center;
+    font-weight: 600;
+}
+
+.kj-check-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--kj-text);
+    min-height: 44px;
+}
+
+.kj-check-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--kj-accent);
+}
+
+.kj-readings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--kj-border);
+}
+
+.kj-section-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--kj-text);
+}
+
+.kj-chip-on {
+    color: var(--kj-on);
+    border-color: color-mix(in srgb, var(--kj-on) 35%, transparent);
+    background: var(--kj-on-soft);
+}
+
+.kj-chip-kun {
+    color: var(--kj-kun);
+    border-color: color-mix(in srgb, var(--kj-kun) 35%, transparent);
+    background: var(--kj-kun-soft);
+}
+
+.kj-empty-readings {
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px dashed var(--kj-border-strong);
+    color: var(--kj-text-muted);
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.kj-readings-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.kj-reading-editor {
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+    border-radius: 14px;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.kj-reading-editor-head {
+    display: grid;
+    grid-template-columns: 165px 1fr 44px;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.kj-vocab-editor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-left: 0.5rem;
+    border-left: 2px solid var(--kj-border-strong);
+}
+
+.kj-vocab-editor-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr 44px;
+    gap: 0.45rem;
+    align-items: center;
+}
+
+.kj-remove-btn {
+    color: var(--kj-text-muted);
+    border: 1px solid var(--kj-border);
+    background: transparent;
+}
+
+.kj-add-vocab-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0.25rem 0.7rem;
+    border-radius: 10px;
+    border: 1px dashed var(--kj-border-strong);
+    background: transparent;
+    color: var(--kj-text-secondary);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 767.98px) {
+    .kj-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kj-reading-editor-head {
+        grid-template-columns: 1fr 44px;
+    }
+
+    .kj-reading-type-select {
+        grid-column: 1 / -1;
+    }
+
+    .kj-vocab-editor-row {
+        grid-template-columns: 1fr 44px;
+        padding: 0.55rem;
+        border-radius: 10px;
+        background: var(--kj-bg);
+    }
+
+    .kj-vocab-editor-row input {
+        grid-column: 1 / 2;
+    }
+
+    .kj-vocab-editor-row .kj-remove-btn {
+        grid-column: 2 / 3;
+        grid-row: 1 / 4;
+        align-self: center;
+    }
+}

@@ -1,0 +1,2766 @@
+[
+  {
+    "kanji": "明",
+    "han_viet": "MINH",
+    "am_on": [
+      {
+        "am": "メイ",
+        "tu_vung": [
+          { "kanji": "明日", "hiragana": "あした / みょうにち", "tieng_viet": "Ngày mai" },
+          { "kanji": "説明", "hiragana": "せつめい", "tieng_viet": "Giải thích" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あか.るい",
+        "tu_vung": [
+          { "kanji": "明るい", "hiragana": "あかるい", "tieng_viet": "Sáng sủa, vui vẻ" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "朝",
+    "han_viet": "TRIỀU",
+    "am_on": [
+      {
+        "am": "チョウ",
+        "tu_vung": [
+          { "kanji": "朝食", "hiragana": "ちょうしょく", "tieng_viet": "Bữa sáng" },
+          { "kanji": "今朝", "hiragana": "けさ", "tieng_viet": "Sáng nay" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あさ",
+        "tu_vung": [
+          { "kanji": "朝", "hiragana": "あさ", "tieng_viet": "Buổi sáng" },
+          { "kanji": "朝ご飯", "hiragana": "あさごはん", "tieng_viet": "Cơm sáng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "曜",
+    "han_viet": "DIỆU",
+    "am_on": [
+      {
+        "am": "ヨウ",
+        "tu_vung": [
+          { "kanji": "曜日", "hiragana": "ようび", "tieng_viet": "Thứ trong tuần" },
+          { "kanji": "日曜日", "hiragana": "にちようび", "tieng_viet": "Chủ nhật" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "昼",
+    "han_viet": "TRÚ",
+    "am_on": [
+      {
+        "am": "チュウ",
+        "tu_vung": [
+          { "kanji": "昼食", "hiragana": "ちゅうしょく", "tieng_viet": "Bữa trưa" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ひる",
+        "tu_vung": [
+          { "kanji": "昼", "hiragana": "ひる", "tieng_viet": "Buổi trưa" },
+          { "kanji": "昼休み", "hiragana": "ひるやすみ", "tieng_viet": "Nghỉ trưa" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "夜",
+    "han_viet": "DẠ",
+    "am_on": [
+      {
+        "am": "ヤ",
+        "tu_vung": [
+          { "kanji": "今夜", "hiragana": "こんや", "tieng_viet": "Tối nay" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "よる",
+        "tu_vung": [
+          { "kanji": "夜", "hiragana": "よる", "tieng_viet": "Buổi tối, ban đêm" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "夕",
+    "han_viet": "TỊCH",
+    "am_on": [
+      {
+        "am": "セキ",
+        "tu_vung": [
+          { "kanji": "夕食", "hiragana": "ゆうしょく", "tieng_viet": "Bữa tối" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ゆう",
+        "tu_vung": [
+          { "kanji": "夕方", "hiragana": "ゆうがた", "tieng_viet": "Chiều tà" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "去",
+    "han_viet": "KHỨ",
+    "am_on": [
+      {
+        "am": "キョ / コ",
+        "tu_vung": [
+          { "kanji": "去年", "hiragana": "きょねん", "tieng_viet": "Năm ngoái" },
+          { "kanji": "過去", "hiragana": "かこ", "tieng_viet": "Quá khứ" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "さ.る",
+        "tu_vung": [
+          { "kanji": "去る", "hiragana": "さる", "tieng_viet": "Rời đi, trôi qua" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "度",
+    "han_viet": "ĐỘ",
+    "am_on": [
+      {
+        "am": "ド",
+        "tu_vung": [
+          { "kanji": "今度", "hiragana": "こんど", "tieng_viet": "Lần tới" },
+          { "kanji": "一度", "hiragana": "いちど", "tieng_viet": "Một lần" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "たび",
+        "tu_vung": [
+          { "kanji": "度々", "hiragana": "たびたび", "tieng_viet": "Thường xuyên" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "春",
+    "han_viet": "XUÂN",
+    "am_on": [
+      {
+        "am": "シュン",
+        "tu_vung": [
+          { "kanji": "青春", "hiragana": "せいしゅん", "tieng_viet": "Thanh xuân" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "はる",
+        "tu_vung": [
+          { "kanji": "春", "hiragana": "はる", "tieng_viet": "Mùa xuân" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "夏",
+    "han_viet": "HẠ",
+    "am_on": [
+      {
+        "am": "カ",
+        "tu_vung": [
+          { "kanji": "夏季", "hiragana": "かき", "tieng_viet": "Mùa hè" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "なつ",
+        "tu_vung": [
+          { "kanji": "夏", "hiragana": "なつ", "tieng_viet": "Mùa hè" },
+          { "kanji": "夏休み", "hiragana": "なつやすみ", "tieng_viet": "Kỳ nghỉ hè" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "秋",
+    "han_viet": "THU",
+    "am_on": [
+      {
+        "am": "シュウ",
+        "tu_vung": [
+          { "kanji": "晩秋", "hiragana": "ばんしゅう", "tieng_viet": "Cuối thu" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あき",
+        "tu_vung": [
+          { "kanji": "秋", "hiragana": "あき", "tieng_viet": "Mùa thu" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "冬",
+    "han_viet": "ĐÔNG",
+    "am_on": [
+      {
+        "am": "トウ",
+        "tu_vung": [
+          { "kanji": "冬季", "hiragana": "とうき", "tieng_viet": "Mùa đông" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ふゆ",
+        "tu_vung": [
+          { "kanji": "冬", "hiragana": "ふゆ", "tieng_viet": "Mùa đông" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "色",
+    "han_viet": "SẮC",
+    "am_on": [
+      {
+        "am": "ショク / シキ",
+        "tu_vung": [
+          { "kanji": "景色", "hiragana": "けしき", "tieng_viet": "Phong cảnh" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "いろ",
+        "tu_vung": [
+          { "kanji": "色", "hiragana": "いろ", "tieng_viet": "Màu sắc" },
+          { "kanji": "色々", "hiragana": "いろいろ", "tieng_viet": "Nhiều loại, đa dạng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "赤",
+    "han_viet": "XÍCH",
+    "am_on": [
+      {
+        "am": "セキ",
+        "tu_vung": [
+          { "kanji": "赤道", "hiragana": "せきどう", "tieng_viet": "Đường xích đạo" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あか / あか.い",
+        "tu_vung": [
+          { "kanji": "赤い", "hiragana": "あかい", "tieng_viet": "Màu đỏ" },
+          { "kanji": "赤ちゃん", "hiragana": "あかちゃん", "tieng_viet": "Em bé" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "青",
+    "han_viet": "THANH",
+    "am_on": [
+      {
+        "am": "セイ",
+        "tu_vung": [
+          { "kanji": "青年", "hiragana": "せいねん", "tieng_viet": "Thanh niên" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あお / あお.い",
+        "tu_vung": [
+          { "kanji": "青い", "hiragana": "あおい", "tieng_viet": "Màu xanh dương" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "黒",
+    "han_viet": "HẮC",
+    "am_on": [
+      {
+        "am": "コク",
+        "tu_vung": [
+          { "kanji": "黒板", "hiragana": "こくばん", "tieng_viet": "Bảng đen" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "くろ / くろ.い",
+        "tu_vung": [
+          { "kanji": "黒い", "hiragana": "くろい", "tieng_viet": "Màu đen" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "家",
+    "han_viet": "GIA",
+    "am_on": [
+      {
+        "am": "カ / ケ",
+        "tu_vung": [
+          { "kanji": "家族", "hiragana": "かぞく", "tieng_viet": "Gia đình" },
+          { "kanji": "家内", "hiragana": "かない", "tieng_viet": "Vợ (của mình)" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "いえ / うち",
+        "tu_vung": [
+          { "kanji": "家", "hiragana": "いえ / うち", "tieng_viet": "Ngôi nhà" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "族",
+    "han_viet": "TỘC",
+    "am_on": [
+      {
+        "am": "ゾク",
+        "tu_vung": [
+          { "kanji": "家族", "hiragana": "かぞく", "tieng_viet": "Gia đình" },
+          { "kanji": "水族館", "hiragana": "すいぞくかん", "tieng_viet": "Thủy cung" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "親",
+    "han_viet": "THÂN",
+    "am_on": [
+      {
+        "am": "シン",
+        "tu_vung": [
+          { "kanji": "親切", "hiragana": "しんせつ", "tieng_viet": "Tốt bụng, thân thiện" },
+          { "kanji": "両親", "hiragana": "りょうしん", "tieng_viet": "Bố mẹ" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "おや / した.しい",
+        "tu_vung": [
+          { "kanji": "親", "hiragana": "おや", "tieng_viet": "Cha mẹ" },
+          { "kanji": "親しい", "hiragana": "したしい", "tieng_viet": "Thân thiết" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "姉",
+    "han_viet": "TỶ",
+    "am_on": [
+      {
+        "am": "シ",
+        "tu_vung": [
+          { "kanji": "姉妹", "hiragana": "しまい", "tieng_viet": "Chị em gái" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あね",
+        "tu_vung": [
+          { "kanji": "姉", "hiragana": "あね", "tieng_viet": "Chị gái (của mình)" },
+          { "kanji": "お姉さん", "hiragana": "おねえさん", "tieng_viet": "Chị gái" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "兄",
+    "han_viet": "HUYNH",
+    "am_on": [
+      {
+        "am": "キョウ / ケイ",
+        "tu_vung": [
+          { "kanji": "兄弟", "hiragana": "きょうだい", "tieng_viet": "Anh chị em" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あに",
+        "tu_vung": [
+          { "kanji": "兄", "hiragana": "あに", "tieng_viet": "Anh trai (của mình)" },
+          { "kanji": "お兄さん", "hiragana": "おにいさん", "tieng_viet": "Anh trai" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "弟",
+    "han_viet": "ĐỆ",
+    "am_on": [
+      {
+        "am": "ダイ / テイ",
+        "tu_vung": [
+          { "kanji": "兄弟", "hiragana": "きょうだい", "tieng_viet": "Anh chị em" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "おとうと",
+        "tu_vung": [
+          { "kanji": "弟", "hiragana": "おとうと", "tieng_viet": "Em trai" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "妹",
+    "han_viet": "MUỘI",
+    "am_on": [
+      {
+        "am": "マイ",
+        "tu_vung": [
+          { "kanji": "姉妹", "hiragana": "しまい", "tieng_viet": "Chị em gái" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "いもうと",
+        "tu_vung": [
+          { "kanji": "妹", "hiragana": "いもうと", "tieng_viet": "Em gái" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "主",
+    "han_viet": "CHỦ",
+    "am_on": [
+      {
+        "am": "シュ",
+        "tu_vung": [
+          { "kanji": "ご主人", "hiragana": "ごしゅじん", "tieng_viet": "Chồng (người khác)" },
+          { "kanji": "主に", "hiragana": "おもに", "tieng_viet": "Chủ yếu" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ぬし / おも",
+        "tu_vung": [
+          { "kanji": "持ち主", "hiragana": "もちぬし", "tieng_viet": "Chủ sở hữu" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "体",
+    "han_viet": "THỂ",
+    "am_on": [
+      {
+        "am": "タイ",
+        "tu_vung": [
+          { "kanji": "体育", "hiragana": "たいいく", "tieng_viet": "Thể dục" },
+          { "kanji": "大体", "hiragana": "だいたい", "tieng_viet": "Đại khái, khoảng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "からだ",
+        "tu_vung": [
+          { "kanji": "体", "hiragana": "からだ", "tieng_viet": "Cơ thể" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "心",
+    "han_viet": "TÂM",
+    "am_on": [
+      {
+        "am": "シン",
+        "tu_vung": [
+          { "kanji": "安心", "hiragana": "あんしん", "tieng_viet": "An tâm" },
+          { "kanji": "心配", "hiragana": "しんぱい", "tieng_viet": "Lo lắng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "こころ",
+        "tu_vung": [
+          { "kanji": "心", "hiragana": "こころ", "tieng_viet": "Trái tim, tấm lòng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "風",
+    "han_viet": "PHONG",
+    "am_on": [
+      {
+        "am": "フウ / フ",
+        "tu_vung": [
+          { "kanji": "台風", "hiragana": "たいふう", "tieng_viet": "Bão" },
+          { "kanji": "お風呂", "hiragana": "おふろ", "tieng_viet": "Bồn tắm" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "かぜ",
+        "tu_vung": [
+          { "kanji": "風", "hiragana": "かぜ", "tieng_viet": "Gió" },
+          { "kanji": "風邪", "hiragana": "かぜ", "tieng_viet": "Cảm cúm" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "海",
+    "han_viet": "HẢI",
+    "am_on": [
+      {
+        "am": "カイ",
+        "tu_vung": [
+          { "kanji": "海外", "hiragana": "かいがい", "tieng_viet": "Nước ngoài" },
+          { "kanji": "北海道", "hiragana": "ほっかいどう", "tieng_viet": "Hokkaido" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "うみ",
+        "tu_vung": [
+          { "kanji": "海", "hiragana": "うみ", "tieng_viet": "Biển" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "銀",
+    "han_viet": "NGÂN",
+    "am_on": [
+      {
+        "am": "ギン",
+        "tu_vung": [
+          { "kanji": "銀行", "hiragana": "ぎんこう", "tieng_viet": "Ngân hàng" },
+          { "kanji": "銀色", "hiragana": "ぎんいろ", "tieng_viet": "Màu bạc" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "肉",
+    "han_viet": "NHỤC",
+    "am_on": [
+      {
+        "am": "ニク",
+        "tu_vung": [
+          { "kanji": "肉", "hiragana": "にく", "tieng_viet": "Thịt" },
+          { "kanji": "牛肉", "hiragana": "ぎゅうにく", "tieng_viet": "Thịt bò" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "牛",
+    "han_viet": "NGƯU",
+    "am_on": [
+      {
+        "am": "ギュウ",
+        "tu_vung": [
+          { "kanji": "牛乳", "hiragana": "ぎゅうにゅう", "tieng_viet": "Sữa bò" },
+          { "kanji": "牛肉", "hiragana": "ぎゅうにく", "tieng_viet": "Thịt bò" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "うし",
+        "tu_vung": [
+          { "kanji": "牛", "hiragana": "うし", "tieng_viet": "Con bò" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "鳥",
+    "han_viet": "ĐIỂU",
+    "am_on": [
+      {
+        "am": "チョウ",
+        "tu_vung": [
+          { "kanji": "白鳥", "hiragana": "はくちょう", "tieng_viet": "Thiên nga" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "とり",
+        "tu_vung": [
+          { "kanji": "鳥", "hiragana": "とり", "tieng_viet": "Con chim" },
+          { "kanji": "鶏肉", "hiragana": "とりにく", "tieng_viet": "Thịt gà" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "茶",
+    "han_viet": "TRÀ",
+    "am_on": [
+      {
+        "am": "チャ / サ",
+        "tu_vung": [
+          { "kanji": "お茶", "hiragana": "おちゃ", "tieng_viet": "Trà" },
+          { "kanji": "喫茶店", "hiragana": "きっさてん", "tieng_viet": "Quán cà phê / giải khát" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "味",
+    "han_viet": "VỊ",
+    "am_on": [
+      {
+        "am": "ミ",
+        "tu_vung": [
+          { "kanji": "意味", "hiragana": "いみ", "tieng_viet": "Ý nghĩa" },
+          { "kanji": "趣味", "hiragana": "しゅみ", "tieng_viet": "Sở thích" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あじ",
+        "tu_vung": [
+          { "kanji": "味", "hiragana": "あじ", "tieng_viet": "Hương vị" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "飯",
+    "han_viet": "PHẠN",
+    "am_on": [
+      {
+        "am": "ハン",
+        "tu_vung": [
+          { "kanji": "ご飯", "hiragana": "ごはん", "tieng_viet": "Cơm, bữa ăn" },
+          { "kanji": "夕飯", "hiragana": "ゆうはん", "tieng_viet": "Cơm tối" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "めし",
+        "tu_vung": [
+          { "kanji": "昼飯", "hiragana": "ひるめし", "tieng_viet": "Cơm trưa (thân mật)" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "室",
+    "han_viet": "THẤT",
+    "am_on": [
+      {
+        "am": "シツ",
+        "tu_vung": [
+          { "kanji": "教室", "hiragana": "きょうしつ", "tieng_viet": "Phòng học" },
+          { "kanji": "会議室", "hiragana": "かいぎしつ", "tieng_viet": "Phòng họp" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "むろ",
+        "tu_vung": [
+          { "kanji": "氷室", "hiragana": "ひむろ", "tieng_viet": "Hầm băng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "通",
+    "han_viet": "THÔNG",
+    "am_on": [
+      {
+        "am": "ツウ",
+        "tu_vung": [
+          { "kanji": "交通", "hiragana": "こうつう", "tieng_viet": "Giao thông" },
+          { "kanji": "普通", "hiragana": "ふつう", "tieng_viet": "Bình thường" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "とお.る / かよ.う",
+        "tu_vung": [
+          { "kanji": "通る", "hiragana": "とおる", "tieng_viet": "Đi qua" },
+          { "kanji": "通う", "hiragana": "かよう", "tieng_viet": "Đi lại (đi học/làm)" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "員",
+    "han_viet": "VIÊN",
+    "am_on": [
+      {
+        "am": "イン",
+        "tu_vung": [
+          { "kanji": "会社員", "hiragana": "かいしゃいん", "tieng_viet": "Nhân viên công ty" },
+          { "kanji": "店員", "hiragana": "てんいん", "tieng_viet": "Nhân viên cửa hàng" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "犬",
+    "han_viet": "KHUYỂN",
+    "am_on": [
+      {
+        "am": "ケン",
+        "tu_vung": [
+          { "kanji": "番犬", "hiragana": "ばんけん", "tieng_viet": "Chó giữ nhà" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "いぬ",
+        "tu_vung": [
+          { "kanji": "犬", "hiragana": "いぬ", "tieng_viet": "Con chó" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "歌",
+    "han_viet": "CA",
+    "am_on": [
+      {
+        "am": "カ",
+        "tu_vung": [
+          { "kanji": "歌手", "hiragana": "かしゅ", "tieng_viet": "Ca sĩ" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "うた / うた.う",
+        "tu_vung": [
+          { "kanji": "歌", "hiragana": "うた", "tieng_viet": "Bài hát" },
+          { "kanji": "歌う", "hiragana": "うたう", "tieng_viet": "Hát" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "音",
+    "han_viet": "ÂM",
+    "am_on": [
+      {
+        "am": "オン",
+        "tu_vung": [
+          { "kanji": "音楽", "hiragana": "おんがく", "tieng_viet": "Âm nhạc" },
+          { "kanji": "発音", "hiragana": "はつおん", "tieng_viet": "Phát âm" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "おと / ね",
+        "tu_vung": [
+          { "kanji": "音", "hiragana": "おと", "tieng_viet": "Âm thanh, tiếng động" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "文",
+    "han_viet": "VĂN",
+    "am_on": [
+      {
+        "am": "ブン / モン",
+        "tu_vung": [
+          { "kanji": "文化", "hiragana": "ぶんか", "tieng_viet": "Văn hóa" },
+          { "kanji": "作文", "hiragana": "さくぶん", "tieng_viet": "Bài tập làm văn" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ふみ",
+        "tu_vung": [
+          { "kanji": "恋文", "hiragana": "こいぶみ", "tieng_viet": "Thư tình" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "服",
+    "han_viet": "PHỤC",
+    "am_on": [
+      {
+        "am": "フク",
+        "tu_vung": [
+          { "kanji": "服", "hiragana": "ふく", "tieng_viet": "Quần áo" },
+          { "kanji": "洋服", "hiragana": "ようふく", "tieng_viet": "Âu phục" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "医",
+    "han_viet": "Y",
+    "am_on": [
+      {
+        "am": "イ",
+        "tu_vung": [
+          { "kanji": "医者", "hiragana": "いしゃ", "tieng_viet": "Bác sĩ" },
+          { "kanji": "医学", "hiragana": "いがく", "tieng_viet": "Y học" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "旅",
+    "han_viet": "LỮ",
+    "am_on": [
+      {
+        "am": "リョ",
+        "tu_vung": [
+          { "kanji": "旅行", "hiragana": "りょこう", "tieng_viet": "Du lịch" },
+          { "kanji": "旅館", "hiragana": "りょかん", "tieng_viet": "Lữ quán (nhà trọ kiểu Nhật)" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "たび",
+        "tu_vung": [
+          { "kanji": "旅", "hiragana": "たび", "tieng_viet": "Chuyến đi" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "屋",
+    "han_viet": "ỐC",
+    "am_on": [
+      {
+        "am": "オク",
+        "tu_vung": [
+          { "kanji": "屋上", "hiragana": "おくじょう", "tieng_viet": "Sân thượng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "や",
+        "tu_vung": [
+          { "kanji": "本屋", "hiragana": "ほんや", "tieng_viet": "Hiệu sách" },
+          { "kanji": "部屋", "hiragana": "へや", "tieng_viet": "Căn phòng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "英",
+    "han_viet": "ANH",
+    "am_on": [
+      {
+        "am": "エイ",
+        "tu_vung": [
+          { "kanji": "英語", "hiragana": "えいご", "tieng_viet": "Tiếng Anh" },
+          { "kanji": "英国", "hiragana": "えいこく", "tieng_viet": "Nước Anh" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "字",
+    "han_viet": "TỰ",
+    "am_on": [
+      {
+        "am": "ジ",
+        "tu_vung": [
+          { "kanji": "漢字", "hiragana": "かんじ", "tieng_viet": "Chữ Hán" },
+          { "kanji": "文字", "hiragana": "もじ", "tieng_viet": "Chữ viết" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あざ",
+        "tu_vung": [
+          { "kanji": "字", "hiragana": "じ", "tieng_viet": "Chữ cái" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "用",
+    "han_viet": "DỤNG",
+    "am_on": [
+      {
+        "am": "ヨウ",
+        "tu_vung": [
+          { "kanji": "用事", "hiragana": "ようじ", "tieng_viet": "Việc bận" },
+          { "kanji": "利用", "hiragana": "りよう", "tieng_viet": "Sử dụng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "もち.いる",
+        "tu_vung": [
+          { "kanji": "用いる", "hiragana": "もちいる", "tieng_viet": "Dùng, sử dụng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "世",
+    "han_viet": "THẾ",
+    "am_on": [
+      {
+        "am": "セイ / セ",
+        "tu_vung": [
+          { "kanji": "世界", "hiragana": "せかい", "tieng_viet": "Thế giới" },
+          { "kanji": "お世話", "hiragana": "おせわ", "tieng_viet": "Sự chăm sóc, giúp đỡ" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "よ",
+        "tu_vung": [
+          { "kanji": "世の中", "hiragana": "よのなか", "tieng_viet": "Xã hội, thế gian" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "仕",
+    "han_viet": "SĨ",
+    "am_on": [
+      {
+        "am": "シ",
+        "tu_vung": [
+          { "kanji": "仕事", "hiragana": "しごと", "tieng_viet": "Công việc" },
+          { "kanji": "仕方", "hiragana": "しかた", "tieng_viet": "Cách làm" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "つか.える",
+        "tu_vung": [
+          { "kanji": "仕える", "hiragana": "つかえる", "tieng_viet": "Phụng sự" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "院",
+    "han_viet": "VIỆN",
+    "am_on": [
+      {
+        "am": "イン",
+        "tu_vung": [
+          { "kanji": "病院", "hiragana": "びょういん", "tieng_viet": "Bệnh viện" },
+          { "kanji": "大学院", "hiragana": "だいがくいん", "tieng_viet": "Cao học" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "使",
+    "han_viet": "SỬ",
+    "am_on": [
+      {
+        "am": "シ",
+        "tu_vung": [
+          { "kanji": "大使館", "hiragana": "たいしかん", "tieng_viet": "Đại sứ quán" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "つか.う",
+        "tu_vung": [
+          { "kanji": "使う", "hiragana": "つかう", "tieng_viet": "Sử dụng" },
+          { "kanji": "使い方", "hiragana": "つかいかた", "tieng_viet": "Cách sử dụng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "町",
+    "han_viet": "ĐINH",
+    "am_on": [
+      {
+        "am": "チョウ",
+        "tu_vung": [
+          { "kanji": "町長", "hiragana": "ちょうちょう", "tieng_viet": "Thị trưởng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "まち",
+        "tu_vung": [
+          { "kanji": "町", "hiragana": "まち", "tieng_viet": "Thị trấn, khu phố" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "物",
+    "han_viet": "VẬT",
+    "am_on": [
+      {
+        "am": "ブツ / モツ",
+        "tu_vung": [
+          { "kanji": "動物", "hiragana": "どうぶつ", "tieng_viet": "Động vật" },
+          { "kanji": "荷物", "hiragana": "にもつ", "tieng_viet": "Hành lý" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "もの",
+        "tu_vung": [
+          { "kanji": "買い物", "hiragana": "かいもの", "tieng_viet": "Mua sắm" },
+          { "kanji": "食べ物", "hiragana": "たべもの", "tieng_viet": "Đồ ăn" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "正",
+    "han_viet": "CHÍNH",
+    "am_on": [
+      {
+        "am": "セイ / ショウ",
+        "tu_vung": [
+          { "kanji": "お正月", "hiragana": "おしょうがつ", "tieng_viet": "Tết Nguyên Đán" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ただ.しい",
+        "tu_vung": [
+          { "kanji": "正しい", "hiragana": "ただしい", "tieng_viet": "Đúng, chính xác" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "館",
+    "han_viet": "QUÁN",
+    "am_on": [
+      {
+        "am": "カン",
+        "tu_vung": [
+          { "kanji": "図書館", "hiragana": "としょかん", "tieng_viet": "Thư viện" },
+          { "kanji": "映画館", "hiragana": "えいがかん", "tieng_viet": "Rạp chiếu phim" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "場",
+    "han_viet": "TRƯỜNG",
+    "am_on": [
+      {
+        "am": "ジョウ",
+        "tu_vung": [
+          { "kanji": "工場", "hiragana": "こうじょう", "tieng_viet": "Nhà máy" },
+          { "kanji": "会場", "hiragana": "かいじょう", "tieng_viet": "Hội trường" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ば",
+        "tu_vung": [
+          { "kanji": "場所", "hiragana": "ばしょ", "tieng_viet": "Địa điểm" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "地",
+    "han_viet": "ĐỊA",
+    "am_on": [
+      {
+        "am": "チ / ジ",
+        "tu_vung": [
+          { "kanji": "地下鉄", "hiragana": "ちかてつ", "tieng_viet": "Tàu điện ngầm" },
+          { "kanji": "地図", "hiragana": "ちず", "tieng_viet": "Bản đồ" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "真",
+    "han_viet": "CHÂN",
+    "am_on": [
+      {
+        "am": "シン",
+        "tu_vung": [
+          { "kanji": "写真", "hiragana": "しゃしん", "tieng_viet": "Bức ảnh" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ま",
+        "tu_vung": [
+          { "kanji": "真ん中", "hiragana": "まんなか", "tieng_viet": "Chính giữa" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "紙",
+    "han_viet": "CHỈ",
+    "am_on": [
+      {
+        "am": "シ",
+        "tu_vung": [
+          { "kanji": "手紙", "hiragana": "てがみ", "tieng_viet": "Bức thư" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "かみ",
+        "tu_vung": [
+          { "kanji": "紙", "hiragana": "かみ", "tieng_viet": "Giấy" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "画",
+    "han_viet": "HỌA",
+    "am_on": [
+      {
+        "am": "ガ / カク",
+        "tu_vung": [
+          { "kanji": "映画", "hiragana": "えいが", "tieng_viet": "Phim điện ảnh" },
+          { "kanji": "計画", "hiragana": "けいかく", "tieng_viet": "Kế hoạch" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "悪",
+    "han_viet": "ÁC",
+    "am_on": [
+      {
+        "am": "アク",
+        "tu_vung": [
+          { "kanji": "最悪", "hiragana": "さいあく", "tieng_viet": "Tồi tệ nhất" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "わる.い",
+        "tu_vung": [
+          { "kanji": "悪い", "hiragana": "わるい", "tieng_viet": "Xấu, tồi" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "洋",
+    "han_viet": "DƯƠNG",
+    "am_on": [
+      {
+        "am": "ヨウ",
+        "tu_vung": [
+          { "kanji": "洋服", "hiragana": "ようふく", "tieng_viet": "Quần áo kiểu Âu" },
+          { "kanji": "西洋", "hiragana": "せいよう", "tieng_viet": "Phương Tây" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "代",
+    "han_viet": "ĐẠI",
+    "am_on": [
+      {
+        "am": "ダイ",
+        "tu_vung": [
+          { "kanji": "時代", "hiragana": "じだい", "tieng_viet": "Thời đại" },
+          { "kanji": "電気代", "hiragana": "でんきだい", "tieng_viet": "Tiền điện" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "か.わる",
+        "tu_vung": [
+          { "kanji": "代わりに", "hiragana": "かわりに", "tieng_viet": "Thay cho, thay vì" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "図",
+    "han_viet": "ĐỒ",
+    "am_on": [
+      {
+        "am": "ズ / ト",
+        "tu_vung": [
+          { "kanji": "地図", "hiragana": "ちず", "tieng_viet": "Bản đồ" },
+          { "kanji": "図書館", "hiragana": "としょかん", "tieng_viet": "Thư viện" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "工",
+    "han_viet": "CÔNG",
+    "am_on": [
+      {
+        "am": "コウ / ク",
+        "tu_vung": [
+          { "kanji": "工場", "hiragana": "こうじょう", "tieng_viet": "Nhà máy" },
+          { "kanji": "工事", "hiragana": "こうじ", "tieng_viet": "Công trình" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "界",
+    "han_viet": "GIỚI",
+    "am_on": [
+      {
+        "am": "カイ",
+        "tu_vung": [
+          { "kanji": "世界", "hiragana": "せかい", "tieng_viet": "Thế giới" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "堂",
+    "han_viet": "ĐƯỜNG",
+    "am_on": [
+      {
+        "am": "ドウ",
+        "tu_vung": [
+          { "kanji": "食堂", "hiragana": "しょくどう", "tieng_viet": "Nhà ăn, căn tin" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "病",
+    "han_viet": "BỆNH",
+    "am_on": [
+      {
+        "am": "ビョウ",
+        "tu_vung": [
+          { "kanji": "病気", "hiragana": "びょうき", "tieng_viet": "Bệnh tật" },
+          { "kanji": "病院", "hiragana": "びょういん", "tieng_viet": "Bệnh viện" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "やまい",
+        "tu_vung": [
+          { "kanji": "病", "hiragana": "やまい", "tieng_viet": "Căn bệnh" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "理",
+    "han_viet": "LÝ",
+    "am_on": [
+      {
+        "am": "リ",
+        "tu_vung": [
+          { "kanji": "料理", "hiragana": "りょうり", "tieng_viet": "Nấu ăn, món ăn" },
+          { "kanji": "理由", "hiragana": "りゆう", "tieng_viet": "Lý do" },
+          { "kanji": "無理", "hiragana": "むり", "tieng_viet": "Vô lý, quá sức" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "漢",
+    "han_viet": "HÁN",
+    "am_on": [
+      {
+        "am": "カン",
+        "tu_vung": [
+          { "kanji": "漢字", "hiragana": "かんじ", "tieng_viet": "Chữ Hán" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "元",
+    "han_viet": "NGUYÊN",
+    "am_on": [
+      {
+        "am": "ゲン / ガン",
+        "tu_vung": [
+          { "kanji": "元気", "hiragana": "げんき", "tieng_viet": "Khỏe mạnh" },
+          { "kanji": "元日", "hiragana": "がんじつ", "tieng_viet": "Ngày mùng 1 Tết" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "もと",
+        "tu_vung": [
+          { "kanji": "足元", "hiragana": "あしもと", "tieng_viet": "Dưới chân" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "意",
+    "han_viet": "Ý",
+    "am_on": [
+      {
+        "am": "イ",
+        "tu_vung": [
+          { "kanji": "意味", "hiragana": "いみ", "tieng_viet": "Ý nghĩa" },
+          { "kanji": "意見", "hiragana": "いけん", "tieng_viet": "Ý kiến" },
+          { "kanji": "注意", "hiragana": "ちゅうい", "tieng_viet": "Chú ý" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "野",
+    "han_viet": "DÃ",
+    "am_on": [
+      {
+        "am": "ヤ",
+        "tu_vung": [
+          { "kanji": "野菜", "hiragana": "やさい", "tieng_viet": "Rau củ" },
+          { "kanji": "野球", "hiragana": "やきゅう", "tieng_viet": "Bóng chày" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "の",
+        "tu_vung": [
+          { "kanji": "野原", "hiragana": "のはら", "tieng_viet": "Cánh đồng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "京",
+    "han_viet": "KINH",
+    "am_on": [
+      {
+        "am": "キョウ / ケイ",
+        "tu_vung": [
+          { "kanji": "東京", "hiragana": "とうきょう", "tieng_viet": "Tokyo" },
+          { "kanji": "京都", "hiragana": "きょうと", "tieng_viet": "Kyoto" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "開",
+    "han_viet": "KHAI",
+    "am_on": [
+      {
+        "am": "カイ",
+        "tu_vung": [
+          { "kanji": "開始", "hiragana": "かいし", "tieng_viet": "Bắt đầu" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あ.ける / ひら.く",
+        "tu_vung": [
+          { "kanji": "開ける", "hiragana": "あける", "tieng_viet": "Mở (cửa)" },
+          { "kanji": "開く", "hiragana": "ひらく", "tieng_viet": "Mở ra, tổ chức" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "歩",
+    "han_viet": "BỘ",
+    "am_on": [
+      {
+        "am": "ホ",
+        "tu_vung": [
+          { "kanji": "散歩", "hiragana": "さんぽ", "tieng_viet": "Đi dạo" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ある.く",
+        "tu_vung": [
+          { "kanji": "歩く", "hiragana": "あるく", "tieng_viet": "Đi bộ" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "走",
+    "han_viet": "TẨU",
+    "am_on": [
+      {
+        "am": "ソウ",
+        "tu_vung": [
+          { "kanji": "競争", "hiragana": "きょうそう", "tieng_viet": "Cạnh tranh, chạy đua" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "はし.る",
+        "tu_vung": [
+          { "kanji": "走る", "hiragana": "はしる", "tieng_viet": "Chạy" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "止",
+    "han_viet": "CHỈ",
+    "am_on": [
+      {
+        "am": "シ",
+        "tu_vung": [
+          { "kanji": "中止", "hiragana": "ちゅうし", "tieng_viet": "Đình chỉ, hủy bỏ" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "と.まる / と.める",
+        "tu_vung": [
+          { "kanji": "止まる", "hiragana": "とまる", "tieng_viet": "Dừng lại" },
+          { "kanji": "止める", "hiragana": "とめる", "tieng_viet": "Làm dừng lại" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "売",
+    "han_viet": "MẠI",
+    "am_on": [
+      {
+        "am": "バイ",
+        "tu_vung": [
+          { "kanji": "販売", "hiragana": "はんばい", "tieng_viet": "Bán hàng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "う.る",
+        "tu_vung": [
+          { "kanji": "売る", "hiragana": "うる", "tieng_viet": "Bán" },
+          { "kanji": "売り場", "hiragana": "うりば", "tieng_viet": "Quầy bán hàng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "計",
+    "han_viet": "KẾ",
+    "am_on": [
+      {
+        "am": "ケイ",
+        "tu_vung": [
+          { "kanji": "時計", "hiragana": "とけい", "tieng_viet": "Đồng hồ" },
+          { "kanji": "計画", "hiragana": "けいかく", "tieng_viet": "Kế hoạch" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "はか.る",
+        "tu_vung": [
+          { "kanji": "計る", "hiragana": "はかる", "tieng_viet": "Đo lường" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "住",
+    "han_viet": "TRÚ",
+    "am_on": [
+      {
+        "am": "ジュウ",
+        "tu_vung": [
+          { "kanji": "住所", "hiragana": "じゅうしょ", "tieng_viet": "Địa chỉ" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "す.む",
+        "tu_vung": [
+          { "kanji": "住む", "hiragana": "すむ", "tieng_viet": "Sống, cư trú" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "待",
+    "han_viet": "ĐÃI",
+    "am_on": [
+      {
+        "am": "タイ",
+        "tu_vung": [
+          { "kanji": "招待", "hiragana": "しょうたい", "tieng_viet": "Mời" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ま.つ",
+        "tu_vung": [
+          { "kanji": "待つ", "hiragana": "まつ", "tieng_viet": "Chờ đợi" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "始",
+    "han_viet": "THỦY",
+    "am_on": [
+      {
+        "am": "シ",
+        "tu_vung": [
+          { "kanji": "開始", "hiragana": "かいし", "tieng_viet": "Bắt đầu" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "はじ.める / はじ.まる",
+        "tu_vung": [
+          { "kanji": "始める", "hiragana": "はじめる", "tieng_viet": "Bắt đầu (tha động từ)" },
+          { "kanji": "始まる", "hiragana": "始まる", "tieng_viet": "Bắt đầu (tự động từ)" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "起",
+    "han_viet": "KHỞI",
+    "am_on": [
+      {
+        "am": "キ",
+        "tu_vung": [
+          { "kanji": "起床", "hiragana": "きしょう", "tieng_viet": "Thức dậy" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "お.きる / お.こす",
+        "tu_vung": [
+          { "kanji": "起きる", "hiragana": "おきる", "tieng_viet": "Thức dậy" },
+          { "kanji": "起こす", "hiragana": "おこす", "tieng_viet": "Đánh thức" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "答",
+    "han_viet": "ĐÁP",
+    "am_on": [
+      {
+        "am": "トウ",
+        "tu_vung": [
+          { "kanji": "回答", "hiragana": "かいとう", "tieng_viet": "Trả lời, hồi đáp" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "こた.える / こた.え",
+        "tu_vung": [
+          { "kanji": "答える", "hiragana": "こたえる", "tieng_viet": "Trả lời" },
+          { "kanji": "答え", "hiragana": "こたえ", "tieng_viet": "Câu trả lời" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "持",
+    "han_viet": "TRÌ",
+    "am_on": [
+      {
+        "am": "ジ",
+        "tu_vung": [
+          { "kanji": "気持ち", "hiragana": "きもち", "tieng_viet": "Tâm trạng, cảm giác" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "も.つ",
+        "tu_vung": [
+          { "kanji": "持つ", "hiragana": "もつ", "tieng_viet": "Cầm, mang, có" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "着",
+    "han_viet": "TRƯỚC",
+    "am_on": [
+      {
+        "am": "チャク",
+        "tu_vung": [
+          { "kanji": "到着", "hiragana": "とうちゃく", "tieng_viet": "Đến nơi" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "き.る / つ.く",
+        "tu_vung": [
+          { "kanji": "着る", "hiragana": "きる", "tieng_viet": "Mặc (áo)" },
+          { "kanji": "着く", "hiragana": "つく", "tieng_viet": "Đến nơi" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "教",
+    "han_viet": "GIÁO",
+    "am_on": [
+      {
+        "am": "キョウ",
+        "tu_vung": [
+          { "kanji": "教室", "hiragana": "きょうしつ", "tieng_viet": "Phòng học" },
+          { "kanji": "教会", "hiragana": "きょうかい", "tieng_viet": "Nhà thờ" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "おし.える",
+        "tu_vung": [
+          { "kanji": "教える", "hiragana": "おしえる", "tieng_viet": "Dạy, chỉ bảo" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "動",
+    "han_viet": "ĐỘNG",
+    "am_on": [
+      {
+        "am": "ドウ",
+        "tu_vung": [
+          { "kanji": "運動", "hiragana": "うんどう", "tieng_viet": "Vận động, thể thao" },
+          { "kanji": "自動車", "hiragana": "じどうしゃ", "tieng_viet": "Xe ô tô" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "うご.く",
+        "tu_vung": [
+          { "kanji": "動く", "hiragana": "うごく", "tieng_viet": "Chuyển động" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "集",
+    "han_viet": "TẬP",
+    "am_on": [
+      {
+        "am": "シュウ",
+        "tu_vung": [
+          { "kanji": "集合", "hiragana": "しゅうごう", "tieng_viet": "Tập hợp" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あつ.まる / あつ.める",
+        "tu_vung": [
+          { "kanji": "集まる", "hiragana": "あつまる", "tieng_viet": "Tập trung (tự động từ)" },
+          { "kanji": "集める", "hiragana": "あつめる", "tieng_viet": "Sưu tầm, thu thập" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "借",
+    "han_viet": "TÁ",
+    "am_on": [
+      {
+        "am": "シャク",
+        "tu_vung": [
+          { "kanji": "借金", "hiragana": "しゃっきん", "tieng_viet": "Nợ tiền" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "か.りる",
+        "tu_vung": [
+          { "kanji": "借りる", "hiragana": "かりる", "tieng_viet": "Mượn, thuê" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "死",
+    "han_viet": "TỬ",
+    "am_on": [
+      {
+        "am": "シ",
+        "tu_vung": [
+          { "kanji": "死亡", "hiragana": "しぼう", "tieng_viet": "Tử vong" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "し.ぬ",
+        "tu_vung": [
+          { "kanji": "死ぬ", "hiragana": "しぬ", "tieng_viet": "Chết" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "習",
+    "han_viet": "TẬP",
+    "am_on": [
+      {
+        "am": "シュウ",
+        "tu_vung": [
+          { "kanji": "練習", "hiragana": "れんしゅう", "tieng_viet": "Luyện tập" },
+          { "kanji": "復習", "hiragana": "ふくしゅう", "tieng_viet": "Ôn tập" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "なら.う",
+        "tu_vung": [
+          { "kanji": "習う", "hiragana": "ならう", "tieng_viet": "Học (từ ai đó)" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "注",
+    "han_viet": "CHÚ",
+    "am_on": [
+      {
+        "am": "チュウ",
+        "tu_vung": [
+          { "kanji": "注意", "hiragana": "ちゅうい", "tieng_viet": "Chú ý" },
+          { "kanji": "注文", "hiragana": "ちゅうもん", "tieng_viet": "Gọi món, đặt hàng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "そそ.ぐ",
+        "tu_vung": [
+          { "kanji": "注ぐ", "hiragana": "そそぐ", "tieng_viet": "Rót, đổ" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "急",
+    "han_viet": "CẤP",
+    "am_on": [
+      {
+        "am": "キュウ",
+        "tu_vung": [
+          { "kanji": "急行", "hiragana": "きゅうこう", "tieng_viet": "Tàu tốc hành" },
+          { "kanji": "急に", "hiragana": "きゅうに", "tieng_viet": "Đột nhiên" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "いそ.ぐ",
+        "tu_vung": [
+          { "kanji": "急ぐ", "hiragana": "いそぐ", "tieng_viet": "Vội vàng, gấp" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "建",
+    "han_viet": "KIẾN",
+    "am_on": [
+      {
+        "am": "ケン",
+        "tu_vung": [
+          { "kanji": "建物", "hiragana": "たてもの", "tieng_viet": "Tòa nhà" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "た.てる",
+        "tu_vung": [
+          { "kanji": "建てる", "hiragana": "たてる", "tieng_viet": "Xây dựng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "終",
+    "han_viet": "CHUNG",
+    "am_on": [
+      {
+        "am": "シュウ",
+        "tu_vung": [
+          { "kanji": "最終", "hiragana": "さいしゅう", "tieng_viet": "Cuối cùng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "お.わる / お.える",
+        "tu_vung": [
+          { "kanji": "終わる", "hiragana": "おわる", "tieng_viet": "Kết thúc" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "勉",
+    "han_viet": "MIỄN",
+    "am_on": [
+      {
+        "am": "ベン",
+        "tu_vung": [
+          { "kanji": "勉強", "hiragana": "べんきょう", "tieng_viet": "Học tập" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "思",
+    "han_viet": "TƯ",
+    "am_on": [
+      {
+        "am": "シ",
+        "tu_vung": [
+          { "kanji": "意思", "hiragana": "いし", "tieng_viet": "Ý chí" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "おも.う",
+        "tu_vung": [
+          { "kanji": "思う", "hiragana": "おもう", "tieng_viet": "Nghĩ, suy nghĩ" },
+          { "kanji": "思い出す", "hiragana": "おもいだす", "tieng_viet": "Nhớ ra" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "考",
+    "han_viet": "KHẢO",
+    "am_on": [
+      {
+        "am": "コウ",
+        "tu_vung": [
+          { "kanji": "参考", "hiragana": "さんこう", "tieng_viet": "Tham khảo" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "かんが.える",
+        "tu_vung": [
+          { "kanji": "考える", "hiragana": "かんがえる", "tieng_viet": "Suy nghĩ, cân nhắc" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "知",
+    "han_viet": "TRI",
+    "am_on": [
+      {
+        "am": "チ",
+        "tu_vung": [
+          { "kanji": "知人", "hiragana": "ちじん", "tieng_viet": "Người quen" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "し.る",
+        "tu_vung": [
+          { "kanji": "知る", "hiragana": "しる", "tieng_viet": "Biết" },
+          { "kanji": "お知らせ", "hiragana": "おしらせ", "tieng_viet": "Thông báo" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "写",
+    "han_viet": "TẢ",
+    "am_on": [
+      {
+        "am": "シャ",
+        "tu_vung": [
+          { "kanji": "写真", "hiragana": "しゃしん", "tieng_viet": "Bức ảnh" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "うつ.す",
+        "tu_vung": [
+          { "kanji": "写す", "hiragana": "うつす", "tieng_viet": "Chép lại, chụp ảnh" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "映",
+    "han_viet": "ÁNH",
+    "am_on": [
+      {
+        "am": "エイ",
+        "tu_vung": [
+          { "kanji": "映画", "hiragana": "えいが", "tieng_viet": "Phim điện ảnh" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "うつ.る",
+        "tu_vung": [
+          { "kanji": "映る", "hiragana": "うつる", "tieng_viet": "Phản chiếu, lên hình" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "作",
+    "han_viet": "TÁC",
+    "am_on": [
+      {
+        "am": "サク / サ",
+        "tu_vung": [
+          { "kanji": "作文", "hiragana": "さくぶん", "tieng_viet": "Bài văn" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "つく.る",
+        "tu_vung": [
+          { "kanji": "作る", "hiragana": "つくる", "tieng_viet": "Làm, chế tạo" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "試",
+    "han_viet": "THÍ",
+    "am_on": [
+      {
+        "am": "シ",
+        "tu_vung": [
+          { "kanji": "試験", "hiragana": "しけん", "tieng_viet": "Kỳ thi" },
+          { "kanji": "試合", "hiragana": "しあい", "tieng_viet": "Trận đấu" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ため.す",
+        "tu_vung": [
+          { "kanji": "試す", "hiragana": "ためす", "tieng_viet": "Thử" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "帰",
+    "han_viet": "QUY",
+    "am_on": [
+      {
+        "am": "キ",
+        "tu_vung": [
+          { "kanji": "帰国", "hiragana": "きこく", "tieng_viet": "Về nước" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "かえ.る",
+        "tu_vung": [
+          { "kanji": "帰る", "hiragana": "かえる", "tieng_viet": "Trở về" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "切",
+    "han_viet": "THIẾT",
+    "am_on": [
+      {
+        "am": "セツ",
+        "tu_vung": [
+          { "kanji": "大切", "hiragana": "たいせつ", "tieng_viet": "Quan trọng" },
+          { "kanji": "親切", "hiragana": "しんせつ", "tieng_viet": "Tốt bụng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "き.る / きっ.て",
+        "tu_vung": [
+          { "kanji": "切る", "hiragana": "きる", "tieng_viet": "Cắt" },
+          { "kanji": "切手", "hiragana": "きって", "tieng_viet": "Tem thư" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "者",
+    "han_viet": "GIẢ",
+    "am_on": [
+      {
+        "am": "シャ",
+        "tu_vung": [
+          { "kanji": "医者", "hiragana": "いしゃ", "tieng_viet": "Bác sĩ" },
+          { "kanji": "学者", "hiragana": "がくしゃ", "tieng_viet": "Học giả" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "もの",
+        "tu_vung": [
+          { "kanji": "若者", "hiragana": "わかもの", "tieng_viet": "Giới trẻ" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "転",
+    "han_viet": "CHUYỂN",
+    "am_on": [
+      {
+        "am": "テン",
+        "tu_vung": [
+          { "kanji": "自転車", "hiragana": "じてんしゃ", "tieng_viet": "Xe đạp" },
+          { "kanji": "運転", "hiragana": "うんてん", "tieng_viet": "Lái xe" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ころ.ぶ",
+        "tu_vung": [
+          { "kanji": "転ぶ", "hiragana": "ころぶ", "tieng_viet": "Ngã, vấp ngã" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "貸",
+    "han_viet": "THẢI",
+    "am_on": [
+      {
+        "am": "タイ",
+        "tu_vung": [
+          { "kanji": "貸出", "hiragana": "かしだし", "tieng_viet": "Cho mượn" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "か.す",
+        "tu_vung": [
+          { "kanji": "貸す", "hiragana": "かす", "tieng_viet": "Cho mượn, cho vay" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "送",
+    "han_viet": "TỐNG",
+    "am_on": [
+      {
+        "am": "ソウ",
+        "tu_vung": [
+          { "kanji": "放送", "hiragana": "ほうそう", "tieng_viet": "Phát sóng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "おく.る",
+        "tu_vung": [
+          { "kanji": "送る", "hiragana": "おくる", "tieng_viet": "Gửi, tiễn" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "別",
+    "han_viet": "BIỆT",
+    "am_on": [
+      {
+        "am": "ベツ",
+        "tu_vung": [
+          { "kanji": "特別", "hiragana": "とくべつ", "tieng_viet": "Đặc biệt" },
+          { "kanji": "別に", "hiragana": "べつに", "tieng_viet": "Không có gì đặc biệt" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "わか.れる",
+        "tu_vung": [
+          { "kanji": "別れる", "hiragana": "わかれる", "tieng_viet": "Chia tay" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "運",
+    "han_viet": "VẬN",
+    "am_on": [
+      {
+        "am": "ウン",
+        "tu_vung": [
+          { "kanji": "運動", "hiragana": "うんどう", "tieng_viet": "Vận động" },
+          { "kanji": "運転", "hiragana": "うんてん", "tieng_viet": "Lái xe" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "はこ.ぶ",
+        "tu_vung": [
+          { "kanji": "運ぶ", "hiragana": "はこぶ", "tieng_viet": "Khuân vác, vận chuyển" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "重",
+    "han_viet": "TRỌNG",
+    "am_on": [
+      {
+        "am": "ジュウ / チョウ",
+        "tu_vung": [
+          { "kanji": "重要", "hiragana": "じゅうよう", "tieng_viet": "Quan trọng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "おも.い",
+        "tu_vung": [
+          { "kanji": "重い", "hiragana": "おもい", "tieng_viet": "Nặng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "楽",
+    "han_viet": "LẠC / NHẠC",
+    "am_on": [
+      {
+        "am": "ガク / ラク",
+        "tu_vung": [
+          { "kanji": "音楽", "hiragana": "おんがく", "tieng_viet": "Âm nhạc" },
+          { "kanji": "楽", "hiragana": "らく", "tieng_viet": "Thoải mái, nhàn nhã" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "たの.しい",
+        "tu_vung": [
+          { "kanji": "楽しい", "hiragana": "たのしい", "tieng_viet": "Vui vẻ" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "早",
+    "han_viet": "TẢO",
+    "am_on": [
+      {
+        "am": "ソウ",
+        "tu_vung": [
+          { "kanji": "早朝", "hiragana": "そうちょう", "tieng_viet": "Sáng sớm" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "はや.い",
+        "tu_vung": [
+          { "kanji": "早い", "hiragana": "はやい", "tieng_viet": "Sớm" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "広",
+    "han_viet": "QUẢNG",
+    "am_on": [
+      {
+        "am": "コウ",
+        "tu_vung": [
+          { "kanji": "広告", "hiragana": "こうこく", "tieng_viet": "Quảng cáo" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ひろ.い",
+        "tu_vung": [
+          { "kanji": "広い", "hiragana": "ひろい", "tieng_viet": "Rộng" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "強",
+    "han_viet": "CƯỜNG",
+    "am_on": [
+      {
+        "am": "キョウ",
+        "tu_vung": [
+          { "kanji": "勉強", "hiragana": "べんきょう", "tieng_viet": "Học tập" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "つよ.い",
+        "tu_vung": [
+          { "kanji": "強い", "hiragana": "つよい", "tieng_viet": "Mạnh" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "近",
+    "han_viet": "CẬN",
+    "am_on": [
+      {
+        "am": "キン",
+        "tu_vung": [
+          { "kanji": "最近", "hiragana": "さいきん", "tieng_viet": "Gần đây" },
+          { "kanji": "近所", "hiragana": "きんじょ", "tieng_viet": "Hàng xóm, vùng lân cận" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ちか.い",
+        "tu_vung": [
+          { "kanji": "近い", "hiragana": "ちかい", "tieng_viet": "Gần" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "公",
+    "han_viet": "CÔNG",
+    "am_on": [
+      {
+        "am": "コウ",
+        "tu_vung": [
+          { "kanji": "公園", "hiragana": "こうえん", "tieng_viet": "Công viên" },
+          { "kanji": "公務員", "hiragana": "こうむいん", "tieng_viet": "Công chức" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "有",
+    "han_viet": "HỮU",
+    "am_on": [
+      {
+        "am": "ユウ",
+        "tu_vung": [
+          { "kanji": "有名", "hiragana": "ゆうめい", "tieng_viet": "Nổi tiếng" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "あ.る",
+        "tu_vung": [
+          { "kanji": "有る", "hiragana": "ある", "tieng_viet": "Có" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "不",
+    "han_viet": "BẤT",
+    "am_on": [
+      {
+        "am": "フ / ブ",
+        "tu_vung": [
+          { "kanji": "不便", "hiragana": "ふべん", "tieng_viet": "Bất tiện" },
+          { "kanji": "不安", "hiragana": "ふあん", "tieng_viet": "Bất an" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "以",
+    "han_viet": "DĨ",
+    "am_on": [
+      {
+        "am": "イ",
+        "tu_vung": [
+          { "kanji": "以上", "hiragana": "いじょう", "tieng_viet": "Trở lên" },
+          { "kanji": "以下", "hiragana": "いか", "tieng_viet": "Trở xuống" },
+          { "kanji": "以外", "hiragana": "いがい", "tieng_viet": "Ngoài ra" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "同",
+    "han_viet": "ĐỒNG",
+    "am_on": [
+      {
+        "am": "ドウ",
+        "tu_vung": [
+          { "kanji": "同時", "hiragana": "どうじ", "tieng_viet": "Đồng thời" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "おな.じ",
+        "tu_vung": [
+          { "kanji": "同じ", "hiragana": "おなじ", "tieng_viet": "Giống nhau" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "自",
+    "han_viet": "TỰ",
+    "am_on": [
+      {
+        "am": "ジ / シ",
+        "tu_vung": [
+          { "kanji": "自分", "hiragana": "じぶん", "tieng_viet": "Bản thân" },
+          { "kanji": "自由", "hiragana": "じゆう", "tieng_viet": "Tự do" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "みずか.ら",
+        "tu_vung": [
+          { "kanji": "自ら", "hiragana": "みずから", "tieng_viet": "Tự mình" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "方",
+    "han_viet": "PHƯƠNG",
+    "am_on": [
+      {
+        "am": "ホウ",
+        "tu_vung": [
+          { "kanji": "方法", "hiragana": "ほうほう", "tieng_viet": "Phương pháp" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "かた",
+        "tu_vung": [
+          { "kanji": "あの方", "hiragana": "あのかた", "tieng_viet": "Vị kia" },
+          { "kanji": "読み方", "hiragana": "よみかた", "tieng_viet": "Cách đọc" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "研",
+    "han_viet": "NGHIÊN",
+    "am_on": [
+      {
+        "am": "ケン",
+        "tu_vung": [
+          { "kanji": "研究", "hiragana": "けんきゅう", "tieng_viet": "Nghiên cứu" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "と.ぐ",
+        "tu_vung": [
+          { "kanji": "研ぐ", "hiragana": "とぐ", "tieng_viet": "Mài (dao), vo (gạo)" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "究",
+    "han_viet": "CỨU",
+    "am_on": [
+      {
+        "am": "キュウ",
+        "tu_vung": [
+          { "kanji": "研究", "hiragana": "けんきゅう", "tieng_viet": "Nghiên cứu" },
+          { "kanji": "研究室", "hiragana": "けんきゅうしつ", "tieng_viet": "Phòng nghiên cứu" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "題",
+    "han_viet": "ĐỀ",
+    "am_on": [
+      {
+        "am": "ダイ",
+        "tu_vung": [
+          { "kanji": "問題", "hiragana": "もんだい", "tieng_viet": "Vấn đề, câu hỏi" },
+          { "kanji": "宿題", "hiragana": "しゅくだい", "tieng_viet": "Bài tập về nhà" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "事",
+    "han_viet": "SỰ",
+    "am_on": [
+      {
+        "am": "ジ",
+        "tu_vung": [
+          { "kanji": "食事", "hiragana": "しょくじ", "tieng_viet": "Bữa ăn" },
+          { "kanji": "火事", "hiragana": "かじ", "tieng_viet": "Hỏa hoạn" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "こと",
+        "tu_vung": [
+          { "kanji": "仕事", "hiragana": "しごと", "tieng_viet": "Công việc" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "特",
+    "han_viet": "ĐẶC",
+    "am_on": [
+      {
+        "am": "トク",
+        "tu_vung": [
+          { "kanji": "特別", "hiragana": "とくべつ", "tieng_viet": "Đặc biệt" },
+          { "kanji": "特に", "hiragana": "とくに", "tieng_viet": "Đặc biệt là" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "無",
+    "han_viet": "VÔ",
+    "am_on": [
+      {
+        "am": "ム / ブ",
+        "tu_vung": [
+          { "kanji": "無理", "hiragana": "むり", "tieng_viet": "Vô lý, quá sức" },
+          { "kanji": "無料", "hiragana": "むりょう", "tieng_viet": "Miễn phí" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "な.い",
+        "tu_vung": [
+          { "kanji": "無い", "hiragana": "ない", "tieng_viet": "Không có" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "品",
+    "han_viet": "PHẨM",
+    "am_on": [
+      {
+        "am": "ヒン",
+        "tu_vung": [
+          { "kanji": "商品", "hiragana": "しょうひん", "tieng_viet": "Sản phẩm" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "しな",
+        "tu_vung": [
+          { "kanji": "品物", "hiragana": "しなもの", "tieng_viet": "Hàng hóa" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "質",
+    "han_viet": "CHẤT",
+    "am_on": [
+      {
+        "am": "シツ",
+        "tu_vung": [
+          { "kanji": "質問", "hiragana": "しつもん", "tieng_viet": "Câu hỏi" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "問",
+    "han_viet": "VẤN",
+    "am_on": [
+      {
+        "am": "モン",
+        "tu_vung": [
+          { "kanji": "問題", "hiragana": "もんだい", "tieng_viet": "Vấn đề" },
+          { "kanji": "質問", "hiragana": "しつもん", "tieng_viet": "Câu hỏi" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "と.う",
+        "tu_vung": [
+          { "kanji": "問う", "hiragana": "とう", "tieng_viet": "Hỏi" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "的",
+    "han_viet": "ĐÍCH",
+    "am_on": [
+      {
+        "am": "テキ",
+        "tu_vung": [
+          { "kanji": "目的", "hiragana": "もくてき", "tieng_viet": "Mục đích" },
+          { "kanji": "具体的", "hiragana": "ぐたいてき", "tieng_viet": "Cụ thể" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "まと",
+        "tu_vung": [
+          { "kanji": "的", "hiragana": "まと", "tieng_viet": "Mục tiêu, bia bắn" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "可",
+    "han_viet": "KHẢ",
+    "am_on": [
+      {
+        "am": "カ",
+        "tu_vung": [
+          { "kanji": "可能", "hiragana": "かのう", "tieng_viet": "Khả năng" },
+          { "kanji": "可愛い", "hiragana": "かわいい", "tieng_viet": "Dễ thương" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "料",
+    "han_viet": "LIỆU",
+    "am_on": [
+      {
+        "am": "リョウ",
+        "tu_vung": [
+          { "kanji": "料理", "hiragana": "りょうり", "tieng_viet": "Nấu ăn, món ăn" },
+          { "kanji": "無料", "hiragana": "むりょう", "tieng_viet": "Miễn phí" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "業",
+    "han_viet": "NGHIỆP",
+    "am_on": [
+      {
+        "am": "ギョウ",
+        "tu_vung": [
+          { "kanji": "授業", "hiragana": "じゅぎょう", "tieng_viet": "Giờ học" },
+          { "kanji": "産業", "hiragana": "さんぎょう", "tieng_viet": "Công nghiệp" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "わざ",
+        "tu_vung": [
+          { "kanji": "仕業", "hiragana": "しわざ", "tieng_viet": "Hành vi, việc làm" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "発",
+    "han_viet": "PHÁT",
+    "am_on": [
+      {
+        "am": "ハツ / ホツ",
+        "tu_vung": [
+          { "kanji": "出発", "hiragana": "しゅっぱつ", "tieng_viet": "Xuất phát" },
+          { "kanji": "発音", "hiragana": "はつおん", "tieng_viet": "Phát âm" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "身",
+    "han_viet": "THÂN",
+    "am_on": [
+      {
+        "am": "シン",
+        "tu_vung": [
+          { "kanji": "出身", "hiragana": "しゅっしん", "tieng_viet": "Xuất thân, quê quán" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "み",
+        "tu_vung": [
+          { "kanji": "中身", "hiragana": "なかみ", "tieng_viet": "Nội dung bên trong" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "台",
+    "han_viet": "ĐÀI",
+    "am_on": [
+      {
+        "am": "ダイ / タイ",
+        "tu_vung": [
+          { "kanji": "台風", "hiragana": "たいふう", "tieng_viet": "Bão" },
+          { "kanji": "台所", "hiragana": "だいどころ", "tieng_viet": "Nhà bếp" }
+        ]
+      }
+    ],
+    "am_kun": []
+  },
+  {
+    "kanji": "験",
+    "han_viet": "NGHIỆM",
+    "am_on": [
+      {
+        "am": "ケン",
+        "tu_vung": [
+          { "kanji": "試験", "hiragana": "しけん", "tieng_viet": "Kỳ thi" },
+          { "kanji": "経験", "hiragana": "けいけん", "tieng_viet": "Kinh nghiệm" }
+        ]
+      }
+    ],
+    "am_kun": []
+  }
+]
