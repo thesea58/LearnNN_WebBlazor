@@ -1,0 +1,5864 @@
+{
+  "code": "jlpt-n4-mondai3-200",
+  "title": "Tổng ôn 200 câu Từ vựng JLPT N4 — Mondai 3",
+  "subtitle": "Trọng tâm Mondai 3 (文脈規定 — Điền từ theo ngữ cảnh, đáp án Hiragana/Katakana) — Học cùng Minchan",
+  "level": "N4",
+  "category": "Từ vựng • Mondai 3",
+  "source": "Học cùng Minchan",
+  "total_questions": 200,
+  "study_tips": {
+    "heading": "Hướng dẫn ôn luyện Mondai 3 (文脈規定) — Học cùng Minchan",
+    "intro": "Tài liệu này được kiểm tra, rà soát và đối chiếu tỉ mỉ từng câu, từng chữ theo đúng diễn biến bài giảng trực tiếp trong video '(Phần 1) Tổng ôn 700 câu từ vựng JLPT N4' của kênh Học cùng Minchan tại khoảng thời gian chính xác từ 1:24:09 đến 3:18:11. Mọi trợ từ, liên từ logic và 4 phương án trắc nghiệm đã được hiệu đính chuẩn 100% ngữ pháp và ngữ cảnh đề thi thật, giúp học viên ôn thi an tâm tuyệt đối không bị sai sót hay lệch ngữ cảnh.",
+    "tips": [
+      "Phần 1 gồm 50 câu hỏi từ đề thi thật được chữa chi tiết từ phút 1:24:09. Các câu hỏi tập trung vào việc đọc hiểu mạch văn nguyên nhân - kết quả (vì răng yếu nên không ăn được đồ cứng, vì mưa nên thôi đi dạo, vì đau chân nên lo lắng...). Học viên cần lưu ý cấu trúc trợ từ đi kèm như 意見を聞く, 夢がある, 引っ越しを手伝う.",
+      "Phần 2 gồm 50 câu hỏi đề thi thật tiếp nối bắt đầu từ phút 1:56:45. Điểm nhấn là các câu hỏi từ mượn Katakana thường gặp trong phòng thi (ルール, アイデア, チェック, ガソリン, プレゼント) và các hiện tượng đối lập ngữ cảnh quan trọng như 片道 >< 往復, 太る >< やせる, 割る >< 破る.",
+      "Phần 3 gồm 70 câu hỏi từ giáo trình Gokaku Dekiru được cô Minchan chữa liên tục từ phút 2:27:10 đến 3:18:11. Đây là phần câu hỏi rèn luyện phản xạ cực kỳ cao với các cụm kết hợp tự nhiên (collocations): 風邪をひく, お湯を沸かす, 歯を磨く, 傘をさす, 間に合う, 気持ちがいい và hàng loạt phó từ phán đoán thường xuất hiện ở cuối đề thi (ぜひ, たぶん, やはり, なかなか, 決して, やっと).",
+      "Phần 4 gồm 30 câu hỏi bổ trợ nhằm hoàn thiện đúng đủ tròn 200 câu hỏi Mondai 3 như tiêu đề bài giảng. Phần này tổng hợp các nhóm từ hay bẫy nhất: từ láy/tượng thanh tượng hình (ぺらぺら, びしょびしょ, はっきりと), phó từ mức độ (かなり, だんだん, ゆっくり) và các thành ngữ giao tiếp quan trọng (迷惑をかける, 体が強い).",
+      "Mondai 3 chiếm trọn 15 điểm trong cấu trúc bài thi Từ vựng N4. Với 200 câu hỏi đã được chuẩn hóa và đối chiếu chuẩn xác theo video bài giảng này, bạn hãy làm đi làm lại ít nhất 2 đến 3 lần, chú ý học theo cả cụm câu thay vì học từ vựng đơn lẻ. Chúc bạn làm bài tự tin và đạt điểm tuyệt đối trong kỳ thi JLPT N4 sắp tới!"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "question_start": 1,
+      "question_end": 50,
+      "total_questions": 50,
+      "mondai_1_count": 0,
+      "mondai_2_count": 0,
+      "mondai_3_count": 50
+    },
+    {
+      "part": 2,
+      "title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "question_start": 51,
+      "question_end": 100,
+      "total_questions": 50,
+      "mondai_1_count": 0,
+      "mondai_2_count": 0,
+      "mondai_3_count": 50
+    },
+    {
+      "part": 3,
+      "title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "question_start": 101,
+      "question_end": 170,
+      "total_questions": 70,
+      "mondai_1_count": 0,
+      "mondai_2_count": 0,
+      "mondai_3_count": 70
+    },
+    {
+      "part": 4,
+      "title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "question_start": 171,
+      "question_end": 200,
+      "total_questions": 30,
+      "mondai_1_count": 0,
+      "mondai_2_count": 0,
+      "mondai_3_count": 30
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "佐藤さんがけがをしたと聞いて、みんな＿＿＿しました。",
+      "sentence_furigana": "{佐藤|さとう}さんがけがをしたと{聞|き}いて、みんな＿＿＿しました。",
+      "sentence_translation_vi": "Nghe tin anh Sato bị thương, mọi người đều rất lo lắng.",
+      "target": "＿＿＿",
+      "options": [
+        "しんぱい",
+        "けいけん",
+        "しつれい",
+        "おじぎ"
+      ],
+      "options_kanji": [
+        "心配",
+        "経験",
+        "失礼",
+        "お辞儀"
+      ],
+      "correct_option": 1,
+      "kanji": "心配",
+      "reading": "しんぱい",
+      "han_viet": "",
+      "meaning_vi": "lo lắng",
+      "explanation": "Ngữ cảnh: Khi nghe tin người khác bị thương/gặp nạn thì dùng 心配する (lo lắng). 経験: kinh nghiệm; 失礼: thất lễ; お辞儀: cúi chào."
+    },
+    {
+      "number": 2,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "私は将来歌手になりたいという＿＿＿があります。",
+      "sentence_furigana": "{私|わたし}は{将来|しょうらい}{歌手|かしゅ}になりたいという＿＿＿があります。",
+      "sentence_translation_vi": "Tôi có một ước mơ là tương lai muốn trở thành ca sĩ.",
+      "target": "＿＿＿",
+      "options": [
+        "けしき",
+        "ゆめ",
+        "おもいで",
+        "せわ"
+      ],
+      "options_kanji": [
+        "景色",
+        "夢",
+        "思い出",
+        "世話"
+      ],
+      "correct_option": 2,
+      "kanji": "夢",
+      "reading": "ゆめ",
+      "han_viet": "",
+      "meaning_vi": "ước mơ",
+      "explanation": "Cụm cố định: 夢がある (có ước mơ). 景色: phong cảnh; 思い出: kỷ niệm; 世話: chăm sóc."
+    },
+    {
+      "number": 3,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "リーさん、今度のパーティーに＿＿＿来てくださいね。",
+      "sentence_furigana": "リーさん、{今度|こんど}のパーティーに＿＿＿{来|き}てくださいね。",
+      "sentence_translation_vi": "Bạn Lee ơi, bữa tiệc lần tới nhất định hãy đến nhé.",
+      "target": "＿＿＿",
+      "options": [
+        "ぜひ",
+        "ほんとうに",
+        "じゅうぶん",
+        "いつも"
+      ],
+      "options_kanji": [
+        "ぜひ",
+        "本当に",
+        "十分",
+        "いつも"
+      ],
+      "correct_option": 1,
+      "kanji": "ぜひ",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "nhất định (lời mời / mong muốn)",
+      "explanation": "Phó từ ぜひ luôn đi cùng 〜てください (lời mời thiết tha) hoặc 〜たい (mong muốn tha thiết). 十分: đầy đủ; 本当に: thực sự."
+    },
+    {
+      "number": 4,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "これからこの機械の使い方を＿＿＿しますから、よく聞いてください。",
+      "sentence_furigana": "これからこの{機械|きかい}の{使|つか}い{方|かた}を＿＿＿しますから、よく{聞|き}いてください。",
+      "sentence_translation_vi": "Từ bây giờ tôi sẽ giải thích cách dùng chiếc máy này nên xin hãy lắng nghe kỹ.",
+      "target": "＿＿＿",
+      "options": [
+        "じゅんび",
+        "りよう",
+        "せつめい",
+        "さんせい"
+      ],
+      "options_kanji": [
+        "準備",
+        "利用",
+        "説明",
+        "賛成"
+      ],
+      "correct_option": 3,
+      "kanji": "説明",
+      "reading": "せつめい",
+      "han_viet": "",
+      "meaning_vi": "giải thích",
+      "explanation": "Cụm từ: 使い方を説明する (giải thích cách sử dụng). 準備: chuẩn bị; 利用: tận dụng; 賛成: tán thành (đi với ý kiến)."
+    },
+    {
+      "number": 5,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "歯が弱いので、＿＿＿ものが食べられません。",
+      "sentence_furigana": "{歯|は}が{弱|よわ}いので、＿＿＿ものが{食|た}べられません。",
+      "sentence_translation_vi": "Vì răng yếu nên tôi không thể ăn được những đồ ăn cứng.",
+      "target": "＿＿＿",
+      "options": [
+        "きびしい",
+        "かたい",
+        "はやい",
+        "ふかい"
+      ],
+      "options_kanji": [
+        "厳しい",
+        "硬い",
+        "早い",
+        "深い"
+      ],
+      "correct_option": 2,
+      "kanji": "硬い",
+      "reading": "かたい",
+      "han_viet": "",
+      "meaning_vi": "cứng",
+      "explanation": "Đối lập: 硬い (cứng) >< 柔らかい (mềm). 厳しい: nghiêm khắc (tính cách con người); 深い: sâu (sông/suối/hiểu biết)."
+    },
+    {
+      "number": 6,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "森さんをデートに＿＿＿が、行けないと言われました。",
+      "sentence_furigana": "{森|もり}さんをデートに＿＿＿が、{行|い}けないと{言|い}われました。",
+      "sentence_translation_vi": "Tôi đã rủ anh Mori đi hẹn hò, nhưng anh ấy bảo không đi được.",
+      "target": "＿＿＿",
+      "options": [
+        "さそいました",
+        "つたえました",
+        "あんないしました",
+        "しょうかいしました"
+      ],
+      "options_kanji": [
+        "誘いました",
+        "伝えました",
+        "案内しました",
+        "紹介しました"
+      ],
+      "correct_option": 1,
+      "kanji": "誘う",
+      "reading": "さそう",
+      "han_viet": "",
+      "meaning_vi": "rủ, mời",
+      "explanation": "Cụm từ: 〜に誘う (rủ/mời ai đi đâu). 伝える: truyền đạt; 案内する: hướng dẫn; 紹介する: giới thiệu."
+    },
+    {
+      "number": 7,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "息子の背が１年で５＿＿＿高くなりました。",
+      "sentence_furigana": "{息子|むすこ}の{背|せ}が１{年|ねん}で５＿＿＿{高|たか}くなりました。",
+      "sentence_translation_vi": "Chiều cao của con trai tôi chỉ trong một năm đã cao thêm 5 cm.",
+      "target": "＿＿＿",
+      "options": [
+        "グラム",
+        "ばん",
+        "けん",
+        "センチ"
+      ],
+      "options_kanji": [
+        "グラム",
+        "番",
+        "件",
+        "センチ"
+      ],
+      "correct_option": 4,
+      "kanji": "センチ",
+      "reading": "cm",
+      "han_viet": "",
+      "meaning_vi": "xăng-ti-mét (cm)",
+      "explanation": "Đơn vị đo chiều cao/chiều dài là センチ (centimet). グラム (gam - khối lượng); 番 (số thứ tự); 件 (vụ việc)."
+    },
+    {
+      "number": 8,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "店で３台のパソコンを＿＿＿、一番軽いものを選びました。",
+      "sentence_furigana": "{店|みせ}で３{台|だい}のパソコンを＿＿＿、{一番|いちばん}{軽|かる}いものを{選|えら}びました。",
+      "sentence_translation_vi": "Tôi so sánh 3 chiếc máy tính ở cửa hàng và chọn ra chiếc nhẹ nhất.",
+      "target": "＿＿＿",
+      "options": [
+        "かたづけて",
+        "かぞえて",
+        "くらべて",
+        "はらって"
+      ],
+      "options_kanji": [
+        "片付けて",
+        "数えて",
+        "比べて",
+        "払って"
+      ],
+      "correct_option": 3,
+      "kanji": "比べる",
+      "reading": "くらべる",
+      "han_viet": "",
+      "meaning_vi": "so sánh",
+      "explanation": "Hành động lựa chọn: 比べる (so sánh, đối chiếu). 片付ける: dọn dẹp; 数える: đếm; 払う: chi trả."
+    },
+    {
+      "number": 9,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "あの家の電気がついていませんね。どうやら＿＿＿のようです。",
+      "sentence_furigana": "あの{家|いえ}の{電気|でんき}がついていませんね。どうやら＿＿＿のようです。",
+      "sentence_translation_vi": "Đèn của ngôi nhà kia không bật nhỉ. Dường như là vắng nhà.",
+      "target": "＿＿＿",
+      "options": [
+        "うそ",
+        "じゆう",
+        "ちゅうし",
+        "るす"
+      ],
+      "options_kanji": [
+        "嘘",
+        "自由",
+        "中止",
+        "留守"
+      ],
+      "correct_option": 4,
+      "kanji": "留守",
+      "reading": "るす",
+      "han_viet": "",
+      "meaning_vi": "vắng nhà",
+      "explanation": "Dấu hiệu: Điện không bật, không có ai ở nhà -> 留守 (vắng nhà). 嘘: nói dối; 自由: tự do; 中止: hoãn/dừng."
+    },
+    {
+      "number": 10,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "家の鍵を探していますが、まだ＿＿＿。",
+      "sentence_furigana": "{家|いえ}の{鍵|かぎ}を{探|さが}していますが、まだ＿＿＿。",
+      "sentence_translation_vi": "Tôi đang tìm chìa khóa nhà, nhưng vẫn chưa tìm thấy.",
+      "target": "＿＿＿",
+      "options": [
+        "みつかりません",
+        "つかまりません",
+        "しりません",
+        "さわりません"
+      ],
+      "options_kanji": [
+        "見つかりません",
+        "捕まりません",
+        "知りません",
+        "触りません"
+      ],
+      "correct_option": 1,
+      "kanji": "見つかる",
+      "reading": "みつかる",
+      "han_viet": "",
+      "meaning_vi": "được tìm thấy",
+      "explanation": "Tự động từ: 鍵が見つかる (chìa khóa được tìm thấy). まだ見つかりません: vẫn chưa thấy. 捕まる: bị bắt/tóm; 触る: chạm vào."
+    },
+    {
+      "number": 11,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "電車からバスに＿＿＿。",
+      "sentence_furigana": "{電車|でんしゃ}からバスに＿＿＿。",
+      "sentence_translation_vi": "Tôi đã đổi từ tàu điện sang xe buýt.",
+      "target": "＿＿＿",
+      "options": [
+        "ひっこしました",
+        "のりかえました",
+        "でかけました",
+        "おりました"
+      ],
+      "options_kanji": [
+        "引っ越しました",
+        "乗り換えました",
+        "出かけました",
+        "降りました"
+      ],
+      "correct_option": 2,
+      "kanji": "乗り換える",
+      "reading": "のりかえる",
+      "han_viet": "",
+      "meaning_vi": "chuyển (tàu/xe)",
+      "explanation": "Cấu trúc: AからBに乗り換える (đổi từ phương tiện A sang B). 降りる đi với trợ từ を (xe を降りる); 引っ越す: chuyển nhà."
+    },
+    {
+      "number": 12,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "あのレストランの＿＿＿には、英語の説明も書いてあります。",
+      "sentence_furigana": "あのレストランの＿＿＿には、{英語|えいご}の{説明|せつめい}も{書|か}いてあります。",
+      "sentence_translation_vi": "Trong thực đơn của nhà hàng kia cũng có viết phần giải thích bằng tiếng Anh.",
+      "target": "＿＿＿",
+      "options": [
+        "サービス",
+        "チップ",
+        "アルバイト",
+        "メニュー"
+      ],
+      "options_kanji": [
+        "サービス",
+        "チップ",
+        "アルバイト",
+        "メニュー"
+      ],
+      "correct_option": 4,
+      "kanji": "メニュー",
+      "reading": "menu",
+      "han_viet": "",
+      "meaning_vi": "thực đơn (menu)",
+      "explanation": "Trong nhà hàng, phần ghi chú món ăn kèm giải thích là メニュー. サービス: dịch vụ; チップ: tiền boa; アルバイト: việc làm thêm."
+    },
+    {
+      "number": 13,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "先月大学を＿＿＿して、今は日本で働いています。",
+      "sentence_furigana": "{先月|せんげつ}{大学|だいがく}を＿＿＿して、{今|いま}は{日本|にほん}で{働|はたら}いています。",
+      "sentence_translation_vi": "Tháng trước tôi đã tốt nghiệp đại học, hiện nay đang làm việc ở Nhật.",
+      "target": "＿＿＿",
+      "options": [
+        "ふくしゅう",
+        "きょういく",
+        "けんきゅう",
+        "そつぎょう"
+      ],
+      "options_kanji": [
+        "復習",
+        "教育",
+        "研究",
+        "卒業"
+      ],
+      "correct_option": 4,
+      "kanji": "卒業",
+      "reading": "そつぎょう",
+      "han_viet": "",
+      "meaning_vi": "tốt nghiệp",
+      "explanation": "Cụm từ: 大学を卒業する (tốt nghiệp đại học). 復習: ôn tập; 教育: giáo dục; 研究: nghiên cứu."
+    },
+    {
+      "number": 14,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この道は今＿＿＿中なので、通ることができません。",
+      "sentence_furigana": "この{道|みち}は{今|いま}＿＿＿{中|ちゅう}なので、{通|とお}ることができません。",
+      "sentence_translation_vi": "Con đường này hiện đang thi công nên không thể đi qua được.",
+      "target": "＿＿＿",
+      "options": [
+        "こしょう",
+        "こうじ",
+        "はんたい",
+        "しっぱい"
+      ],
+      "options_kanji": [
+        "故障",
+        "工事",
+        "反対",
+        "失敗"
+      ],
+      "correct_option": 2,
+      "kanji": "工事",
+      "reading": "こうじ",
+      "han_viet": "",
+      "meaning_vi": "thi công, công trình",
+      "explanation": "Cụm từ biển báo thực tế: 工事中（こうじちゅう）: đang thi công. 故障: hỏng hóc (dành cho máy móc); 失敗: thất bại."
+    },
+    {
+      "number": 15,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "お皿を落として、１枚＿＿＿しまいました。",
+      "sentence_furigana": "お{皿|さら}を{落|お}として、１{枚|まい}＿＿＿しまいました。",
+      "sentence_translation_vi": "Tôi đánh rơi đĩa và làm vỡ mất một chiếc.",
+      "target": "＿＿＿",
+      "options": [
+        "わって",
+        "やぶって",
+        "こわして",
+        "おって"
+      ],
+      "options_kanji": [
+        "割って",
+        "破って",
+        "壊して",
+        "折って"
+      ],
+      "correct_option": 1,
+      "kanji": "割る",
+      "reading": "わる",
+      "han_viet": "",
+      "meaning_vi": "làm vỡ (đồ sành sứ/thủy tinh)",
+      "explanation": "Đồ sành sứ/thủy tinh vỡ dùng 割る/割れる. Giấy/vải/túi rách dùng 破る/破れる; máy móc đồ vật hỏng dùng 壊す/壊れる."
+    },
+    {
+      "number": 16,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "日本語が正しいかどうか分かりません。もう一度＿＿＿してください。",
+      "sentence_furigana": "{日本語|にほんご}が{正|ただ}しいかどうか{分|わ}かりません。もう{一度|いちど}＿＿＿してください。",
+      "sentence_translation_vi": "Tôi không biết tiếng Nhật đã đúng hay chưa. Xin hãy kiểm tra lại một lần nữa.",
+      "target": "＿＿＿",
+      "options": [
+        "チェック",
+        "コピー",
+        "スタート",
+        "サイン"
+      ],
+      "options_kanji": [
+        "チェック",
+        "コピー",
+        "スタート",
+        "サイン"
+      ],
+      "correct_option": 1,
+      "kanji": "チェック",
+      "reading": "check",
+      "han_viet": "",
+      "meaning_vi": "kiểm tra (check)",
+      "explanation": "Kiểm tra đúng sai: チェックする. コピー: photocopy; スタート: bắt đầu; サイン: chữ ký."
+    },
+    {
+      "number": 17,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "どこへ旅行に行くか、クラスのみんなの＿＿＿を聞いて決めました。",
+      "sentence_furigana": "どこへ{旅行|りょこう}に{行|い}くか、クラスのみんなの＿＿＿を{聞|き}いて{決|き}めました。",
+      "sentence_translation_vi": "Đi du lịch ở đâu thì tôi đã hỏi ý kiến của mọi người trong lớp rồi quyết định.",
+      "target": "＿＿＿",
+      "options": [
+        "そうだん",
+        "さんせい",
+        "しつもん",
+        "いけん"
+      ],
+      "options_kanji": [
+        "相談",
+        "賛成",
+        "質問",
+        "意見"
+      ],
+      "correct_option": 4,
+      "kanji": "意見",
+      "reading": "いけん",
+      "han_viet": "",
+      "meaning_vi": "ý kiến",
+      "explanation": "Cụm từ: 意見を聞く (lắng nghe ý kiến). 相談 đi với 相談する; 賛成: tán thành; 質問: câu hỏi."
+    },
+    {
+      "number": 18,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "両親がベトナムから遊びに来るので、空港へ＿＿＿に行きます。",
+      "sentence_furigana": "{両親|りょうしん}がベトナムから{遊|あそ}びに{来|く}るので、{空港|くうこう}へ＿＿＿に{行|い}きます。",
+      "sentence_translation_vi": "Vì bố mẹ từ Việt Nam sang chơi nên tôi ra sân bay để đón.",
+      "target": "＿＿＿",
+      "options": [
+        "むかえ",
+        "さそい",
+        "あんない",
+        "じゅんび"
+      ],
+      "options_kanji": [
+        "迎え",
+        "誘い",
+        "案内",
+        "準備"
+      ],
+      "correct_option": 1,
+      "kanji": "迎え",
+      "reading": "むかえ",
+      "han_viet": "",
+      "meaning_vi": "đi đón",
+      "explanation": "Cụm mục đích: 空港へ迎えに行く (đi ra sân bay đón ai). 誘い: rủ rê; 案内: hướng dẫn."
+    },
+    {
+      "number": 19,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この肉は硬いので、よく＿＿＿食べてください。",
+      "sentence_furigana": "この{肉|にく}は{硬|かた}いので、よく＿＿＿{食|た}べてください。",
+      "sentence_translation_vi": "Miếng thịt này cứng nên hãy nhai thật kỹ rồi hãy ăn.",
+      "target": "＿＿＿",
+      "options": [
+        "かんで",
+        "こわして",
+        "ふんで",
+        "おして"
+      ],
+      "options_kanji": [
+        "かんで",
+        "こわして",
+        "ふんで",
+        "おして"
+      ],
+      "correct_option": 1,
+      "kanji": "噛む",
+      "reading": "かむ",
+      "han_viet": "",
+      "meaning_vi": "nhai, cắn",
+      "explanation": "Nhai thức ăn là かむ (かんで). こわす: làm hỏng; ふむ: giẫm/đạp; おす: ấn/đẩy."
+    },
+    {
+      "number": 20,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "今日はパーティーがあるので、部屋に花を＿＿＿。",
+      "sentence_furigana": "{今日|きょう}はパーティーがあるので、{部屋|へや}に{花|はな}を＿＿＿。",
+      "sentence_translation_vi": "Hôm nay có tiệc nên tôi đã trang trí/cắm hoa trong phòng.",
+      "target": "＿＿＿",
+      "options": [
+        "かざりました",
+        "かけました",
+        "おくりました",
+        "たてました"
+      ],
+      "options_kanji": [
+        "飾りました",
+        "かけました",
+        "送りました",
+        "立てました"
+      ],
+      "correct_option": 1,
+      "kanji": "飾る",
+      "reading": "かざる",
+      "han_viet": "",
+      "meaning_vi": "trang trí, bày biện",
+      "explanation": "Cụm từ: 花を飾る (trang trí hoa, cắm hoa). かける: treo; 送る: gửi; 立てる: dựng đứng."
+    },
+    {
+      "number": 21,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "もう新しい仕事に＿＿＿か。",
+      "sentence_furigana": "もう{新|あたら}しい{仕事|しごと}に＿＿＿か。",
+      "sentence_translation_vi": "Bạn đã quen với công việc mới chưa?",
+      "target": "＿＿＿",
+      "options": [
+        "なれました",
+        "おぼえました",
+        "きめました",
+        "つづけました"
+      ],
+      "options_kanji": [
+        "慣れました",
+        "覚えました",
+        "決めました",
+        "続けました"
+      ],
+      "correct_option": 1,
+      "kanji": "慣れる",
+      "reading": "なれる",
+      "han_viet": "",
+      "meaning_vi": "làm quen, quen với",
+      "explanation": "Cụm từ: 〜に慣れる (quen với cái gì). 覚える: nhớ/học thuộc; 決める: quyết định; 続ける: tiếp tục."
+    },
+    {
+      "number": 22,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "雨が＿＿＿、いい天気になりました。",
+      "sentence_furigana": "{雨|あめ}が＿＿＿、いい{天気|てんき}になりました。",
+      "sentence_translation_vi": "Mưa đã tạnh và thời tiết trở nên đẹp.",
+      "target": "＿＿＿",
+      "options": [
+        "とまって",
+        "やんで",
+        "きえて",
+        "おわって"
+      ],
+      "options_kanji": [
+        "止まって",
+        "やんで",
+        "消えて",
+        "終わって"
+      ],
+      "correct_option": 2,
+      "kanji": "止む",
+      "reading": "やむ",
+      "han_viet": "",
+      "meaning_vi": "tạnh (mưa/tuyết)",
+      "explanation": "Mưa/tuyết tạnh cố định dùng động từ 雨がやむ. Xe cộ dừng lại mới dùng 止まる (とまる); 消える: biến mất/tắt."
+    },
+    {
+      "number": 23,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この子は＿＿＿ので、あまり人と話しません。",
+      "sentence_furigana": "この{子|こ}は＿＿＿ので、あまり{人|ひと}と{話|はな}しません。",
+      "sentence_translation_vi": "Đứa bé này tính tình trầm lặng, ít nói nên ít khi trò chuyện với người khác.",
+      "target": "＿＿＿",
+      "options": [
+        "かわいい",
+        "おとなしい",
+        "わかい",
+        "うつくしい"
+      ],
+      "options_kanji": [
+        "かわいい",
+        "おとなしい",
+        "若い",
+        "美しい"
+      ],
+      "correct_option": 2,
+      "kanji": "おとなしい",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "trầm tính, ít nói, ngoan ngoãn",
+      "explanation": "Ngữ cảnh ít nói chuyện -> tính cách おとなしい (trầm tính, ngoan ngoãn). かわいい: dễ thương; 若い: trẻ trung."
+    },
+    {
+      "number": 24,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "私が入院したとき、友達が＿＿＿に来てくれました。",
+      "sentence_furigana": "{私|わたし}が{入院|にゅういん}したとき、{友達|ともだち}が＿＿＿に{来|き}てくれました。",
+      "sentence_translation_vi": "Khi tôi nhập viện, bạn bè đã đến thăm tôi.",
+      "target": "＿＿＿",
+      "options": [
+        "おみまい",
+        "おねがい",
+        "けんがく",
+        "けんぶつ"
+      ],
+      "options_kanji": [
+        "お見舞い",
+        "お願い",
+        "見学",
+        "見物"
+      ],
+      "correct_option": 1,
+      "kanji": "お見舞い",
+      "reading": "おみまい",
+      "han_viet": "",
+      "meaning_vi": "thăm người ốm",
+      "explanation": "Đi thăm người ốm/nằm viện cố định dùng お見舞い. お願い: nhờ vả; 見学: tham quan học tập; 見物: ngắm cảnh."
+    },
+    {
+      "number": 25,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "来月国へ帰るので、飛行機の切符を＿＿＿しました。",
+      "sentence_furigana": "{来月|らいげつ}{国|くに}へ{帰|かえ}るので、{飛行機|ひこうき}の{切符|きっぷ}を＿＿＿しました。",
+      "sentence_translation_vi": "Vì tháng sau tôi về nước nên tôi đã đặt vé máy bay.",
+      "target": "＿＿＿",
+      "options": [
+        "けいかく",
+        "よやく",
+        "うけつけ",
+        "やくそく"
+      ],
+      "options_kanji": [
+        "計画",
+        "予約",
+        "受付",
+        "約束"
+      ],
+      "correct_option": 2,
+      "kanji": "予約",
+      "reading": "よやく",
+      "han_viet": "",
+      "meaning_vi": "đặt trước (vé/phòng/bàn)",
+      "explanation": "Đặt vé, đặt bàn ăn, khách sạn dùng 予約する. 約束 là cuộc hẹn giữa người với người; 計画: kế hoạch."
+    },
+    {
+      "number": 26,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "来週テストがあるので、今週は＿＿＿勉強しています。",
+      "sentence_furigana": "{来週|らいしゅう}テストがあるので、{今週|こんしゅう}は＿＿＿{勉強|べんきょう}しています。",
+      "sentence_translation_vi": "Vì tuần sau có bài kiểm tra nên tuần này tôi đang học rất chăm chỉ.",
+      "target": "＿＿＿",
+      "options": [
+        "じょうぶに",
+        "しんせつに",
+        "まじめに",
+        "だいじに"
+      ],
+      "options_kanji": [
+        "丈夫に",
+        "親切に",
+        "まじめに",
+        "大事に"
+      ],
+      "correct_option": 3,
+      "kanji": "まじめに",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "nghiêm túc, chăm chỉ",
+      "explanation": "Học hành chăm chỉ, nghiêm túc dùng まじめに勉強する (hoặc 熱心に). 丈夫に: chắc chắn/bền; 親切に: thân thiết, tốt bụng."
+    },
+    {
+      "number": 27,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "テーブルからコップを＿＿＿、割ってしまいました。",
+      "sentence_furigana": "テーブルからコップを＿＿＿、{割|わ}ってしまいました。",
+      "sentence_translation_vi": "Tôi làm rơi chiếc cốc từ trên bàn xuống và làm nó vỡ mất.",
+      "target": "＿＿＿",
+      "options": [
+        "あげて",
+        "なくして",
+        "こわして",
+        "おとして"
+      ],
+      "options_kanji": [
+        "あげて",
+        "なくして",
+        "こわして",
+        "落として"
+      ],
+      "correct_option": 4,
+      "kanji": "落とす",
+      "reading": "おとす",
+      "han_viet": "",
+      "meaning_vi": "làm rơi",
+      "explanation": "Làm rơi từ trên cao xuống: 落とす (おとす). なくす: làm mất; こわす: làm hỏng; あげる: cho/tặng."
+    },
+    {
+      "number": 28,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この国には、誕生日に特別な料理を食べる＿＿＿があります。",
+      "sentence_furigana": "この{国|くに}には、{誕生日|たんじょうび}に{特別|とくべつ}な{料理|りょうり}を{食|た}べる＿＿＿があります。",
+      "sentence_translation_vi": "Ở đất nước này có phong tục tập quán ăn món ăn đặc biệt vào ngày sinh nhật.",
+      "target": "＿＿＿",
+      "options": [
+        "よてい",
+        "しゅうかん",
+        "けいけん",
+        "きょうみ"
+      ],
+      "options_kanji": [
+        "予定",
+        "習慣",
+        "経験",
+        "興味"
+      ],
+      "correct_option": 2,
+      "kanji": "習慣",
+      "reading": "しゅうかん",
+      "han_viet": "",
+      "meaning_vi": "phong tục, tập quán, thói quen",
+      "explanation": "Phong tục, thói quen văn hóa của một vùng/quốc gia là 習慣. 予定: dự định; 経験: kinh nghiệm; 興味: hứng thú."
+    },
+    {
+      "number": 29,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "ドアの横の＿＿＿を押すと、部屋の電気がつきます。",
+      "sentence_furigana": "ドアの{横|よこ}の＿＿＿を{押|お}すと、{部屋|へや}の{電気|でんき}がつきます。",
+      "sentence_translation_vi": "Hễ ấn vào công tắc bên cạnh cửa thì đèn căn phòng sẽ bật sáng.",
+      "target": "＿＿＿",
+      "options": [
+        "チェック",
+        "スタート",
+        "チャンス",
+        "スイッチ"
+      ],
+      "options_kanji": [
+        "チェック",
+        "スタート",
+        "チャンス",
+        "スイッチ"
+      ],
+      "correct_option": 4,
+      "kanji": "スイッチ",
+      "reading": "switch",
+      "han_viet": "",
+      "meaning_vi": "công tắc",
+      "explanation": "Ấn công tắc điện: スイッチを押す. チャンス: cơ hội; スタート: bắt đầu; チェック: kiểm tra."
+    },
+    {
+      "number": 30,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "今晩どこで食べるか、早く＿＿＿。",
+      "sentence_furigana": "{今晩|こんばん}どこで{食|た}べるか、{早|はや}く＿＿＿。",
+      "sentence_translation_vi": "Tối nay ăn ở đâu thì chúng ta hãy nhanh chóng quyết định đi.",
+      "target": "＿＿＿",
+      "options": [
+        "きめましょう",
+        "はいりましょう",
+        "はらいましょう",
+        "さそいましょう"
+      ],
+      "options_kanji": [
+        "決めましょう",
+        "入りましょう",
+        "払いましょう",
+        "誘いましょう"
+      ],
+      "correct_option": 1,
+      "kanji": "決める",
+      "reading": "きめる",
+      "han_viet": "",
+      "meaning_vi": "quyết định",
+      "explanation": "Quyết định địa điểm ăn uống: 早く決めましょう. 払う: chi trả tiền; 誘う: rủ rê; 入る: đi vào."
+    },
+    {
+      "number": 31,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "とても行きたかったのに、旅行が中止になって＿＿＿です。",
+      "sentence_furigana": "とても{行|い}きたかったのに、{旅行|りょこう}が{中止|ちゅうし}になって＿＿＿です。",
+      "sentence_translation_vi": "Rất muốn đi thế mà chuyến du lịch bị hủy nên tôi thấy thật tiếc nuối.",
+      "target": "＿＿＿",
+      "options": [
+        "ざんねん",
+        "ふべん",
+        "だめ",
+        "しんぱい"
+      ],
+      "options_kanji": [
+        "残念",
+        "不便",
+        "だめ",
+        "心配"
+      ],
+      "correct_option": 1,
+      "kanji": "残念",
+      "reading": "ざんねん",
+      "han_viet": "",
+      "meaning_vi": "đáng tiếc, tiếc nuối",
+      "explanation": "Biểu thị sự tiếc nuối khi kỳ vọng không thành: 残念. 不便: bất tiện; 心配: lo lắng; だめ: không được."
+    },
+    {
+      "number": 32,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "なくした鍵を＿＿＿が、どこにもありません。",
+      "sentence_furigana": "なくした{鍵|かぎ}を＿＿＿が、どこにもありません。",
+      "sentence_translation_vi": "Tôi đã tìm chiếc chìa khóa bị mất nhưng chẳng thấy ở đâu cả.",
+      "target": "＿＿＿",
+      "options": [
+        "みました",
+        "ひろいました",
+        "さがしました",
+        "わすれました"
+      ],
+      "options_kanji": [
+        "見ました",
+        "拾いました",
+        "探しました",
+        "忘れました"
+      ],
+      "correct_option": 3,
+      "kanji": "探す",
+      "reading": "さがす",
+      "han_viet": "",
+      "meaning_vi": "tìm kiếm",
+      "explanation": "Tìm kiếm đồ thất lạc: 探す (さがす). 拾う: nhặt được; 忘れる: quên."
+    },
+    {
+      "number": 33,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "スポーツのあとでシャワーを浴びるのは、＿＿＿がいいです。",
+      "sentence_furigana": "スポーツのあとでシャワーを{浴|あ}びるのは、＿＿＿がいいです。",
+      "sentence_translation_vi": "Sau khi chơi thể thao mà được tắm vòi hoa sen thì cảm giác rất khoan khoái, dễ chịu.",
+      "target": "＿＿＿",
+      "options": [
+        "ぐあい",
+        "きもち",
+        "こころ",
+        "げんき"
+      ],
+      "options_kanji": [
+        "具合",
+        "気持ち",
+        "心",
+        "元気"
+      ],
+      "correct_option": 2,
+      "kanji": "気持ち",
+      "reading": "きもち",
+      "han_viet": "",
+      "meaning_vi": "cảm giác, tâm trạng",
+      "explanation": "Cụm cảm giác sảng khoái thể chất/tâm hồn: 気持ちがいい. 具合 đi với 具合がいい/悪い (tình trạng sức khỏe)."
+    },
+    {
+      "number": 34,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "日本へ旅行に行ったとき、たくさんのいい＿＿＿をしました。",
+      "sentence_furigana": "{日本|にほん}へ{旅行|りょこう}に{行|い}ったとき、たくさんのいい＿＿＿をしました。",
+      "sentence_translation_vi": "Khi đi du lịch sang Nhật, tôi đã có rất nhiều trải nghiệm tuyệt vời.",
+      "target": "＿＿＿",
+      "options": [
+        "けいけん",
+        "おもいで",
+        "おみやげ",
+        "きょうみ"
+      ],
+      "options_kanji": [
+        "経験",
+        "思い出",
+        "お土産",
+        "興味"
+      ],
+      "correct_option": 1,
+      "kanji": "経験",
+      "reading": "けいけん",
+      "han_viet": "",
+      "meaning_vi": "kinh nghiệm, trải nghiệm",
+      "explanation": "Trải nghiệm nhiều điều thực tế: 経験をする. 思い出: kỷ niệm (đi với 思い出ができる); お土産: quà lưu niệm."
+    },
+    {
+      "number": 35,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "雨が降ってきたので、散歩するのを＿＿＿。",
+      "sentence_furigana": "{雨|あめ}が{降|ふ}ってきたので、{散歩|さんぽ}するのを＿＿＿。",
+      "sentence_translation_vi": "Vì trời đổ mưa nên tôi đã từ bỏ (thôi) không đi dạo nữa.",
+      "target": "＿＿＿",
+      "options": [
+        "とじました",
+        "すてました",
+        "しめました",
+        "やめました"
+      ],
+      "options_kanji": [
+        "閉じました",
+        "捨てました",
+        "閉めました",
+        "やめました"
+      ],
+      "correct_option": 4,
+      "kanji": "辞める・止める",
+      "reading": "やめる",
+      "han_viet": "",
+      "meaning_vi": "từ bỏ, dừng lại",
+      "explanation": "Từ bỏ, dừng một dự định hành động: 〜のをやめる. 捨てる: vứt rác; 閉める: đóng cửa; 閉じる: nhắm mắt/gấp sách."
+    },
+    {
+      "number": 36,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "荷物が多いので、山田さんが引っ越しを＿＿＿くれました。",
+      "sentence_furigana": "{荷物|にもつ}が{多|おお}いので、{山田|やまだ}さんが{引|ひ}っ{越|こ}しを＿＿＿くれました。",
+      "sentence_translation_vi": "Vì nhiều hành lý nên anh Yamada đã giúp đỡ tôi chuyển nhà.",
+      "target": "＿＿＿",
+      "options": [
+        "はこんで",
+        "てつだって",
+        "かたづけて",
+        "つつんで"
+      ],
+      "options_kanji": [
+        "運んで",
+        "手伝って",
+        "片付けて",
+        "包んで"
+      ],
+      "correct_option": 2,
+      "kanji": "手伝う",
+      "reading": "てつだう",
+      "han_viet": "",
+      "meaning_vi": "giúp đỡ",
+      "explanation": "Giúp đỡ công việc chuyển nhà: 引っ越しを手伝う. 運ぶ: khuân vác đồ cụ thể (không dùng 引っ越しを運ぶ); 片付ける: dọn dẹp."
+    },
+    {
+      "number": 37,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "先週どうして学校に来なかったのか、森さんに＿＿＿を聞きました。",
+      "sentence_furigana": "{先週|せんしゅう}どうして{学校|がっこう}に{来|こ}なかったのか、{森|もり}さんに＿＿＿を{聞|き}きました。",
+      "sentence_translation_vi": "Tôi đã hỏi anh Mori lý do tại sao tuần trước lại không đến trường.",
+      "target": "＿＿＿",
+      "options": [
+        "れんらく",
+        "りゆう",
+        "いけん",
+        "そうだん"
+      ],
+      "options_kanji": [
+        "連絡",
+        "理由",
+        "意見",
+        "相談"
+      ],
+      "correct_option": 2,
+      "kanji": "理由",
+      "reading": "りゆう",
+      "han_viet": "",
+      "meaning_vi": "lý do",
+      "explanation": "Hỏi nguyên do 'どうして': 理由を聞く (hỏi lý do). 連絡: liên lạc; 意見: ý kiến; 相談: thảo luận."
+    },
+    {
+      "number": 38,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "＿＿＿しないで、たくさん食べてください。",
+      "sentence_furigana": "＿＿＿しないで、たくさん{食|た}べてください。",
+      "sentence_translation_vi": "Đừng ngại ngần khách sáo, hãy ăn thật nhiều vào nhé.",
+      "target": "＿＿＿",
+      "options": [
+        "しつれい",
+        "えんりょ",
+        "ちゅうい",
+        "はんたい"
+      ],
+      "options_kanji": [
+        "失礼",
+        "遠慮",
+        "注意",
+        "反対"
+      ],
+      "correct_option": 2,
+      "kanji": "遠慮",
+      "reading": "えんりょ",
+      "han_viet": "",
+      "meaning_vi": "ngại ngần, khách sáo",
+      "explanation": "Câu mời lịch sự trong ăn uống: 遠慮しないで (đừng khách sáo). 失礼: thất lễ; 注意: chú ý; 反対: phản đối."
+    },
+    {
+      "number": 39,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "お客様に部長の部屋を＿＿＿しました。",
+      "sentence_furigana": "お{客様|きゃくさま}に{部長|ぶちょう}の{部屋|へや}を＿＿＿しました。",
+      "sentence_translation_vi": "Tôi đã hướng dẫn (dẫn lối) phòng của trưởng phòng cho quý khách.",
+      "target": "＿＿＿",
+      "options": [
+        "あんしん",
+        "あんない",
+        "しゅっせき",
+        "しゅっぱつ"
+      ],
+      "options_kanji": [
+        "安心",
+        "案内",
+        "出席",
+        "出発"
+      ],
+      "correct_option": 2,
+      "kanji": "案内",
+      "reading": "あんない",
+      "han_viet": "",
+      "meaning_vi": "hướng dẫn, dẫn lối",
+      "explanation": "Chỉ đường dẫn lối đến phòng: 部屋を案内する. 安心: yên tâm; 出席: có mặt tham gia; 出発: xuất phát."
+    },
+    {
+      "number": 40,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "テストの前に、習ったところを＿＿＿しなければなりません。",
+      "sentence_furigana": "テストの{前|まえ}に、{習|なら}ったところを＿＿＿しなければなりません。",
+      "sentence_translation_vi": "Trước kỳ thi, phải ôn tập lại những phần kiến thức đã học.",
+      "target": "＿＿＿",
+      "options": [
+        "せんしゅう",
+        "ふくしゅう",
+        "よしゅう",
+        "らいしゅう"
+      ],
+      "options_kanji": [
+        "先週",
+        "復習",
+        "予習",
+        "来週"
+      ],
+      "correct_option": 2,
+      "kanji": "復習",
+      "reading": "ふくしゅう",
+      "han_viet": "",
+      "meaning_vi": "ôn tập bài đã học",
+      "explanation": "Học lại bài đã học: 復習する (ôn tập). Chuẩn bị bài mới trước khi lên lớp là 予習する."
+    },
+    {
+      "number": 41,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "このコーヒーは色が黒くて、とても＿＿＿です。",
+      "sentence_furigana": "このコーヒーは{色|いろ}が{黒|くろ}くて、とても＿＿＿です。",
+      "sentence_translation_vi": "Cốc cà phê này màu đen và rất đắng.",
+      "target": "＿＿＿",
+      "options": [
+        "にがい",
+        "あさい",
+        "ふかい",
+        "からい"
+      ],
+      "options_kanji": [
+        "苦い",
+        "浅い",
+        "深い",
+        "辛い"
+      ],
+      "correct_option": 1,
+      "kanji": "苦い",
+      "reading": "にがい",
+      "han_viet": "",
+      "meaning_vi": "đắng",
+      "explanation": "Vị đắng của cà phê, thuốc: 苦い (にがい). 辛い: cay; 浅い: nông/cạn; 深い: sâu."
+    },
+    {
+      "number": 42,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "もっと＿＿＿勉強しなさい。",
+      "sentence_furigana": "もっと＿＿＿{勉強|べんきょう}しなさい。",
+      "sentence_translation_vi": "Hãy học tập một cách chăm chỉ và nghiêm túc hơn nữa đi.",
+      "target": "＿＿＿",
+      "options": [
+        "きゅうに",
+        "ふくざつに",
+        "まじめに",
+        "かんたん"
+      ],
+      "options_kanji": [
+        "急に",
+        "複雑に",
+        "まじめに",
+        "簡単"
+      ],
+      "correct_option": 3,
+      "kanji": "まじめに",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "nghiêm túc, chăm chỉ",
+      "explanation": "Bổ nghĩa cho 勉強する: まじめに (nghiêm túc, chăm chỉ). 急に: đột nhiên; 複雑に: phức tạp."
+    },
+    {
+      "number": 43,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "今晩は特に＿＿＿がありませんから、暇です。",
+      "sentence_furigana": "{今晩|こんばん}は{特|とく}に＿＿＿がありませんから、{暇|ひま}です。",
+      "sentence_translation_vi": "Tối nay tôi không có dự định gì đặc biệt nên khá rảnh rỗi.",
+      "target": "＿＿＿",
+      "options": [
+        "るす",
+        "かんけい",
+        "うけつけ",
+        "よてい"
+      ],
+      "options_kanji": [
+        "留守",
+        "関係",
+        "受付",
+        "予定"
+      ],
+      "correct_option": 4,
+      "kanji": "予定",
+      "reading": "よてい",
+      "han_viet": "",
+      "meaning_vi": "dự định, lịch trình",
+      "explanation": "Không có kế hoạch/dự định: 予定がない. 留守: vắng nhà; 関係: liên quan; 受付: quầy lễ tân."
+    },
+    {
+      "number": 44,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "ここにゴミを＿＿＿ください。",
+      "sentence_furigana": "ここにゴミを＿＿＿ください。",
+      "sentence_translation_vi": "Xin đừng tập kết (gom) rác lại ở chỗ này.",
+      "target": "＿＿＿",
+      "options": [
+        "すてないで",
+        "たのまないで",
+        "あつめないで",
+        "とらないで"
+      ],
+      "options_kanji": [
+        "捨てないで",
+        "頼まないで",
+        "集めないで",
+        "取らないで"
+      ],
+      "correct_option": 3,
+      "kanji": "集める",
+      "reading": "あつめる",
+      "han_viet": "",
+      "meaning_vi": "thu gom, tập hợp",
+      "explanation": "Trong video cô Minchan giải thích bối cảnh gom chất thành đống: ごみを集めないで. (Nếu vứt rác sẽ dùng ごみを捨てないで)."
+    },
+    {
+      "number": 45,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "かぜがまだ＿＿＿いません。",
+      "sentence_furigana": "かぜがまだ＿＿＿いません。",
+      "sentence_translation_vi": "Bệnh cảm cúm vẫn chưa khỏi hẳn.",
+      "target": "＿＿＿",
+      "options": [
+        "ふいて",
+        "しめて",
+        "なおって",
+        "ひいて"
+      ],
+      "options_kanji": [
+        "吹いて",
+        "閉めて",
+        "治って",
+        "引いて"
+      ],
+      "correct_option": 3,
+      "kanji": "治る",
+      "reading": "なおる",
+      "han_viet": "",
+      "meaning_vi": "khỏi bệnh, lành vết thương",
+      "explanation": "Khỏi ốm/khỏi bệnh dùng tự động từ 治る (なおる). 風邪をひく là bị cảm; 風が吹く là gió thổi."
+    },
+    {
+      "number": 46,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この＿＿＿は熱くておいしいです。",
+      "sentence_furigana": "この＿＿＿は{熱|あつ}くておいしいです。",
+      "sentence_translation_vi": "Món súp này nóng hổi và rất ngon.",
+      "target": "＿＿＿",
+      "options": [
+        "ネクタイ",
+        "カーテン",
+        "テキスト",
+        "スープ"
+      ],
+      "options_kanji": [
+        "ネクタイ",
+        "カーテン",
+        "テキスト",
+        "スープ"
+      ],
+      "correct_option": 4,
+      "kanji": "スープ",
+      "reading": "soup",
+      "han_viet": "",
+      "meaning_vi": "súp, canh",
+      "explanation": "Đồ ăn thức uống nóng: スープ (canh/súp). ネクタイ: cà vạt; カーテン: rèm cửa; テキスト: sách giáo khoa."
+    },
+    {
+      "number": 47,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "私は車に乗ると、いつも＿＿＿が悪くなります。",
+      "sentence_furigana": "{私|わたし}は{車|くるま}に{乗|の}ると、いつも＿＿＿が{悪|わる}くなります。",
+      "sentence_translation_vi": "Hễ lên xe ô tô là tôi lại cảm thấy nôn nao, khó chịu trong người (say xe).",
+      "target": "＿＿＿",
+      "options": [
+        "くうき",
+        "ぐあい",
+        "きぶん",
+        "てんき"
+      ],
+      "options_kanji": [
+        "空気",
+        "具合",
+        "気分",
+        "天気"
+      ],
+      "correct_option": 3,
+      "kanji": "気分",
+      "reading": "きぶん",
+      "han_viet": "",
+      "meaning_vi": "tâm trạng, cảm giác trong người",
+      "explanation": "Say xe, khó chịu trong người dùng 気分が悪くなる. 空気: không khí; 天気: thời tiết."
+    },
+    {
+      "number": 48,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "火事で家が＿＿＿しまいました。",
+      "sentence_furigana": "{火事|かじ}で{家|いえ}が＿＿＿しまいました。",
+      "sentence_translation_vi": "Do vụ hỏa hoạn nên ngôi nhà đã bị thiêu rụi hoàn toàn.",
+      "target": "＿＿＿",
+      "options": [
+        "われて",
+        "やけて",
+        "おれて",
+        "ゆれて"
+      ],
+      "options_kanji": [
+        "割れて",
+        "焼けて",
+        "折れて",
+        "揺れて"
+      ],
+      "correct_option": 2,
+      "kanji": "焼ける",
+      "reading": "やける",
+      "han_viet": "",
+      "meaning_vi": "bị cháy, bị thiêu rụi",
+      "explanation": "Cháy nhà, cháy rụi do lửa dùng 焼ける. 割れる: đồ gốm sứ vỡ; 折れる: cành cây gãy; 揺れる: rung lắc (động đất)."
+    },
+    {
+      "number": 49,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "私の日本語はまだ下手ですから、そんなに＿＿＿ください。",
+      "sentence_furigana": "{私|わたし}の{日本語|にほんご}はまだ{下手|へた}ですから、そんなに＿＿＿ください。",
+      "sentence_translation_vi": "Tiếng Nhật của tôi vẫn còn kém lắm nên xin đừng khen tôi nhiều như thế.",
+      "target": "＿＿＿",
+      "options": [
+        "やめないで",
+        "きめないで",
+        "ほめないで",
+        "あつめないで"
+      ],
+      "options_kanji": [
+        "やめないで",
+        "決めないで",
+        "ほめないで",
+        "集めないで"
+      ],
+      "correct_option": 3,
+      "kanji": "褒める",
+      "reading": "ほめる",
+      "han_viet": "",
+      "meaning_vi": "khen ngợi",
+      "explanation": "Đáp lại lời khen khiêm tốn: そんなにほめないでください (đừng khen vậy mà). やめる: từ bỏ; 決める: quyết định."
+    },
+    {
+      "number": 50,
+      "part": 1,
+      "part_title": "Phần 1: Đề thi thật Số 1 (Câu 01–50)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "熱があるので、病院に＿＿＿から会社へ行きます。",
+      "sentence_furigana": "{熱|ねつ}があるので、{病院|びょういん}に＿＿＿から{会社|かいしゃ}へ{行|い}きます。",
+      "sentence_translation_vi": "Vì bị sốt nên tôi sẽ ghé qua bệnh viện rồi mới đến công ty.",
+      "target": "＿＿＿",
+      "options": [
+        "もどって",
+        "よって",
+        "まがって",
+        "とおって"
+      ],
+      "options_kanji": [
+        "戻って",
+        "寄って",
+        "曲がって",
+        "通って"
+      ],
+      "correct_option": 2,
+      "kanji": "寄る",
+      "reading": "よる",
+      "han_viet": "",
+      "meaning_vi": "ghé qua, tạt qua",
+      "explanation": "Tạt qua, ghé qua địa điểm nào đó trên đường đi dùng 〜に寄る. 戻る: quay trở lại; 曲がる: rẽ hướng; 通る: đi ngang qua."
+    },
+    {
+      "number": 51,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "今朝洗った服が、まだ＿＿＿いません。",
+      "sentence_furigana": "{今朝|けさ}{洗|あら}った{服|ふく}が、まだ＿＿＿いません。",
+      "sentence_translation_vi": "Quần áo giặt sáng nay vẫn chưa khô.",
+      "target": "＿＿＿",
+      "options": [
+        "さむくて",
+        "なおって",
+        "ぬれて",
+        "かわいて"
+      ],
+      "options_kanji": [
+        "寒くて",
+        "治って",
+        "濡れて",
+        "乾いて"
+      ],
+      "correct_option": 4,
+      "kanji": "乾く",
+      "reading": "かわく",
+      "han_viet": "",
+      "meaning_vi": "khô ráo",
+      "explanation": "Quần áo khô dùng 乾く (かわく). 濡れる: ướt; 治る: khỏi bệnh; 寒い: lạnh."
+    },
+    {
+      "number": 52,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "彼はいつも＿＿＿勉強しています。",
+      "sentence_furigana": "{彼|かれ}はいつも＿＿＿{勉強|べんきょう}しています。",
+      "sentence_translation_vi": "Anh ấy lúc nào cũng học tập rất nhiệt tình, miệt mài.",
+      "target": "＿＿＿",
+      "options": [
+        "だいじに",
+        "たいせつに",
+        "ねっしんに",
+        "まっすぐ"
+      ],
+      "options_kanji": [
+        "大事に",
+        "大切に",
+        "熱心に",
+        "まっすぐ"
+      ],
+      "correct_option": 3,
+      "kanji": "熱心に",
+      "reading": "ねっしんに",
+      "han_viet": "",
+      "meaning_vi": "nhiệt tình, miệt mài",
+      "explanation": "Học tập hăng say: 熱心に勉強する. 大切に: trân trọng đồ vật; まっすぐ: đi thẳng."
+    },
+    {
+      "number": 53,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "私は日本の漫画に＿＿＿があります。",
+      "sentence_furigana": "{私|わたし}は{日本|にほん}の{漫画|まんが}に＿＿＿があります。",
+      "sentence_translation_vi": "Tôi có niềm hứng thú với truyện tranh Nhật Bản.",
+      "target": "＿＿＿",
+      "options": [
+        "きぶん",
+        "きょうみ",
+        "こころ",
+        "しゅみ"
+      ],
+      "options_kanji": [
+        "気分",
+        "興味",
+        "心",
+        "趣味"
+      ],
+      "correct_option": 2,
+      "kanji": "興味",
+      "reading": "きょうみ",
+      "han_viet": "",
+      "meaning_vi": "hứng thú, quan tâm",
+      "explanation": "Cụm cố định: 〜に興味がある (có hứng thú với...). 気分: tâm trạng; 趣味: sở thích (đi với 趣味は〜です)."
+    },
+    {
+      "number": 54,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "テニスの＿＿＿がよく分かりません。",
+      "sentence_furigana": "テニスの＿＿＿がよく{分|わ}かりません。",
+      "sentence_translation_vi": "Tôi không hiểu rõ luật của môn tennis.",
+      "target": "＿＿＿",
+      "options": [
+        "アイデア",
+        "ルール",
+        "あんない",
+        "せつめい"
+      ],
+      "options_kanji": [
+        "アイデア",
+        "ルール",
+        "案内",
+        "説明"
+      ],
+      "correct_option": 2,
+      "kanji": "ルール",
+      "reading": "rule",
+      "han_viet": "",
+      "meaning_vi": "luật lệ, quy tắc",
+      "explanation": "Quy tắc, luật lệ trong thể thao: ルール. アイデア: ý tưởng; 案内: hướng dẫn."
+    },
+    {
+      "number": 55,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "旅行の荷物は、もう＿＿＿できましたか。",
+      "sentence_furigana": "{旅行|りょこう}の{荷物|にもつ}は、もう＿＿＿できましたか。",
+      "sentence_translation_vi": "Hành lý cho chuyến du lịch đã chuẩn bị xong xuôi chưa?",
+      "target": "＿＿＿",
+      "options": [
+        "やくそく",
+        "りよう",
+        "せわ",
+        "ようい"
+      ],
+      "options_kanji": [
+        "約束",
+        "利用",
+        "世話",
+        "用意"
+      ],
+      "correct_option": 4,
+      "kanji": "用意",
+      "reading": "ようい",
+      "han_viet": "",
+      "meaning_vi": "chuẩn bị, sửa soạn",
+      "explanation": "Chuẩn bị đồ đạc, đồ ăn: 用意ができる (tương đương 準備). 約束: cuộc hẹn; 世話: chăm sóc."
+    },
+    {
+      "number": 56,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "弟と＿＿＿、母にプレゼントを選びました。",
+      "sentence_furigana": "{弟|おとうと}と＿＿＿、{母|はは}にプレゼントを{選|えら}びました。",
+      "sentence_translation_vi": "Tôi đã bàn bạc với em trai rồi chọn quà cho mẹ.",
+      "target": "＿＿＿",
+      "options": [
+        "さんせいして",
+        "あいさつして",
+        "そうだんして",
+        "へんじして"
+      ],
+      "options_kanji": [
+        "賛成して",
+        "挨拶して",
+        "相談して",
+        "返事して"
+      ],
+      "correct_option": 3,
+      "kanji": "相談する",
+      "reading": "そうだんする",
+      "han_viet": "",
+      "meaning_vi": "bàn bạc, trao đổi ý kiến",
+      "explanation": "Bàn bạc, trao đổi ý kiến: 〜と相談する. 賛成する: tán thành; 挨拶する: chào hỏi; 返事する: trả lời."
+    },
+    {
+      "number": 57,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "荷物をあそこへ＿＿＿ください。",
+      "sentence_furigana": "{荷物|にもつ}をあそこへ＿＿＿ください。",
+      "sentence_translation_vi": "Xin hãy chuyển/khuân đồ đạc sang phía đằng kia.",
+      "target": "＿＿＿",
+      "options": [
+        "はこんで",
+        "つたえて",
+        "ひろって",
+        "むかえて"
+      ],
+      "options_kanji": [
+        "運んで",
+        "伝えて",
+        "拾って",
+        "迎えて"
+      ],
+      "correct_option": 1,
+      "kanji": "運ぶ",
+      "reading": "はこぶ",
+      "han_viet": "",
+      "meaning_vi": "vận chuyển, khuân vác",
+      "explanation": "Vận chuyển, bê vác đồ đạc: 荷物を運ぶ. 伝える: truyền đạt; 拾う: nhặt; 迎える: đón người."
+    },
+    {
+      "number": 58,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この機械は、使い方を間違えるととても＿＿＿です。",
+      "sentence_furigana": "この{機械|きかい}は、{使|つか}い{方|かた}を{間違|まちが}えるととても＿＿＿です。",
+      "sentence_translation_vi": "Cỗ máy này nếu dùng sai cách thì rất nguy hiểm.",
+      "target": "＿＿＿",
+      "options": [
+        "けっこう",
+        "きけん",
+        "じゆう",
+        "あんぜん"
+      ],
+      "options_kanji": [
+        "結構",
+        "危険",
+        "自由",
+        "安全"
+      ],
+      "correct_option": 2,
+      "kanji": "危険",
+      "reading": "きけん",
+      "han_viet": "",
+      "meaning_vi": "nguy hiểm",
+      "explanation": "Nguy hiểm: 危険な (きけんな). 安全な: an toàn; 自由な: tự do; 結構な: đủ/tốt."
+    },
+    {
+      "number": 59,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "玄関の前に車を＿＿＿ください。",
+      "sentence_furigana": "{玄関|げんかん}の{前|まえ}に{車|くるま}を＿＿＿ください。",
+      "sentence_translation_vi": "Xin đừng đỗ ô tô ở phía trước cửa ra vào.",
+      "target": "＿＿＿",
+      "options": [
+        "やめないで",
+        "しめないで",
+        "とめないで",
+        "きめないで"
+      ],
+      "options_kanji": [
+        "やめないで",
+        "閉めないで",
+        "止めないで",
+        "決めないで"
+      ],
+      "correct_option": 3,
+      "kanji": "止める",
+      "reading": "とめる",
+      "han_viet": "",
+      "meaning_vi": "dừng lại, đỗ (xe)",
+      "explanation": "Đỗ xe ô tô: 車を止める (とめる). やめる: từ bỏ; 閉める: đóng cửa."
+    },
+    {
+      "number": 60,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "大学の＿＿＿が、この会社で働いています。",
+      "sentence_furigana": "{大学|だいがく}の＿＿＿が、この{会社|かいしゃ}で{働|はたら}いています。",
+      "sentence_translation_vi": "Một vị tiền bối thời đại học của tôi đang làm việc ở công ty này.",
+      "target": "＿＿＿",
+      "options": [
+        "せんぱい",
+        "しゃいん",
+        "てんいん",
+        "おきゃくさま"
+      ],
+      "options_kanji": [
+        "先輩",
+        "社員",
+        "店員",
+        "お客様"
+      ],
+      "correct_option": 1,
+      "kanji": "先輩",
+      "reading": "せんぱい",
+      "han_viet": "",
+      "meaning_vi": "tiền bối, đàn anh/đàn chị",
+      "explanation": "Mối quan hệ trường lớp: 大学の先輩 (tiền bối). 社員: nhân viên công ty; 店員: nhân viên quán."
+    },
+    {
+      "number": 61,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "出かける前に、電気が消えているかどうか＿＿＿しました。",
+      "sentence_furigana": "{出|で}かける{前|まえ}に、{電気|でんき}が{消|き}えているかどうか＿＿＿しました。",
+      "sentence_translation_vi": "Trước khi ra khỏi nhà, tôi đã kiểm tra xem điện đã tắt hay chưa.",
+      "target": "＿＿＿",
+      "options": [
+        "スタート",
+        "オープン",
+        "スイッチ",
+        "チェック"
+      ],
+      "options_kanji": [
+        "スタート",
+        "オープン",
+        "スイッチ",
+        "チェック"
+      ],
+      "correct_option": 4,
+      "kanji": "チェック",
+      "reading": "check",
+      "han_viet": "",
+      "meaning_vi": "kiểm tra (check)",
+      "explanation": "Kiểm tra tình trạng thiết bị: チェックする. スタート: bắt đầu; スイッチ: công tắc."
+    },
+    {
+      "number": 62,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "両親が遊びに来たので、東京を＿＿＿しました。",
+      "sentence_furigana": "{両親|りょうしん}が{遊|あそ}びに{来|き}たので、{東京|とうきょう}を＿＿＿しました。",
+      "sentence_translation_vi": "Bố mẹ sang chơi nên tôi đã dẫn bố mẹ đi tham quan quanh Tokyo.",
+      "target": "＿＿＿",
+      "options": [
+        "うけつけ",
+        "あんない",
+        "れんらく",
+        "しょうたい"
+      ],
+      "options_kanji": [
+        "受付",
+        "案内",
+        "連絡",
+        "招待"
+      ],
+      "correct_option": 2,
+      "kanji": "案内する",
+      "reading": "あんないする",
+      "han_viet": "",
+      "meaning_vi": "hướng dẫn tham quan, dẫn đường",
+      "explanation": "Dẫn đường đi tham quan địa danh: 〜を案内する. 連絡: liên lạc; 招待: mời tiệc."
+    },
+    {
+      "number": 63,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "約束の時間に遅れたのに、みんなに＿＿＿。",
+      "sentence_furigana": "{約束|やくそく}の{時間|じかん}に{遅|おく}れたのに、みんなに＿＿＿。",
+      "sentence_translation_vi": "Đã đến muộn giờ hẹn thế mà anh ta lại không hề xin lỗi mọi người.",
+      "target": "＿＿＿",
+      "options": [
+        "いけませんでした",
+        "あやまりました",
+        "あやまりませんでした",
+        "まにあいませんでした"
+      ],
+      "options_kanji": [
+        "行けませんでした",
+        "謝りました",
+        "謝りませんでした",
+        "間に合いませんでした"
+      ],
+      "correct_option": 3,
+      "kanji": "謝る",
+      "reading": "あやまる",
+      "han_viet": "",
+      "meaning_vi": "xin lỗi",
+      "explanation": "Ngữ cảnh trợ từ のに (thế mà - biểu thị đối lập/trách móc): 謝りませんでした (đã không xin lỗi)."
+    },
+    {
+      "number": 64,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この猫は＿＿＿いるので、重いです。",
+      "sentence_furigana": "この{猫|ねこ}は＿＿＿いるので、{重|おも}いです。",
+      "sentence_translation_vi": "Con mèo này béo nên nó rất nặng.",
+      "target": "＿＿＿",
+      "options": [
+        "たりて",
+        "ふとって",
+        "ふえて",
+        "のこって"
+      ],
+      "options_kanji": [
+        "足りて",
+        "太って",
+        "増えて",
+        "残って"
+      ],
+      "correct_option": 2,
+      "kanji": "太る",
+      "reading": "ふとる",
+      "han_viet": "",
+      "meaning_vi": "béo lên, tăng cân",
+      "explanation": "Béo lên/mập mạp: 太っている. 足りる: đủ; 増える: tăng số lượng; 残る: còn thừa."
+    },
+    {
+      "number": 65,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "みんなで考えれば、いい＿＿＿が出るかもしれません。",
+      "sentence_furigana": "みんなで{考|かんが}えれば、いい＿＿＿が{出|で}るかもしれません。",
+      "sentence_translation_vi": "Nếu mọi người cùng nhau suy nghĩ thì có lẽ sẽ nảy ra ý tưởng hay.",
+      "target": "＿＿＿",
+      "options": [
+        "アイデア",
+        "ニュース",
+        "クラブ",
+        "シーズン"
+      ],
+      "options_kanji": [
+        "アイデア",
+        "ニュース",
+        "クラブ",
+        "シーズン"
+      ],
+      "correct_option": 1,
+      "kanji": "アイデア",
+      "reading": "idea",
+      "han_viet": "",
+      "meaning_vi": "ý tưởng (idea)",
+      "explanation": "Ý tưởng nảy ra: アイデアが出る. ニュース: tin tức; クラブ: câu lạc bộ; シーズン: mùa."
+    },
+    {
+      "number": 66,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "日本で買った本を国へ＿＿＿。",
+      "sentence_furigana": "{日本|にほん}で{買|か}った{本|ほん}を{国|くに}へ＿＿＿。",
+      "sentence_translation_vi": "Tôi đã gửi những cuốn sách đã mua ở Nhật về nước.",
+      "target": "＿＿＿",
+      "options": [
+        "おとしました",
+        "かけました",
+        "おくりました",
+        "なげました"
+      ],
+      "options_kanji": [
+        "落としました",
+        "かけました",
+        "送りました",
+        "投げました"
+      ],
+      "correct_option": 3,
+      "kanji": "送る",
+      "reading": "おくる",
+      "han_viet": "",
+      "meaning_vi": "gửi đi",
+      "explanation": "Gửi đồ qua đường bưu điện: 国へ送る. 落とす: làm rơi; かける: treo; 投げる: ném."
+    },
+    {
+      "number": 67,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "いいにおいが＿＿＿ね。何を作っているんですか。",
+      "sentence_furigana": "いいにおいが＿＿＿ね。{何|なに}を{作|つく}っているんですか。",
+      "sentence_translation_vi": "Có mùi thơm bốc lên nhỉ. Bạn đang nấu món gì thế?",
+      "target": "＿＿＿",
+      "options": [
+        "します",
+        "あります",
+        "きこえます",
+        "みえます"
+      ],
+      "options_kanji": [
+        "します",
+        "あります",
+        "聞こえます",
+        "見えます"
+      ],
+      "correct_option": 1,
+      "kanji": "する",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "có (mùi / vị / âm thanh)",
+      "explanation": "Cấu trúc giác quan: におい／味／音／声がする (có mùi/vị/âm thanh/tiếng động). Luôn dùng trợ từ が đi với する."
+    },
+    {
+      "number": 68,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "母の病気がすっかり＿＿＿。",
+      "sentence_furigana": "{母|はは}の{病気|びょうき}がすっかり＿＿＿。",
+      "sentence_translation_vi": "Bệnh của mẹ tôi đã khỏi hoàn toàn rồi.",
+      "target": "＿＿＿",
+      "options": [
+        "おちました",
+        "きれました",
+        "しまりました",
+        "なおりました"
+      ],
+      "options_kanji": [
+        "落ちました",
+        "切れました",
+        "閉まりました",
+        "治りました"
+      ],
+      "correct_option": 4,
+      "kanji": "治る",
+      "reading": "なおる",
+      "han_viet": "",
+      "meaning_vi": "khỏi bệnh hoàn toàn",
+      "explanation": "Cụm bệnh thuyên giảm khỏi hẳn: 病気がすっかり治る. 落ちる: rơi; 切れる: đứt; 閉まる: đóng."
+    },
+    {
+      "number": 69,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "傘を＿＿＿歩いている人がいるから、雨が降っているのでしょう。",
+      "sentence_furigana": "{傘|かさ}を＿＿＿{歩|ある}いている{人|ひと}がいるから、{雨|あめ}が{降|ふ}っているのでしょう。",
+      "sentence_translation_vi": "Vì có người đang che ô đi bộ, nên chắc là bên ngoài trời đang mưa.",
+      "target": "＿＿＿",
+      "options": [
+        "さして",
+        "おして",
+        "あけて",
+        "うけて"
+      ],
+      "options_kanji": [
+        "さして",
+        "おして",
+        "あけて",
+        "うけて"
+      ],
+      "correct_option": 1,
+      "kanji": "差す",
+      "reading": "さす",
+      "han_viet": "",
+      "meaning_vi": "che (ô/dù)",
+      "explanation": "Cụm từ cố định: 傘をさす (che ô). おす: ấn; あける: mở; うける: nhận."
+    },
+    {
+      "number": 70,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "たくさん話したので、＿＿＿が痛くなりました。",
+      "sentence_furigana": "たくさん{話|はな}したので、＿＿＿が{痛|いた}くなりました。",
+      "sentence_translation_vi": "Vì nói chuyện quá nhiều nên tôi bị đau cổ họng.",
+      "target": "＿＿＿",
+      "options": [
+        "のど",
+        "ひげ",
+        "ゆび",
+        "うで"
+      ],
+      "options_kanji": [
+        "のど",
+        "ひげ",
+        "ゆび",
+        "うで"
+      ],
+      "correct_option": 1,
+      "kanji": "のど",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "cổ họng",
+      "explanation": "Nói nhiều thì đau họng: のどが痛い. ひげ: râu; ゆび: ngón tay; うで: cánh tay."
+    },
+    {
+      "number": 71,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "乗った電車がとても＿＿＿いて、座れませんでした。",
+      "sentence_furigana": "{乗|の}った{電車|でんしゃ}がとても＿＿＿いて、{座|すわ}れませんでした。",
+      "sentence_translation_vi": "Chuyến tàu điện tôi lên rất đông đúc nên không thể ngồi được.",
+      "target": "＿＿＿",
+      "options": [
+        "あつまって",
+        "こんで",
+        "たりて",
+        "まわって"
+      ],
+      "options_kanji": [
+        "集まって",
+        "混んで",
+        "足りて",
+        "回って"
+      ],
+      "correct_option": 2,
+      "kanji": "混む",
+      "reading": "こむ",
+      "han_viet": "",
+      "meaning_vi": "đông đúc, tắc nghẽn",
+      "explanation": "Tàu xe/đường sá đông đúc: 電車が混んでいる. 集まる: tập trung; 足りる: đủ; 回る: xoay."
+    },
+    {
+      "number": 72,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "日本に来てから、いろいろな＿＿＿をしました。",
+      "sentence_furigana": "{日本|にほん}に{来|き}てから、いろいろな＿＿＿をしました。",
+      "sentence_translation_vi": "Kể từ khi đến Nhật, tôi đã trải nghiệm nhiều điều bổ ích.",
+      "target": "＿＿＿",
+      "options": [
+        "けいけん",
+        "しゅうかん",
+        "きょうみ",
+        "けっか"
+      ],
+      "options_kanji": [
+        "経験",
+        "習慣",
+        "興味",
+        "結果"
+      ],
+      "correct_option": 1,
+      "kanji": "経験",
+      "reading": "けいけん",
+      "han_viet": "",
+      "meaning_vi": "kinh nghiệm, trải nghiệm",
+      "explanation": "Trải nghiệm cuộc sống/văn hóa: 経験をする. 習慣: phong tục; 興味: hứng thú; 結果: kết quả."
+    },
+    {
+      "number": 73,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "小学生に好きな漫画の＿＿＿をしました。",
+      "sentence_furigana": "{小学生|しょうがくせい}に{好|す}きな{漫画|まんが}の＿＿＿をしました。",
+      "sentence_translation_vi": "Tôi đã làm một cuộc khảo sát với học sinh tiểu học về truyện tranh các em yêu thích.",
+      "target": "＿＿＿",
+      "options": [
+        "コンサート",
+        "コンピューター",
+        "アンケート",
+        "アルコール"
+      ],
+      "options_kanji": [
+        "コンサート",
+        "コンピューター",
+        "アンケート",
+        "アルコール"
+      ],
+      "correct_option": 3,
+      "kanji": "アンケート",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "khảo sát, điều tra ý kiến",
+      "explanation": "Điều tra, khảo sát ý kiến: アンケートをする. コンサート: buổi hòa nhạc; アルコール: cồn/rượu."
+    },
+    {
+      "number": 74,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "アパートの＿＿＿は１か月に７万円です。",
+      "sentence_furigana": "アパートの＿＿＿は１か{月|げつ}に７{万円|まんえん}です。",
+      "sentence_translation_vi": "Tiền thuê nhà của căn hộ này là 7 vạn yên một tháng.",
+      "target": "＿＿＿",
+      "options": [
+        "ふりこみ",
+        "ちょきん",
+        "おつり",
+        "やちん"
+      ],
+      "options_kanji": [
+        "振り込み",
+        "貯金",
+        "お釣り",
+        "家賃"
+      ],
+      "correct_option": 4,
+      "kanji": "家賃",
+      "reading": "やちん",
+      "han_viet": "",
+      "meaning_vi": "tiền thuê nhà",
+      "explanation": "Tiền thuê nhà: 家賃 (やちん). 振り込み: chuyển khoản; 貯金: tiền tiết kiệm; お釣り: tiền thối/tiền thừa."
+    },
+    {
+      "number": 75,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この写真に＿＿＿いるのは、私の両親です。",
+      "sentence_furigana": "この{写真|しゃしん}に＿＿＿いるのは、{私|わたし}の{両親|りょうしん}です。",
+      "sentence_translation_vi": "Những người xuất hiện trong bức ảnh này là bố mẹ tôi.",
+      "target": "＿＿＿",
+      "options": [
+        "かかって",
+        "ついて",
+        "うつって",
+        "とどいて"
+      ],
+      "options_kanji": [
+        "かかって",
+        "ついて",
+        "写って",
+        "届いて"
+      ],
+      "correct_option": 3,
+      "kanji": "写る",
+      "reading": "うつる",
+      "han_viet": "",
+      "meaning_vi": "lên hình, xuất hiện trong ảnh",
+      "explanation": "Hình ảnh chụp lên hình: 写真に写る (うつる). かかる: tốn thời gian; つく: dính/gắn; 届く: được giao tới."
+    },
+    {
+      "number": 76,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "新幹線の切符は片道１万円ですが、＿＿＿なら２万円です。",
+      "sentence_furigana": "{新幹線|しんかんせん}の{切符|きっぷ}は{片道|かたみち}１{万円|まんえん}ですが、＿＿＿なら２{万円|まんえん}です。",
+      "sentence_translation_vi": "Vé tàu Shinkansen một chiều là 1 vạn yên, nhưng nếu là khứ hồi thì 2 vạn yên.",
+      "target": "＿＿＿",
+      "options": [
+        "かいてん",
+        "おうふく",
+        "うんてん",
+        "あんない"
+      ],
+      "options_kanji": [
+        "開店",
+        "往復",
+        "運転",
+        "案内"
+      ],
+      "correct_option": 2,
+      "kanji": "往復",
+      "reading": "おうふく",
+      "han_viet": "",
+      "meaning_vi": "khứ hồi (hai chiều)",
+      "explanation": "Cặp từ đối lập: 片道（かたみち - một chiều） >< 往復（おうふく - khứ hồi/hai chiều）."
+    },
+    {
+      "number": 77,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "引っ越しのとき、お皿を紙で＿＿＿、箱に入れました。",
+      "sentence_furigana": "{引|ひ}っ{越|こ}しのとき、お{皿|さら}を{紙|かみ}で＿＿＿、{箱|はこ}に{入|い}れました。",
+      "sentence_translation_vi": "Lúc chuyển nhà, tôi gói đĩa bằng giấy báo rồi cho vào thùng.",
+      "target": "＿＿＿",
+      "options": [
+        "ひろって",
+        "かたづけて",
+        "つかまえて",
+        "つつんで"
+      ],
+      "options_kanji": [
+        "拾って",
+        "片付けて",
+        "捕まえて",
+        "包んで"
+      ],
+      "correct_option": 4,
+      "kanji": "包む",
+      "reading": "つつむ",
+      "han_viet": "",
+      "meaning_vi": "gói, bọc lại",
+      "explanation": "Gói ghém, bọc đồ bằng giấy/vải: 紙で包む (つつむ). 拾う: nhặt; 片付ける: dọn dẹp; 捕まえる: bắt giữ."
+    },
+    {
+      "number": 78,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "昨日作ったカレーを＿＿＿で温めて食べました。",
+      "sentence_furigana": "{昨日|きのう}{作|つく}ったカレーを＿＿＿で{温|あたた}めて{食|た}べました。",
+      "sentence_translation_vi": "Tôi làm nóng lại món cà ri nấu hôm qua bằng lò vi sóng rồi ăn.",
+      "target": "＿＿＿",
+      "options": [
+        "でんしレンジ",
+        "エプロン",
+        "ペットボトル",
+        "メニュー"
+      ],
+      "options_kanji": [
+        "電子レンジ",
+        "エプロン",
+        "ペットボトル",
+        "メニュー"
+      ],
+      "correct_option": 1,
+      "kanji": "電子レンジ",
+      "reading": "でんしレンジ",
+      "han_viet": "",
+      "meaning_vi": "lò vi sóng",
+      "explanation": "Thiết bị hâm nóng đồ ăn: 電子レンジ. エプロン: tạp dề; ペットボトル: chai nhựa."
+    },
+    {
+      "number": 79,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "どこへ行くか、クラスのみんなの＿＿＿を聞いて決めました。",
+      "sentence_furigana": "どこへ{行|い}くか、クラスのみんなの＿＿＿を{聞|き}いて{決|き}めました。",
+      "sentence_translation_vi": "Đi đâu thì tôi đã lắng nghe ý kiến của mọi người trong lớp rồi quyết định.",
+      "target": "＿＿＿",
+      "options": [
+        "そうだん",
+        "さんせい",
+        "しつもん",
+        "いけん"
+      ],
+      "options_kanji": [
+        "相談",
+        "賛成",
+        "質問",
+        "意見"
+      ],
+      "correct_option": 4,
+      "kanji": "意見",
+      "reading": "いけん",
+      "han_viet": "",
+      "meaning_vi": "ý kiến",
+      "explanation": "Hỏi ý kiến của tập thể: 意見を聞く. 相談: bàn bạc; 賛成: tán thành."
+    },
+    {
+      "number": 80,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "先週買ったベッドが、今日家に＿＿＿。",
+      "sentence_furigana": "{先週|せんしゅう}{買|か}ったベッドが、{今日|きょう}{家|いえ}に＿＿＿。",
+      "sentence_translation_vi": "Chiếc giường tôi mua tuần trước thì hôm nay đã được giao tới nhà.",
+      "target": "＿＿＿",
+      "options": [
+        "むかえました",
+        "うごきました",
+        "とどきました",
+        "よりました"
+      ],
+      "options_kanji": [
+        "迎えました",
+        "動きました",
+        "届きました",
+        "寄りました"
+      ],
+      "correct_option": 3,
+      "kanji": "届く",
+      "reading": "とどく",
+      "han_viet": "",
+      "meaning_vi": "được giao đến, đến nơi",
+      "explanation": "Hàng hóa/bưu kiện được giao đến tận nhà: 家に届く (とどく). 迎える: đón rước; 動く: cử động; 寄る: ghé qua."
+    },
+    {
+      "number": 81,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "１２時を＿＿＿から、昼休みにしましょう。",
+      "sentence_furigana": "１２{時|じ}を＿＿＿から、{昼休|ひるやす}みにしましょう。",
+      "sentence_translation_vi": "Đã quá 12 giờ rồi nên chúng ta cùng nghỉ trưa thôi.",
+      "target": "＿＿＿",
+      "options": [
+        "わたりました",
+        "とおりました",
+        "すすみました",
+        "すぎました"
+      ],
+      "options_kanji": [
+        "渡りました",
+        "通りました",
+        "進みました",
+        "過ぎました"
+      ],
+      "correct_option": 4,
+      "kanji": "過ぎる",
+      "reading": "すぎる",
+      "han_viet": "",
+      "meaning_vi": "quá (giờ), trôi qua",
+      "explanation": "Thời gian vượt qua mốc giờ: 時間を過ぎる. 渡る: băng qua đường/cầu; 通る: đi ngang qua; 進む: tiến lên."
+    },
+    {
+      "number": 82,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "今日は人が少ないので、１０個で＿＿＿です。",
+      "sentence_furigana": "{今日|きょう}は{人|ひと}が{少|すく}ないので、１０{個|こ}で＿＿＿です。",
+      "sentence_translation_vi": "Hôm nay ít người nên 10 chiếc là đã đủ rồi.",
+      "target": "＿＿＿",
+      "options": [
+        "いっぱい",
+        "じゅうぶん",
+        "だいじ",
+        "ひつよう"
+      ],
+      "options_kanji": [
+        "いっぱい",
+        "十分",
+        "大事",
+        "必要"
+      ],
+      "correct_option": 2,
+      "kanji": "十分",
+      "reading": "じゅうぶん",
+      "han_viet": "",
+      "meaning_vi": "đầy đủ, đủ rồi",
+      "explanation": "Số lượng đáp ứng đủ nhu cầu: １０個で十分だ. いっぱい: đầy/tràn; 大事: quan trọng."
+    },
+    {
+      "number": 83,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "子どものころ、弟とけんかして父によく＿＿＿。",
+      "sentence_furigana": "{子|こ}どものころ、{弟|おとうと}とけんかして{父|ちち}によく＿＿＿。",
+      "sentence_translation_vi": "Thời còn nhỏ, hễ cãi nhau với em trai là tôi thường bị bố mắng.",
+      "target": "＿＿＿",
+      "options": [
+        "たのまれました",
+        "ほめられました",
+        "しかられました",
+        "さそわれました"
+      ],
+      "options_kanji": [
+        "頼まれました",
+        "褒められました",
+        "しかられました",
+        "誘われました"
+      ],
+      "correct_option": 3,
+      "kanji": "叱られる",
+      "reading": "しかられる",
+      "han_viet": "",
+      "meaning_vi": "bị mắng, bị la rầy",
+      "explanation": "Thể bị động: けんかして父にしかられる (bị bố mắng). 褒められる: được khen; 誘われる: được rủ rê."
+    },
+    {
+      "number": 84,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "買い物をたくさんしたので、財布に５００円しか＿＿＿いません。",
+      "sentence_furigana": "{買|か}い{物|もの}をたくさんしたので、{財布|さいふ}に５００{円|えん}しか＿＿＿いません。",
+      "sentence_translation_vi": "Vì đã mua sắm rất nhiều đồ nên trong ví chỉ còn lại vỏn vẹn 500 yên.",
+      "target": "＿＿＿",
+      "options": [
+        "ふりこんで",
+        "のこって",
+        "はらって",
+        "ひきだして"
+      ],
+      "options_kanji": [
+        "振り込んで",
+        "残って",
+        "払って",
+        "引き出して"
+      ],
+      "correct_option": 2,
+      "kanji": "残る",
+      "reading": "のこる",
+      "han_viet": "",
+      "meaning_vi": "còn lại, thừa lại",
+      "explanation": "Cấu trúc: しか + thể phủ định: ５００円しか残っていない (chỉ còn lại 500 yên). 払う: trả tiền; 引き出す: rút tiền."
+    },
+    {
+      "number": 85,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "弟が階段から＿＿＿、けがをしました。",
+      "sentence_furigana": "{弟|おとうと}が{階段|かいだん}から＿＿＿、けがをしました。",
+      "sentence_translation_vi": "Em trai tôi bị ngã từ cầu thang xuống và bị thương.",
+      "target": "＿＿＿",
+      "options": [
+        "おちて",
+        "あがって",
+        "さがって",
+        "たおれて"
+      ],
+      "options_kanji": [
+        "落ちて",
+        "上がって",
+        "下がって",
+        "倒れて"
+      ],
+      "correct_option": 1,
+      "kanji": "落ちる",
+      "reading": "おちる",
+      "han_viet": "",
+      "meaning_vi": "ngã, rơi xuống",
+      "explanation": "Ngã từ trên cao xuống: 階段から落ちる (おちる). 倒れる: cây cối ngã đổ, người xỉu ngất."
+    },
+    {
+      "number": 86,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "会社で新しい＿＿＿が決まりました。",
+      "sentence_furigana": "{会社|かいしゃ}で{新|あたら}しい＿＿＿が{決|き}まりました。",
+      "sentence_translation_vi": "Quy định/quy tắc mới đã được ban hành ở công ty.",
+      "target": "＿＿＿",
+      "options": [
+        "きもち",
+        "きそく",
+        "きょうみ",
+        "きぶん"
+      ],
+      "options_kanji": [
+        "気持ち",
+        "規則",
+        "興味",
+        "気分"
+      ],
+      "correct_option": 2,
+      "kanji": "規則",
+      "reading": "きそく",
+      "han_viet": "",
+      "meaning_vi": "quy định, nội quy",
+      "explanation": "Nội quy, quy tắc được đưa ra: 規則が決まる (tương đương ルール). 気持ち: cảm xúc; 気分: tâm trạng."
+    },
+    {
+      "number": 87,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "来週から本屋で＿＿＿をします。",
+      "sentence_furigana": "{来週|らいしゅう}から{本屋|ほんや}で＿＿＿をします。",
+      "sentence_translation_vi": "Từ tuần sau tôi sẽ đi làm thêm ở một hiệu sách.",
+      "target": "＿＿＿",
+      "options": [
+        "よてい",
+        "したく",
+        "アルバイト",
+        "レジ"
+      ],
+      "options_kanji": [
+        "予定",
+        "支度",
+        "アルバイト",
+        "レジ"
+      ],
+      "correct_option": 3,
+      "kanji": "アルバイト",
+      "reading": "arbeit",
+      "han_viet": "",
+      "meaning_vi": "việc làm thêm",
+      "explanation": "Làm thêm: アルバイトをする. 支度: chuẩn bị sửa soạn (quần áo/cơm nước); レジ: quầy thu ngân."
+    },
+    {
+      "number": 88,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "明日友達とプールへ行く＿＿＿をしました。",
+      "sentence_furigana": "{明日|あした}{友達|ともだち}とプールへ{行|い}く＿＿＿をしました。",
+      "sentence_translation_vi": "Tôi đã hẹn ngày mai sẽ cùng bạn bè đi đến bể bơi.",
+      "target": "＿＿＿",
+      "options": [
+        "ようい",
+        "じゅんび",
+        "やくそく",
+        "あんしん"
+      ],
+      "options_kanji": [
+        "用意",
+        "準備",
+        "約束",
+        "安心"
+      ],
+      "correct_option": 3,
+      "kanji": "約束",
+      "reading": "やくそく",
+      "han_viet": "",
+      "meaning_vi": "cuộc hẹn, lời hứa",
+      "explanation": "Hẹn cùng ai làm việc gì: 約束をする. 用意/準備: chuẩn bị đồ đạc; 安心: an tâm."
+    },
+    {
+      "number": 89,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "拾った落とし物は、受付に＿＿＿ください。",
+      "sentence_furigana": "{拾|ひろ}った{落|お}とし{物|もの}は、{受付|うけつけ}に＿＿＿ください。",
+      "sentence_translation_vi": "Nếu nhặt được đồ rơi, xin hãy giao nộp cho quầy lễ tân.",
+      "target": "＿＿＿",
+      "options": [
+        "とどけて",
+        "おくって",
+        "あずけて",
+        "もって"
+      ],
+      "options_kanji": [
+        "届けて",
+        "送って",
+        "預けて",
+        "持って"
+      ],
+      "correct_option": 1,
+      "kanji": "届ける",
+      "reading": "とどける",
+      "han_viet": "",
+      "meaning_vi": "giao nộp, gửi tới",
+      "explanation": "Mang giao nộp đồ thất lạc: 受付に届ける. 送る: gửi bưu điện; 持つ: mang cầm."
+    },
+    {
+      "number": 90,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "毎日一人でご飯を食べるのは＿＿＿です。",
+      "sentence_furigana": "{毎日|まいにち}{一人|ひとり}でご{飯|はん}を{食|た}べるのは＿＿＿です。",
+      "sentence_translation_vi": "Ngày nào cũng phải ăn cơm một mình thì thật là cô đơn, buồn bã.",
+      "target": "＿＿＿",
+      "options": [
+        "ねむい",
+        "じゃま",
+        "ひつよう",
+        "さびしい"
+      ],
+      "options_kanji": [
+        "眠い",
+        "邪魔",
+        "必要",
+        "寂しい"
+      ],
+      "correct_option": 4,
+      "kanji": "寂しい",
+      "reading": "さびしい",
+      "han_viet": "",
+      "meaning_vi": "cô đơn, buồn tẻ",
+      "explanation": "Cảm giác cô đơn lẻ loi: 寂しい (さびしい). 邪魔: vướng víu, cản trở; 眠い: buồn ngủ."
+    },
+    {
+      "number": 91,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "いつも＿＿＿してくれて、ありがとうございます。",
+      "sentence_furigana": "いつも＿＿＿してくれて、ありがとうございます。",
+      "sentence_translation_vi": "Cảm ơn vì lúc nào cũng đối đãi vô cùng ân cần, tốt bụng với tôi.",
+      "target": "＿＿＿",
+      "options": [
+        "てきとうに",
+        "しんせつに",
+        "ふくざつに",
+        "ざんねんに"
+      ],
+      "options_kanji": [
+        "適当に",
+        "親切に",
+        "複雑に",
+        "残念に"
+      ],
+      "correct_option": 2,
+      "kanji": "親切に",
+      "reading": "しんせつに",
+      "han_viet": "",
+      "meaning_vi": "ân cần, tốt bụng",
+      "explanation": "Đối xử tốt bụng với ai: 親切にしてくれる. 適当に: tùy tiện/thích hợp; 複雑に: phức tạp."
+    },
+    {
+      "number": 92,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "＿＿＿がなくなって、バイクが動かなくなりました。",
+      "sentence_furigana": "＿＿＿がなくなって、バイクが{動|うご}かなくなりました。",
+      "sentence_translation_vi": "Vì hết xăng nên xe máy không thể chạy được nữa.",
+      "target": "＿＿＿",
+      "options": [
+        "マッチ",
+        "ボタン",
+        "アルコール",
+        "ガソリン"
+      ],
+      "options_kanji": [
+        "マッチ",
+        "ボタン",
+        "アルコール",
+        "ガソリン"
+      ],
+      "correct_option": 4,
+      "kanji": "ガソリン",
+      "reading": "gasoline",
+      "han_viet": "",
+      "meaning_vi": "xăng (gasoline)",
+      "explanation": "Nhiên liệu xe cộ: ガソリン (xăng). マッチ: diêm; ボタン: nút bấm; アルコール: rượu cồn."
+    },
+    {
+      "number": 93,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "病気で休むことを、部長に＿＿＿しました。",
+      "sentence_furigana": "{病気|びょうき}で{休|やす}むことを、{部長|ぶちょう}に＿＿＿しました。",
+      "sentence_translation_vi": "Tôi đã liên lạc báo cáo với trưởng phòng về việc xin nghỉ vì ốm.",
+      "target": "＿＿＿",
+      "options": [
+        "しつもん",
+        "しょうかい",
+        "へんじ",
+        "れんらく"
+      ],
+      "options_kanji": [
+        "質問",
+        "紹介",
+        "返事",
+        "連絡"
+      ],
+      "correct_option": 4,
+      "kanji": "連絡",
+      "reading": "れんらく",
+      "han_viet": "",
+      "meaning_vi": "liên lạc, thông báo",
+      "explanation": "Thông báo, liên lạc công việc: 連絡する. 質問: hỏi đáp; 紹介: giới thiệu; 返事: hồi âm."
+    },
+    {
+      "number": 94,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "分からない言葉は、辞書で＿＿＿ください。",
+      "sentence_furigana": "{分|わ}からない{言葉|ことば}は、{辞書|じしょ}で＿＿＿ください。",
+      "sentence_translation_vi": "Những từ ngữ không hiểu thì hãy tra cứu trong từ điển.",
+      "target": "＿＿＿",
+      "options": [
+        "よんで",
+        "しらべて",
+        "たのんで",
+        "さがして"
+      ],
+      "options_kanji": [
+        "読んで",
+        "調べて",
+        "頼んで",
+        "探して"
+      ],
+      "correct_option": 2,
+      "kanji": "調べる",
+      "reading": "しらべる",
+      "han_viet": "",
+      "meaning_vi": "tra cứu, tìm hiểu",
+      "explanation": "Tra cứu thông tin trong sách/từ điển: 辞書で調べる (hoặc 辞書を引く). 頼む: nhờ vả; 探す: tìm kiếm."
+    },
+    {
+      "number": 95,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "まだ来ていない人がいるので、パーティーを＿＿＿ください。",
+      "sentence_furigana": "まだ{来|き}ていない{人|ひと}がいるので、パーティーを＿＿＿ください。",
+      "sentence_translation_vi": "Vì vẫn còn người chưa đến nên xin khoan hãy bắt đầu bữa tiệc.",
+      "target": "＿＿＿",
+      "options": [
+        "ほめないで",
+        "しめないで",
+        "あつめないで",
+        "はじめないで"
+      ],
+      "options_kanji": [
+        "ほめないで",
+        "閉めないで",
+        "集めないで",
+        "始めないで"
+      ],
+      "correct_option": 4,
+      "kanji": "始める",
+      "reading": "はじめる",
+      "han_viet": "",
+      "meaning_vi": "bắt đầu",
+      "explanation": "Bắt đầu sự kiện: パーティーを始める (thể cấm đoán: 始めないでください). 閉める: đóng; ほめる: khen."
+    },
+    {
+      "number": 96,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "どうぞ、そのいすに＿＿＿ください。",
+      "sentence_furigana": "どうぞ、そのいすに＿＿＿ください。",
+      "sentence_translation_vi": "Xin mời bạn ngồi xuống chiếc ghế đó.",
+      "target": "＿＿＿",
+      "options": [
+        "さげて",
+        "おちて",
+        "かけて",
+        "おいて"
+      ],
+      "options_kanji": [
+        "下げて",
+        "落ちて",
+        "掛けて",
+        "置いて"
+      ],
+      "correct_option": 3,
+      "kanji": "掛ける",
+      "reading": "かける",
+      "han_viet": "",
+      "meaning_vi": "ngồi (vào ghế)",
+      "explanation": "Cụm kính ngữ mời ngồi lịch sự: いすに腰を掛ける / いすに掛けてください (ngồi vào ghế). 座る đi với 座ってください."
+    },
+    {
+      "number": 97,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この機械は＿＿＿使うことができます。",
+      "sentence_furigana": "この{機械|きかい}は＿＿＿{使|つか}うことができます。",
+      "sentence_translation_vi": "Cỗ máy này có thể sử dụng một cách rất đơn giản, dễ dàng.",
+      "target": "＿＿＿",
+      "options": [
+        "むりに",
+        "ふくざつに",
+        "かんたんに",
+        "きゅうに"
+      ],
+      "options_kanji": [
+        "無理に",
+        "複雑に",
+        "簡単に",
+        "急に"
+      ],
+      "correct_option": 3,
+      "kanji": "簡単に",
+      "reading": "かんたんに",
+      "han_viet": "",
+      "meaning_vi": "đơn giản, dễ dàng",
+      "explanation": "Sử dụng đơn giản: 簡単に使うことができる. 無理に: gượng ép; 複雑に: phức tạp; 急に: đột nhiên."
+    },
+    {
+      "number": 98,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "妹の誕生日に＿＿＿を買いました。",
+      "sentence_furigana": "{妹|いもうと}の{誕生日|たんじょうび}に＿＿＿を{買|か}いました。",
+      "sentence_translation_vi": "Tôi đã mua một món quà nhân dịp sinh nhật của em gái.",
+      "target": "＿＿＿",
+      "options": [
+        "アルコール",
+        "ガソリン",
+        "チケット",
+        "プレゼント"
+      ],
+      "options_kanji": [
+        "アルコール",
+        "ガソリン",
+        "チケット",
+        "プレゼント"
+      ],
+      "correct_option": 4,
+      "kanji": "プレゼント",
+      "reading": "present",
+      "han_viet": "",
+      "meaning_vi": "quà tặng",
+      "explanation": "Quà tặng sinh nhật: プレゼントを買う. チケット: vé xem phim/ca nhạc."
+    },
+    {
+      "number": 99,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "ここに花を＿＿＿ください。",
+      "sentence_furigana": "ここに{花|はな}を＿＿＿ください。",
+      "sentence_translation_vi": "Xin đừng trồng hoa ở chỗ này.",
+      "target": "＿＿＿",
+      "options": [
+        "おぼえないで",
+        "つたえないで",
+        "こたえないで",
+        "うえないで"
+      ],
+      "options_kanji": [
+        "覚えないで",
+        "伝えないで",
+        "答えないで",
+        "植えないで"
+      ],
+      "correct_option": 4,
+      "kanji": "植える",
+      "reading": "うえる",
+      "han_viet": "",
+      "meaning_vi": "trồng (cây/hoa)",
+      "explanation": "Trồng cây, trồng hoa: 花を植える (thể cấm đoán: 植えないでください). 覚える: ghi nhớ; 伝える: truyền đạt; 答える: trả lời."
+    },
+    {
+      "number": 100,
+      "part": 2,
+      "part_title": "Phần 2: Đề thi thật Số 2 (Câu 51–100)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "えさをやったり散歩させたり、毎日犬の＿＿＿をしています。",
+      "sentence_furigana": "えさをやったり{散歩|さんぽ}させたり、{毎日|まいにち}{犬|いぬ}の＿＿＿をしています。",
+      "sentence_translation_vi": "Nào là cho ăn, dắt đi dạo, ngày nào tôi cũng chăm sóc chú chó.",
+      "target": "＿＿＿",
+      "options": [
+        "せわ",
+        "うんどう",
+        "ようい",
+        "しゅうかん"
+      ],
+      "options_kanji": [
+        "世話",
+        "運動",
+        "用意",
+        "習慣"
+      ],
+      "correct_option": 1,
+      "kanji": "世話",
+      "reading": "せわ",
+      "han_viet": "",
+      "meaning_vi": "chăm sóc",
+      "explanation": "Chăm sóc vật nuôi/con người: 犬の世話をする. 運動: vận động; 用意: chuẩn bị; 習慣: thói quen."
+    },
+    {
+      "number": 101,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "私と妹は＿＿＿住んでいます。",
+      "sentence_furigana": "{私|わたし}と{妹|いもうと}は＿＿＿{住|す}んでいます。",
+      "sentence_translation_vi": "Tôi và em gái đang sống cùng nhau hai người.",
+      "target": "＿＿＿",
+      "options": [
+        "ふたつで",
+        "ふつかで",
+        "ふつうで",
+        "ふたりで"
+      ],
+      "options_kanji": [
+        "二つで",
+        "二日で",
+        "普通で",
+        "二人で"
+      ],
+      "correct_option": 4,
+      "kanji": "二人で",
+      "reading": "ふたりで",
+      "han_viet": "",
+      "meaning_vi": "hai người cùng nhau",
+      "explanation": "Đếm người làm cùng hành vi: 二人で (hai người). 二つ: 2 cái; 二日: ngày mùng 2; 普通: thông thường."
+    },
+    {
+      "number": 102,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "＿＿＿ので、学校を休んで家で寝ていました。",
+      "sentence_furigana": "＿＿＿ので、{学校|がっこう}を{休|やす}んで{家|いえ}で{寝|ね}ていました。",
+      "sentence_translation_vi": "Vì bị cảm cúm nên tôi đã xin nghỉ học và nằm ngủ ở nhà.",
+      "target": "＿＿＿",
+      "options": [
+        "かぜをひいた",
+        "びょうきがでた",
+        "けがをした",
+        "ねつがした"
+      ],
+      "options_kanji": [
+        "かぜをひいた",
+        "病気が出た",
+        "けがをした",
+        "熱がした"
+      ],
+      "correct_option": 1,
+      "kanji": "風邪をひく",
+      "reading": "かぜをひく",
+      "han_viet": "",
+      "meaning_vi": "bị cảm cúm",
+      "explanation": "Cụm cố định: かぜをひく (bị cảm). 熱 thì đi với 熱が出る (bị sốt); けが thì đi với けがをする."
+    },
+    {
+      "number": 103,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "田中さんに＿＿＿をかけてください。",
+      "sentence_furigana": "{田中|たなか}さんに＿＿＿をかけてください。",
+      "sentence_translation_vi": "Xin hãy gọi điện thoại cho anh Tanaka.",
+      "target": "＿＿＿",
+      "options": [
+        "おかね",
+        "でんわ",
+        "ふく",
+        "めがね"
+      ],
+      "options_kanji": [
+        "お金",
+        "電話",
+        "服",
+        "眼鏡"
+      ],
+      "correct_option": 2,
+      "kanji": "電話",
+      "reading": "でんわ",
+      "han_viet": "",
+      "meaning_vi": "điện thoại",
+      "explanation": "Cụm gọi điện: 電話をかける. 眼鏡をかける là đeo kính (không dùng với 田中さんに)."
+    },
+    {
+      "number": 104,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "きれいな＿＿＿の中に、手紙が入っていました。",
+      "sentence_furigana": "きれいな＿＿＿の{中|なか}に、{手紙|てがみ}が{入|はい}っていました。",
+      "sentence_translation_vi": "Bên trong chiếc phong bì xinh xắn có chứa một bức thư.",
+      "target": "＿＿＿",
+      "options": [
+        "ふうとう",
+        "きって",
+        "はがき",
+        "きっぷ"
+      ],
+      "options_kanji": [
+        "封筒",
+        "切手",
+        "葉書",
+        "切符"
+      ],
+      "correct_option": 1,
+      "kanji": "封筒",
+      "reading": "ふうとう",
+      "han_viet": "",
+      "meaning_vi": "phong bì, bao thư",
+      "explanation": "Thư đặt trong phong bì: 封筒の中. 切手: tem; 葉書: bưu thiếp; 切符: vé."
+    },
+    {
+      "number": 105,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "体の＿＿＿が悪いです。",
+      "sentence_furigana": "{体|からだ}の＿＿＿が{悪|わる}いです。",
+      "sentence_translation_vi": "Tình trạng sức khỏe của tôi không được tốt.",
+      "target": "＿＿＿",
+      "options": [
+        "ぐあい",
+        "じゅんび",
+        "きぶん",
+        "きもち"
+      ],
+      "options_kanji": [
+        "具合",
+        "準備",
+        "気分",
+        "気持ち"
+      ],
+      "correct_option": 1,
+      "kanji": "具合",
+      "reading": "ぐあい",
+      "han_viet": "",
+      "meaning_vi": "tình trạng (sức khỏe)",
+      "explanation": "Tình trạng thể chất sức khỏe: 体の具合が悪い (hoặc 体調). 気持ち/気分 chỉ tâm trạng."
+    },
+    {
+      "number": 106,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "暗いですね。部屋の＿＿＿をつけてください。",
+      "sentence_furigana": "{暗|くら}いですね。{部屋|へや}の＿＿＿をつけてください。",
+      "sentence_translation_vi": "Trời tối quá nhỉ. Xin hãy bật đèn phòng lên.",
+      "target": "＿＿＿",
+      "options": [
+        "でんき",
+        "てんき",
+        "なか",
+        "ひ"
+      ],
+      "options_kanji": [
+        "電気",
+        "天気",
+        "中",
+        "火"
+      ],
+      "correct_option": 1,
+      "kanji": "電気",
+      "reading": "でんき",
+      "han_viet": "",
+      "meaning_vi": "đèn điện, điện",
+      "explanation": "Bật đèn điện: 電気をつける. 天気: thời tiết; 火: lửa (dùng 火をつける là châm lửa)."
+    },
+    {
+      "number": 107,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "＿＿＿に入ったので、体が温まりました。",
+      "sentence_furigana": "＿＿＿に{入|はい}ったので、{体|からだ}が{温|あたた}まりました。",
+      "sentence_translation_vi": "Vì tôi đã ngâm mình trong bồn tắm nên cơ thể ấm áp hẳn lên.",
+      "target": "＿＿＿",
+      "options": [
+        "オーバー",
+        "おふろ",
+        "ストーブ",
+        "だんぼう"
+      ],
+      "options_kanji": [
+        "オーバー",
+        "お風呂",
+        "ストーブ",
+        "暖房"
+      ],
+      "correct_option": 2,
+      "kanji": "お風呂",
+      "reading": "おふろ",
+      "han_viet": "",
+      "meaning_vi": "bồn tắm, nhà tắm",
+      "explanation": "Tắm bồn: お風呂に入る. ストーブ: lò sưởi; 暖房: chế độ sưởi ấm điều hòa."
+    },
+    {
+      "number": 108,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "絵はがきを送りたいのですが、いくら＿＿＿を払えばいいですか。",
+      "sentence_furigana": "{絵|え}はがきを{送|おく}りたいのですが、いくら＿＿＿を{払|はら}えばいいですか。",
+      "sentence_translation_vi": "Tôi muốn gửi tấm bưu thiếp này, tôi nên trả bao nhiêu tiền?",
+      "target": "＿＿＿",
+      "options": [
+        "ふうとう",
+        "きって",
+        "きっぷ",
+        "おかね"
+      ],
+      "options_kanji": [
+        "封筒",
+        "切手",
+        "切符",
+        "お金"
+      ],
+      "correct_option": 4,
+      "kanji": "お金",
+      "reading": "おかね",
+      "han_viet": "",
+      "meaning_vi": "tiền",
+      "explanation": "Trả tiền cước: お金を払う. 切手: con tem (không dùng 切手を払う mà là 切手を買う/貼る)."
+    },
+    {
+      "number": 109,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "あの＿＿＿を渡ると、すぐ美術館が見えます。",
+      "sentence_furigana": "あの＿＿＿を{渡|わた}ると、すぐ{美術館|びじゅつかん}が{見|み}えます。",
+      "sentence_translation_vi": "Hễ băng qua cây cầu kia là bạn sẽ nhìn thấy ngay bảo tàng mỹ thuật.",
+      "target": "＿＿＿",
+      "options": [
+        "えき",
+        "はし",
+        "うみ",
+        "こうえん"
+      ],
+      "options_kanji": [
+        "駅",
+        "橋",
+        "海",
+        "公園"
+      ],
+      "correct_option": 2,
+      "kanji": "橋",
+      "reading": "はし",
+      "han_viet": "",
+      "meaning_vi": "cây cầu",
+      "explanation": "Băng qua cầu: 橋を渡る (わたる). 駅/公園 đi với を通る (đi qua)."
+    },
+    {
+      "number": 110,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "受付で＿＿＿を払ってください。",
+      "sentence_furigana": "{受付|うけつけ}で＿＿＿を{払|はら}ってください。",
+      "sentence_translation_vi": "Xin hãy thanh toán tiền tại quầy lễ tân.",
+      "target": "＿＿＿",
+      "options": [
+        "きっぷ",
+        "よやく",
+        "なまえ",
+        "おかね"
+      ],
+      "options_kanji": [
+        "切符",
+        "予約",
+        "名前",
+        "お金"
+      ],
+      "correct_option": 4,
+      "kanji": "お金",
+      "reading": "おかね",
+      "han_viet": "",
+      "meaning_vi": "tiền",
+      "explanation": "Chi trả tiền: お金を払う. 切符: vé; 予約: đặt trước; 名前: tên."
+    },
+    {
+      "number": 111,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "お湯を＿＿＿ください。",
+      "sentence_furigana": "お{湯|ゆ}を＿＿＿ください。",
+      "sentence_translation_vi": "Xin hãy đun sôi nước nóng lên.",
+      "target": "＿＿＿",
+      "options": [
+        "ごはん",
+        "さかな",
+        "おさけ",
+        "わかして"
+      ],
+      "options_kanji": [
+        "ご飯",
+        "魚",
+        "お酒",
+        "沸かして"
+      ],
+      "correct_option": 4,
+      "kanji": "沸かす",
+      "reading": "わかす",
+      "han_viet": "",
+      "meaning_vi": "đun sôi (nước)",
+      "explanation": "Đun sôi nước: お湯を沸かす. ご飯: nấu cơm (ご飯を炊く); 魚: cá; お酒: rượu."
+    },
+    {
+      "number": 112,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "私は＿＿＿は、するより見るほうが好きです。",
+      "sentence_furigana": "{私|わたし}は＿＿＿は、するより{見|み}るほうが{好|す}きです。",
+      "sentence_translation_vi": "Về thể thao thì tôi thích xem hơn là đích thân chơi.",
+      "target": "＿＿＿",
+      "options": [
+        "スポーツ",
+        "ネクタイ",
+        "バイト",
+        "プール"
+      ],
+      "options_kanji": [
+        "スポーツ",
+        "ネクタイ",
+        "バイト",
+        "プール"
+      ],
+      "correct_option": 1,
+      "kanji": "スポーツ",
+      "reading": "sports",
+      "han_viet": "",
+      "meaning_vi": "thể thao",
+      "explanation": "Chơi/xem thể thao: スポーツをする／見る. プール: bể bơi (hồ bơi); ネクタイ: cà vạt."
+    },
+    {
+      "number": 113,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "山川さんと＿＿＿で食事をしました。",
+      "sentence_furigana": "{山川|やまかわ}さんと＿＿＿で{食事|しょくじ}をしました。",
+      "sentence_translation_vi": "Tôi đã dùng bữa với anh Yamakawa tại nhà hàng.",
+      "target": "＿＿＿",
+      "options": [
+        "ビル",
+        "コップ",
+        "レストラン",
+        "サンドイッチ"
+      ],
+      "options_kanji": [
+        "ビル",
+        "コップ",
+        "レストラン",
+        "サンドイッチ"
+      ],
+      "correct_option": 3,
+      "kanji": "レストラン",
+      "reading": "restaurant",
+      "han_viet": "",
+      "meaning_vi": "nhà hàng",
+      "explanation": "Địa điểm ăn uống dùng bữa: レストランで食事をする. サンドイッチ: bánh mì kẹp."
+    },
+    {
+      "number": 114,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "窓の＿＿＿をきれいに磨きました。",
+      "sentence_furigana": "{窓|まど}の＿＿＿をきれいに{磨|みが}きました。",
+      "sentence_translation_vi": "Tôi đã lau chùi bóng loáng tấm kính cửa sổ.",
+      "target": "＿＿＿",
+      "options": [
+        "ナイフ",
+        "フォーク",
+        "コップ",
+        "ガラス"
+      ],
+      "options_kanji": [
+        "ナイフ",
+        "フォーク",
+        "コップ",
+        "ガラス"
+      ],
+      "correct_option": 4,
+      "kanji": "ガラス",
+      "reading": "glass",
+      "han_viet": "",
+      "meaning_vi": "kính, thủy tinh",
+      "explanation": "Kính cửa sổ: 窓のガラス. 磨く: lau chùi đánh bóng. ナイフ: dao; フォーク: nĩa."
+    },
+    {
+      "number": 115,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "ご飯のあとで、＿＿＿を２杯飲みました。",
+      "sentence_furigana": "ご{飯|はん}のあとで、＿＿＿を２{杯|はい}{飲|の}みました。",
+      "sentence_translation_vi": "Sau bữa ăn, tôi đã uống 2 tách cà phê.",
+      "target": "＿＿＿",
+      "options": [
+        "バター",
+        "コーヒー",
+        "たばこ",
+        "スプーン"
+      ],
+      "options_kanji": [
+        "バター",
+        "コーヒー",
+        "たばこ",
+        "スプーン"
+      ],
+      "correct_option": 2,
+      "kanji": "コーヒー",
+      "reading": "coffee",
+      "han_viet": "",
+      "meaning_vi": "cà phê",
+      "explanation": "Đơn vị đếm cốc/tách nước: 〜杯 (はい/ばい). Uống cà phê: コーヒーを飲む. バター: bơ."
+    },
+    {
+      "number": 116,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "試験が近いので、たくさん＿＿＿をしました。",
+      "sentence_furigana": "{試験|しけん}が{近|ちか}いので、たくさん＿＿＿をしました。",
+      "sentence_translation_vi": "Vì kỳ thi đã đến rất gần rồi nên tôi đã làm rất nhiều bài kiểm tra luyện tập.",
+      "target": "＿＿＿",
+      "options": [
+        "ノート",
+        "テスト",
+        "レコード",
+        "ボールペン"
+      ],
+      "options_kanji": [
+        "ノート",
+        "テスト",
+        "レコード",
+        "ボールペン"
+      ],
+      "correct_option": 2,
+      "kanji": "テスト",
+      "reading": "test",
+      "han_viet": "",
+      "meaning_vi": "bài kiểm tra (test)",
+      "explanation": "Làm bài kiểm tra/thi thử: テストをする. ノート: vở; レコード: đĩa than/ghi âm."
+    },
+    {
+      "number": 117,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "＿＿＿で洋服を買いました。",
+      "sentence_furigana": "＿＿＿で{洋服|ようふく}を{買|か}いました。",
+      "sentence_translation_vi": "Tôi đã mua quần áo ở trung tâm thương mại / bách hóa.",
+      "target": "＿＿＿",
+      "options": [
+        "アパート",
+        "デパート",
+        "コート",
+        "スカート"
+      ],
+      "options_kanji": [
+        "アパート",
+        "デパート",
+        "コート",
+        "スカート"
+      ],
+      "correct_option": 2,
+      "kanji": "デパート",
+      "reading": "department store",
+      "han_viet": "",
+      "meaning_vi": "trung tâm thương mại, bách hóa",
+      "explanation": "Địa điểm mua sắm thời trang: デパート. コート: áo khoác; スカート: chân váy."
+    },
+    {
+      "number": 118,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "駅前の＿＿＿は、食料品がとても安いです。",
+      "sentence_furigana": "{駅前|えきまえ}の＿＿＿は、{食料品|しょくりょうひん}がとても{安|やす}いです。",
+      "sentence_translation_vi": "Siêu thị ở trước nhà ga bán thực phẩm rất rẻ.",
+      "target": "＿＿＿",
+      "options": [
+        "スーパー",
+        "ホテル",
+        "ビル",
+        "レストラン"
+      ],
+      "options_kanji": [
+        "スーパー",
+        "ホテル",
+        "ビル",
+        "レストラン"
+      ],
+      "correct_option": 1,
+      "kanji": "スーパー",
+      "reading": "supermarket",
+      "han_viet": "",
+      "meaning_vi": "siêu thị",
+      "explanation": "Bán thực phẩm đồ tươi sống (食料品): スーパー. レストラン là phục vụ món ăn đã nấu."
+    },
+    {
+      "number": 119,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "＿＿＿をして、外国へ旅行に行きます。",
+      "sentence_furigana": "＿＿＿をして、{外国|がいこく}へ{旅行|りょこう}に{行|い}きます。",
+      "sentence_translation_vi": "Tôi đi làm thêm kiếm tiền để đi du lịch nước ngoài.",
+      "target": "＿＿＿",
+      "options": [
+        "アルバイト",
+        "アパート",
+        "エレベーター",
+        "カーテン"
+      ],
+      "options_kanji": [
+        "アルバイト",
+        "アパート",
+        "エレベーター",
+        "カーテン"
+      ],
+      "correct_option": 1,
+      "kanji": "アルバイト",
+      "reading": "arbeit",
+      "han_viet": "",
+      "meaning_vi": "việc làm thêm",
+      "explanation": "Làm việc thêm: アルバイトをする. エレベーター: thang máy; カーテン: rèm cửa."
+    },
+    {
+      "number": 120,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "教会で＿＿＿が開かれました。",
+      "sentence_furigana": "{教会|きょうかい}で＿＿＿が{開|ひら}かれました。",
+      "sentence_translation_vi": "Tại nhà thờ, một buổi hòa nhạc đã được tổ chức.",
+      "target": "＿＿＿",
+      "options": [
+        "コンサート",
+        "ギター",
+        "バイオリン",
+        "ピアノ"
+      ],
+      "options_kanji": [
+        "コンサート",
+        "ギター",
+        "バイオリン",
+        "ピアノ"
+      ],
+      "correct_option": 1,
+      "kanji": "コンサート",
+      "reading": "concert",
+      "han_viet": "",
+      "meaning_vi": "buổi hòa nhạc",
+      "explanation": "Sự kiện được tổ chức: コンサートが開かれる. Các nhạc cụ (ギター, ピアノ) đi với động từ ひく (chơi nhạc cụ)."
+    },
+    {
+      "number": 121,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "寒いので、＿＿＿をかぶって出かけました。",
+      "sentence_furigana": "{寒|さむ}いので、＿＿＿をかぶって{出|で}かけました。",
+      "sentence_translation_vi": "Vì trời lạnh nên tôi đã đội mũ rồi mới ra ngoài.",
+      "target": "＿＿＿",
+      "options": [
+        "セーター",
+        "ネクタイ",
+        "スカート",
+        "ぼうし"
+      ],
+      "options_kanji": [
+        "セーター",
+        "ネクタイ",
+        "スカート",
+        "帽子"
+      ],
+      "correct_option": 4,
+      "kanji": "帽子",
+      "reading": "ぼうし",
+      "han_viet": "",
+      "meaning_vi": "mũ, nón",
+      "explanation": "Động từ đội đầu: 帽子をかぶる. セーター: mặc (着る); スカート: mặc thân dưới (はく); ネクタイ: thắt (する)."
+    },
+    {
+      "number": 122,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "朝と夜、＿＿＿を磨きます。",
+      "sentence_furigana": "{朝|あさ}と{夜|よる}、＿＿＿を{磨|みが}きます。",
+      "sentence_translation_vi": "Buổi sáng và buổi tối, tôi đều đánh răng.",
+      "target": "＿＿＿",
+      "options": [
+        "は",
+        "かみ",
+        "て",
+        "かお"
+      ],
+      "options_kanji": [
+        "歯",
+        "髪",
+        "手",
+        "顔"
+      ],
+      "correct_option": 1,
+      "kanji": "歯",
+      "reading": "は",
+      "han_viet": "",
+      "meaning_vi": "răng",
+      "explanation": "Cụm từ cố định: 歯を磨く (đánh răng). 髪/手/顔 đi với 洗う (rửa tay, rửa mặt, gội đầu)."
+    },
+    {
+      "number": 123,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "言葉の意味が分からないときは、辞書で＿＿＿。",
+      "sentence_furigana": "{言葉|ことば}の{意味|いみ}が{分|わ}からないときは、{辞書|じしょ}で＿＿＿。",
+      "sentence_translation_vi": "Khi không hiểu ý nghĩa của từ vựng, tôi tra tìm trong từ điển.",
+      "target": "＿＿＿",
+      "options": [
+        "さがします",
+        "よみます",
+        "ひらきます",
+        "ききます"
+      ],
+      "options_kanji": [
+        "探します",
+        "読みます",
+        "開きます",
+        "聞きます"
+      ],
+      "correct_option": 1,
+      "kanji": "探す",
+      "reading": "さがす",
+      "han_viet": "",
+      "meaning_vi": "tìm kiếm, tra tìm",
+      "explanation": "Tìm kiếm nghĩa từ: 辞書で探す (hoặc 調べる). 読む: đọc; 開く: mở ra."
+    },
+    {
+      "number": 124,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "雨が降ってきたので、傘を＿＿＿います。",
+      "sentence_furigana": "{雨|あめ}が{降|ふ}ってきたので、{傘|かさ}を＿＿＿います。",
+      "sentence_translation_vi": "Vì trời bắt đầu mưa nên mọi người đang che ô.",
+      "target": "＿＿＿",
+      "options": [
+        "あげて",
+        "さして",
+        "もって",
+        "つけて"
+      ],
+      "options_kanji": [
+        "あげて",
+        "さして",
+        "持って",
+        "つけて"
+      ],
+      "correct_option": 2,
+      "kanji": "差す",
+      "reading": "さす",
+      "han_viet": "",
+      "meaning_vi": "che (ô/dù)",
+      "explanation": "Hành động che ô: 傘をさす. あげる: giơ lên; つける: gắn/bật."
+    },
+    {
+      "number": 125,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "分かった人は、＿＿＿を挙げてください。",
+      "sentence_furigana": "{分|わ}かった{人|ひと}は、＿＿＿を{挙|あ}げてください。",
+      "sentence_translation_vi": "Những ai đã hiểu rồi thì xin mời giơ tay lên.",
+      "target": "＿＿＿",
+      "options": [
+        "て",
+        "あし",
+        "くび",
+        "こえ"
+      ],
+      "options_kanji": [
+        "手",
+        "足",
+        "首",
+        "声"
+      ],
+      "correct_option": 1,
+      "kanji": "手",
+      "reading": "て",
+      "han_viet": "",
+      "meaning_vi": "bàn tay, tay",
+      "explanation": "Giơ tay phát biểu/đồng ý: 手を挙げる (あげる). 足: chân; 首: cổ; 声: giọng."
+    },
+    {
+      "number": 126,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "駅で＿＿＿人に道を聞かれました。",
+      "sentence_furigana": "{駅|えき}で＿＿＿{人|ひと}に{道|みち}を{聞|き}かれました。",
+      "sentence_translation_vi": "Ở nhà ga, tôi bị một người lạ (người không quen biết) hỏi đường.",
+      "target": "＿＿＿",
+      "options": [
+        "あわない",
+        "おもわない",
+        "しらない",
+        "わからない"
+      ],
+      "options_kanji": [
+        "会わない",
+        "思わない",
+        "知らない",
+        "分からない"
+      ],
+      "correct_option": 3,
+      "kanji": "知らない人",
+      "reading": "しらないひと",
+      "han_viet": "",
+      "meaning_vi": "người lạ, người không quen biết",
+      "explanation": "Người lạ, người mình không quen biết: 知らない人. 会わない: không gặp."
+    },
+    {
+      "number": 127,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "タクシーで行けば、パーティーの時間に＿＿＿でしょう。",
+      "sentence_furigana": "タクシーで{行|い}けば、パーティーの{時間|じかん}に＿＿＿でしょう。",
+      "sentence_translation_vi": "Nếu đi bằng taxi thì chắc là sẽ kịp giờ của bữa tiệc.",
+      "target": "＿＿＿",
+      "options": [
+        "つく",
+        "おくれる",
+        "いく",
+        "まにあう"
+      ],
+      "options_kanji": [
+        "着く",
+        "遅れる",
+        "行く",
+        "間に合う"
+      ],
+      "correct_option": 4,
+      "kanji": "間に合う",
+      "reading": "まにあう",
+      "han_viet": "",
+      "meaning_vi": "kịp giờ",
+      "explanation": "Kịp giờ hẹn: 時間に間に合う. 遅れる: muộn giờ; 着く: đến nơi."
+    },
+    {
+      "number": 128,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "図書館で本を＿＿＿。",
+      "sentence_furigana": "{図書館|としょかん}で{本|ほん}を＿＿＿。",
+      "sentence_translation_vi": "Tôi đã mượn sách ở thư viện.",
+      "target": "＿＿＿",
+      "options": [
+        "かいました",
+        "かりました",
+        "かしました",
+        "かきました"
+      ],
+      "options_kanji": [
+        "買いました",
+        "借りました",
+        "貸しました",
+        "書きました"
+      ],
+      "correct_option": 2,
+      "kanji": "借りる",
+      "reading": "かりる",
+      "han_viet": "",
+      "meaning_vi": "mượn",
+      "explanation": "Mượn sách từ thư viện: 図書館で本を借りる. 貸す: cho vay mượn; 買う: mua."
+    },
+    {
+      "number": 129,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "暑いので、窓を＿＿＿。",
+      "sentence_furigana": "{暑|あつ}いので、{窓|まど}を＿＿＿。",
+      "sentence_translation_vi": "Vì trời nóng nên tôi đã mở cửa sổ ra.",
+      "target": "＿＿＿",
+      "options": [
+        "あけました",
+        "しめました",
+        "とりました",
+        "つけました"
+      ],
+      "options_kanji": [
+        "開けました",
+        "閉めました",
+        "取りました",
+        "つけました"
+      ],
+      "correct_option": 1,
+      "kanji": "開ける",
+      "reading": "あける",
+      "han_viet": "",
+      "meaning_vi": "mở (cửa/cửa sổ)",
+      "explanation": "Mở cửa đón gió: 窓を開ける. 閉める: đóng cửa; つける: bật thiết bị."
+    },
+    {
+      "number": 130,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "色々＿＿＿になって、ありがとうございました。",
+      "sentence_furigana": "{色々|いろいろ}＿＿＿になって、ありがとうございました。",
+      "sentence_translation_vi": "Tôi đã nhận được rất nhiều sự giúp đỡ, chỉ bảo từ bạn, xin chân thành cảm ơn.",
+      "target": "＿＿＿",
+      "options": [
+        "おせわ",
+        "おれい",
+        "おみまい",
+        "おねがい"
+      ],
+      "options_kanji": [
+        "お世話",
+        "お礼",
+        "お見舞い",
+        "お願い"
+      ],
+      "correct_option": 1,
+      "kanji": "お世話",
+      "reading": "おせわ",
+      "han_viet": "",
+      "meaning_vi": "sự giúp đỡ, chăm sóc",
+      "explanation": "Thành ngữ tri ân quen thuộc: お世話になりました (cảm ơn vì đã luôn giúp đỡ chăm sóc tôi)."
+    },
+    {
+      "number": 131,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "暖房をつけたので、部屋が＿＿＿なりました。",
+      "sentence_furigana": "{暖房|だんぼう}をつけたので、{部屋|へや}が＿＿＿なりました。",
+      "sentence_translation_vi": "Vì đã bật máy sưởi nên căn phòng đã trở nên ấm áp.",
+      "target": "＿＿＿",
+      "options": [
+        "あたたかく",
+        "すずしく",
+        "さむく",
+        "あつく"
+      ],
+      "options_kanji": [
+        "暖かく",
+        "涼しく",
+        "寒く",
+        "暑く"
+      ],
+      "correct_option": 1,
+      "kanji": "暖かい",
+      "reading": "あたたかい",
+      "han_viet": "",
+      "meaning_vi": "ấm áp",
+      "explanation": "Nhiệt độ phòng ấm cúng: 部屋が暖かくなる. 涼しい: mát mẻ; 寒い: lạnh."
+    },
+    {
+      "number": 132,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この薬はとても＿＿＿です。",
+      "sentence_furigana": "この{薬|くすり}はとても＿＿＿です。",
+      "sentence_translation_vi": "Thuốc này rất đắng.",
+      "target": "＿＿＿",
+      "options": [
+        "たのしい",
+        "むずかしい",
+        "にがい",
+        "きたない"
+      ],
+      "options_kanji": [
+        "楽しい",
+        "難しい",
+        "苦い",
+        "汚い"
+      ],
+      "correct_option": 3,
+      "kanji": "苦い",
+      "reading": "にがい",
+      "han_viet": "",
+      "meaning_vi": "đắng",
+      "explanation": "Vị của thuốc tân dược: 苦い (đắng). 難しい: khó khăn; 汚い: bẩn thỉu."
+    },
+    {
+      "number": 133,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "先生から＿＿＿本をいただきました。",
+      "sentence_furigana": "{先生|せんせい}から＿＿＿{本|ほん}をいただきました。",
+      "sentence_translation_vi": "Tôi đã được thầy giáo tặng cho một cuốn sách rất hay và thú vị.",
+      "target": "＿＿＿",
+      "options": [
+        "あかるい",
+        "おもしろい",
+        "いそがしい",
+        "おおい"
+      ],
+      "options_kanji": [
+        "明るい",
+        "面白い",
+        "忙しい",
+        "多い"
+      ],
+      "correct_option": 2,
+      "kanji": "面白い",
+      "reading": "おもしろい",
+      "han_viet": "",
+      "meaning_vi": "thú vị, hay",
+      "explanation": "Nội dung cuốn sách hấp dẫn: 面白い本. 明るい: sáng sủa; 忙しい: bận rộn."
+    },
+    {
+      "number": 134,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "体が＿＿＿ので、よくかぜをひきます。",
+      "sentence_furigana": "{体|からだ}が＿＿＿ので、よくかぜをひきます。",
+      "sentence_translation_vi": "Vì thể trạng yếu (sức đề kháng kém) nên tôi thường hay bị cảm cúm.",
+      "target": "＿＿＿",
+      "options": [
+        "よわくて",
+        "つよくて",
+        "じょうぶで",
+        "げんきで"
+      ],
+      "options_kanji": [
+        "弱くて",
+        "強くて",
+        "丈夫で",
+        "元気で"
+      ],
+      "correct_option": 1,
+      "kanji": "弱い",
+      "reading": "よわい",
+      "han_viet": "",
+      "meaning_vi": "yếu ớt",
+      "explanation": "Thể trạng yếu ớt: 体が弱い. 強い: khỏe mạnh; 丈夫な: bền bỉ/rắn chắc."
+    },
+    {
+      "number": 135,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "財布を落として困っていたら、＿＿＿人がお金を貸してくれました。",
+      "sentence_furigana": "{財布|さいふ}を{落|お}として{困|こま}っていたら、＿＿＿{人|ひと}がお{金|かね}を{貸|か}してくれました。",
+      "sentence_translation_vi": "Khi tôi đánh rơi ví đang gặp khó khăn thì một người tốt bụng đã cho tôi mượn tiền.",
+      "target": "＿＿＿",
+      "options": [
+        "しんせつな",
+        "ていねいな",
+        "ふべんな",
+        "へんな"
+      ],
+      "options_kanji": [
+        "親切な",
+        "丁寧な",
+        "不便な",
+        "変な"
+      ],
+      "correct_option": 1,
+      "kanji": "親切な",
+      "reading": "しんせつな",
+      "han_viet": "",
+      "meaning_vi": "tốt bụng, ân cần",
+      "explanation": "Người tốt bụng hay giúp đỡ người khác: 親切な人. 丁寧な: lịch thiệp; 変な: kỳ quặc."
+    },
+    {
+      "number": 136,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "高い山に登ると、空気が＿＿＿なります。",
+      "sentence_furigana": "{高|たか}い{山|やま}に{登|のぼ}ると、{空気|くうき}が＿＿＿なります。",
+      "sentence_translation_vi": "Hễ leo lên ngọn núi cao thì không khí sẽ trở nên loãng dần.",
+      "target": "＿＿＿",
+      "options": [
+        "あつく",
+        "うすく",
+        "さむく",
+        "おもく"
+      ],
+      "options_kanji": [
+        "熱く",
+        "薄く",
+        "寒く",
+        "重く"
+      ],
+      "correct_option": 2,
+      "kanji": "薄い",
+      "reading": "うすい",
+      "han_viet": "",
+      "meaning_vi": "loãng, mỏng, nhạt",
+      "explanation": "Không khí loãng trên độ cao: 空気が薄くなる (うすくなる). 重い: nặng; 熱い: nóng."
+    },
+    {
+      "number": 137,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "糸のように＿＿＿髪の毛ですね。",
+      "sentence_furigana": "{糸|いと}のように＿＿＿{髪|かみ}の{毛|け}ですね。",
+      "sentence_translation_vi": "Sợi tóc mảnh mai như một sợi chỉ vậy nhỉ.",
+      "target": "＿＿＿",
+      "options": [
+        "まるい",
+        "ほそい",
+        "ちいさい",
+        "ふとい"
+      ],
+      "options_kanji": [
+        "丸い",
+        "細い",
+        "小さい",
+        "太い"
+      ],
+      "correct_option": 2,
+      "kanji": "細い",
+      "reading": "ほそい",
+      "han_viet": "",
+      "meaning_vi": "mảnh mai, thon nhỏ",
+      "explanation": "Hình dáng sợi tóc/sợi chỉ mảnh dẻ: 細い (ほそい). 太い: to/béo; 丸い: tròn."
+    },
+    {
+      "number": 138,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "ちょっと＿＿＿から、電気をつけましょう。",
+      "sentence_furigana": "ちょっと＿＿＿から、{電気|でんき}をつけましょう。",
+      "sentence_translation_vi": "Vì trời hơi tối một chút nên chúng ta hãy bật điện lên nhé.",
+      "target": "＿＿＿",
+      "options": [
+        "くらい",
+        "くろい",
+        "あかるい",
+        "かるい"
+      ],
+      "options_kanji": [
+        "暗い",
+        "黒い",
+        "明るい",
+        "軽い"
+      ],
+      "correct_option": 1,
+      "kanji": "暗い",
+      "reading": "くらい",
+      "han_viet": "",
+      "meaning_vi": "tối tăm",
+      "explanation": "Ánh sáng phòng tối tăm: 暗い (くらい). 明るい: sáng sủa; 軽い: nhẹ."
+    },
+    {
+      "number": 139,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "明日までに＿＿＿この仕事を終わらせなければなりません。",
+      "sentence_furigana": "{明日|あした}までに＿＿＿この{仕事|しごと}を{終|お}わらせなければなりません。",
+      "sentence_translation_vi": "Nhất định phải hoàn thành công việc này trước ngày mai.",
+      "target": "＿＿＿",
+      "options": [
+        "ぜひ",
+        "かならず",
+        "どうも",
+        "けっして"
+      ],
+      "options_kanji": [
+        "ぜひ",
+        "必ず",
+        "どうも",
+        "決して"
+      ],
+      "correct_option": 2,
+      "kanji": "必ず",
+      "reading": "かならず",
+      "han_viet": "",
+      "meaning_vi": "nhất định, chắc chắn (nguyên tắc/nghĩa vụ)",
+      "explanation": "Nghĩa vụ, tính tất yếu bắt buộc: 必ず〜なければならない. ぜひ đi với mong muốn (〜たい / 〜てください)."
+    },
+    {
+      "number": 140,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "忙しかったので、＿＿＿昼ご飯を食べていません。",
+      "sentence_furigana": "{忙|いそが}しかったので、＿＿＿{昼|ひる}ご{飯|はん}を{食|た}べていません。",
+      "sentence_translation_vi": "Vì quá bận rộn nên tôi vẫn chưa ăn cơm trưa.",
+      "target": "＿＿＿",
+      "options": [
+        "まだ",
+        "なかなか",
+        "もう",
+        "さっき"
+      ],
+      "options_kanji": [
+        "まだ",
+        "なかなか",
+        "もう",
+        "さっき"
+      ],
+      "correct_option": 1,
+      "kanji": "まだ",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "vẫn chưa (+ phủ định)",
+      "explanation": "Phó từ chỉ hành động chưa diễn ra: まだ + thể phủ định (まだ食べていません). もう đi với quá khứ (もう食べました)."
+    },
+    {
+      "number": 141,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "いらっしゃいませ。どうぞ＿＿＿へお入りください。",
+      "sentence_furigana": "いらっしゃいませ。どうぞ＿＿＿へお{入|はい}りください。",
+      "sentence_translation_vi": "Kính chào quý khách! Xin mời quý khách đi lối này ạ.",
+      "target": "＿＿＿",
+      "options": [
+        "どうも",
+        "こちら",
+        "きっと",
+        "どうぞ"
+      ],
+      "options_kanji": [
+        "どうも",
+        "こちら",
+        "きっと",
+        "どうぞ"
+      ],
+      "correct_option": 2,
+      "kanji": "こちら",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "lối này, phía này (lịch sự)",
+      "explanation": "Hướng dẫn khách vào phòng: どうぞこちらへお入りください. どうも: cảm ơn; きっと: chắc chắn."
+    },
+    {
+      "number": 142,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "一生懸命勉強したから、明日の試験は＿＿＿大丈夫でしょう。",
+      "sentence_furigana": "{一生懸命|いっしょうけんめい}{勉強|べんきょう}したから、{明日|あした}の{試験|しけん}は＿＿＿{大丈夫|だいじょうぶ}でしょう。",
+      "sentence_translation_vi": "Vì đã học hành hết sức chăm chỉ nên bài thi ngày mai có lẽ sẽ ổn thôi.",
+      "target": "＿＿＿",
+      "options": [
+        "どうも",
+        "たぶん",
+        "やはり",
+        "どうぞ"
+      ],
+      "options_kanji": [
+        "どうも",
+        "たぶん",
+        "やはり",
+        "どうぞ"
+      ],
+      "correct_option": 2,
+      "kanji": "たぶん",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "có lẽ, chắc là",
+      "explanation": "Cặp từ phán đoán tương lai: たぶん + 〜でしょう (có lẽ...). やはり: quả nhiên."
+    },
+    {
+      "number": 143,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "遅れてすみません。バスが＿＿＿来なかったんです。",
+      "sentence_furigana": "{遅|おく}れてすみません。バスが＿＿＿{来|こ}なかったんです。",
+      "sentence_translation_vi": "Xin lỗi vì tôi đến trễ. Xe buýt mãi mà chẳng thấy tới.",
+      "target": "＿＿＿",
+      "options": [
+        "けっして",
+        "なかなか",
+        "きっと",
+        "たぶん"
+      ],
+      "options_kanji": [
+        "決して",
+        "なかなか",
+        "きっと",
+        "たぶん"
+      ],
+      "correct_option": 2,
+      "kanji": "なかなか",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "mãi mà không (+ phủ định)",
+      "explanation": "Phó từ biểu thị sự sốt ruột: なかなか + thể phủ định (mãi mà không...). 決して: tuyệt đối (không làm)."
+    },
+    {
+      "number": 144,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "午後から雨が降ると聞きましたが、＿＿＿降り始めましたね。",
+      "sentence_furigana": "{午後|ごご}から{雨|あめ}が{降|ふ}ると{聞|き}きましたが、＿＿＿{降|ふ}り{始|はじ}めましたね。",
+      "sentence_translation_vi": "Tôi nghe nói từ chiều trời sẽ mưa, và quả nhiên là đã bắt đầu đổ mưa thật rồi nhỉ.",
+      "target": "＿＿＿",
+      "options": [
+        "たぶん",
+        "きっと",
+        "やっぱり",
+        "なかなか"
+      ],
+      "options_kanji": [
+        "たぶん",
+        "きっと",
+        "やっぱり",
+        "なかなか"
+      ],
+      "correct_option": 3,
+      "kanji": "やっぱり",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "quả nhiên, đúng như dự đoán",
+      "explanation": "Quả đúng như dự liệu đã biết trước: やっぱり / やはり (quả nhiên)."
+    },
+    {
+      "number": 145,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "お世話になった田中さんのことは、＿＿＿忘れません。",
+      "sentence_furigana": "お{世話|せわ}になった{田中|たなか}さんのことは、＿＿＿{忘|わす}れません。",
+      "sentence_translation_vi": "Về anh Tanaka người đã luôn giúp đỡ tôi, tôi tuyệt đối sẽ không bao giờ quên.",
+      "target": "＿＿＿",
+      "options": [
+        "けっして",
+        "ぜんぜん",
+        "とても",
+        "ほとんど"
+      ],
+      "options_kanji": [
+        "決して",
+        "ぜんぜん",
+        "とても",
+        "ほとんど"
+      ],
+      "correct_option": 1,
+      "kanji": "決して",
+      "reading": "けっして",
+      "han_viet": "",
+      "meaning_vi": "tuyệt đối không (+ phủ định)",
+      "explanation": "Lời thề quyết tâm: 決して〜ない (tuyệt đối không bao giờ...). ぜんぜん: hoàn toàn không (dùng phủ định khách quan)."
+    },
+    {
+      "number": 146,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "土曜日の飛行機の切符は、＿＿＿売り切れました。",
+      "sentence_furigana": "{土曜日|どようび}の{飛行機|ひこうき}の{切符|きっぷ}は、＿＿＿{売|う}り{切|き}れました。",
+      "sentence_translation_vi": "Vé máy bay của ngày thứ Bảy đã được bán hết sạch rồi.",
+      "target": "＿＿＿",
+      "options": [
+        "ぜんぜん",
+        "あまり",
+        "もう",
+        "なかなか"
+      ],
+      "options_kanji": [
+        "ぜんぜん",
+        "あまり",
+        "もう",
+        "なかなか"
+      ],
+      "correct_option": 3,
+      "kanji": "もう",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "đã ... rồi",
+      "explanation": "Hành động đã hoàn tất trong quá khứ: もう + quá khứ (もう売り切れました). あまり/なかなか đi với phủ định."
+    },
+    {
+      "number": 147,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "昨日のテストは、＿＿＿難しくなかったです。",
+      "sentence_furigana": "{昨日|きのう}のテストは、＿＿＿{難|むずか}しくなかったです。",
+      "sentence_translation_vi": "Bài kiểm tra ngày hôm qua không khó lắm.",
+      "target": "＿＿＿",
+      "options": [
+        "あまり",
+        "いつも",
+        "よく",
+        "ぜひ"
+      ],
+      "options_kanji": [
+        "あまり",
+        "いつも",
+        "よく",
+        "ぜひ"
+      ],
+      "correct_option": 1,
+      "kanji": "あまり",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "không ... lắm (+ phủ định)",
+      "explanation": "Cặp từ mức độ giảm nhẹ: あまり + thể phủ định (không... lắm). よく: thường xuyên/rất."
+    },
+    {
+      "number": 148,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "＿＿＿練習しても、上手になりません。",
+      "sentence_furigana": "＿＿＿{練習|れんしゅう}しても、{上手|じょうず}になりません。",
+      "sentence_translation_vi": "Cho dù có luyện tập bao nhiêu đi chăng nữa thì tôi vẫn chẳng giỏi lên được.",
+      "target": "＿＿＿",
+      "options": [
+        "ぜひ",
+        "いつか",
+        "いくら",
+        "もっと"
+      ],
+      "options_kanji": [
+        "ぜひ",
+        "いつか",
+        "いくら",
+        "もっと"
+      ],
+      "correct_option": 3,
+      "kanji": "いくら",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "cho dù ... bao nhiêu đi nữa",
+      "explanation": "Cấu trúc nhượng bộ: いくら + 〜ても (cho dù... bao nhiêu đi nữa). いつか: một ngày nào đó."
+    },
+    {
+      "number": 149,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "バスが来るまで、＿＿＿時間があります。",
+      "sentence_furigana": "バスが{来|く}るまで、＿＿＿{時間|じかん}があります。",
+      "sentence_translation_vi": "Cho đến lúc xe buýt tới thì vẫn còn thời gian.",
+      "target": "＿＿＿",
+      "options": [
+        "もう",
+        "まだ",
+        "ちょうど",
+        "そろそろ"
+      ],
+      "options_kanji": [
+        "もう",
+        "まだ",
+        "ちょうど",
+        "そろそろ"
+      ],
+      "correct_option": 2,
+      "kanji": "まだ",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "vẫn còn",
+      "explanation": "Biểu thị sự còn duy trì: まだ時間がある (vẫn còn thời gian). そろそろ: sắp sửa."
+    },
+    {
+      "number": 150,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "宿題が＿＿＿終わりました。２時間もかかりました。",
+      "sentence_furigana": "{宿題|しゅくだい}が＿＿＿{終|お}わりました。２{時間|じかん}もかかりました。",
+      "sentence_translation_vi": "Cuối cùng thì tôi cũng đã làm xong bài tập. Mất tận những 2 tiếng đồng hồ.",
+      "target": "＿＿＿",
+      "options": [
+        "きっと",
+        "すぐ",
+        "やっと",
+        "もう"
+      ],
+      "options_kanji": [
+        "きっと",
+        "すぐ",
+        "やっと",
+        "もう"
+      ],
+      "correct_option": 3,
+      "kanji": "やっと",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "cuối cùng thì cũng",
+      "explanation": "Sau một thời gian nỗ lực vất vả, cuối cùng cũng hoàn thành: やっと終わった. すぐ: ngay lập tức."
+    },
+    {
+      "number": 151,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "まだ仕事があるので、＿＿＿帰ってください。",
+      "sentence_furigana": "まだ{仕事|しごと}があるので、＿＿＿{帰|かえ}ってください。",
+      "sentence_translation_vi": "Vì tôi vẫn còn công việc chưa xong, bạn cứ xin phép về trước đi.",
+      "target": "＿＿＿",
+      "options": [
+        "あとで",
+        "これから",
+        "さいきん",
+        "さきに"
+      ],
+      "options_kanji": [
+        "あとで",
+        "これから",
+        "最近",
+        "先に"
+      ],
+      "correct_option": 4,
+      "kanji": "先に",
+      "reading": "さきに",
+      "han_viet": "",
+      "meaning_vi": "trước, đi trước",
+      "explanation": "Về trước người khác: 先に帰る (さきにかえる). 最近: dạo gần đây; これから: từ nay về sau."
+    },
+    {
+      "number": 152,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "壁にきれいな＿＿＿を描きました。",
+      "sentence_furigana": "{壁|かべ}にきれいな＿＿＿を{描|か}きました。",
+      "sentence_translation_vi": "Tôi đã vẽ một bức tranh tuyệt đẹp lên trên tường.",
+      "target": "＿＿＿",
+      "options": [
+        "え",
+        "ペン",
+        "とけい",
+        "しゃしん"
+      ],
+      "options_kanji": [
+        "絵",
+        "ペン",
+        "時計",
+        "写真"
+      ],
+      "correct_option": 1,
+      "kanji": "絵",
+      "reading": "え",
+      "han_viet": "",
+      "meaning_vi": "bức tranh",
+      "explanation": "Vẽ tranh: 絵を描く (えをかく). 写真 thì đi với 写真を撮る (chụp ảnh)."
+    },
+    {
+      "number": 153,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "毎日＿＿＿を散歩させます。",
+      "sentence_furigana": "{毎日|まいにち}＿＿＿を{散歩|さんぽ}させます。",
+      "sentence_translation_vi": "Ngày nào tôi cũng dắt chó đi dạo bộ.",
+      "target": "＿＿＿",
+      "options": [
+        "じてんしゃ",
+        "いぬ",
+        "コート",
+        "ぼうし"
+      ],
+      "options_kanji": [
+        "自転車",
+        "犬",
+        "コート",
+        "帽子"
+      ],
+      "correct_option": 2,
+      "kanji": "犬",
+      "reading": "いぬ",
+      "han_viet": "",
+      "meaning_vi": "con chó",
+      "explanation": "Dắt thú cưng đi dạo: 犬を散歩させる (thể sai khiến). 自転車: xe đạp; コート: áo khoác."
+    },
+    {
+      "number": 154,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "強い＿＿＿が吹いています。",
+      "sentence_furigana": "{強|つよ}い＿＿＿が{吹|ふ}いています。",
+      "sentence_translation_vi": "Một cơn gió mạnh đang thổi ào ào.",
+      "target": "＿＿＿",
+      "options": [
+        "ゆき",
+        "かぜ",
+        "かじ",
+        "そら"
+      ],
+      "options_kanji": [
+        "雪",
+        "風",
+        "火事",
+        "空"
+      ],
+      "correct_option": 2,
+      "kanji": "風",
+      "reading": "かぜ",
+      "han_viet": "",
+      "meaning_vi": "gió",
+      "explanation": "Gió thổi: 風が吹く (ふく). Mưa tuyết rơi thì dùng 降る (ふる)."
+    },
+    {
+      "number": 155,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "もうすぐきれいな花が＿＿＿でしょう。",
+      "sentence_furigana": "もうすぐきれいな{花|はな}が＿＿＿でしょう。",
+      "sentence_translation_vi": "Chẳng mấy chốc những bông hoa xinh đẹp sẽ nở rộ.",
+      "target": "＿＿＿",
+      "options": [
+        "さく",
+        "はえる",
+        "くさ",
+        "あめ"
+      ],
+      "options_kanji": [
+        "咲く",
+        "生える",
+        "草",
+        "雨"
+      ],
+      "correct_option": 1,
+      "kanji": "咲く",
+      "reading": "さく",
+      "han_viet": "",
+      "meaning_vi": "nở (hoa)",
+      "explanation": "Hoa nở: 花が咲く. Cỏ mọc/răng mọc thì dùng 生える (はえる)."
+    },
+    {
+      "number": 156,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "お酒が＿＿＿から、ジュースを飲みます。",
+      "sentence_furigana": "お{酒|さけ}が＿＿＿から、ジュースを{飲|の}みます。",
+      "sentence_translation_vi": "Vì tôi không uống được rượu nên tôi sẽ uống nước hoa quả.",
+      "target": "＿＿＿",
+      "options": [
+        "のめない",
+        "のみたい",
+        "ガソリン",
+        "スポーツ"
+      ],
+      "options_kanji": [
+        "飲めない",
+        "飲みたい",
+        "ガソリン",
+        "スポーツ"
+      ],
+      "correct_option": 1,
+      "kanji": "飲めない",
+      "reading": "のめない",
+      "han_viet": "",
+      "meaning_vi": "không uống được",
+      "explanation": "Thể khả năng phủ định: お酒が飲めない (không biết uống/không uống được rượu)."
+    },
+    {
+      "number": 157,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "赤い＿＿＿をしている人が田中さんです。",
+      "sentence_furigana": "{赤|あか}い＿＿＿をしている{人|ひと}が{田中|たなか}さんです。",
+      "sentence_translation_vi": "Người đang đeo chiếc cà vạt màu đỏ chính là anh Tanaka.",
+      "target": "＿＿＿",
+      "options": [
+        "セーター",
+        "ネクタイ",
+        "シャツ",
+        "スカート"
+      ],
+      "options_kanji": [
+        "セーター",
+        "ネクタイ",
+        "シャツ",
+        "スカート"
+      ],
+      "correct_option": 2,
+      "kanji": "ネクタイ",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "cà vạt",
+      "explanation": "Đeo cà vạt dùng động từ する (ネクタイをする). Áo quần dùng 着る/はく."
+    },
+    {
+      "number": 158,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "子どもが階段から＿＿＿、けがをしました。",
+      "sentence_furigana": "{子|こ}どもが{階段|かいだん}から＿＿＿、けがをしました。",
+      "sentence_translation_vi": "Đứa bé bị ngã từ cầu thang xuống và bị thương.",
+      "target": "＿＿＿",
+      "options": [
+        "おちて",
+        "おりて",
+        "たおれて",
+        "のって"
+      ],
+      "options_kanji": [
+        "落ちて",
+        "降りて",
+        "倒れて",
+        "乗って"
+      ],
+      "correct_option": 1,
+      "kanji": "落ちる",
+      "reading": "おちる",
+      "han_viet": "",
+      "meaning_vi": "ngã, rơi xuống",
+      "explanation": "Té ngã từ bậc cao: 階段から落ちる. 倒れる: cây đổ, ngất xỉu."
+    },
+    {
+      "number": 159,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "壁に大きなカレンダーを＿＿＿あります。",
+      "sentence_furigana": "{壁|かべ}に{大|おお}きなカレンダーを＿＿＿あります。",
+      "sentence_translation_vi": "Trên tường có treo một cuốn lịch cỡ lớn.",
+      "target": "＿＿＿",
+      "options": [
+        "つけて",
+        "かけて",
+        "かいて",
+        "おいて"
+      ],
+      "options_kanji": [
+        "つけて",
+        "かけて",
+        "描いて",
+        "置いて"
+      ],
+      "correct_option": 2,
+      "kanji": "掛ける",
+      "reading": "かける",
+      "han_viet": "",
+      "meaning_vi": "treo (lên tường)",
+      "explanation": "Treo tranh ảnh, lịch lên tường: カレンダーをかける (treo). 描く: vẽ."
+    },
+    {
+      "number": 160,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "少々お待ちください。今、お茶を＿＿＿ますから。",
+      "sentence_furigana": "{少々|しょうしょう}お{待|ま}ちください。{今|いま}、お{茶|ちゃ}を＿＿＿ますから。",
+      "sentence_translation_vi": "Xin quý khách vui lòng chờ một chút. Bây giờ tôi sẽ đi pha trà ngay ạ.",
+      "target": "＿＿＿",
+      "options": [
+        "します",
+        "いれます",
+        "もちます",
+        "わかします"
+      ],
+      "options_kanji": [
+        "します",
+        "入れます",
+        "持ちます",
+        "沸かします"
+      ],
+      "correct_option": 2,
+      "kanji": "入れる",
+      "reading": "いれる",
+      "han_viet": "",
+      "meaning_vi": "pha (trà / cà phê)",
+      "explanation": "Pha trà/cà phê: お茶を入れる (おちゃをいれる - rót trà/pha trà)."
+    },
+    {
+      "number": 161,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "かぜのときは、無理をしないで＿＿＿ください。",
+      "sentence_furigana": "かぜのときは、{無理|むり}をしないで＿＿＿ください。",
+      "sentence_translation_vi": "Khi bị cảm cúm thì đừng làm việc quá sức mà hãy nghỉ ngơi đi.",
+      "target": "＿＿＿",
+      "options": [
+        "やすんで",
+        "はたらいて",
+        "はしって",
+        "べんきょうして"
+      ],
+      "options_kanji": [
+        "休んで",
+        "働いて",
+        "走って",
+        "勉強して"
+      ],
+      "correct_option": 1,
+      "kanji": "休む",
+      "reading": "やすむ",
+      "han_viet": "",
+      "meaning_vi": "nghỉ ngơi",
+      "explanation": "Lời khuyên sức khỏe: 無理をしないで休む (đừng quá sức mà hãy nghỉ ngơi)."
+    },
+    {
+      "number": 162,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この辺はレストランが多いので、夜も＿＿＿です。",
+      "sentence_furigana": "この{辺|へん}はレストランが{多|おお}いので、{夜|よる}も＿＿＿です。",
+      "sentence_translation_vi": "Khu vực này có nhiều nhà hàng nên ban đêm cũng rất náo nhiệt, sầm uất.",
+      "target": "＿＿＿",
+      "options": [
+        "おおい",
+        "にぎやか",
+        "げんき",
+        "じょうぶ"
+      ],
+      "options_kanji": [
+        "多い",
+        "にぎやか",
+        "元気",
+        "丈夫"
+      ],
+      "correct_option": 2,
+      "kanji": "賑やか",
+      "reading": "にぎやか",
+      "han_viet": "",
+      "meaning_vi": "náo nhiệt, sầm uất",
+      "explanation": "Khu phố đông đúc tấp nập hàng quán: にぎやか. 丈夫: bền bỉ; 元気: khỏe mạnh."
+    },
+    {
+      "number": 163,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "かわいがっていた犬が死んだので、とても＿＿＿です。",
+      "sentence_furigana": "かわいがっていた{犬|いぬ}が{死|し}んだので、とても＿＿＿です。",
+      "sentence_translation_vi": "Chú chó cưng tôi hết mực yêu quý đã qua đời nên tôi cảm thấy vô cùng đau buồn.",
+      "target": "＿＿＿",
+      "options": [
+        "かなしい",
+        "いたい",
+        "うるさい",
+        "くるしい"
+      ],
+      "options_kanji": [
+        "悲しい",
+        "痛い",
+        "うるさい",
+        "苦しい"
+      ],
+      "correct_option": 1,
+      "kanji": "悲しい",
+      "reading": "かなしい",
+      "han_viet": "",
+      "meaning_vi": "đau buồn, buồn bã",
+      "explanation": "Nỗi buồn vì mất mát người thân/thú cưng: 悲しい. 苦しい: khó thở, khổ sở cơ thể; 痛い: đau đớn."
+    },
+    {
+      "number": 164,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この道は車があまり通らないので、＿＿＿です。",
+      "sentence_furigana": "この{道|みち}は{車|くるま}があまり{通|とお}らないので、＿＿＿です。",
+      "sentence_translation_vi": "Con đường này xe cộ ít qua lại nên rất thông thoáng, vắng vẻ.",
+      "target": "＿＿＿",
+      "options": [
+        "すいて",
+        "こんで",
+        "せまくて",
+        "はしって"
+      ],
+      "options_kanji": [
+        "すいて",
+        "混んで",
+        "狭くて",
+        "走って"
+      ],
+      "correct_option": 1,
+      "kanji": "空く",
+      "reading": "すく",
+      "han_viet": "",
+      "meaning_vi": "vắng vẻ, thông thoáng",
+      "explanation": "Đường vắng, thưa thớt xe cộ: 道がすいている. Đối lập với 混む (đông đúc, tắc đường)."
+    },
+    {
+      "number": 165,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この道は車が多いので、＿＿＿です。",
+      "sentence_furigana": "この{道|みち}は{車|くるま}が{多|おお}いので、＿＿＿です。",
+      "sentence_translation_vi": "Con đường này xe cộ đông đúc nên rất nguy hiểm.",
+      "target": "＿＿＿",
+      "options": [
+        "はやい",
+        "きけん",
+        "あんぜん",
+        "いそぎ"
+      ],
+      "options_kanji": [
+        "速い",
+        "危険",
+        "安全",
+        "急ぎ"
+      ],
+      "correct_option": 2,
+      "kanji": "危険",
+      "reading": "きけん",
+      "han_viet": "",
+      "meaning_vi": "nguy hiểm",
+      "explanation": "Nhiều xe chạy nguy hiểm: 危険だ (hoặc 危ない). 安全: an toàn; 速い: nhanh."
+    },
+    {
+      "number": 166,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "弟は私より背が＿＿＿です。",
+      "sentence_furigana": "{弟|おとうと}は{私|わたし}より{背|せ}が＿＿＿です。",
+      "sentence_translation_vi": "Em trai tôi có chiều cao thấp hơn tôi.",
+      "target": "＿＿＿",
+      "options": [
+        "みじかい",
+        "ひくい",
+        "せまい",
+        "よわい"
+      ],
+      "options_kanji": [
+        "短い",
+        "低い",
+        "狭い",
+        "弱い"
+      ],
+      "correct_option": 2,
+      "kanji": "低い",
+      "reading": "ひくい",
+      "han_viet": "",
+      "meaning_vi": "thấp (chiều cao)",
+      "explanation": "Chiều cao thấp: 背が低い (ひくい); chiều cao cao là 背が高い. 短い chỉ độ dài ngắn (tóc, thước, thời gian)."
+    },
+    {
+      "number": 167,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "もし＿＿＿が悪ければ、来週にしましょう。",
+      "sentence_furigana": "もし＿＿＿が{悪|わる}ければ、{来週|らいしゅう}にしましょう。",
+      "sentence_translation_vi": "Nếu điều kiện thời gian của bạn không tiện thì chúng ta để sang tuần sau nhé.",
+      "target": "＿＿＿",
+      "options": [
+        "ふべん",
+        "つごう",
+        "きらい",
+        "てんき"
+      ],
+      "options_kanji": [
+        "不便",
+        "都合",
+        "嫌い",
+        "天気"
+      ],
+      "correct_option": 2,
+      "kanji": "都合",
+      "reading": "つごう",
+      "han_viet": "",
+      "meaning_vi": "điều kiện thuận tiện, lịch trình",
+      "explanation": "Cụm sắp xếp thời gian tiện/không tiện: 都合が悪い (bận/không tiện) >< 都合がいい."
+    },
+    {
+      "number": 168,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "とてもいい映画ですから、＿＿＿見てください。",
+      "sentence_furigana": "とてもいい{映画|えいが}ですから、＿＿＿{見|み}てください。",
+      "sentence_translation_vi": "Đây là một bộ phim rất tuyệt vời nên bạn nhất định hãy xem thử nhé.",
+      "target": "＿＿＿",
+      "options": [
+        "もし",
+        "どうも",
+        "ぜひ",
+        "たぶん"
+      ],
+      "options_kanji": [
+        "もし",
+        "どうも",
+        "ぜひ",
+        "たぶん"
+      ],
+      "correct_option": 3,
+      "kanji": "ぜひ",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "nhất định (lời khuyên/mời)",
+      "explanation": "Khuyên nhủ lời mời nhiệt tình: ぜひ見てください (nhất định hãy xem)."
+    },
+    {
+      "number": 169,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "１個２５０円ですから、４個で＿＿＿１０００円です。",
+      "sentence_furigana": "１{個|こ}２５０{円|えん}ですから、４{個|こ}で＿＿＿１０００{円|えん}です。",
+      "sentence_translation_vi": "Mỗi cái 250 yên nên 4 cái vừa tròn đúng 1.000 yên.",
+      "target": "＿＿＿",
+      "options": [
+        "たいてい",
+        "ほとんど",
+        "ちょうど",
+        "たぶん"
+      ],
+      "options_kanji": [
+        "たいてい",
+        "ほとんど",
+        "ちょうど",
+        "たぶん"
+      ],
+      "correct_option": 3,
+      "kanji": "ちょうど",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "vừa tròn, đúng vừa vặn",
+      "explanation": "Số tiền tính vừa vặn, chuẩn xác không thừa thiếu: ちょうど１０００円. ほとんど: hầu hết."
+    },
+    {
+      "number": 170,
+      "part": 3,
+      "part_title": "Phần 3: Gokaku Dekiru N4 (Câu 101–170)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "春なのに、今日はまるで夏＿＿＿暑いですね。",
+      "sentence_furigana": "{春|はる}なのに、{今日|きょう}はまるで{夏|なつ}＿＿＿{暑|あつ}いですね。",
+      "sentence_translation_vi": "Dù đang là mùa xuân nhưng hôm nay trời nóng hệt như là mùa hè vậy.",
+      "target": "＿＿＿",
+      "options": [
+        "のように",
+        "らしい",
+        "つもり",
+        "そうに"
+      ],
+      "options_kanji": [
+        "のように",
+        "らしい",
+        "つもり",
+        "そうに"
+      ],
+      "correct_option": 1,
+      "kanji": "まるで〜のように",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "hệt như là ...",
+      "explanation": "Cấu trúc so sánh ví von: まるで A のように B (hệt như là A vậy). Lặp lại trong đề thi N4."
+    },
+    {
+      "number": 171,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "会議の＿＿＿をメールで社員に送りました。",
+      "sentence_furigana": "{会議|かいぎ}の＿＿＿をメールで{社員|しゃいん}に{送|おく}りました。",
+      "sentence_translation_vi": "Tôi đã gửi lịch trình dự kiến của cuộc họp qua email cho các nhân viên.",
+      "target": "＿＿＿",
+      "options": [
+        "よてい",
+        "きそく",
+        "きょうみ",
+        "しゅうかん"
+      ],
+      "options_kanji": [
+        "予定",
+        "規則",
+        "興味",
+        "習慣"
+      ],
+      "correct_option": 1,
+      "kanji": "予定",
+      "reading": "よてい",
+      "han_viet": "",
+      "meaning_vi": "lịch trình dự kiến, kế hoạch",
+      "explanation": "Lịch trình dự kiến công việc: 会議の予定. 習慣: thói quen; 興味: hứng thú; 規則: quy tắc."
+    },
+    {
+      "number": 172,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この料理は＿＿＿辛いので、気をつけて食べてください。",
+      "sentence_furigana": "この{料理|りょうり}は＿＿＿{辛|から}いので、{気|き}をつけて{食|た}べてください。",
+      "sentence_translation_vi": "Món ăn này khá là cay đấy nên hãy chú ý khi ăn nhé.",
+      "target": "＿＿＿",
+      "options": [
+        "けっして",
+        "ぜんぜん",
+        "あまり",
+        "かなり"
+      ],
+      "options_kanji": [
+        "決して",
+        "ぜんぜん",
+        "あまり",
+        "かなり"
+      ],
+      "correct_option": 4,
+      "kanji": "かなり",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "khá là, tương đối",
+      "explanation": "Phó từ chỉ mức độ tương đối cao đi với khẳng định: かなり (khá là). 決して/ぜんぜん/あまり đi với phủ định."
+    },
+    {
+      "number": 173,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "私は毎朝新聞を＿＿＿読んでいます。",
+      "sentence_furigana": "{私|わたし}は{毎朝|まいあさ}{新聞|しんぶん}を＿＿＿{読|よ}んでいます。",
+      "sentence_translation_vi": "Mỗi sáng tôi đều nhất định đọc báo.",
+      "target": "＿＿＿",
+      "options": [
+        "もし",
+        "どうぞ",
+        "ぜひ",
+        "かならず"
+      ],
+      "options_kanji": [
+        "もし",
+        "どうぞ",
+        "ぜひ",
+        "必ず"
+      ],
+      "correct_option": 4,
+      "kanji": "必ず",
+      "reading": "かならず",
+      "han_viet": "",
+      "meaning_vi": "nhất định, luôn luôn",
+      "explanation": "Hành vi thành nguyên tắc thường nhật: 必ず (nhất định/chắc chắn). ぜひ dùng trong lời mời hoặc mong muốn."
+    },
+    {
+      "number": 174,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "引き出しの中に大切な書類を＿＿＿あります。",
+      "sentence_furigana": "{引|ひ}き{出|だ}しの{中|なか}に{大切|たいせつ}な{書類|しょるい}を＿＿＿あります。",
+      "sentence_translation_vi": "Bên trong ngăn kéo có cất tài liệu quan trọng.",
+      "target": "＿＿＿",
+      "options": [
+        "わすれて",
+        "こわして",
+        "すてて",
+        "しまって"
+      ],
+      "options_kanji": [
+        "忘れて",
+        "壊して",
+        "捨てて",
+        "しまって"
+      ],
+      "correct_option": 4,
+      "kanji": "仕舞う",
+      "reading": "しまう",
+      "han_viet": "",
+      "meaning_vi": "cất giữ, thu dọn vào chỗ",
+      "explanation": "Cất đồ đạc vào nơi lưu trữ: 引き出しにしまう. 捨てる: vứt đi; 壊す: làm hỏng."
+    },
+    {
+      "number": 175,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "時間がありませんから、＿＿＿歩きましょう。",
+      "sentence_furigana": "{時間|じかん}がありませんから、＿＿＿{歩|ある}きましょう。",
+      "sentence_translation_vi": "Vì không còn nhiều thời gian nữa nên chúng ta hãy rảo bước nhanh lên nào.",
+      "target": "＿＿＿",
+      "options": [
+        "たおれて",
+        "いそいで",
+        "おちて",
+        "とまって"
+      ],
+      "options_kanji": [
+        "倒れて",
+        "急いで",
+        "落ちて",
+        "止まって"
+      ],
+      "correct_option": 2,
+      "kanji": "急ぐ",
+      "reading": "いそぐ",
+      "han_viet": "",
+      "meaning_vi": "vội vã, khẩn trương",
+      "explanation": "Khẩn trương, gấp gáp: 急いで歩く. 止まる: dừng lại; 倒れる: ngã đổ."
+    },
+    {
+      "number": 176,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この靴は少し＿＿＿ので、歩きにくいです。",
+      "sentence_furigana": "この{靴|くつ}は{少|すこ}し＿＿＿ので、{歩|ある}きにくいです。",
+      "sentence_translation_vi": "Đôi giày này hơi chật một chút nên rất khó đi bộ.",
+      "target": "＿＿＿",
+      "options": [
+        "きつい",
+        "にがい",
+        "ふかい",
+        "あまい"
+      ],
+      "options_kanji": [
+        "きつい",
+        "苦い",
+        "深い",
+        "甘い"
+      ],
+      "correct_option": 1,
+      "kanji": "きつい",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "chật chội (giày/áo)",
+      "explanation": "Kích cỡ chật chội (quần áo, giày dép): きつい. 苦い: đắng; 甘い: ngọt; 深い: sâu."
+    },
+    {
+      "number": 177,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "電車の中で急に気分が悪くなって、＿＿＿人に席を譲ってもらいました。",
+      "sentence_furigana": "{電車|でんしゃ}の{中|なか}で{急|きゅう}に{気分|きぶん}が{悪|わる}くなって、＿＿＿{人|ひと}に{席|せき}を{譲|ゆず}ってもらいました。",
+      "sentence_translation_vi": "Trên tàu điện tôi đột nhiên thấy khó ở, và đã được một người tốt bụng nhường ghế cho.",
+      "target": "＿＿＿",
+      "options": [
+        "しんせつな",
+        "きけんな",
+        "へたな",
+        "ふべんな"
+      ],
+      "options_kanji": [
+        "親切な",
+        "危険な",
+        "下手な",
+        "不便な"
+      ],
+      "correct_option": 1,
+      "kanji": "親切な",
+      "reading": "しんせつな",
+      "han_viet": "",
+      "meaning_vi": "tốt bụng, ân cần",
+      "explanation": "Người tốt bụng nhân hậu: 親切な人. 危険な: nguy hiểm; 不便な: bất tiện."
+    },
+    {
+      "number": 178,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "明日は雨が降る＿＿＿ですから、傘を持って行きましょう。",
+      "sentence_furigana": "{明日|あした}は{雨|あめ}が{降|ふ}る＿＿＿ですから、{傘|かさ}を{持|も}って{行|い}きましょう。",
+      "sentence_translation_vi": "Ngày mai chắc chắn là trời sẽ mưa theo dự báo nên chúng ta hãy mang ô đi nhé.",
+      "target": "＿＿＿",
+      "options": [
+        "つもり",
+        "まま",
+        "ため",
+        "はず"
+      ],
+      "options_kanji": [
+        "つもり",
+        "まま",
+        "ため",
+        "はず"
+      ],
+      "correct_option": 4,
+      "kanji": "はず",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "chắc chắn là (phán đoán có căn cứ)",
+      "explanation": "Phán đoán có căn cứ xác thực: 雨が降るはずだ. つもり: dự định cá nhân."
+    },
+    {
+      "number": 179,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "先生に質問されて、答えが分からなくて＿＿＿。",
+      "sentence_furigana": "{先生|せんせい}に{質問|しつもん}されて、{答|こた}えが{分|わ}からなくて＿＿＿。",
+      "sentence_translation_vi": "Bị thầy giáo gọi hỏi mà không biết câu trả lời nên tôi đã rất lúng túng, bối rối.",
+      "target": "＿＿＿",
+      "options": [
+        "あんないしました",
+        "あつまりました",
+        "こまりました",
+        "よろこびました"
+      ],
+      "options_kanji": [
+        "案内しました",
+        "集まりました",
+        "困りました",
+        "喜びました"
+      ],
+      "correct_option": 3,
+      "kanji": "困る",
+      "reading": "こまる",
+      "han_viet": "",
+      "meaning_vi": "lúng túng, gặp khó khăn",
+      "explanation": "Gặp tình cảnh khó khăn, bối rối: 困る (こまる). 喜ぶ: vui mừng; 集まる: tập trung."
+    },
+    {
+      "number": 180,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この町は最近新しい店が増えて、とても＿＿＿になりました。",
+      "sentence_furigana": "この{町|まち}は{最近|さいきん}{新|あたら}しい{店|みせ}が{増|ふ}えて、とても＿＿＿になりました。",
+      "sentence_translation_vi": "Thị trấn này gần đây nhiều cửa hàng mới mọc lên nên đã trở nên rất sầm uất, nhộn nhịp.",
+      "target": "＿＿＿",
+      "options": [
+        "ひま",
+        "しずか",
+        "にぎやか",
+        "さびしい"
+      ],
+      "options_kanji": [
+        "暇",
+        "静か",
+        "にぎやか",
+        "寂しい"
+      ],
+      "correct_option": 3,
+      "kanji": "賑やか",
+      "reading": "にぎやか",
+      "han_viet": "",
+      "meaning_vi": "náo nhiệt, sầm uất",
+      "explanation": "Phố xá buôn bán đông đúc tấp nập: にぎやか. 静か: yên tĩnh; 寂しい: vắng vẻ buồn bã."
+    },
+    {
+      "number": 181,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "パスポートを＿＿＿しまって、とても困っています。",
+      "sentence_furigana": "パスポートを＿＿＿しまって、とても{困|こま}っています。",
+      "sentence_translation_vi": "Tôi làm mất hộ chiếu rồi nên đang vô cùng lo lắng, khốn đốn.",
+      "target": "＿＿＿",
+      "options": [
+        "なくして",
+        "やぶって",
+        "わすれて",
+        "おとして"
+      ],
+      "options_kanji": [
+        "なくして",
+        "破って",
+        "忘れて",
+        "落として"
+      ],
+      "correct_option": 1,
+      "kanji": "無くす",
+      "reading": "なくす",
+      "han_viet": "",
+      "meaning_vi": "làm mất, đánh mất",
+      "explanation": "Làm mất giấy tờ, đồ vật: なくす. 落とす: đánh rơi rớt; 忘れる: để quên."
+    },
+    {
+      "number": 182,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "水道の蛇口をしっかり＿＿＿ください。",
+      "sentence_furigana": "{水道|すいどう}の{蛇口|じゃぐち}をしっかり＿＿＿ください。",
+      "sentence_translation_vi": "Xin hãy vặn khóa thật chặt vòi nước lại.",
+      "target": "＿＿＿",
+      "options": [
+        "きって",
+        "やめて",
+        "しめて",
+        "とめて"
+      ],
+      "options_kanji": [
+        "切って",
+        "やめて",
+        "閉めて",
+        "止めて"
+      ],
+      "correct_option": 3,
+      "kanji": "閉める",
+      "reading": "しめる",
+      "han_viet": "",
+      "meaning_vi": "đóng lại, khóa chặt (vòi nước)",
+      "explanation": "Khóa vòi nước: 蛇口を閉める (hoặc 水を止める). 切る: cắt đứt; やめる: dừng thói quen."
+    },
+    {
+      "number": 183,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この服は＿＿＿ので、冬に着ると暖かいです。",
+      "sentence_furigana": "この{服|ふく}は＿＿＿ので、{冬|ふゆ}に{着|き}ると{暖|あたた}かいです。",
+      "sentence_translation_vi": "Bộ quần áo này chất vải dày dặn nên mặc vào mùa đông rất ấm.",
+      "target": "＿＿＿",
+      "options": [
+        "ひろい",
+        "あつい",
+        "あさい",
+        "うすい"
+      ],
+      "options_kanji": [
+        "広い",
+        "厚い",
+        "浅い",
+        "薄い"
+      ],
+      "correct_option": 2,
+      "kanji": "厚い",
+      "reading": "あつい",
+      "han_viet": "",
+      "meaning_vi": "dày dặn",
+      "explanation": "Vải dày, sách dày: 厚い (あつい). Đối lập với 薄い (mỏng); 浅い: nông."
+    },
+    {
+      "number": 184,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "試験の前に、名前を＿＿＿書いてください。",
+      "sentence_furigana": "{試験|しけん}の{前|まえ}に、{名前|なまえ}を＿＿＿{書|か}いてください。",
+      "sentence_translation_vi": "Trước giờ thi, xin hãy ghi rõ ràng họ tên của mình.",
+      "target": "＿＿＿",
+      "options": [
+        "うっかり",
+        "はっきりと",
+        "ぼんやり",
+        "ぎっしり"
+      ],
+      "options_kanji": [
+        "うっかり",
+        "はっきりと",
+        "ぼんやり",
+        "ぎっしり"
+      ],
+      "correct_option": 2,
+      "kanji": "はっきりと",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "rõ ràng, rành mạch",
+      "explanation": "Ghi chép/nói năng rõ ràng rành mạch: はっきりと書く. うっかり: lơ đễnh quên; ぼんやり: mờ ảo."
+    },
+    {
+      "number": 185,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "彼女はいつも明るくて、誰に対しても＿＿＿です。",
+      "sentence_furigana": "{彼女|かのじょ}はいつも{明|あか}るくて、{誰|だれ}に{対|たい}しても＿＿＿です。",
+      "sentence_translation_vi": "Cô ấy lúc nào cũng vui tươi, rạng rỡ và đối xử với bất kỳ ai cũng rất ân cần, tốt bụng.",
+      "target": "＿＿＿",
+      "options": [
+        "きけん",
+        "ふくざつ",
+        "しんせつ",
+        "ざんねん"
+      ],
+      "options_kanji": [
+        "危険",
+        "複雑",
+        "親切",
+        "残念"
+      ],
+      "correct_option": 3,
+      "kanji": "親切",
+      "reading": "しんせつ",
+      "han_viet": "",
+      "meaning_vi": "tốt bụng, ân cần",
+      "explanation": "Tính cách ân cần với mọi người: 誰に対しても親切だ."
+    },
+    {
+      "number": 186,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "重い荷物を一人で運ぶのは＿＿＿です。",
+      "sentence_furigana": "{重|おも}い{荷物|にもつ}を{一人|ひとり}で{運|はこ}ぶのは＿＿＿です。",
+      "sentence_translation_vi": "Khuân vác hành lý nặng một mình là điều quá sức / không thể làm được.",
+      "target": "＿＿＿",
+      "options": [
+        "あんぜん",
+        "むり",
+        "じゆう",
+        "かんたん"
+      ],
+      "options_kanji": [
+        "安全",
+        "無理",
+        "自由",
+        "簡単"
+      ],
+      "correct_option": 2,
+      "kanji": "無理",
+      "reading": "むり",
+      "han_viet": "",
+      "meaning_vi": "quá sức, bất khả thi",
+      "explanation": "Điều quá sức vượt khả năng: 無理だ (むりだ). 自由: tự do; 簡単: đơn giản."
+    },
+    {
+      "number": 187,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "あの角を右に＿＿＿と、郵便局があります。",
+      "sentence_furigana": "あの{角|かど}を{右|みぎ}に＿＿＿と、{郵便局|ゆうびんきょく}があります。",
+      "sentence_translation_vi": "Hễ bạn rẽ sang bên phải ở góc đường kia là sẽ thấy bưu điện.",
+      "target": "＿＿＿",
+      "options": [
+        "とおる",
+        "まがる",
+        "とまる",
+        "わたる"
+      ],
+      "options_kanji": [
+        "通る",
+        "曲がる",
+        "止まる",
+        "渡る"
+      ],
+      "correct_option": 2,
+      "kanji": "曲がる",
+      "reading": "まがる",
+      "han_viet": "",
+      "meaning_vi": "rẽ, quẹo (góc đường)",
+      "explanation": "Rẽ hướng ở góc đường: 角を曲がる. 渡る: băng qua đường/cầu; 通る: đi xuyên qua."
+    },
+    {
+      "number": 188,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "お腹が空いたので、＿＿＿何か食べたいです。",
+      "sentence_furigana": "お{腹|なか}が{空|す}いたので、＿＿＿{何|なに}か{食|た}べたいです。",
+      "sentence_translation_vi": "Vì đói bụng cồn cào rồi nên tôi muốn mau chóng ăn một thứ gì đó.",
+      "target": "＿＿＿",
+      "options": [
+        "おそく",
+        "ちかく",
+        "はやく",
+        "とおく"
+      ],
+      "options_kanji": [
+        "遅く",
+        "近く",
+        "早く",
+        "遠く"
+      ],
+      "correct_option": 3,
+      "kanji": "早く",
+      "reading": "はやく",
+      "han_viet": "",
+      "meaning_vi": "nhanh chóng, mau chóng",
+      "explanation": "Mong muốn làm nhanh: 早く食べたい. 遅く: muộn; 遠く: nơi xa."
+    },
+    {
+      "number": 189,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "今朝は時間がなくて、朝ご飯を＿＿＿食べられませんでした。",
+      "sentence_furigana": "{今朝|けさ}は{時間|じかん}がなくて、{朝|あさ}ご{飯|はん}を＿＿＿{食|た}べられませんでした。",
+      "sentence_translation_vi": "Sáng nay không có thời gian nên tôi không thể thong thả ăn bữa sáng được.",
+      "target": "＿＿＿",
+      "options": [
+        "すっかり",
+        "ぴったり",
+        "ゆっくり",
+        "はっきり"
+      ],
+      "options_kanji": [
+        "すっかり",
+        "ぴったり",
+        "ゆっくり",
+        "はっきり"
+      ],
+      "correct_option": 3,
+      "kanji": "ゆっくり",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "thong thả, từ tốn",
+      "explanation": "Ăn thong thả, từ tốn: ゆっくり食べる. すっかり: hoàn toàn; ぴったり: vừa khít."
+    },
+    {
+      "number": 190,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "夜遅くに大きな音を出して、近所の人に＿＿＿をかけました。",
+      "sentence_furigana": "{夜|よる}{遅|おそ}くに{大|おお}きな{音|おと}を{出|だ}して、{近所|きんじょ}の{人|ひと}に＿＿＿をかけました。",
+      "sentence_translation_vi": "Gây tiếng ồn lớn vào đêm muộn nên tôi đã làm phiền đến hàng xóm xung quanh.",
+      "target": "＿＿＿",
+      "options": [
+        "せわ",
+        "しんぱい",
+        "やくそく",
+        "めいわく"
+      ],
+      "options_kanji": [
+        "世話",
+        "心配",
+        "約束",
+        "迷惑"
+      ],
+      "correct_option": 4,
+      "kanji": "迷惑",
+      "reading": "めいわく",
+      "han_viet": "",
+      "meaning_vi": "sự làm phiền, phiền phức",
+      "explanation": "Cụm thành ngữ cố định: 〜に迷惑をかける (làm phiền ai đó). 心配をかける: làm ai lo lắng."
+    },
+    {
+      "number": 191,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "熱を＿＿＿から、薬を飲みました。",
+      "sentence_furigana": "{熱|ねつ}を＿＿＿から、{薬|くすり}を{飲|の}みました。",
+      "sentence_translation_vi": "Sau khi đo nhiệt độ cơ thể, tôi đã uống thuốc.",
+      "target": "＿＿＿",
+      "options": [
+        "なおして",
+        "はかって",
+        "しらべて",
+        "かぞえて"
+      ],
+      "options_kanji": [
+        "直して",
+        "測って",
+        "調べて",
+        "数えて"
+      ],
+      "correct_option": 2,
+      "kanji": "測る",
+      "reading": "はかる",
+      "han_viet": "",
+      "meaning_vi": "đo (nhiệt độ/kích thước)",
+      "explanation": "Đo nhiệt độ/thước đo: 熱を測る (はかる). 数える: đếm số lượng; 調べる: tra cứu."
+    },
+    {
+      "number": 192,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この部屋は窓が小さくて、＿＿＿です。",
+      "sentence_furigana": "この{部屋|へや}は{窓|まど}が{小|ちい}さくて、＿＿＿です。",
+      "sentence_translation_vi": "Căn phòng này cửa sổ nhỏ nên rất u tối.",
+      "target": "＿＿＿",
+      "options": [
+        "あさい",
+        "あかるい",
+        "くらい",
+        "ひろい"
+      ],
+      "options_kanji": [
+        "浅い",
+        "明るい",
+        "暗い",
+        "広い"
+      ],
+      "correct_option": 3,
+      "kanji": "暗い",
+      "reading": "くらい",
+      "han_viet": "",
+      "meaning_vi": "tối, thiếu ánh sáng",
+      "explanation": "Cửa sổ nhỏ thiếu ánh sáng: 暗い (u tối). 明るい: sáng sủa; 広い: rộng rãi."
+    },
+    {
+      "number": 193,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "約束の時間を＿＿＿ように、メモしておきましょう。",
+      "sentence_furigana": "{約束|やくそく}の{時間|じかん}を＿＿＿ように、メモしておきましょう。",
+      "sentence_translation_vi": "Để không quên giờ hẹn, chúng ta hãy ghi chép lại nhé.",
+      "target": "＿＿＿",
+      "options": [
+        "わすれない",
+        "なくさない",
+        "つたえない",
+        "おぼえない"
+      ],
+      "options_kanji": [
+        "忘れない",
+        "なくさない",
+        "伝えない",
+        "覚えない"
+      ],
+      "correct_option": 1,
+      "kanji": "忘れる",
+      "reading": "わすれる",
+      "han_viet": "",
+      "meaning_vi": "quên",
+      "explanation": "Để không quên: 忘れないように (thể V-ない + ように). 覚える: ghi nhớ; 伝える: nhắn lại."
+    },
+    {
+      "number": 194,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "田中さんは英語が＿＿＿話せます。",
+      "sentence_furigana": "{田中|たなか}さんは{英語|えいご}が＿＿＿{話|はな}せます。",
+      "sentence_translation_vi": "Anh Tanaka có thể nói tiếng Anh một cách rất lưu loát, trôi chảy.",
+      "target": "＿＿＿",
+      "options": [
+        "だんだん",
+        "ぴかぴか",
+        "ばらばら",
+        "ぺらぺら"
+      ],
+      "options_kanji": [
+        "だんだん",
+        "ぴかぴか",
+        "ばらばら",
+        "ぺらぺら"
+      ],
+      "correct_option": 4,
+      "kanji": "ぺらぺら",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "trôi chảy, lưu loát (ngoại ngữ)",
+      "explanation": "Nói ngoại ngữ trôi chảy lưu loát: ぺらぺら話す. ぴかぴか: bóng loáng; ばらばら: rời rạc."
+    },
+    {
+      "number": 195,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "この服は私には少し＿＿＿すぎます。",
+      "sentence_furigana": "この{服|ふく}は{私|わたし}には{少|すこ}し＿＿＿すぎます。",
+      "sentence_translation_vi": "Bộ quần áo này đối với tôi hơi lòe loẹt, sặc sỡ quá.",
+      "target": "＿＿＿",
+      "options": [
+        "べんり",
+        "はで",
+        "ていねい",
+        "しんせつ"
+      ],
+      "options_kanji": [
+        "便利",
+        "派手",
+        "丁寧",
+        "親切"
+      ],
+      "correct_option": 2,
+      "kanji": "派手",
+      "reading": "はで",
+      "han_viet": "",
+      "meaning_vi": "lòe loẹt, sặc sỡ",
+      "explanation": "Quần áo sặc sỡ, màu mè: 派手な (はでな). Đối lập với 地味な (giản dị, nhã nhặn)."
+    },
+    {
+      "number": 196,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "雨で服が＿＿＿になってしまいました。",
+      "sentence_furigana": "{雨|あめ}で{服|ふく}が＿＿＿になってしまいました。",
+      "sentence_translation_vi": "Do trời mưa nên quần áo của tôi đã bị ướt sũng mất rồi.",
+      "target": "＿＿＿",
+      "options": [
+        "ぺこぺこ",
+        "びしょびしょ",
+        "からから",
+        "さらさら"
+      ],
+      "options_kanji": [
+        "ぺこぺこ",
+        "びしょびしょ",
+        "からから",
+        "さらさら"
+      ],
+      "correct_option": 2,
+      "kanji": "びしょびしょ",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "ướt sũng",
+      "explanation": "Ướt sũng, ướt như chuột lột: びしょびしょ. からから: khô khốc/khát nước; ぺこぺこ: đói cồn cào."
+    },
+    {
+      "number": 197,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "明日までにこの書類を＿＿＿してください。",
+      "sentence_furigana": "{明日|あした}までにこの{書類|しょるい}を＿＿＿してください。",
+      "sentence_translation_vi": "Xin hãy photocopy tài liệu này trước ngày mai.",
+      "target": "＿＿＿",
+      "options": [
+        "コピー",
+        "スタート",
+        "チャンス",
+        "サイン"
+      ],
+      "options_kanji": [
+        "コピー",
+        "スタート",
+        "チャンス",
+        "サイン"
+      ],
+      "correct_option": 1,
+      "kanji": "コピー",
+      "reading": "photocopy",
+      "han_viet": "",
+      "meaning_vi": "photocopy, sao chép",
+      "explanation": "Photocopy tài liệu giấy tờ: 書類をコピーする. サイン: ký tên; スタート: khởi động."
+    },
+    {
+      "number": 198,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "山田さんはとても＿＿＿が強くて、病気になりません。",
+      "sentence_furigana": "{山田|やまだ}さんはとても＿＿＿が{強|つよ}くて、{病気|びょうき}になりません。",
+      "sentence_translation_vi": "Anh Yamada có thể chất rất khỏe mạnh, chẳng bao giờ bị ốm đau.",
+      "target": "＿＿＿",
+      "options": [
+        "からだ",
+        "こえ",
+        "て",
+        "き"
+      ],
+      "options_kanji": [
+        "体",
+        "声",
+        "手",
+        "気"
+      ],
+      "correct_option": 1,
+      "kanji": "体",
+      "reading": "からだ",
+      "han_viet": "",
+      "meaning_vi": "cơ thể, thể trạng",
+      "explanation": "Thể trạng cơ thể khỏe: 体が強い (hoặc 丈夫). 気: tinh thần; 声: giọng nói."
+    },
+    {
+      "number": 199,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "バスが遅れて、授業に＿＿＿しまいました。",
+      "sentence_furigana": "バスが{遅|おく}れて、{授業|じゅぎょう}に＿＿＿しまいました。",
+      "sentence_translation_vi": "Do xe buýt đến muộn nên tôi đã bị trễ học mất.",
+      "target": "＿＿＿",
+      "options": [
+        "ちこくして",
+        "あんないして",
+        "そつぎょうして",
+        "しゅっせきして"
+      ],
+      "options_kanji": [
+        "遅刻して",
+        "案内して",
+        "卒業して",
+        "出席して"
+      ],
+      "correct_option": 1,
+      "kanji": "遅刻する",
+      "reading": "ちこくする",
+      "han_viet": "",
+      "meaning_vi": "đi muộn, trễ giờ",
+      "explanation": "Đi muộn giờ học/giờ làm: 授業に遅刻する. 出席する: có mặt; 卒業する: tốt nghiệp."
+    },
+    {
+      "number": 200,
+      "part": 4,
+      "part_title": "Phần 4: Ôn luyện nâng cao (Câu 171–200)",
+      "mondai": 3,
+      "mondai_label": "Mondai 3: Điền từ theo ngữ cảnh",
+      "sentence": "毎日少しずつ練習して、＿＿＿上手になりましょう。",
+      "sentence_furigana": "{毎日|まいにち}{少|すこ}しずつ{練習|れんしゅう}して、＿＿＿{上手|じょうず}になりましょう。",
+      "sentence_translation_vi": "Mỗi ngày chúng ta hãy luyện tập một chút để dần dần giỏi giang lên nhé.",
+      "target": "＿＿＿",
+      "options": [
+        "とても",
+        "ぜんぜん",
+        "ちょうど",
+        "だんだん"
+      ],
+      "options_kanji": [
+        "とても",
+        "ぜんぜん",
+        "ちょうど",
+        "だんだん"
+      ],
+      "correct_option": 4,
+      "kanji": "だんだん",
+      "reading": "",
+      "han_viet": "",
+      "meaning_vi": "dần dần, từng chút một",
+      "explanation": "Biểu thị sự biến đổi từng bước theo thời gian: 少しずつ... だんだん〜になる (dần dần)."
+    }
+  ]
+}

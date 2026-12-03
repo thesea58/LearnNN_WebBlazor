@@ -1,0 +1,25 @@
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(KanjiLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>Không tìm thấy trang — NihongoWeb</PageTitle>
+        <LayoutView Layout="@typeof(KanjiLayout)">
+            <div class="kj-container" style="padding-top: 3rem;">
+                <div class="kj-card" style="max-width: 520px; margin: 0 auto; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🇯🇵</div>
+                    <h4 class="fw-bold mb-2">Không tìm thấy trang yêu cầu</h4>
+                    <p style="color: var(--kj-text-secondary); font-size: 0.92rem;">
+                        Đường dẫn này không tồn tại trong ứng dụng học tiếng Nhật.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                        <a href="/" class="kj-btn kj-btn-primary">Trang chủ Tiếng Nhật</a>
+                        <a href="/kanji" class="kj-btn">Học Kanji</a>
+                        <a href="/jlpt" class="kj-btn">Luyện thi JLPT</a>
+                    </div>
+                </div>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>

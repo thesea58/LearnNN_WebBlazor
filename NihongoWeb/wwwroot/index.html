@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NihongoWeb — Học Kanji & Luyện Thi JLPT</title>
+    <base href="/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="kanji.css" />
+    <link rel="stylesheet" href="NihongoWeb.styles.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#121212" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="NihongoWeb" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #121212;
+            color: #f3f4f6;
+            font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+        }
+
+        .nihongo-boot {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .nihongo-boot-badge {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Klee One', 'Noto Sans JP', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #fff;
+            box-shadow: 0 12px 32px rgba(37, 99, 235, 0.35);
+            animation: bootPulse 1.6s ease-in-out infinite;
+        }
+
+        .nihongo-boot-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .nihongo-boot-sub {
+            font-size: 0.88rem;
+            color: #9ca3af;
+            max-width: 340px;
+        }
+
+        @keyframes bootPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.06); opacity: 0.86; }
+        }
+
+        #blazor-error-ui {
+            background: #7f1d1d;
+            color: #fef2f2;
+            bottom: 0;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.35);
+            display: none;
+            left: 0;
+            padding: 0.75rem 1.25rem;
+            position: fixed;
+            width: 100%;
+            z-index: 9999;
+            font-size: 0.9rem;
+        }
+
+        #blazor-error-ui .reload {
+            color: #93c5fd;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        #blazor-error-ui .dismiss {
+            cursor: pointer;
+            position: absolute;
+            right: 1rem;
+            top: 0.65rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <div class="nihongo-boot">
+            <div class="nihongo-boot-badge">日</div>
+            <div class="nihongo-boot-title">Đang khởi động NihongoWeb...</div>
+            <div class="nihongo-boot-sub">Nạp dữ liệu Kanji N4 (563 chữ) và 400 câu luyện thi JLPT vào trình duyệt.</div>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui">
+        Đã xảy ra lỗi không mong muốn.
+        <a href="" class="reload">Tải lại trang</a>
+        <a class="dismiss">✕</a>
+    </div>
+
+    <script>
+        // Apply saved light/dark theme immediately before WASM finishes booting to avoid flicker
+        try {
+            const raw = window.localStorage.getItem('learnnn_kanji_settings_v1');
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.lightTheme) {
+                    document.documentElement.setAttribute('data-kanji-theme', 'light');
+                }
+            }
+        } catch { /* ignore */ }
+    </script>
+    <script>
+        // Register PWA service worker for Install App / offline support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js').catch((err) => {
+                    console.warn('Service worker registration failed:', err);
+                });
+            });
+        }
+
+        // Capture Android/Chrome beforeinstallprompt for 1-tap Install button
+        window.__nihongoInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            window.__nihongoInstallPrompt = e;
+            window.dispatchEvent(new CustomEvent('nihongo-install-ready'));
+        });
+        window.nihongoPwa = {
+            canInstall: () => !!window.__nihongoInstallPrompt,
+            isStandalone: () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true,
+            promptInstall: async () => {
+                if (!window.__nihongoInstallPrompt) return 'unavailable';
+                window.__nihongoInstallPrompt.prompt();
+                const res = await window.__nihongoInstallPrompt.userChoice;
+                window.__nihongoInstallPrompt = null;
+                return res?.outcome || 'dismissed';
+            }
+        };
+    </script>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+
+</html>

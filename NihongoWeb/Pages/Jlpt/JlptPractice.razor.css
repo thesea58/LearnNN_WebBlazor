@@ -1,0 +1,851 @@
+.jlpt-practice-root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    outline: none;
+}
+
+.jlpt-top-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.jlpt-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--kj-text);
+}
+
+.jlpt-timer-pill.is-low {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.55);
+    color: #F87171;
+}
+
+.jlpt-practice-main {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1rem calc(2.2rem + env(safe-area-inset-bottom, 0px));
+}
+
+.jlpt-center-box {
+    min-height: 45dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.jlpt-session-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.jlpt-session-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--kj-surface);
+    overflow: hidden;
+}
+
+.jlpt-session-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #E11D48, var(--kj-accent));
+    transition: width 0.25s ease;
+}
+
+.jlpt-question-card {
+    padding: 1.3rem;
+}
+
+.jlpt-q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.jlpt-qnum-pill {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--kj-text-secondary);
+    background: var(--kj-bg);
+    border: 1px solid var(--kj-border);
+    padding: 0.22rem 0.6rem;
+    border-radius: 8px;
+}
+
+.jlpt-q-instruction {
+    font-size: 0.85rem;
+    color: var(--kj-text-secondary);
+    margin-bottom: 0.6rem;
+}
+
+/* Authentic JLPT Exam Sentence Stage */
+.jlpt-furi-toggle {
+    min-height: 44px;
+    padding: 0.25rem 0.72rem;
+    font-size: 0.84rem;
+}
+
+.jlpt-sentence-stage {
+    padding: 1.35rem 1.1rem 1.15rem;
+    border-radius: 14px;
+    background: var(--kj-bg);
+    border: 1px solid var(--kj-border-strong);
+    font-size: clamp(1.3rem, 4.4vw, 1.7rem);
+    line-height: 2.15;
+    text-align: center;
+    margin-bottom: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+.jlpt-target-word {
+    color: var(--kj-accent);
+    font-weight: 700;
+    padding: 0.08rem 0.25rem;
+    border-bottom: 3px solid var(--kj-accent);
+    background: var(--kj-accent-soft);
+    border-radius: 6px 6px 2px 2px;
+}
+
+.jlpt-target-word-sm {
+    color: var(--kj-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+/* 4 Multiple-Choice Options */
+.jlpt-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.jlpt-option-btn {
+    min-height: 56px;
+    padding: 0.75rem 0.95rem;
+    border-radius: 14px;
+    border: 1.5px solid var(--kj-border-strong);
+    background: var(--kj-bg);
+    color: var(--kj-text);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.08s ease;
+}
+
+.jlpt-option-btn:active:not(:disabled) {
+    transform: scale(0.985);
+}
+
+.jlpt-option-btn:disabled {
+    cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .jlpt-option-btn:not(:disabled):hover {
+        border-color: color-mix(in srgb, var(--kj-accent) 65%, transparent);
+        background: var(--kj-surface-hover);
+    }
+}
+
+.jlpt-option-btn.is-selected {
+    background: var(--kj-accent-soft);
+    border-color: var(--kj-accent);
+}
+
+.jlpt-option-btn.is-correct {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.7);
+    color: #4ADE80;
+}
+
+.jlpt-option-btn.is-wrong {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.7);
+    color: #F87171;
+}
+
+html[data-kanji-theme="light"] .jlpt-option-btn.is-correct { color: #15803D; }
+html[data-kanji-theme="light"] .jlpt-option-btn.is-wrong { color: #B91C1C; }
+
+.jlpt-opt-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+    color: var(--kj-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.jlpt-option-btn.is-selected .jlpt-opt-badge {
+    background: var(--kj-accent);
+    border-color: var(--kj-accent);
+    color: #FFFFFF;
+}
+
+.jlpt-option-btn.is-correct .jlpt-opt-badge {
+    background: var(--kj-success);
+    border-color: var(--kj-success);
+    color: #FFFFFF;
+}
+
+.jlpt-option-btn.is-wrong .jlpt-opt-badge {
+    background: var(--kj-danger);
+    border-color: var(--kj-danger);
+    color: #FFFFFF;
+}
+
+.jlpt-opt-text {
+    font-family: var(--kj-font-kanji);
+    font-size: 1.15rem;
+    font-weight: 600;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.5rem;
+}
+
+.jlpt-opt-kanji-reveal {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--kj-text-secondary);
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+    padding: 0.06rem 0.42rem;
+    border-radius: 6px;
+}
+
+.jlpt-option-btn.is-correct .jlpt-opt-kanji-reveal {
+    border-color: rgba(34, 197, 94, 0.45);
+    color: inherit;
+}
+
+.jlpt-option-btn.is-wrong .jlpt-opt-kanji-reveal {
+    border-color: rgba(239, 68, 68, 0.45);
+    color: inherit;
+}
+
+.jlpt-opt-icon {
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+/* Explanation Panel */
+.jlpt-explain-box {
+    margin-top: 1rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 14px;
+    background: var(--kj-bg);
+    border: 1px solid var(--kj-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.jlpt-explain-box.is-correct {
+    border-left: 4px solid var(--kj-success);
+}
+
+.jlpt-explain-box.is-wrong {
+    border-left: 4px solid var(--kj-danger);
+}
+
+.jlpt-explain-word-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+}
+
+.jlpt-explain-kanji {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--kj-accent);
+}
+
+.jlpt-explain-reading {
+    font-family: var(--kj-font-kanji);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--kj-text);
+}
+
+.jlpt-explain-hv {
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 0.16rem 0.55rem;
+    border-radius: 8px;
+    background: var(--kj-on-soft);
+    color: var(--kj-on);
+}
+
+.jlpt-explain-meaning {
+    font-size: 0.94rem;
+    color: var(--kj-text);
+}
+
+.jlpt-explain-translation {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    color: var(--kj-text);
+    background: color-mix(in srgb, var(--kj-kun-soft) 65%, transparent);
+    border: 1px solid color-mix(in srgb, var(--kj-kun) 28%, transparent);
+    border-radius: 9px;
+    padding: 0.36rem 0.6rem;
+    line-height: 1.42;
+}
+
+.jlpt-review-translation {
+    color: var(--kj-text);
+    background: color-mix(in srgb, var(--kj-kun-soft) 55%, transparent);
+    border-left: 3px solid var(--kj-kun);
+    border-radius: 0 8px 8px 0;
+    padding: 0.32rem 0.6rem;
+    line-height: 1.42;
+}
+
+.jlpt-explain-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    color: var(--kj-text-secondary);
+    line-height: 1.5;
+    padding-top: 0.25rem;
+}
+
+/* Exam Footer */
+.jlpt-exam-footer {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--kj-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.jlpt-kbd-hint {
+    justify-content: center;
+    gap: 1.25rem;
+    font-size: 0.78rem;
+    color: var(--kj-text-muted);
+}
+
+.jlpt-kbd-hint kbd {
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border-strong);
+    color: var(--kj-text-secondary);
+    border-radius: 6px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.74rem;
+}
+
+/* Question Navigator Modal Grid */
+.jlpt-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 0.45rem;
+}
+
+.jlpt-nav-cell {
+    position: relative;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--kj-border);
+    background: var(--kj-surface);
+    color: var(--kj-text);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jlpt-nav-cell.is-current {
+    border: 2px solid var(--kj-accent);
+    box-shadow: 0 0 0 2px var(--kj-accent-soft);
+}
+
+.jlpt-nav-cell.is-answered {
+    background: var(--kj-on-soft);
+    border-color: color-mix(in srgb, var(--kj-on) 55%, transparent);
+    color: var(--kj-on);
+}
+
+.jlpt-nav-cell.is-correct {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.6);
+    color: #4ADE80;
+}
+
+.jlpt-nav-cell.is-wrong {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.6);
+    color: #F87171;
+}
+
+.jlpt-nav-star {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 0.62rem;
+    color: #FBBF24;
+    line-height: 1;
+}
+
+/* Summary & Review */
+.jlpt-summary-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.jlpt-summary-card {
+    text-align: center;
+    padding: 1.6rem 1.2rem;
+}
+
+.jlpt-summary-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    margin: 0 auto 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.jlpt-summary-badge.is-excellent {
+    background: rgba(245, 158, 11, 0.18);
+    color: #FBBF24;
+}
+
+.jlpt-summary-badge.is-pass {
+    background: rgba(34, 197, 94, 0.18);
+    color: var(--kj-success);
+}
+
+.jlpt-summary-badge.is-retry {
+    background: var(--kj-accent-soft);
+    color: var(--kj-accent);
+}
+
+.jlpt-score-hero {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+}
+
+.jlpt-score-big {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--kj-text);
+}
+
+.jlpt-score-slash {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--kj-text-muted);
+}
+
+.jlpt-score-pct {
+    margin-left: 0.4rem;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.jlpt-score-pct.is-pass {
+    background: rgba(34, 197, 94, 0.18);
+    color: #4ADE80;
+}
+
+.jlpt-score-pct.is-retry {
+    background: rgba(239, 68, 68, 0.18);
+    color: #F87171;
+}
+
+html[data-kanji-theme="light"] .jlpt-score-pct.is-pass { color: #15803D; }
+html[data-kanji-theme="light"] .jlpt-score-pct.is-retry { color: #B91C1C; }
+
+.jlpt-score-verdict {
+    font-size: 0.9rem;
+    color: var(--kj-text-secondary);
+}
+
+.jlpt-breakdown-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.jlpt-breakdown-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 12px;
+    background: var(--kj-bg);
+    border: 1px solid var(--kj-border);
+    font-size: 0.88rem;
+}
+
+.jlpt-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.jlpt-review-item {
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: var(--kj-bg);
+    border: 1px solid var(--kj-border);
+}
+
+.jlpt-review-item.is-correct {
+    border-left: 4px solid var(--kj-success);
+}
+
+.jlpt-review-item.is-wrong {
+    border-left: 4px solid var(--kj-danger);
+}
+
+.jlpt-review-sentence {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.jlpt-review-meta {
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--kj-border);
+    font-size: 0.88rem;
+}
+
+/* Mobile Ergonomics */
+@media (max-width: 767.98px) {
+    .jlpt-practice-main {
+        padding: 0.7rem 0.7rem calc(1.8rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .jlpt-question-card {
+        padding: 0.95rem;
+    }
+
+    .jlpt-sentence-stage {
+        padding: 0.95rem 0.8rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .jlpt-options-grid {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+    }
+
+    .jlpt-option-btn {
+        min-height: 52px;
+        padding: 0.65rem 0.85rem;
+    }
+
+    .jlpt-opt-text {
+        font-size: 1.08rem;
+    }
+}
+
+/* Mobile Landscape Zero-Scroll Cockpit (Phone rotated sideways, height <= 540px; never affects PC >= 1024x768) */
+@media (orientation: landscape) and (max-height: 540px) {
+    .jlpt-practice-main {
+        max-width: 100%;
+        padding: 0.28rem max(0.85rem, env(safe-area-inset-right, 0px)) max(0.3rem, env(safe-area-inset-bottom, 0px)) max(0.85rem, env(safe-area-inset-left, 0px));
+        display: flex;
+        flex-direction: column;
+    }
+
+    .jlpt-session-wrap {
+        flex: 1 1 auto;
+        gap: 0.3rem;
+    }
+
+    .jlpt-session-progress {
+        height: 4px;
+    }
+
+    .jlpt-question-card {
+        flex: 1 1 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+        grid-template-rows: auto auto 1fr auto;
+        column-gap: 0.8rem;
+        row-gap: 0.35rem;
+        padding: 0.5rem 0.75rem;
+        align-items: stretch;
+    }
+
+    .jlpt-q-head {
+        grid-column: 1;
+        grid-row: 1;
+        margin-bottom: 0;
+        align-self: start;
+        flex-wrap: nowrap;
+        gap: 0.35rem;
+    }
+
+    .jlpt-q-head > div:first-child {
+        flex-wrap: nowrap !important;
+        overflow: hidden;
+        gap: 0.35rem !important;
+    }
+
+    .jlpt-qnum-pill {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 0.16rem 0.48rem;
+        font-size: 0.76rem;
+    }
+
+    .jlpt-q-head .kj-badge-on,
+    .jlpt-q-head .kj-badge-kun,
+    .jlpt-q-head .jlpt-badge-m3 {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 0.18rem 0.5rem;
+        font-size: 0.74rem !important;
+    }
+
+    .jlpt-furi-toggle {
+        min-height: 44px;
+        padding: 0.18rem 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    .jlpt-q-head .kj-icon-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .jlpt-q-instruction {
+        display: none;
+    }
+
+    .jlpt-sentence-stage {
+        grid-column: 1;
+        grid-row: 2 / 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0;
+        padding: 0.6rem 0.85rem;
+        font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+        line-height: 2.0;
+    }
+
+    .jlpt-question-card.is-answered .jlpt-sentence-stage {
+        grid-row: 2;
+        font-size: clamp(1.38rem, 2.8vw, 1.82rem);
+        padding: 0.38rem 0.7rem;
+        line-height: 1.9;
+    }
+
+    .jlpt-options-grid {
+        grid-column: 2;
+        grid-row: 1 / 5;
+        grid-template-columns: 1fr;
+        gap: 0.32rem;
+        align-content: center;
+    }
+
+    .jlpt-question-card.is-answered .jlpt-options-grid,
+    .jlpt-question-card.is-exam-mode .jlpt-options-grid {
+        grid-row: 1 / 4;
+        align-content: start;
+    }
+
+    .jlpt-option-btn {
+        min-height: 44px;
+        padding: 0.3rem 0.7rem;
+        border-radius: 11px;
+        gap: 0.55rem;
+    }
+
+    .jlpt-opt-badge {
+        width: 26px;
+        height: 26px;
+        font-size: 0.8rem;
+    }
+
+    .jlpt-opt-text {
+        font-size: clamp(1.16rem, 2.4vw, 1.38rem);
+        line-height: 1.2;
+        flex-wrap: nowrap;
+        gap: 0.35rem;
+    }
+
+    .jlpt-opt-kanji-reveal {
+        font-size: 0.82rem;
+        padding: 0.04rem 0.35rem;
+        white-space: nowrap;
+    }
+
+    .jlpt-explain-box {
+        grid-column: 1;
+        grid-row: 3 / 5;
+        margin-top: 0;
+        padding: 0.42rem 0.68rem;
+        gap: 0.14rem;
+        border-radius: 12px;
+        align-self: stretch;
+        max-height: 156px;
+        overflow-y: auto;
+    }
+
+    .jlpt-explain-head {
+        margin-bottom: 0.08rem !important;
+        font-size: 0.82rem;
+    }
+
+    .jlpt-explain-head .kj-icon-btn {
+        min-width: 32px !important;
+        min-height: 32px !important;
+    }
+
+    .jlpt-explain-word-row {
+        gap: 0.4rem;
+    }
+
+    .jlpt-explain-kanji {
+        font-size: 1.18rem;
+    }
+
+    .jlpt-explain-reading {
+        font-size: 0.92rem;
+    }
+
+    .jlpt-explain-meaning {
+        font-size: 0.82rem;
+        line-height: 1.28;
+    }
+
+    .jlpt-explain-translation {
+        font-size: 0.8rem;
+        line-height: 1.26;
+        padding: 0.22rem 0.48rem;
+        border-radius: 7px;
+        gap: 0.35rem;
+    }
+
+    .jlpt-explain-tip {
+        font-size: 0.78rem;
+        line-height: 1.3;
+        padding-top: 0.08rem;
+    }
+
+    .jlpt-next-bar {
+        grid-column: 2;
+        grid-row: 4;
+        margin-top: 0 !important;
+        align-self: end;
+    }
+
+    .jlpt-next-bar .kj-btn {
+        min-height: 44px;
+        padding: 0.4rem 0.85rem;
+    }
+
+    .jlpt-exam-controls {
+        grid-column: 2;
+        grid-row: 4;
+        align-self: end;
+        display: flex;
+        flex-direction: column;
+        gap: 0.28rem;
+    }
+
+    .jlpt-exam-footer {
+        margin-top: 0;
+        padding-top: 0.35rem;
+        gap: 0.35rem;
+    }
+
+    .jlpt-exam-footer .kj-btn {
+        min-height: 44px;
+        padding: 0.32rem 0.65rem;
+        font-size: 0.84rem;
+    }
+
+    .jlpt-exam-submit-now {
+        margin-top: 0 !important;
+    }
+
+    .jlpt-exam-submit-now .kj-chip {
+        min-height: 36px;
+        padding: 0.18rem 0.6rem;
+        font-size: 0.78rem;
+    }
+
+    .jlpt-kbd-hint {
+        display: none !important;
+    }
+
+    /* Compact Summary card in landscape */
+    .jlpt-summary-card {
+        padding: 1rem 1.1rem;
+    }
+
+    .jlpt-summary-badge {
+        width: 48px;
+        height: 48px;
+        font-size: 1.45rem;
+        margin-bottom: 0.45rem;
+    }
+
+    .jlpt-score-big {
+        font-size: 2.1rem;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 740px) {
+    .jlpt-furi-toggle span:nth-child(2) {
+        display: none !important;
+    }
+}

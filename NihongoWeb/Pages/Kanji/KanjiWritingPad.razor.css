@@ -1,0 +1,310 @@
+.kj-pad-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+.kj-pad-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    color: var(--kj-text-secondary);
+}
+
+.kj-stroke-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+    color: var(--kj-text-secondary);
+    font-weight: 600;
+}
+
+.kj-stroke-pill-active {
+    background: var(--kj-accent-soft);
+    border-color: color-mix(in srgb, var(--kj-accent) 45%, transparent);
+    color: var(--kj-accent);
+}
+
+.kj-canvas-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--kj-paper);
+    border: 2px solid var(--kj-border-strong);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.22);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.kj-grid-overlay,
+.kj-svg-guide,
+.kj-draw-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.kj-grid-overlay,
+.kj-svg-guide {
+    pointer-events: none;
+}
+
+.kj-svg-guide {
+    padding: 6%;
+}
+
+.kvg-ghost-stroke {
+    fill: none;
+    stroke: var(--kj-ghost);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s ease, opacity 0.2s ease;
+}
+
+.kvg-step-done {
+    stroke: color-mix(in srgb, var(--kj-text) 34%, transparent);
+}
+
+.kvg-step-active {
+    stroke: var(--kj-accent);
+    stroke-width: 5.5;
+    stroke-dasharray: 4 3;
+    opacity: 0.92;
+}
+
+.kvg-anim-path {
+    fill: none;
+    stroke: var(--kj-accent);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+}
+
+.kvg-num-badge circle {
+    fill: var(--kj-bg-elevated);
+    stroke: var(--kj-border-strong);
+    stroke-width: 0.7;
+    opacity: 0.88;
+}
+
+.kvg-num-badge text {
+    fill: var(--kj-text-secondary);
+    font-size: 4.6px;
+    font-weight: 700;
+    font-family: var(--kj-font-ui);
+}
+
+.kvg-num-active circle {
+    fill: var(--kj-accent);
+    stroke: #FFFFFF;
+    opacity: 1;
+}
+
+.kvg-num-active text {
+    fill: #FFFFFF;
+}
+
+.kj-ghost-glyph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(11rem, 56vw, 17rem);
+    line-height: 1;
+    color: var(--kj-ghost);
+    pointer-events: none;
+    user-select: none;
+}
+
+.kj-hidden-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    color: var(--kj-text-muted);
+    opacity: 0.45;
+    pointer-events: none;
+    font-size: 0.9rem;
+}
+
+.kj-hidden-hint i {
+    font-size: 1.8rem;
+}
+
+.kj-draw-canvas {
+    touch-action: none;
+    cursor: crosshair;
+    z-index: 3;
+}
+
+.kj-pad-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: center;
+}
+
+.kj-pad-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.4rem 0.78rem;
+    border-radius: 12px;
+    border: 1px solid var(--kj-border);
+    background: var(--kj-surface);
+    color: var(--kj-text-secondary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.kj-pad-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.kj-pad-btn-active {
+    background: var(--kj-accent-soft);
+    border-color: color-mix(in srgb, var(--kj-accent) 45%, transparent);
+    color: var(--kj-accent);
+}
+
+.kj-pad-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.kj-brush-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 12px;
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+    max-width: 100%;
+}
+
+.kj-swatch-group,
+.kj-size-group {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.kj-ink-swatch {
+    width: 38px;
+    height: 44px;
+    min-width: 38px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.kj-ink-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2px solid var(--kj-border-strong);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.kj-ink-swatch.active .kj-ink-dot {
+    transform: scale(1.16);
+    border-color: var(--kj-accent);
+    box-shadow: 0 0 0 3px var(--kj-accent-soft);
+}
+
+.kj-size-btn {
+    min-width: 38px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--kj-border);
+    background: transparent;
+    color: var(--kj-text-secondary);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kj-size-btn.active {
+    background: var(--kj-accent-soft);
+    border-color: var(--kj-accent);
+    color: var(--kj-accent);
+}
+
+.kj-record-btn {
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 767.98px) {
+    .kj-pad-wrapper {
+        max-width: 100%;
+    }
+
+    .kj-canvas-stage {
+        width: 100%;
+        max-width: min(100%, 44dvh);
+        max-height: min(calc(100vw - 52px), 44dvh);
+        margin: 0 auto;
+    }
+
+    .kj-pad-btn {
+        flex: 1 1 auto;
+        padding: 0.4rem 0.55rem;
+        font-size: 0.82rem;
+    }
+}
+
+/* Mobile Landscape Compact Canvas & Controls (height <= 540px; never affects PC >= 1024x768) */
+@media (orientation: landscape) and (max-height: 540px) {
+    .kj-pad-wrapper {
+        gap: 0.45rem;
+        max-width: 100%;
+    }
+
+    .kj-canvas-stage {
+        width: min(100%, calc(100dvh - 175px), 235px);
+        max-width: 100%;
+        max-height: calc(100dvh - 175px);
+        margin: 0 auto;
+        border-radius: 14px;
+    }
+
+    .kj-pad-toolbar {
+        gap: 0.35rem;
+    }
+}

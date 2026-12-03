@@ -1,0 +1,615 @@
+@page "/kanji"
+@layout KanjiLayout
+@using System.Text.Json
+@inject IKanjiService KanjiService
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<PageTitle>Học Kanji &amp; Luyện Viết</PageTitle>
+
+<div class="kj-home-root">
+    <!-- #region: Minimalist Top Bar -->
+    <header class="kj-topbar">
+        <div class="kj-topbar-inner">
+            <div class="kj-home-brand-group">
+                <select class="kj-group-picker"
+                        value="@selectedGroupId"
+                        aria-label="Chọn nhóm chữ Kanji"
+                        @onchange="HandleGroupChangeAsync">
+                    <option value="0">Tất cả nhóm (@groups.Sum(g => g.TotalKanji))</option>
+                    @foreach (var grp in groups)
+                    {
+                        <option @key="grp.Id" value="@grp.Id">
+                            @grp.Name (@grp.LearnedKanji/@grp.TotalKanji)
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="kj-home-actions">
+                <a href="@BuildLessonsUrl()" class="kj-icon-btn kj-icon-btn-accent" aria-label="Học Kanji theo bài (5 chữ mỗi bài)">
+                    <i class="bi bi-journal-check"></i>
+                    <span class="kj-btn-label">Bài học</span>
+                </a>
+                <a href="@BuildStudyUrl()" class="kj-icon-btn kj-icon-btn-soft" aria-label="Ôn tập Flashcard và Trắc nghiệm Kanji">
+                    <i class="bi bi-layers-fill"></i>
+                    <span class="kj-btn-label">Ôn tập</span>
+                </a>
+                <a href="/kanji/manage" class="kj-icon-btn kj-icon-btn-surface" aria-label="Quản lý nhóm, thêm từ và nhập JSON">
+                    <i class="bi bi-plus-square-dotted"></i>
+                    <span class="kj-btn-label">Nhập / Quản lý</span>
+                </a>
+                <button type="button"
+                        class="kj-icon-btn"
+                        aria-label="Cài đặt hiển thị Kanji"
+                        @onclick="() => showSettingsModal = true">
+                    <i class="bi bi-gear-fill"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- #endregion: Minimalist Top Bar -->
+
+    <!-- #region: Compact Progress & Filter Strip -->
+    <section class="kj-home-subbar" aria-label="Tiến độ và bộ lọc Kanji">
+        <div class="kj-subbar-inner">
+            <div class="kj-progress-row">
+                <div class="kj-progress-meta">
+                    <h1 class="kj-group-heading">
+                        @(selectedGroup?.Name ?? "Tất cả Kanji")
+                    </h1>
+                    <span class="kj-progress-count">
+                        <strong style="color: var(--kj-accent);">@learnedCount</strong> / @cells.Count đã học
+                        (@progressPercent%)
+                    </span>
+                </div>
+                <div class="kj-progress-track" role="progressbar" aria-valuenow="@((int)progressPercent)" aria-valuemin="0" aria-valuemax="100">
+                    <div class="kj-progress-fill" style="width: @($"{progressPercent.ToString(System.Globalization.CultureInfo.InvariantCulture)}%");"></div>
+                </div>
+            </div>
+
+            <div class="kj-filter-row">
+                <div class="kj-filter-pills" role="tablist" aria-label="Lọc theo trạng thái học">
+                    <button type="button"
+                            class="kj-chip @(progressFilter == KanjiProgressFilter.All ? "active" : "")"
+                            @onclick="() => progressFilter = KanjiProgressFilter.All">
+                        Tất cả (@cells.Count)
+                    </button>
+                    <button type="button"
+                            class="kj-chip @(progressFilter == KanjiProgressFilter.UnlearnedOnly ? "active" : "")"
+                            @onclick="() => progressFilter = KanjiProgressFilter.UnlearnedOnly">
+                        Chưa học (@(cells.Count - learnedCount))
+                    </button>
+                    <button type="button"
+                            class="kj-chip @(progressFilter == KanjiProgressFilter.LearnedOnly ? "active" : "")"
+                            @onclick="() => progressFilter = KanjiProgressFilter.LearnedOnly">
+                        Đã học (@learnedCount)
+                    </button>
+                </div>
+
+                <button type="button"
+                        class="kj-chip @(quickMarkMode ? "kj-chip-mark-active" : "")"
+                        aria-pressed="@quickMarkMode"
+                        title="Bật chế độ chạm trực tiếp vào chữ trên lưới để đánh dấu Đã học / Chưa học"
+                        @onclick="ToggleQuickMarkMode">
+                    <i class="bi @(quickMarkMode ? "bi-check-circle-fill" : "bi-check2-square")"></i>
+                    <span>@(quickMarkMode ? "Đang đánh dấu nhanh" : "Đánh dấu nhanh")</span>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- #endregion: Compact Progress & Filter Strip -->
+
+    <!-- #region: Signature Minimalist Kanji Grid -->
+    <main class="kj-grid-stage">
+        @if (isLoading)
+        {
+            <div class="kj-loading-state">
+                <div class="spinner-border" style="color: var(--kj-accent);" role="status">
+                    <span class="visually-hidden">Đang tải...</span>
+                </div>
+                <p>Đang nạp danh sách Kanji...</p>
+            </div>
+        }
+        else if (FilteredCells.Count == 0)
+        {
+            <div class="kj-empty-state">
+                <div class="kj-empty-glyph kj-font-kanji">無</div>
+                <p class="fw-semibold mb-1">Không tìm thấy chữ Kanji nào phù hợp</p>
+                <p class="small mb-3" style="color: var(--kj-text-muted);">
+                    @if (!string.IsNullOrWhiteSpace(searchTerm))
+                    {
+                        <span>Thử từ khóa khác (chữ Kanji, Hán Việt, âm On/Kun hoặc nghĩa tiếng Việt).</span>
+                    }
+                    else if (cells.Count == 0)
+                    {
+                        <span>Nhóm này chưa có chữ Kanji nào. Bạn có thể nhập bằng JSON hoặc thêm thủ công.</span>
+                    }
+                    else
+                    {
+                        <span>Hãy đổi bộ lọc trạng thái để xem các chữ khác.</span>
+                    }
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    @if (!string.IsNullOrWhiteSpace(searchTerm) || progressFilter != KanjiProgressFilter.All)
+                    {
+                        <button type="button" class="kj-btn" @onclick="ResetFilters">
+                            <i class="bi bi-arrow-counterclockwise"></i> Xóa bộ lọc
+                        </button>
+                    }
+                    <a href="/kanji/manage" class="kj-btn kj-btn-primary">
+                        <i class="bi bi-file-earmark-code"></i> Nhập Kanji bằng JSON
+                    </a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="kj-kanji-grid @(settings.ShowHanVietOnGrid ? "kj-grid-with-caption" : "")"
+                 style="--kj-mobile-cols: @settings.MobileColumns;"
+                 role="list"
+                 aria-label="Lưới chữ Kanji">
+                @foreach (var cell in FilteredCells)
+                {
+                    if (quickMarkMode)
+                    {
+                        <button type="button"
+                                @key="cell.Id"
+                                role="listitem"
+                                class="kj-kanji-cell @(cell.IsLearned ? "is-learned" : "") is-quick-mark"
+                                title="@($"{cell.Character} — {cell.HanViet}" + (cell.IsLearned ? " (Đã học)" : " (Chưa học)"))"
+                                aria-label="@($"{cell.Character}, âm Hán Việt {cell.HanViet}, {(cell.IsLearned ? "đã học" : "chưa học")}")"
+                                @onclick="() => HandleCellClickAsync(cell)">
+                            <span class="kj-kanji-char kj-font-kanji">@cell.Character</span>
+                            @if (settings.ShowHanVietOnGrid)
+                            {
+                                <span class="kj-kanji-caption">@cell.HanViet</span>
+                            }
+                        </button>
+                    }
+                    else
+                    {
+                        <a @key="cell.Id"
+                           role="listitem"
+                           href="@BuildPracticeUrl(cell.Id)"
+                           class="kj-kanji-cell @(cell.IsLearned ? "is-learned" : "")"
+                           title="@($"{cell.Character} — {cell.HanViet}" + (cell.IsLearned ? " (Đã học)" : " (Chưa học)"))"
+                           aria-label="@($"{cell.Character}, âm Hán Việt {cell.HanViet}, {(cell.IsLearned ? "đã học" : "chưa học")}")">
+                            <span class="kj-kanji-char kj-font-kanji">@cell.Character</span>
+                            @if (settings.ShowHanVietOnGrid)
+                            {
+                                <span class="kj-kanji-caption">@cell.HanViet</span>
+                            }
+                        </a>
+                    }
+                }
+            </div>
+        }
+    </main>
+    <!-- #endregion: Signature Minimalist Kanji Grid -->
+
+    <!-- #region: Sticky Bottom Search Bar (Matches Screenshot) -->
+    <div class="kj-bottom-search-bar">
+        <div class="kj-search-inner">
+            <i class="bi bi-search kj-search-icon" aria-hidden="true"></i>
+            <input type="search"
+                   class="kj-search-input"
+                   placeholder="Tìm Kanji, Hán Việt, âm On/Kun hoặc nghĩa từ..."
+                   aria-label="Tìm kiếm chữ Kanji hoặc từ vựng"
+                   @bind="searchTerm"
+                   @bind:event="oninput" />
+            @if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                <button type="button"
+                        class="kj-search-clear"
+                        aria-label="Xóa từ khóa tìm kiếm"
+                        @onclick="() => searchTerm = string.Empty">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            }
+        </div>
+    </div>
+    <!-- #endregion: Sticky Bottom Search Bar -->
+
+    <!-- #region: Settings Modal -->
+    @if (showSettingsModal)
+    {
+        <div class="kj-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kjSettingsTitle">
+            <div class="kj-modal-dialog" style="max-width: 480px;">
+                <div class="kj-modal-header">
+                    <h2 id="kjSettingsTitle" class="h6 fw-bold mb-0">
+                        <i class="bi bi-gear-fill me-2" style="color: var(--kj-accent);"></i>Cài đặt không gian Kanji
+                    </h2>
+                    <button type="button"
+                            class="kj-icon-btn"
+                            aria-label="Đóng cài đặt"
+                            @onclick="() => showSettingsModal = false">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <div class="kj-modal-body d-flex flex-column gap-3">
+                    <div class="kj-setting-item">
+                        <div>
+                            <div class="fw-semibold">Giao diện sáng / tối</div>
+                            <div class="small" style="color: var(--kj-text-muted);">Mặc định nền tối tối giản theo phong cách Kanji Study</div>
+                        </div>
+                        <button type="button" class="kj-chip @(settings.LightTheme ? "active" : "")" @onclick="ToggleThemeAsync">
+                            <i class="bi @(settings.LightTheme ? "bi-sun-fill" : "bi-moon-stars-fill")"></i>
+                            <span>@(settings.LightTheme ? "Sáng" : "Tối")</span>
+                        </button>
+                    </div>
+
+                    <div class="kj-setting-item">
+                        <div>
+                            <div class="fw-semibold">Số cột trên điện thoại</div>
+                            <div class="small" style="color: var(--kj-text-muted);">Điều chỉnh mật độ lưới chữ Kanji</div>
+                        </div>
+                        <div class="d-flex gap-1">
+                            @foreach (int cols in new[] { 6, 8, 10 })
+                            {
+                                <button type="button"
+                                        @key="cols"
+                                        class="kj-chip @(settings.MobileColumns == cols ? "active" : "")"
+                                        @onclick="() => SetMobileColumnsAsync(cols)">
+                                    @cols
+                                </button>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="kj-setting-item">
+                        <div>
+                            <div class="fw-semibold">Hiện Hán Việt dưới mỗi chữ</div>
+                            <div class="small" style="color: var(--kj-text-muted);">Tắt để giữ lưới tối giản chỉ hiện chữ Hán</div>
+                        </div>
+                        <button type="button"
+                                class="kj-chip @(settings.ShowHanVietOnGrid ? "active" : "")"
+                                @onclick="ToggleShowHanVietAsync">
+                            @(settings.ShowHanVietOnGrid ? "Đang bật" : "Đang tắt")
+                        </button>
+                    </div>
+
+                    <div class="kj-setting-item">
+                        <div>
+                            <div class="fw-semibold">Âm thanh phản hồi</div>
+                            <div class="small" style="color: var(--kj-text-muted);">Phát âm nhẹ khi đánh dấu hoặc hoàn thành nét</div>
+                        </div>
+                        <button type="button"
+                                class="kj-chip @(settings.SoundEnabled ? "active" : "")"
+                                @onclick="ToggleSoundAsync">
+                            @(settings.SoundEnabled ? "Đang bật" : "Đang tắt")
+                        </button>
+                    </div>
+
+                    <div class="pt-2 border-top d-flex flex-column gap-2" style="border-color: var(--kj-border) !important;">
+                        <button type="button" class="kj-btn w-100" disabled="@isExporting" @onclick="ExportAllBackupAsync">
+                            <i class="bi bi-download"></i>
+                            <span>@(isExporting ? "Đang xuất..." : "Sao lưu toàn bộ nhóm ra JSON")</span>
+                        </button>
+                        <a href="/kanji/manage" class="kj-btn kj-btn-primary w-100">
+                            <i class="bi bi-folder-plus"></i> Quản lý nhóm &amp; Nhập JSON hàng loạt
+                        </a>
+                        <a href="/" class="kj-btn w-100">
+                            <i class="bi bi-house-door"></i> Về trang chủ LearnNN
+                        </a>
+                    </div>
+                </div>
+
+                <div class="kj-modal-footer">
+                    <button type="button" class="kj-btn kj-btn-primary" @onclick="() => showSettingsModal = false">
+                        Xong
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+    <!-- #endregion: Settings Modal -->
+
+    @if (!string.IsNullOrEmpty(toastMessage))
+    {
+        <div class="kj-toast kj-toast-info" role="status" aria-live="polite">
+            <i class="bi bi-info-circle-fill" style="color: var(--kj-accent);"></i>
+            <span>@toastMessage</span>
+        </div>
+    }
+</div>
+
+@code {
+    #region Query Parameters
+
+    /// <summary>Optional initial group ID passed via query string (?groupId=1).</summary>
+    [SupplyParameterFromQuery(Name = "groupId")]
+    public int? QueryGroupId { get; set; }
+
+    #endregion
+
+    #region Private State
+
+    private List<KanjiGroupStatsDto> groups = new();
+    private List<KanjiGridCellDto> cells = new();
+    private int selectedGroupId;
+    private bool isLoading = true;
+    private bool isTogglingCell;
+    private bool isExporting;
+    private bool quickMarkMode;
+    private bool showSettingsModal;
+
+    private string searchTerm = string.Empty;
+    private KanjiProgressFilter progressFilter = KanjiProgressFilter.All;
+    private KanjiUserSettingsModel settings = new();
+    private string? toastMessage;
+
+    private IJSObjectReference? jsModule;
+    private CancellationTokenSource? toastCts;
+
+    private KanjiGroupStatsDto? selectedGroup => groups.FirstOrDefault(g => g.Id == selectedGroupId);
+    private int learnedCount => cells.Count(c => c.IsLearned);
+    private double progressPercent => cells.Count > 0 ? Math.Round((double)learnedCount * 100 / cells.Count, 1) : 0;
+
+    private List<KanjiGridCellDto> FilteredCells
+    {
+        get
+        {
+            IEnumerable<KanjiGridCellDto> query = cells;
+
+            query = progressFilter switch
+            {
+                KanjiProgressFilter.UnlearnedOnly => query.Where(c => !c.IsLearned),
+                KanjiProgressFilter.LearnedOnly => query.Where(c => c.IsLearned),
+                _ => query
+            };
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                string raw = searchTerm.Trim().ToLowerInvariant();
+                string ascii = Services.KanjiService.RemoveVietnameseDiacritics(raw);
+                query = query.Where(c =>
+                    c.SearchIndex.Contains(raw, StringComparison.Ordinal) ||
+                    (!string.IsNullOrEmpty(ascii) && c.SearchIndex.Contains(ascii, StringComparison.Ordinal)));
+            }
+
+            return query.ToList();
+        }
+    }
+
+    #endregion
+
+    #region Lifecycle
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadGroupsAndCellsAsync(QueryGroupId);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./kanji-pad.js");
+            string savedJson = await jsModule.InvokeAsync<string>("loadSettings");
+            if (!string.IsNullOrWhiteSpace(savedJson))
+            {
+                try
+                {
+                    var loaded = JsonSerializer.Deserialize<KanjiUserSettingsModel>(savedJson);
+                    if (loaded is not null)
+                    {
+                        settings = loaded;
+                    }
+                }
+                catch
+                {
+                    // Fallback to defaults if localStorage JSON is corrupt
+                }
+            }
+            await jsModule.InvokeVoidAsync("applyTheme", settings.LightTheme);
+            StateHasChanged();
+        }
+    }
+
+    #endregion
+
+    #region Data Loading & Interactions
+
+    private async Task LoadGroupsAndCellsAsync(int? preferredGroupId)
+    {
+        isLoading = true;
+        try
+        {
+            groups = await KanjiService.GetGroupsWithStatsAsync();
+
+            if (preferredGroupId.HasValue && preferredGroupId.Value == 0)
+            {
+                selectedGroupId = 0;
+            }
+            else if (preferredGroupId.HasValue && groups.Any(g => g.Id == preferredGroupId.Value))
+            {
+                selectedGroupId = preferredGroupId.Value;
+            }
+            else if (selectedGroupId > 0 && groups.Any(g => g.Id == selectedGroupId))
+            {
+                // Preserve current group selection
+            }
+            else
+            {
+                selectedGroupId = groups.FirstOrDefault()?.Id ?? 0;
+            }
+
+            cells = await KanjiService.GetGridCellsAsync(selectedGroupId > 0 ? selectedGroupId : null);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task HandleGroupChangeAsync(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int newGroupId))
+        {
+            selectedGroupId = newGroupId;
+            await LoadGroupsAndCellsAsync(newGroupId);
+        }
+    }
+
+    private async Task HandleCellClickAsync(KanjiGridCellDto cell)
+    {
+        if (quickMarkMode)
+        {
+            if (isTogglingCell) return;
+            isTogglingCell = true;
+            try
+            {
+                bool newState = await KanjiService.ToggleLearnedAsync(cell.Id);
+                cell.IsLearned = newState;
+
+                // Keep header group badge synchronized without reloading whole grid
+                var grp = groups.FirstOrDefault(g => g.Id == cell.KanjiGroupId);
+                if (grp is not null)
+                {
+                    grp.LearnedKanji = Math.Max(0, grp.LearnedKanji + (newState ? 1 : -1));
+                }
+
+                if (settings.SoundEnabled && jsModule is not null)
+                {
+                    await jsModule.InvokeVoidAsync("playFeedbackTone", newState ? "success" : "tap");
+                }
+            }
+            finally
+            {
+                isTogglingCell = false;
+            }
+            return;
+        }
+
+        string url = selectedGroupId > 0
+            ? $"/kanji/practice/{cell.Id}?groupId={selectedGroupId}"
+            : $"/kanji/practice/{cell.Id}";
+        Navigation.NavigateTo(url);
+    }
+
+    private void ToggleQuickMarkMode()
+    {
+        quickMarkMode = !quickMarkMode;
+        if (quickMarkMode)
+        {
+            ShowToast("Chế độ đánh dấu nhanh: chạm trực tiếp vào chữ Kanji để đổi màu Đã học / Chưa học.");
+        }
+    }
+
+    private void ResetFilters()
+    {
+        searchTerm = string.Empty;
+        progressFilter = KanjiProgressFilter.All;
+    }
+
+    private string BuildLessonsUrl() =>
+        selectedGroupId > 0 ? $"/kanji/lessons?groupId={selectedGroupId}" : "/kanji/lessons";
+
+    private string BuildStudyUrl() =>
+        selectedGroupId > 0 ? $"/kanji/study?groupId={selectedGroupId}" : "/kanji/study";
+
+    private string BuildPracticeUrl(int kanjiId) =>
+        selectedGroupId > 0 ? $"/kanji/practice/{kanjiId}?groupId={selectedGroupId}" : $"/kanji/practice/{kanjiId}";
+
+    #endregion
+
+    #region Settings & Backup Actions
+
+    private async Task ToggleThemeAsync()
+    {
+        settings.LightTheme = !settings.LightTheme;
+        await PersistSettingsAsync();
+    }
+
+    private async Task SetMobileColumnsAsync(int cols)
+    {
+        settings.MobileColumns = cols;
+        await PersistSettingsAsync();
+    }
+
+    private async Task ToggleShowHanVietAsync()
+    {
+        settings.ShowHanVietOnGrid = !settings.ShowHanVietOnGrid;
+        await PersistSettingsAsync();
+    }
+
+    private async Task ToggleSoundAsync()
+    {
+        settings.SoundEnabled = !settings.SoundEnabled;
+        await PersistSettingsAsync();
+    }
+
+    private async Task PersistSettingsAsync()
+    {
+        if (jsModule is null) return;
+        string json = JsonSerializer.Serialize(settings);
+        await jsModule.InvokeVoidAsync("saveSettings", json);
+        await jsModule.InvokeVoidAsync("applyTheme", settings.LightTheme);
+    }
+
+    private async Task ExportAllBackupAsync()
+    {
+        if (isExporting || jsModule is null) return;
+        isExporting = true;
+        try
+        {
+            var (fileName, jsonContent) = await KanjiService.ExportAllGroupsToJsonAsync();
+            await jsModule.InvokeVoidAsync("downloadTextFile", fileName, jsonContent);
+            ShowToast($"Đã tải file sao lưu {fileName}");
+        }
+        finally
+        {
+            isExporting = false;
+        }
+    }
+
+    private void ShowToast(string message)
+    {
+        toastCts?.Cancel();
+        toastCts?.Dispose();
+        toastCts = new CancellationTokenSource();
+        var token = toastCts.Token;
+
+        toastMessage = message;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(3200, token);
+                toastMessage = null;
+                await InvokeAsync(StateHasChanged);
+            }
+            catch (TaskCanceledException)
+            {
+                // Replaced by newer toast
+            }
+        });
+    }
+
+    #endregion
+
+    #region Disposal
+
+    public async ValueTask DisposeAsync()
+    {
+        toastCts?.Cancel();
+        toastCts?.Dispose();
+
+        if (jsModule is not null)
+        {
+            try
+            {
+                await jsModule.DisposeAsync();
+            }
+            catch
+            {
+                // Ignore disconnected circuit exceptions
+            }
+        }
+    }
+
+    #endregion
+}

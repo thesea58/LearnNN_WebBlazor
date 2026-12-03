@@ -1,0 +1,564 @@
+@using System.Globalization
+@inject IJSRuntime JS
+@inject IKanjiStrokeService StrokeService
+@implements IAsyncDisposable
+
+<div class="kj-pad-wrapper">
+    <!-- #region: Pad Status Header -->
+    <div class="kj-pad-meta">
+        <div class="kj-pad-meta-left">
+            @if (isAnimating && currentAnimStroke > 0)
+            {
+                <span class="kj-stroke-pill kj-stroke-pill-active">
+                    <i class="bi bi-play-fill"></i> Nét @currentAnimStroke / @totalStrokes
+                </span>
+            }
+            else if (stepStrokeIndex > 0 && strokeOrder.Available)
+            {
+                <span class="kj-stroke-pill kj-stroke-pill-active">
+                    <i class="bi bi-signpost-split"></i> Đang gợi ý nét @stepStrokeIndex / @totalStrokes
+                </span>
+            }
+            else if (strokeOrder.Available)
+            {
+                <span class="kj-stroke-pill">
+                    <i class="bi bi-brush"></i> @totalStrokes nét
+                </span>
+            }
+            else if (isLoadingStrokes)
+            {
+                <span class="kj-stroke-pill">Đang tải thứ tự nét...</span>
+            }
+            else
+            {
+                <span class="kj-stroke-pill">Mẫu nét mờ</span>
+            }
+        </div>
+
+        <div class="kj-pad-meta-right">
+            <span class="kj-drawn-counter" aria-live="polite">
+                Đã vẽ: <strong>@drawnStrokeCount</strong> nét
+            </span>
+        </div>
+    </div>
+    <!-- #endregion: Pad Status Header -->
+
+    <!-- #region: Writing Canvas Stage -->
+    <div class="kj-canvas-stage" aria-label="Bảng luyện viết chữ Kanji @(HideCharacter ? "tự nhớ" : Character)">
+        <!-- Quadrant Crosshair Guide (十字リーダー) -->
+        <svg class="kj-grid-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="50" y1="0" x2="50" y2="100" stroke="var(--kj-paper-grid)" stroke-width="0.6" stroke-dasharray="2.5 2.5" />
+            <line x1="0" y1="50" x2="100" y2="50" stroke="var(--kj-paper-grid)" stroke-width="0.6" stroke-dasharray="2.5 2.5" />
+            <line x1="0" y1="0" x2="100" y2="100" stroke="var(--kj-paper-grid)" stroke-width="0.35" stroke-dasharray="1.5 3.5" opacity="0.55" />
+            <line x1="100" y1="0" x2="0" y2="100" stroke="var(--kj-paper-grid)" stroke-width="0.35" stroke-dasharray="1.5 3.5" opacity="0.55" />
+        </svg>
+
+        <!-- Ghost Kanji Guide & KanjiVG Stroke Order Layer -->
+        @if (!HideCharacter)
+        {
+            @if (strokeOrder.Available)
+            {
+                <svg @ref="strokeSvgRef"
+                     class="kj-svg-guide"
+                     viewBox="@strokeOrder.ViewBox"
+                     aria-hidden="true">
+                    @if (showGhost)
+                    {
+                        @foreach (var s in strokeOrder.Strokes)
+                        {
+                            bool isPastStep = stepStrokeIndex > 0 && s.Order < stepStrokeIndex;
+                            bool isCurrentStep = stepStrokeIndex > 0 && s.Order == stepStrokeIndex;
+                            string strokeClass = isCurrentStep
+                                ? "kvg-ghost-stroke kvg-step-active"
+                                : isPastStep
+                                    ? "kvg-ghost-stroke kvg-step-done"
+                                    : "kvg-ghost-stroke";
+
+                            <path @key="@($"ghost-{Character}-{s.Order}")"
+                                  d="@s.PathData"
+                                  class="@strokeClass" />
+                        }
+                    }
+
+                    <!-- Animated sequential overlay paths controlled by kanji-pad.js -->
+                    @foreach (var s in strokeOrder.Strokes)
+                    {
+                        <path @key="@($"anim-{Character}-{s.Order}")"
+                              d="@s.PathData"
+                              class="kvg-anim-path" />
+                    }
+
+                    @if (showGhost && showStrokeNumbers)
+                    {
+                        @foreach (var s in strokeOrder.Strokes)
+                        {
+                            bool highlightNum = (isAnimating && currentAnimStroke == s.Order)
+                                                || (stepStrokeIndex == s.Order);
+                            <g @key="@($"num-{Character}-{s.Order}")"
+                               class="kvg-num-badge @(highlightNum ? "kvg-num-active" : "")"
+                               transform="translate(@FormatNum(s.StartX), @FormatNum(s.StartY))">
+                                <circle r="4.1" />
+                                <text dy="1.45" text-anchor="middle">@s.Order</text>
+                            </g>
+                        }
+                    }
+                </svg>
+            }
+            else if (showGhost)
+            {
+                <div class="kj-ghost-glyph kj-font-kanji" aria-hidden="true">@Character</div>
+            }
+        }
+        else
+        {
+            <div class="kj-hidden-hint" aria-hidden="true">
+                <i class="bi bi-pencil"></i>
+                <span>Tự viết từ trí nhớ</span>
+            </div>
+        }
+
+        <!-- Interactive High-DPI Handwriting Canvas -->
+        <canvas @ref="canvasRef"
+                class="kj-draw-canvas"
+                aria-label="Khu vực vẽ nét chữ Kanji"></canvas>
+    </div>
+    <!-- #endregion: Writing Canvas Stage -->
+
+    <!-- #region: Primary Controls Toolbar -->
+    <div class="kj-pad-toolbar">
+        @if (!HideCharacter && strokeOrder.Available)
+        {
+            <button type="button"
+                    class="kj-pad-btn @(isAnimating ? "kj-pad-btn-active" : "")"
+                    @onclick="TogglePlayAnimationAsync"
+                    aria-label="@(isAnimating ? "Dừng phát thứ tự nét" : "Xem hoạt ảnh thứ tự nét")">
+                <i class="bi @(isAnimating ? "bi-stop-fill" : "bi-play-fill")"></i>
+                <span>@(isAnimating ? "Dừng" : "Xem nét")</span>
+            </button>
+
+            <button type="button"
+                    class="kj-pad-btn @(stepStrokeIndex > 0 ? "kj-pad-btn-active" : "")"
+                    @onclick="StepNextStrokeAsync"
+                    aria-label="Gợi ý từng nét tiếp theo">
+                <i class="bi bi-skip-forward-fill"></i>
+                <span>Từng nét</span>
+            </button>
+        }
+
+        @if (!HideCharacter)
+        {
+            <button type="button"
+                    class="kj-pad-btn @(showGhost ? "kj-pad-btn-active" : "")"
+                    @onclick="ToggleGhost"
+                    aria-label="Bật hoặc tắt chữ mẫu mờ">
+                <i class="bi @(showGhost ? "bi-eye-fill" : "bi-eye-slash")"></i>
+                <span>Mẫu mờ</span>
+            </button>
+
+            @if (strokeOrder.Available)
+            {
+                <button type="button"
+                        class="kj-pad-btn @(showStrokeNumbers ? "kj-pad-btn-active" : "")"
+                        @onclick="ToggleStrokeNumbers"
+                        aria-label="Bật hoặc tắt số thứ tự nét">
+                    <i class="bi bi-123"></i>
+                    <span>Số nét</span>
+                </button>
+            }
+        }
+
+        <button type="button"
+                class="kj-pad-btn"
+                disabled="@(drawnStrokeCount == 0)"
+                @onclick="UndoAsync"
+                aria-label="Hoàn tác nét vừa vẽ">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            <span>Hoàn tác</span>
+        </button>
+
+        <button type="button"
+                class="kj-pad-btn"
+                disabled="@(drawnStrokeCount == 0)"
+                @onclick="ClearAsync"
+                aria-label="Xóa toàn bộ bảng viết">
+            <i class="bi bi-eraser-fill"></i>
+            <span>Xóa</span>
+        </button>
+    </div>
+    <!-- #endregion: Primary Controls Toolbar -->
+
+    <!-- #region: Brush Options & Record Write Action -->
+    <div class="kj-pad-footer">
+        <div class="kj-brush-controls" role="group" aria-label="Tùy chỉnh bút viết">
+            <div class="kj-swatch-group">
+                @foreach (var swatch in InkSwatches)
+                {
+                    <button type="button"
+                            @key="swatch.Hex"
+                            class="kj-ink-swatch @(selectedInk == swatch.Hex ? "active" : "")"
+                            title="@swatch.Label"
+                            aria-label="Chọn màu mực @swatch.Label"
+                            @onclick="() => SelectInkAsync(swatch.Hex)">
+                        <span class="kj-ink-dot" style="background-color: @swatch.Hex;"></span>
+                    </button>
+                }
+            </div>
+
+            <div class="kj-size-group">
+                @foreach (var size in BrushSizes)
+                {
+                    <button type="button"
+                            @key="size.Width"
+                            class="kj-size-btn @(selectedWidth == size.Width ? "active" : "")"
+                            aria-label="Cỡ nét @size.Label"
+                            @onclick="() => SelectWidthAsync(size.Width)">
+                        @size.Label
+                    </button>
+                }
+            </div>
+        </div>
+
+        @if (ShowRecordButton)
+        {
+            <button type="button"
+                    class="kj-btn kj-btn-primary kj-record-btn"
+                    disabled="@isRecording"
+                    @onclick="HandleRecordWriteAsync">
+                <i class="bi bi-check2-circle"></i>
+                <span>@(WriteCount > 0 ? $"Ghi nhận lượt viết ({WriteCount})" : "Hoàn thành lượt viết")</span>
+            </button>
+        }
+    </div>
+    <!-- #endregion: Brush Options & Record Write Action -->
+</div>
+
+@code {
+    #region Parameters
+
+    /// <summary>Kanji character currently displayed on the writing pad.</summary>
+    [Parameter, EditorRequired]
+    public string Character { get; set; } = string.Empty;
+
+    /// <summary>When true, hides the ghost character and stroke order so learner writes from memory.</summary>
+    [Parameter]
+    public bool HideCharacter { get; set; }
+
+    /// <summary>Current recorded write count displayed on the record action button.</summary>
+    [Parameter]
+    public int WriteCount { get; set; }
+
+    /// <summary>Controls whether the "Record Write Practice" button is shown below the pad.</summary>
+    [Parameter]
+    public bool ShowRecordButton { get; set; } = true;
+
+    /// <summary>Initial visibility state for ghost guide lines.</summary>
+    [Parameter]
+    public bool DefaultShowGhost { get; set; } = true;
+
+    /// <summary>Initial visibility state for stroke order numbers.</summary>
+    [Parameter]
+    public bool DefaultShowStrokeNumbers { get; set; } = true;
+
+    /// <summary>Whether audio feedback tones are enabled.</summary>
+    [Parameter]
+    public bool SoundEnabled { get; set; } = true;
+
+    /// <summary>Whether light theme is active (adjusts default ink contrast).</summary>
+    [Parameter]
+    public bool LightTheme { get; set; }
+
+    /// <summary>Callback raised when the learner completes and records a writing attempt.</summary>
+    [Parameter]
+    public EventCallback OnWriteRecorded { get; set; }
+
+    #endregion
+
+    #region Private State
+
+    private ElementReference canvasRef;
+    private ElementReference strokeSvgRef;
+    private IJSObjectReference? jsModule;
+    private DotNetObjectReference<KanjiWritingPad>? dotNetRef;
+
+    private KanjiStrokeOrderDto strokeOrder = new();
+    private string loadedCharacter = string.Empty;
+    private bool padInitialized;
+    private bool isLoadingStrokes;
+    private bool showGhost = true;
+    private bool showStrokeNumbers = true;
+    private bool isAnimating;
+    private int currentAnimStroke;
+    private int stepStrokeIndex;
+    private int drawnStrokeCount;
+    private bool isRecording;
+
+    private string selectedInk = "#E8EEF6";
+    private int selectedWidth = 9;
+    private bool lastLightTheme;
+
+    private int totalStrokes => strokeOrder.Strokes.Count;
+
+    private static readonly (string Hex, string Label)[] InkSwatches =
+    [
+        ("#E8EEF6", "Trắng ngà"),
+        ("#E86F51", "San hô"),
+        ("#38BDF8", "Xanh dương"),
+        ("#1E2430", "Mực đen")
+    ];
+
+    private static readonly (int Width, string Label)[] BrushSizes =
+    [
+        (5, "S"),
+        (9, "M"),
+        (14, "L")
+    ];
+
+    #endregion
+
+    #region Lifecycle
+
+    protected override void OnInitialized()
+    {
+        showGhost = DefaultShowGhost;
+        showStrokeNumbers = DefaultShowStrokeNumbers;
+        lastLightTheme = LightTheme;
+        selectedInk = LightTheme ? "#1E2430" : "#E8EEF6";
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (lastLightTheme != LightTheme)
+        {
+            lastLightTheme = LightTheme;
+            selectedInk = LightTheme ? "#1E2430" : "#E8EEF6";
+            if (padInitialized && jsModule is not null)
+            {
+                await jsModule.InvokeVoidAsync("setPadStyle", canvasRef, selectedInk, selectedWidth);
+            }
+        }
+
+        if (!string.Equals(loadedCharacter, Character, StringComparison.Ordinal))
+        {
+            loadedCharacter = Character;
+            isAnimating = false;
+            currentAnimStroke = 0;
+            stepStrokeIndex = 0;
+
+            if (padInitialized && jsModule is not null)
+            {
+                await ClearAsync();
+                if (strokeOrder.Available)
+                {
+                    await jsModule.InvokeVoidAsync("stopStrokeAnimation", strokeSvgRef);
+                }
+            }
+
+            isLoadingStrokes = true;
+            strokeOrder = new KanjiStrokeOrderDto { Character = Character, Available = false };
+
+            if (!string.IsNullOrWhiteSpace(Character))
+            {
+                strokeOrder = await StrokeService.GetStrokeOrderAsync(Character);
+            }
+
+            isLoadingStrokes = false;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./kanji-pad.js");
+            dotNetRef = DotNetObjectReference.Create(this);
+            await jsModule.InvokeVoidAsync("initPad", canvasRef, new
+            {
+                color = selectedInk,
+                lineWidth = selectedWidth,
+                dotNetRef
+            });
+            padInitialized = true;
+        }
+    }
+
+    #endregion
+
+    #region Public & JS Callback Methods
+
+    /// <summary>
+    /// Clears the canvas programmatically (used by parent drill views when advancing to the next Kanji).
+    /// </summary>
+    public async Task ClearAsync()
+    {
+        if (jsModule is not null && padInitialized)
+        {
+            drawnStrokeCount = await jsModule.InvokeAsync<int>("clearPad", canvasRef);
+        }
+        else
+        {
+            drawnStrokeCount = 0;
+        }
+        stepStrokeIndex = 0;
+    }
+
+    /// <summary>
+    /// Invoked from kanji-pad.js whenever the learner finishes or undoes a stroke.
+    /// </summary>
+    [JSInvokable]
+    public void OnStrokeCountChanged(int count)
+    {
+        drawnStrokeCount = count;
+        InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>
+    /// Invoked from kanji-pad.js as each animated KanjiVG stroke begins drawing.
+    /// </summary>
+    [JSInvokable]
+    public void OnStrokeAnimationStep(int strokeNumber)
+    {
+        currentAnimStroke = strokeNumber;
+        InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>
+    /// Invoked from kanji-pad.js once the stroke-order animation finishes all strokes.
+    /// </summary>
+    [JSInvokable]
+    public void OnStrokeAnimationEnded()
+    {
+        isAnimating = false;
+        currentAnimStroke = 0;
+        InvokeAsync(StateHasChanged);
+    }
+
+    #endregion
+
+    #region User Actions
+
+    private async Task TogglePlayAnimationAsync()
+    {
+        if (jsModule is null || !strokeOrder.Available) return;
+
+        if (isAnimating)
+        {
+            await jsModule.InvokeVoidAsync("stopStrokeAnimation", strokeSvgRef);
+            isAnimating = false;
+            currentAnimStroke = 0;
+            return;
+        }
+
+        stepStrokeIndex = 0;
+        isAnimating = true;
+        currentAnimStroke = 1;
+        await jsModule.InvokeVoidAsync("playStrokeAnimation", strokeSvgRef, 520, dotNetRef);
+    }
+
+    private async Task StepNextStrokeAsync()
+    {
+        if (!strokeOrder.Available) return;
+
+        if (isAnimating && jsModule is not null)
+        {
+            await jsModule.InvokeVoidAsync("stopStrokeAnimation", strokeSvgRef);
+            isAnimating = false;
+            currentAnimStroke = 0;
+        }
+
+        showGhost = true;
+        stepStrokeIndex = stepStrokeIndex >= totalStrokes ? 0 : stepStrokeIndex + 1;
+    }
+
+    private void ToggleGhost()
+    {
+        showGhost = !showGhost;
+        if (!showGhost) stepStrokeIndex = 0;
+    }
+
+    private void ToggleStrokeNumbers()
+    {
+        showStrokeNumbers = !showStrokeNumbers;
+    }
+
+    private async Task UndoAsync()
+    {
+        if (jsModule is null || !padInitialized) return;
+        drawnStrokeCount = await jsModule.InvokeAsync<int>("undoPad", canvasRef);
+    }
+
+    private async Task SelectInkAsync(string hex)
+    {
+        selectedInk = hex;
+        if (jsModule is not null && padInitialized)
+        {
+            await jsModule.InvokeVoidAsync("setPadStyle", canvasRef, selectedInk, selectedWidth);
+        }
+    }
+
+    private async Task SelectWidthAsync(int width)
+    {
+        selectedWidth = width;
+        if (jsModule is not null && padInitialized)
+        {
+            await jsModule.InvokeVoidAsync("setPadStyle", canvasRef, selectedInk, selectedWidth);
+        }
+    }
+
+    private async Task HandleRecordWriteAsync()
+    {
+        if (isRecording) return;
+        isRecording = true;
+
+        try
+        {
+            if (SoundEnabled && jsModule is not null)
+            {
+                await jsModule.InvokeVoidAsync("playFeedbackTone", "write");
+            }
+
+            if (OnWriteRecorded.HasDelegate)
+            {
+                await OnWriteRecorded.InvokeAsync();
+            }
+
+            // Clear pad cleanly so user can immediately write another repetition
+            await ClearAsync();
+        }
+        finally
+        {
+            isRecording = false;
+        }
+    }
+
+    private static string FormatNum(double val) => val.ToString("0.##", CultureInfo.InvariantCulture);
+
+    #endregion
+
+    #region Disposal
+
+    public async ValueTask DisposeAsync()
+    {
+        if (jsModule is not null)
+        {
+            try
+            {
+                if (padInitialized)
+                {
+                    await jsModule.InvokeVoidAsync("destroyPad", canvasRef);
+                }
+                if (strokeOrder.Available)
+                {
+                    await jsModule.InvokeVoidAsync("stopStrokeAnimation", strokeSvgRef);
+                }
+                await jsModule.DisposeAsync();
+            }
+            catch
+            {
+                // Ignore JS disconnected circuit exceptions during disposal
+            }
+        }
+        dotNetRef?.Dispose();
+    }
+
+    #endregion
+}

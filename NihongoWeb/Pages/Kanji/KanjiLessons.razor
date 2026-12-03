@@ -1,0 +1,1100 @@
+@page "/kanji/lessons"
+@layout KanjiLayout
+@using System.Globalization
+@using System.Text.Json
+@inject IKanjiService KanjiService
+@inject IKanjiStrokeService StrokeService
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<PageTitle>@(inLesson ? $"Bài {activeLessonNumber} - Học Kanji" : "Học Kanji theo bài (5 chữ/bài)")</PageTitle>
+
+<div class="kj-lessons-root">
+    @if (!inLesson)
+    {
+        <!-- #region: Lesson Directory View -->
+        <header class="kj-topbar">
+            <div class="kj-topbar-inner">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                    <a href="@BackToGridUrl" class="kj-icon-btn" aria-label="Quay lại lưới Kanji">
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+                    <select class="kj-lesson-group-select"
+                            value="@selectedGroupId"
+                            aria-label="Chọn nhóm Kanji để xem danh sách bài học"
+                            @onchange="HandleGroupChangedAsync">
+                        @foreach (var g in groups)
+                        {
+                            <option @key="g.Id" value="@g.Id">@g.Name (@g.TotalKanji chữ)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-1">
+                    <a href="/kanji/study?groupId=@selectedGroupId" class="kj-icon-btn kj-icon-btn-surface" aria-label="Ôn tập tự do">
+                        <i class="bi bi-layers-fill"></i>
+                    </a>
+                    <a href="/kanji/manage" class="kj-icon-btn kj-icon-btn-surface" aria-label="Quản lý và nhập JSON">
+                        <i class="bi bi-plus-square-dotted"></i>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="kj-container kj-lessons-main">
+            @if (isLoading)
+            {
+                <div class="kj-center-box">
+                    <div class="spinner-border" style="color: var(--kj-accent);" role="status">
+                        <span class="visually-hidden">Đang tải...</span>
+                    </div>
+                </div>
+            }
+            else if (lessons.Count == 0)
+            {
+                <div class="kj-card text-center py-5">
+                    <div class="kj-font-kanji mb-2" style="font-size: 3.5rem; color: var(--kj-text-muted);">無</div>
+                    <p class="fw-semibold mb-1">Nhóm này chưa có chữ Kanji nào</p>
+                    <p class="small mb-3" style="color: var(--kj-text-muted);">Hãy thêm chữ Kanji hoặc nhập hàng loạt bằng JSON để tự động chia bài (5 chữ/bài).</p>
+                    <a href="/kanji/manage" class="kj-btn kj-btn-primary">
+                        <i class="bi bi-filetype-json"></i> Nhập dữ liệu JSON
+                    </a>
+                </div>
+            }
+            else
+            {
+                <!-- Resume / Overview Hero Card -->
+                <div class="kj-card kj-lessons-hero mb-3">
+                    <div class="kj-lessons-hero-top">
+                        <div>
+                            <div class="small fw-semibold text-uppercase" style="color: var(--kj-text-muted); letter-spacing: 0.04em;">
+                                Lộ trình 5 chữ / bài • @(selectedGroup?.Name ?? "Kanji")
+                            </div>
+                            <h1 class="h5 fw-bold mb-1 mt-1">
+                                Đã hoàn thành <span style="color: var(--kj-accent);">@completedLessonsCount / @lessons.Count</span> bài học
+                            </h1>
+                            <div class="small" style="color: var(--kj-text-secondary);">
+                                Tổng tiến độ: <strong>@totalLearnedInGroup / @totalKanjiInGroup</strong> chữ đã học
+                            </div>
+                        </div>
+
+                        @if (NextRecommendedLesson is not null)
+                        {
+                            <button type="button"
+                                    class="kj-btn kj-btn-primary kj-resume-btn"
+                                    disabled="@isStartingLesson"
+                                    @onclick="() => StartLessonAsync(NextRecommendedLesson.LessonNumber)">
+                                <i class="bi bi-play-fill"></i>
+                                <span>Học tiếp Bài @NextRecommendedLesson.LessonNumber</span>
+                            </button>
+                        }
+                    </div>
+
+                    <div class="kj-hero-progress-track mt-3">
+                        <div class="kj-hero-progress-fill" style="width: @($"{OverallPercent.ToString(CultureInfo.InvariantCulture)}%");"></div>
+                    </div>
+                </div>
+
+                <!-- Lesson Mode Quick Selector -->
+                <div class="kj-mode-strip mb-3" role="group" aria-label="Chế độ học theo bài">
+                    <button type="button"
+                            class="kj-chip @(lessonMode == KanjiLessonMode.Full ? "active" : "")"
+                            @onclick="() => lessonMode = KanjiLessonMode.Full">
+                        <i class="bi bi-stars"></i> Đầy đủ (Viết + Trắc nghiệm)
+                    </button>
+                    <button type="button"
+                            class="kj-chip @(lessonMode == KanjiLessonMode.WritingOnly ? "active" : "")"
+                            @onclick="() => lessonMode = KanjiLessonMode.WritingOnly">
+                        <i class="bi bi-brush"></i> Chỉ luyện viết (🟢→🔴)
+                    </button>
+                    <button type="button"
+                            class="kj-chip @(lessonMode == KanjiLessonMode.QuizOnly ? "active" : "")"
+                            @onclick="() => lessonMode = KanjiLessonMode.QuizOnly">
+                        <i class="bi bi-patch-question"></i> Chỉ trắc nghiệm nhớ từ
+                    </button>
+                </div>
+
+                <!-- 5-Word Lesson Cards Grid -->
+                <div class="kj-lesson-grid">
+                    @foreach (var lesson in lessons)
+                    {
+                        bool isNextTarget = NextRecommendedLesson?.LessonNumber == lesson.LessonNumber;
+                        <button type="button"
+                                @key="lesson.LessonNumber"
+                                class="kj-lesson-card @(lesson.IsCompleted ? "is-completed" : "") @(isNextTarget ? "is-recommended" : "")"
+                                disabled="@isStartingLesson"
+                                aria-label="@($"Bắt đầu Bài {lesson.LessonNumber}, chữ thứ {lesson.StartIndex} đến {lesson.EndIndex}, đã học {lesson.LearnedCount} trên {lesson.Items.Count} chữ")"
+                                @onclick="() => StartLessonAsync(lesson.LessonNumber)">
+                            <div class="kj-lesson-card-head">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="kj-lesson-num">Bài @lesson.LessonNumber</span>
+                                    <span class="kj-lesson-range">Chữ @lesson.StartIndex – @lesson.EndIndex</span>
+                                </div>
+                                @if (lesson.IsCompleted)
+                                {
+                                    <span class="kj-lesson-badge is-done">
+                                        <i class="bi bi-check-circle-fill"></i> @lesson.LearnedCount/@lesson.Items.Count
+                                    </span>
+                                }
+                                else if (lesson.LearnedCount > 0)
+                                {
+                                    <span class="kj-lesson-badge is-partial">
+                                        @lesson.LearnedCount/@lesson.Items.Count
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="kj-lesson-badge">0/@lesson.Items.Count</span>
+                                }
+                            </div>
+
+                            <div class="kj-lesson-kanji-row">
+                                @foreach (var k in lesson.Items)
+                                {
+                                    <div @key="k.Id" class="kj-lesson-kanji-chip @(k.IsLearned ? "is-learned" : "")">
+                                        <span class="kj-lesson-glyph kj-font-kanji">@k.Character</span>
+                                        <span class="kj-lesson-hv">@k.HanViet</span>
+                                    </div>
+                                }
+                            </div>
+                        </button>
+                    }
+                </div>
+            }
+        </main>
+        <!-- #endregion: Lesson Directory View -->
+    }
+    else
+    {
+        <!-- #region: Interactive Guided Memory Lesson Session (Matches 4 Example Screenshots) -->
+        <div class="kj-session-shell">
+            <!-- Minimalist Top Progress Header: X | Coral-Pink Capsule Progress Bar | Gear -->
+            <header class="kj-session-topbar">
+                <button type="button"
+                        class="kj-session-icon-btn"
+                        aria-label="Thoát bài học về danh sách bài"
+                        @onclick="ExitLessonAsync">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+                <div class="kj-capsule-progress"
+                     role="progressbar"
+                     aria-label="Tiến độ bài học"
+                     aria-valuenow="@((int)SessionProgressPercent)"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                    <div class="kj-capsule-progress-fill"
+                         style="width: @($"{SessionProgressPercent.ToString(CultureInfo.InvariantCulture)}%");"></div>
+                </div>
+
+                <button type="button"
+                        class="kj-session-icon-btn"
+                        aria-label="Cài đặt bài học"
+                        @onclick="() => showLessonSettings = true">
+                    <i class="bi bi-gear-fill"></i>
+                </button>
+            </header>
+
+            @if (lessonCompleted)
+            {
+                <!-- #region: Lesson Complete Celebration -->
+                <div class="kj-session-body kj-complete-body">
+                    <div class="kj-complete-card">
+                        <div class="kj-complete-icon">
+                            <i class="bi bi-trophy-fill"></i>
+                        </div>
+                        <h2 class="h4 fw-bold mb-1">Hoàn thành Bài @activeLessonNumber!</h2>
+                        <p class="small mb-4" style="color: var(--kj-text-secondary);">
+                            Đã lưu tiến độ <strong>Đã học</strong> cho cả @activeLessonItems.Count chữ Kanji vào cơ sở dữ liệu.
+                        </p>
+
+                        <div class="kj-complete-kanji-strip mb-4">
+                            @foreach (var item in activeLessonItems)
+                            {
+                                <div @key="item.Id" class="kj-complete-kanji-pill">
+                                    <span class="kj-font-kanji kj-complete-glyph">@item.Character</span>
+                                    <span class="kj-complete-hv">@item.HanViet</span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="kj-complete-stats mb-4">
+                            <div class="kj-complete-stat">
+                                <span class="kj-complete-stat-val">@totalStepsCompleted</span>
+                                <span class="kj-complete-stat-lbl">Bước hoàn thành</span>
+                            </div>
+                            <div class="kj-complete-stat">
+                                <span class="kj-complete-stat-val" style="color: var(--kj-kun);">@LessonAccuracyPercent%</span>
+                                <span class="kj-complete-stat-lbl">Độ chính xác</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column gap-2">
+                            @if (HasNextLesson)
+                            {
+                                <button type="button"
+                                        class="kj-btn kj-btn-primary w-100"
+                                        @onclick="() => StartLessonAsync(activeLessonNumber + 1)">
+                                    <span>Học tiếp Bài @(activeLessonNumber + 1)</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+                            }
+                            <button type="button"
+                                    class="kj-btn w-100"
+                                    @onclick="() => StartLessonAsync(activeLessonNumber)">
+                                <i class="bi bi-arrow-clockwise"></i> Học lại Bài @activeLessonNumber
+                            </button>
+                            <button type="button"
+                                    class="kj-btn w-100"
+                                    @onclick="ExitLessonAsync">
+                                <i class="bi bi-list-ul"></i> Về danh sách bài học
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- #endregion: Lesson Complete Celebration -->
+            }
+            else if (CurrentStep is not null)
+            {
+                @if (IsWritingStep(CurrentStep.StepType))
+                {
+                    <!-- #region: Guided Writing Step (Matches Images 1 & 3) -->
+                    <div class="kj-session-body kj-write-body">
+                        <div class="kj-step-instruction">
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <span>@CurrentStep.Instruction</span>
+                                @if (!string.IsNullOrWhiteSpace(CurrentStep.ReadingRuleBadge))
+                                {
+                                    <span class="@(CurrentStep.ReadingRuleKind == "On" ? "kj-badge-on" : "kj-badge-kun") kj-rule-pill">
+                                        @CurrentStep.ReadingRuleBadge
+                                    </span>
+                                }
+                            </div>
+                            <span class="kj-step-counter-mini">Bài @activeLessonNumber • @(currentStepIndex + 1)/@lessonSteps.Count</span>
+                        </div>
+
+                        <div class="kj-write-prompt-block">
+                            <div class="kj-write-primary">@CurrentStep.PromptPrimary</div>
+                            @if (!string.IsNullOrWhiteSpace(CurrentStep.PromptSecondary))
+                            {
+                                <div class="kj-write-secondary">@CurrentStep.PromptSecondary</div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(CurrentStep.PromptTertiary))
+                            {
+                                <div class="kj-write-tertiary">@CurrentStep.PromptTertiary</div>
+                            }
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(CurrentStep.Mnemonic))
+                        {
+                            <div class="w-100" style="max-width: 420px;">
+                                <KanjiMnemonicCard Mnemonic="@CurrentStep.Mnemonic"
+                                                   Compact="true"
+                                                   Collapsible="true"
+                                                   ToggleLabel="Gợi ý nhớ mặt chữ (Bộ thủ & Tượng hình)" />
+                            </div>
+                        }
+
+                        <!-- Guided Square Writing Box with Green Start / Red End Dots -->
+                        <div class="kj-guided-box @(shakeWrong ? "is-shaking" : "") @(guidedKanjiDone ? "is-done" : "")">
+                            @if (isFreeFallbackMode && !CurrentStep.StepType.Equals(KanjiLessonStepType.WriteRecall))
+                            {
+                                <div class="kj-fallback-ghost kj-font-kanji" aria-hidden="true">@CurrentStep.KanjiCharacter</div>
+                            }
+
+                            <canvas @ref="guidedCanvasRef"
+                                    class="kj-guided-canvas"
+                                    aria-label="@($"Ô tập viết chữ Kanji {CurrentStep.HanViet}")"></canvas>
+
+                            @if (guidedKanjiDone)
+                            {
+                                <div class="kj-done-badge" aria-live="polite">
+                                    <i class="bi bi-check-lg"></i>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="kj-stroke-status-line" aria-live="polite">
+                            @if (guidedKanjiDone)
+                            {
+                                <span style="color: #4ADE80;"><i class="bi bi-check-circle-fill me-1"></i>Chính xác! (@CurrentStep.KanjiCharacter)</span>
+                            }
+                            else if (isLoadingStrokeOrder)
+                            {
+                                <span>Đang nạp thứ tự nét...</span>
+                            }
+                            else if (isFreeFallbackMode)
+                            {
+                                <span>Chế độ viết tự do • Đã vẽ @freeDrawnCount nét</span>
+                            }
+                            else if (CurrentStep.StepType == KanjiLessonStepType.WriteRecall && !recallHintRevealed)
+                            {
+                                <span>Nét @(guidedCompletedStrokes + 1) / @guidedTotalStrokes • Tự viết từ trí nhớ (bấm ▶ để gợi ý)</span>
+                            }
+                            else
+                            {
+                                <span>Nét @(guidedCompletedStrokes + 1) / @guidedTotalStrokes • Kéo từ chấm <strong style="color:#1CE04D;">xanh</strong> → <strong style="color:#F02D3A;">đỏ</strong></span>
+                            }
+                        </div>
+
+                        <!-- Bottom Circular Sky-Blue Play Button (Matches Images 1 & 3!) -->
+                        <div class="kj-write-bottom-bar">
+                            @if (isFreeFallbackMode)
+                            {
+                                <button type="button"
+                                        class="kj-btn"
+                                        @onclick="ResetGuidedCanvasAsync">
+                                    <i class="bi bi-eraser"></i> Xóa
+                                </button>
+                                <button type="button"
+                                        class="kj-blue-play-btn"
+                                        aria-label="Nghe phát âm tiếng Nhật"
+                                        @onclick="PlayStrokeHintAndAudioAsync">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                                <button type="button"
+                                        class="kj-btn kj-btn-primary"
+                                        disabled="@isAdvancing"
+                                        @onclick="CompleteFreeWriteStepAsync">
+                                    Tiếp tục <i class="bi bi-arrow-right"></i>
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button"
+                                        class="kj-blue-play-btn"
+                                        aria-label="Xem hướng dẫn nét hiện tại và nghe phát âm"
+                                        @onclick="PlayStrokeHintAndAudioAsync">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                    <!-- #endregion: Guided Writing Step -->
+                }
+                else
+                {
+                    <!-- #region: Recognition Quiz Step (Matches Images 2 & 4) -->
+                    <div class="kj-session-body kj-quiz-body">
+                        <div class="kj-step-instruction">
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <span>@CurrentStep.Instruction</span>
+                                @if (!string.IsNullOrWhiteSpace(CurrentStep.ReadingRuleBadge))
+                                {
+                                    <span class="@(CurrentStep.ReadingRuleKind == "On" ? "kj-badge-on" : "kj-badge-kun") kj-rule-pill">
+                                        @CurrentStep.ReadingRuleBadge
+                                    </span>
+                                }
+                            </div>
+                            <span class="kj-step-counter-mini">Bài @activeLessonNumber • @(currentStepIndex + 1)/@lessonSteps.Count</span>
+                        </div>
+
+                        <div class="kj-quiz-center-stage">
+                            <button type="button"
+                                    class="kj-quiz-hero-btn"
+                                    aria-label="Nghe phát âm tiếng Nhật"
+                                    @onclick="() => SpeakAsync(CurrentStep.SpeakText)">
+                                <div class="kj-quiz-hero-kanji kj-font-kanji @(CurrentStep.PromptPrimary.Length > 1 ? "is-compound" : "")">
+                                    @CurrentStep.PromptPrimary
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(CurrentStep.PromptSecondary))
+                                {
+                                    <div class="kj-quiz-hero-sub">@CurrentStep.PromptSecondary</div>
+                                }
+                            </button>
+                        </div>
+
+                        <!-- Bottom-Anchored Full-Width Pill-Rectangle Option Buttons -->
+                        <div class="kj-lesson-options-stack">
+                            @foreach (var opt in CurrentStep.Options)
+                            {
+                                string cls = "kj-lesson-option-btn";
+                                if (quizStepAnswered)
+                                {
+                                    if (opt == CurrentStep.CorrectAnswer)
+                                    {
+                                        cls += " is-correct";
+                                    }
+                                    else if (opt == selectedOption)
+                                    {
+                                        cls += " is-wrong";
+                                    }
+                                }
+
+                                <button type="button"
+                                        @key="@($"{CurrentStep.StepKey}-{opt}")"
+                                        class="@cls"
+                                        disabled="@quizStepAnswered"
+                                        @onclick="() => SubmitQuizStepAsync(opt)">
+                                    <span>@opt</span>
+                                </button>
+                            }
+
+                            @if (quizStepAnswered && selectedOption != CurrentStep.CorrectAnswer)
+                            {
+                                @if (!string.IsNullOrWhiteSpace(CurrentStep.ExplanationNote))
+                                {
+                                    <div class="kj-rule-explain-box" role="status">
+                                        <i class="bi bi-lightbulb-fill" style="color: var(--kj-warning);"></i>
+                                        <span>@CurrentStep.ExplanationNote</span>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(CurrentStep.Mnemonic))
+                                {
+                                    <KanjiMnemonicCard Mnemonic="@CurrentStep.Mnemonic"
+                                                       Compact="true"
+                                                       Collapsible="true"
+                                                       ToggleLabel="Xem cách nhớ mặt chữ (Bộ thủ & Tượng hình)" />
+                                }
+                                <button type="button"
+                                        class="kj-btn kj-btn-primary w-100 mt-1"
+                                        @onclick="AdvanceAfterWrongQuizAsync">
+                                    Tiếp tục <i class="bi bi-arrow-right"></i>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                    <!-- #endregion: Recognition Quiz Step -->
+                }
+            }
+        </div>
+
+        <!-- #region: In-Lesson Settings Modal -->
+        @if (showLessonSettings)
+        {
+            <div class="kj-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kjLessonSettingsTitle">
+                <div class="kj-modal-dialog" style="max-width: 440px;">
+                    <div class="kj-modal-header">
+                        <h2 id="kjLessonSettingsTitle" class="h6 fw-bold mb-0">
+                            <i class="bi bi-gear-fill me-2" style="color: var(--kj-accent);"></i>Cài đặt bài học
+                        </h2>
+                        <button type="button" class="kj-icon-btn" aria-label="Đóng" @onclick="() => showLessonSettings = false">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="kj-modal-body d-flex flex-column gap-3">
+                        <div class="kj-ls-setting-row">
+                            <div>
+                                <div class="fw-semibold">Kiểm tra vẽ theo nét (🟢 → 🔴)</div>
+                                <div class="small" style="color: var(--kj-text-muted);">Tắt nếu muốn luyện viết tự do không cần chấm nét</div>
+                            </div>
+                            <button type="button"
+                                    class="kj-chip @(strictStrokeCheck ? "active" : "")"
+                                    @onclick="ToggleStrictStrokeCheckAsync">
+                                @(strictStrokeCheck ? "Đang bật" : "Tự do")
+                            </button>
+                        </div>
+
+                        <div class="kj-ls-setting-row">
+                            <div>
+                                <div class="fw-semibold">Âm thanh phản hồi</div>
+                                <div class="small" style="color: var(--kj-text-muted);">Âm báo khi vẽ đúng nét hoặc chọn đáp án</div>
+                            </div>
+                            <button type="button"
+                                    class="kj-chip @(settings.SoundEnabled ? "active" : "")"
+                                    @onclick="ToggleSoundSettingAsync">
+                                @(settings.SoundEnabled ? "Đang bật" : "Đang tắt")
+                            </button>
+                        </div>
+
+                        <div class="kj-ls-setting-row">
+                            <div>
+                                <div class="fw-semibold">Tự đọc phát âm tiếng Nhật</div>
+                                <div class="small" style="color: var(--kj-text-muted);">Phát âm khi hoàn thành chữ hoặc trả lời đúng</div>
+                            </div>
+                            <button type="button"
+                                    class="kj-chip @(autoSpeakJapanese ? "active" : "")"
+                                    @onclick="() => autoSpeakJapanese = !autoSpeakJapanese">
+                                @(autoSpeakJapanese ? "Đang bật" : "Đang tắt")
+                            </button>
+                        </div>
+
+                        @if (CurrentStep is not null && IsWritingStep(CurrentStep.StepType) && !guidedKanjiDone)
+                        {
+                            <button type="button" class="kj-btn w-100" @onclick="SkipCurrentWritingStepFromModalAsync">
+                                <i class="bi bi-skip-forward"></i> Chuyển sang bước tiếp theo
+                            </button>
+                        }
+                    </div>
+
+                    <div class="kj-modal-footer">
+                        <button type="button" class="kj-btn kj-btn-primary" @onclick="() => showLessonSettings = false">
+                            Tiếp tục học
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+        <!-- #endregion: In-Lesson Settings Modal -->
+        <!-- #endregion: Interactive Guided Memory Lesson Session -->
+    }
+</div>
+
+@code {
+    #region Query Parameters
+
+    [SupplyParameterFromQuery(Name = "groupId")]
+    public int? QueryGroupId { get; set; }
+
+    [SupplyParameterFromQuery(Name = "lesson")]
+    public int? QueryLessonNumber { get; set; }
+
+    #endregion
+
+    #region Private State
+
+    private List<KanjiGroupStatsDto> groups = new();
+    private List<KanjiLessonSummaryDto> lessons = new();
+    private int selectedGroupId;
+    private KanjiLessonMode lessonMode = KanjiLessonMode.Full;
+    private bool isLoading = true;
+    private bool isStartingLesson;
+
+    // Active lesson session state
+    private bool inLesson;
+    private bool lessonCompleted;
+    private int activeLessonNumber;
+    private List<KanjiItem> activeLessonItems = new();
+    private List<KanjiLessonStepDto> lessonSteps = new();
+    private int currentStepIndex;
+    private int initialStepCount;
+    private int totalStepsCompleted;
+    private int quizAttempts;
+    private int quizCorrectAttempts;
+
+    // Active step UI state
+    private bool quizStepAnswered;
+    private string? selectedOption;
+    private bool isAdvancing;
+
+    // Guided writing canvas state
+    private ElementReference guidedCanvasRef;
+    private Guid initializedCanvasStepKey;
+    private bool canvasAttached;
+    private bool isLoadingStrokeOrder;
+    private bool isFreeFallbackMode;
+    private bool strictStrokeCheck = true;
+    private bool autoSpeakJapanese = true;
+    private int guidedCompletedStrokes;
+    private int guidedTotalStrokes;
+    private int freeDrawnCount;
+    private bool guidedKanjiDone;
+    private bool recallHintRevealed;
+    private bool shakeWrong;
+    private bool showLessonSettings;
+
+    private KanjiUserSettingsModel settings = new();
+    private IJSObjectReference? jsModule;
+    private DotNetObjectReference<KanjiLessons>? dotNetRef;
+    private CancellationTokenSource? stepDelayCts;
+
+    private KanjiGroupStatsDto? selectedGroup => groups.FirstOrDefault(g => g.Id == selectedGroupId);
+    private int completedLessonsCount => lessons.Count(l => l.IsCompleted);
+    private int totalKanjiInGroup => lessons.Sum(l => l.Items.Count);
+    private int totalLearnedInGroup => lessons.Sum(l => l.LearnedCount);
+    private double OverallPercent => totalKanjiInGroup > 0 ? Math.Round((double)totalLearnedInGroup * 100 / totalKanjiInGroup, 1) : 0;
+
+    private KanjiLessonSummaryDto? NextRecommendedLesson =>
+        lessons.FirstOrDefault(l => !l.IsCompleted) ?? lessons.FirstOrDefault();
+
+    private KanjiLessonStepDto? CurrentStep =>
+        (currentStepIndex >= 0 && currentStepIndex < lessonSteps.Count) ? lessonSteps[currentStepIndex] : null;
+
+    private bool HasNextLesson => activeLessonNumber < lessons.Count;
+
+    private double SessionProgressPercent
+    {
+        get
+        {
+            if (lessonCompleted) return 100;
+            if (lessonSteps.Count == 0) return 0;
+            // Show subtle starting pill progress just like the reference screenshots
+            double raw = (double)currentStepIndex * 100.0 / lessonSteps.Count;
+            return Math.Clamp(Math.Max(6, Math.Round(raw, 1)), 6, 100);
+        }
+    }
+
+    private double LessonAccuracyPercent =>
+        quizAttempts > 0 ? Math.Round((double)quizCorrectAttempts * 100 / quizAttempts, 0) : 100;
+
+    private string BackToGridUrl => selectedGroupId > 0 ? $"/kanji?groupId={selectedGroupId}" : "/kanji";
+
+    #endregion
+
+    #region Lifecycle
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDirectoryAsync(QueryGroupId);
+
+        if (QueryLessonNumber.HasValue && QueryLessonNumber.Value >= 1 && QueryLessonNumber.Value <= lessons.Count)
+        {
+            await StartLessonAsync(QueryLessonNumber.Value);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./kanji-pad.js");
+            dotNetRef = DotNetObjectReference.Create(this);
+
+            string savedJson = await jsModule.InvokeAsync<string>("loadSettings");
+            if (!string.IsNullOrWhiteSpace(savedJson))
+            {
+                try
+                {
+                    var loaded = JsonSerializer.Deserialize<KanjiUserSettingsModel>(savedJson);
+                    if (loaded is not null) settings = loaded;
+                }
+                catch { }
+            }
+
+            await jsModule.InvokeVoidAsync("applyTheme", settings.LightTheme);
+            StateHasChanged();
+        }
+
+        // Attach or re-initialize guided canvas whenever entering a new writing step
+        if (jsModule is not null &&
+            inLesson &&
+            !lessonCompleted &&
+            CurrentStep is not null &&
+            IsWritingStep(CurrentStep.StepType) &&
+            initializedCanvasStepKey != CurrentStep.StepKey)
+        {
+            await InitializeGuidedCanvasForStepAsync(CurrentStep);
+        }
+    }
+
+    private async Task LoadDirectoryAsync(int? preferredGroupId)
+    {
+        isLoading = true;
+        try
+        {
+            groups = await KanjiService.GetGroupsWithStatsAsync();
+            if (preferredGroupId.HasValue && groups.Any(g => g.Id == preferredGroupId.Value))
+            {
+                selectedGroupId = preferredGroupId.Value;
+            }
+            else if (selectedGroupId == 0 || !groups.Any(g => g.Id == selectedGroupId))
+            {
+                selectedGroupId = groups.FirstOrDefault()?.Id ?? 0;
+            }
+
+            lessons = selectedGroupId > 0
+                ? await KanjiService.GetLessonsForGroupAsync(selectedGroupId, lessonSize: 5)
+                : new();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task HandleGroupChangedAsync(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int newId))
+        {
+            selectedGroupId = newId;
+            await LoadDirectoryAsync(newId);
+        }
+    }
+
+    #endregion
+
+    #region Lesson Lifecycle
+
+    private async Task StartLessonAsync(int lessonNumber)
+    {
+        if (isStartingLesson || selectedGroupId <= 0) return;
+        isStartingLesson = true;
+
+        try
+        {
+            CancelPendingDelay();
+            await DetachGuidedCanvasAsync();
+
+            var (items, steps) = await KanjiService.BuildLessonSessionAsync(selectedGroupId, lessonNumber, lessonMode, lessonSize: 5);
+            if (items.Count == 0 || steps.Count == 0)
+            {
+                return;
+            }
+
+            activeLessonNumber = lessonNumber;
+            activeLessonItems = items;
+            lessonSteps = steps;
+            initialStepCount = steps.Count;
+            currentStepIndex = 0;
+            totalStepsCompleted = 0;
+            quizAttempts = 0;
+            quizCorrectAttempts = 0;
+            lessonCompleted = false;
+            inLesson = true;
+
+            ResetStepTransientState();
+        }
+        finally
+        {
+            isStartingLesson = false;
+        }
+    }
+
+    private async Task ExitLessonAsync()
+    {
+        CancelPendingDelay();
+        await DetachGuidedCanvasAsync();
+        inLesson = false;
+        lessonCompleted = false;
+        showLessonSettings = false;
+        await LoadDirectoryAsync(selectedGroupId);
+    }
+
+    private void ResetStepTransientState()
+    {
+        quizStepAnswered = false;
+        selectedOption = null;
+        isAdvancing = false;
+        guidedCompletedStrokes = 0;
+        guidedTotalStrokes = 0;
+        freeDrawnCount = 0;
+        guidedKanjiDone = false;
+        recallHintRevealed = false;
+        shakeWrong = false;
+        initializedCanvasStepKey = Guid.Empty;
+    }
+
+    private async Task AdvanceToNextStepAsync()
+    {
+        await DetachGuidedCanvasAsync();
+        totalStepsCompleted++;
+
+        if (currentStepIndex + 1 >= lessonSteps.Count)
+        {
+            await CompleteLessonAsync();
+            return;
+        }
+
+        currentStepIndex++;
+        ResetStepTransientState();
+        StateHasChanged();
+    }
+
+    private async Task CompleteLessonAsync()
+    {
+        lessonCompleted = true;
+
+        // Mark all 5 Kanji in this completed lesson as Learned in SQLite
+        foreach (var item in activeLessonItems)
+        {
+            await KanjiService.SetLearnedAsync(item.Id, true);
+        }
+
+        if (settings.SoundEnabled && jsModule is not null)
+        {
+            await jsModule.InvokeVoidAsync("playFeedbackTone", "complete");
+        }
+
+        // Refresh lesson summaries so Next lesson button and directory progress stay synced
+        lessons = await KanjiService.GetLessonsForGroupAsync(selectedGroupId, lessonSize: 5);
+        StateHasChanged();
+    }
+
+    #endregion
+
+    #region Guided Writing Canvas Integration
+
+    private async Task InitializeGuidedCanvasForStepAsync(KanjiLessonStepDto step)
+    {
+        initializedCanvasStepKey = step.StepKey;
+        isLoadingStrokeOrder = true;
+        guidedCompletedStrokes = 0;
+        guidedTotalStrokes = 0;
+        freeDrawnCount = 0;
+        guidedKanjiDone = false;
+        recallHintRevealed = false;
+        StateHasChanged();
+
+        var strokeData = await StrokeService.GetStrokeOrderAsync(step.KanjiCharacter);
+        isLoadingStrokeOrder = false;
+
+        // Abort if step changed while fetching stroke data
+        if (CurrentStep?.StepKey != step.StepKey || jsModule is null || dotNetRef is null)
+        {
+            return;
+        }
+
+        bool useFreeMode = !strictStrokeCheck || !strokeData.Available;
+        isFreeFallbackMode = useFreeMode;
+        guidedTotalStrokes = strokeData.Strokes.Count;
+
+        var pathList = strokeData.Strokes.Select(s => s.PathData).ToArray();
+        await jsModule.InvokeVoidAsync("initGuidedPad", guidedCanvasRef, pathList, new
+        {
+            hideGuide = step.StepType == KanjiLessonStepType.WriteRecall,
+            soundEnabled = settings.SoundEnabled,
+            freeMode = useFreeMode,
+            lightTheme = settings.LightTheme
+        }, dotNetRef);
+
+        canvasAttached = true;
+        StateHasChanged();
+    }
+
+    private async Task DetachGuidedCanvasAsync()
+    {
+        if (canvasAttached && jsModule is not null)
+        {
+            try
+            {
+                await jsModule.InvokeVoidAsync("destroyGuidedPad", guidedCanvasRef);
+            }
+            catch { }
+            canvasAttached = false;
+        }
+        initializedCanvasStepKey = Guid.Empty;
+    }
+
+    [JSInvokable]
+    public void OnGuidedStrokeAccepted(int completedCount, int totalCount)
+    {
+        guidedCompletedStrokes = completedCount;
+        guidedTotalStrokes = totalCount;
+        recallHintRevealed = false;
+        shakeWrong = false;
+        InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public void OnGuidedStrokeMissed(int missCount, bool hintRevealed)
+    {
+        recallHintRevealed = hintRevealed;
+        shakeWrong = true;
+        InvokeAsync(StateHasChanged);
+
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(340);
+            shakeWrong = false;
+            await InvokeAsync(StateHasChanged);
+        });
+    }
+
+    [JSInvokable]
+    public void OnFreeStrokeCountChanged(int count)
+    {
+        freeDrawnCount = count;
+        InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public async Task OnGuidedKanjiCompleted()
+    {
+        if (isAdvancing || CurrentStep is null) return;
+        isAdvancing = true;
+        guidedKanjiDone = true;
+        guidedCompletedStrokes = guidedTotalStrokes;
+
+        await KanjiService.RecordWritePracticeAsync(CurrentStep.KanjiItemId, markLearned: false);
+
+        if (autoSpeakJapanese && !string.IsNullOrWhiteSpace(CurrentStep.SpeakText))
+        {
+            await SpeakAsync(CurrentStep.SpeakText);
+        }
+
+        await InvokeAsync(StateHasChanged);
+
+        CancelPendingDelay();
+        stepDelayCts = new CancellationTokenSource();
+        var token = stepDelayCts.Token;
+
+        try
+        {
+            await Task.Delay(720, token);
+            await InvokeAsync(AdvanceToNextStepAsync);
+        }
+        catch (TaskCanceledException) { }
+    }
+
+    private async Task PlayStrokeHintAndAudioAsync()
+    {
+        if (jsModule is null || CurrentStep is null) return;
+
+        if (!isFreeFallbackMode && canvasAttached)
+        {
+            recallHintRevealed = true;
+            await jsModule.InvokeVoidAsync("playGuidedCurrentStroke", guidedCanvasRef);
+        }
+
+        if (!string.IsNullOrWhiteSpace(CurrentStep.SpeakText))
+        {
+            await SpeakAsync(CurrentStep.SpeakText);
+        }
+    }
+
+    private async Task ResetGuidedCanvasAsync()
+    {
+        if (jsModule is null || !canvasAttached) return;
+        await jsModule.InvokeVoidAsync("resetGuidedPad", guidedCanvasRef);
+        freeDrawnCount = 0;
+        guidedCompletedStrokes = 0;
+    }
+
+    private async Task CompleteFreeWriteStepAsync()
+    {
+        if (isAdvancing || CurrentStep is null) return;
+        isAdvancing = true;
+
+        await KanjiService.RecordWritePracticeAsync(CurrentStep.KanjiItemId, markLearned: false);
+        if (settings.SoundEnabled && jsModule is not null)
+        {
+            await jsModule.InvokeVoidAsync("playFeedbackTone", "write");
+        }
+        if (autoSpeakJapanese && !string.IsNullOrWhiteSpace(CurrentStep.SpeakText))
+        {
+            await SpeakAsync(CurrentStep.SpeakText);
+        }
+
+        await AdvanceToNextStepAsync();
+    }
+
+    #endregion
+
+    #region Quiz Step Handlers
+
+    private async Task SubmitQuizStepAsync(string option)
+    {
+        if (quizStepAnswered || isAdvancing || CurrentStep is null) return;
+
+        quizStepAnswered = true;
+        selectedOption = option;
+        quizAttempts++;
+
+        bool isCorrect = string.Equals(option, CurrentStep.CorrectAnswer, StringComparison.Ordinal);
+
+        if (isCorrect)
+        {
+            quizCorrectAttempts++;
+            isAdvancing = true;
+
+            if (settings.SoundEnabled && jsModule is not null)
+            {
+                await jsModule.InvokeVoidAsync("playFeedbackTone", "success");
+            }
+            if (autoSpeakJapanese && !string.IsNullOrWhiteSpace(CurrentStep.SpeakText))
+            {
+                await SpeakAsync(CurrentStep.SpeakText);
+            }
+
+            StateHasChanged();
+
+            CancelPendingDelay();
+            stepDelayCts = new CancellationTokenSource();
+            var token = stepDelayCts.Token;
+            try
+            {
+                await Task.Delay(580, token);
+                await AdvanceToNextStepAsync();
+            }
+            catch (TaskCanceledException) { }
+        }
+        else
+        {
+            if (settings.SoundEnabled && jsModule is not null)
+            {
+                await jsModule.InvokeVoidAsync("playFeedbackTone", "error");
+            }
+
+            // Re-queue missed step later in the lesson (at most once per missed prompt) for reinforcement
+            if (!CurrentStep.IsRetry)
+            {
+                lessonSteps.Add(new KanjiLessonStepDto
+                {
+                    StepKey = Guid.NewGuid(),
+                    StepType = CurrentStep.StepType,
+                    KanjiItemId = CurrentStep.KanjiItemId,
+                    KanjiCharacter = CurrentStep.KanjiCharacter,
+                    HanViet = CurrentStep.HanViet,
+                    Instruction = CurrentStep.Instruction,
+                    PromptPrimary = CurrentStep.PromptPrimary,
+                    PromptSecondary = CurrentStep.PromptSecondary,
+                    PromptTertiary = CurrentStep.PromptTertiary,
+                    SpeakText = CurrentStep.SpeakText,
+                    CorrectAnswer = CurrentStep.CorrectAnswer,
+                    Options = CurrentStep.Options.ToList(),
+                    ReadingRuleBadge = CurrentStep.ReadingRuleBadge,
+                    ReadingRuleKind = CurrentStep.ReadingRuleKind,
+                    ExplanationNote = CurrentStep.ExplanationNote,
+                    IsRetry = true
+                });
+            }
+        }
+    }
+
+    private async Task AdvanceAfterWrongQuizAsync()
+    {
+        if (isAdvancing) return;
+        isAdvancing = true;
+        await AdvanceToNextStepAsync();
+    }
+
+    #endregion
+
+    #region In-Lesson Settings & Helpers
+
+    private async Task ToggleStrictStrokeCheckAsync()
+    {
+        strictStrokeCheck = !strictStrokeCheck;
+        if (CurrentStep is not null && IsWritingStep(CurrentStep.StepType))
+        {
+            await DetachGuidedCanvasAsync();
+            await InitializeGuidedCanvasForStepAsync(CurrentStep);
+        }
+    }
+
+    private async Task ToggleSoundSettingAsync()
+    {
+        settings.SoundEnabled = !settings.SoundEnabled;
+        if (jsModule is not null)
+        {
+            await jsModule.InvokeVoidAsync("saveSettings", JsonSerializer.Serialize(settings));
+        }
+    }
+
+    private async Task SkipCurrentWritingStepFromModalAsync()
+    {
+        showLessonSettings = false;
+        await AdvanceToNextStepAsync();
+    }
+
+    private async Task SpeakAsync(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text) || jsModule is null) return;
+        await jsModule.InvokeVoidAsync("speakJapanese", text, 0.88);
+    }
+
+    private static bool IsWritingStep(KanjiLessonStepType type) =>
+        type is KanjiLessonStepType.WriteGuided or KanjiLessonStepType.WriteRecall;
+
+    private void CancelPendingDelay()
+    {
+        stepDelayCts?.Cancel();
+        stepDelayCts?.Dispose();
+        stepDelayCts = null;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        CancelPendingDelay();
+        await DetachGuidedCanvasAsync();
+
+        if (jsModule is not null)
+        {
+            try { await jsModule.DisposeAsync(); } catch { }
+        }
+        dotNetRef?.Dispose();
+    }
+
+    #endregion
+}

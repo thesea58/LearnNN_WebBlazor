@@ -1,0 +1,577 @@
+@page "/"
+@layout KanjiLayout
+@using System.Text
+@using System.Text.Json
+@inject KanjiService KanjiSvc
+@inject JlptService JlptSvc
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+<PageTitle>NihongoWeb — Học Kanji & Luyện Thi JLPT</PageTitle>
+
+<div class="kj-container nh-home">
+    <!-- Top Header -->
+    <header class="nh-header">
+        <div class="nh-brand">
+            <div class="nh-brand-mark" aria-hidden="true">日</div>
+            <div>
+                <h1 class="nh-title">NihongoWeb</h1>
+                <p class="nh-subtitle">Học Kanji & Luyện thi JLPT N4 • Web tĩnh lưu tiến độ ngay trên trình duyệt</p>
+            </div>
+        </div>
+        <div class="nh-header-actions d-flex align-items-center gap-2">
+            @if (canInstallApp && !isStandaloneApp)
+            {
+                <button type="button" class="kj-btn kj-btn-primary kj-btn-sm" @onclick="PromptInstallAppAsync">
+                    <i class="bi bi-phone-fill"></i> Cài ứng dụng
+                </button>
+            }
+            <button type="button" class="kj-icon-btn" @onclick="ToggleThemeAsync" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng hoặc Tối">
+                <i class="bi @(lightTheme ? "bi-moon-stars-fill" : "bi-sun-fill")"></i>
+            </button>
+        </div>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(statusMessage))
+    {
+        <div class="nh-toast @(statusIsError ? "is-error" : "is-success")" role="status">
+            <i class="bi @(statusIsError ? "bi-exclamation-triangle-fill" : "bi-check-circle-fill")"></i>
+            <span>@statusMessage</span>
+            <button type="button" class="nh-toast-close" @onclick="() => statusMessage = null" aria-label="Đóng thông báo">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    }
+
+    @if (isLoading)
+    {
+        <div class="kj-card text-center py-5">
+            <div class="spinner-border text-primary mb-3" role="status"></div>
+            <div class="fw-semibold">Đang khởi tạo & nạp sẵn dữ liệu Tiếng Nhật N4...</div>
+            <div style="color: var(--kj-text-secondary); font-size: 0.88rem; margin-top: 0.25rem;">
+                Lần đầu mở trang sẽ tự động nạp 563 chữ Kanji và 400 câu JLPT vào IndexedDB.
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Core Modules -->
+        <section class="nh-grid" aria-label="Các phân hệ học tiếng Nhật">
+            <!-- Kanji Module -->
+            <div class="kj-card nh-module-card nh-card-kanji">
+                <div class="nh-card-top">
+                    <span class="nh-pill nh-pill-blue">Kanji N4 • Viết & Mazii</span>
+                    <span class="nh-stat-badge">@learnedKanji / @totalKanji chữ</span>
+                </div>
+                <h2 class="nh-card-title">Học chữ Hán (Kanji)</h2>
+                <p class="nh-card-desc">
+                    Lưới @totalKanji chữ Kanji kèm âm On/Kun, @totalVocab.ToString("N0") từ vựng ghép, cách nhớ Mazii, bảng tập viết theo nét KanjiVG và bài học 5 chữ/bài.
+                </p>
+                <div class="nh-progress-bar" aria-label="Tiến độ học Kanji">
+                    <div class="nh-progress-fill nh-fill-blue" style="width: @KanjiPercent%"></div>
+                </div>
+                <div class="nh-card-actions">
+                    <a href="/kanji" class="kj-btn kj-btn-primary">
+                        <i class="bi bi-grid-3x3-gap-fill"></i> Mở lưới Kanji
+                    </a>
+                    <a href="/kanji/lessons" class="kj-btn">
+                        <i class="bi bi-journal-check"></i> Bài học 5 chữ
+                    </a>
+                    <a href="/kanji/study" class="kj-btn">
+                        <i class="bi bi-lightning-charge-fill"></i> Ôn tập
+                    </a>
+                    <a href="/kanji/manage" class="kj-btn">
+                        <i class="bi bi-upload"></i> Import JSON
+                    </a>
+                </div>
+            </div>
+
+            <!-- JLPT Kanji 200 Module -->
+            <div class="kj-card nh-module-card nh-card-jlpt">
+                <div class="nh-card-top">
+                    <span class="nh-pill nh-pill-teal">JLPT N4 • Mondai 1 & 2</span>
+                    <span class="nh-stat-badge">@(kanjiSet?.MasteredCount ?? 0) / @(kanjiSet?.TotalQuestions ?? 200) câu</span>
+                </div>
+                <h2 class="nh-card-title">Luyện thi Kanji JLPT (200 câu)</h2>
+                <p class="nh-card-desc">
+                    120 câu Mondai 1 (đọc Kanji) & 80 câu Mondai 2 (chọn chữ Hán) chia 4 phần, có Furigana, dịch nghĩa, mẹo Sensei Minchan và chế độ thi thử bấm giờ.
+                </p>
+                <div class="nh-progress-bar" aria-label="Tiến độ JLPT Kanji">
+                    <div class="nh-progress-fill nh-fill-teal" style="width: @JlptKanjiPercent%"></div>
+                </div>
+                <div class="nh-card-actions">
+                    <a href="/jlpt" class="kj-btn kj-btn-primary">
+                        <i class="bi bi-mortarboard-fill"></i> Vào phòng luyện JLPT
+                    </a>
+                </div>
+            </div>
+
+            <!-- JLPT Mondai 3 200 Module -->
+            <div class="kj-card nh-module-card nh-card-mondai3">
+                <div class="nh-card-top">
+                    <span class="nh-pill nh-pill-amber">JLPT N4 • Mondai 3 (文脈規定)</span>
+                    <span class="nh-stat-badge">@(mondai3Set?.MasteredCount ?? 0) / @(mondai3Set?.TotalQuestions ?? 200) câu</span>
+                </div>
+                <h2 class="nh-card-title">Từ vựng theo ngữ cảnh (200 câu)</h2>
+                <p class="nh-card-desc">
+                    200 câu điền từ Mondai 3 chuẩn đề thi thật (đáp án thuần Hiragana/Katakana, hiển thị Kanji + giải thích chi tiết sau khi trả lời).
+                </p>
+                <div class="nh-progress-bar" aria-label="Tiến độ JLPT Mondai 3">
+                    <div class="nh-progress-fill nh-fill-amber" style="width: @JlptMondai3Percent%"></div>
+                </div>
+                <div class="nh-card-actions">
+                    <a href="/jlpt/mondai3" class="kj-btn kj-btn-primary">
+                        <i class="bi bi-translate"></i> Luyện Mondai 3
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bundled JSON Datasets + Progress Backup -->
+        <section class="nh-tools-grid">
+            <!-- Ready-to-Import JSON Files -->
+            <div class="kj-card">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <h3 class="nh-section-title mb-0">
+                        <i class="bi bi-filetype-json text-info"></i> Kho JSON có sẵn để tải & Import
+                    </h3>
+                </div>
+                <p class="nh-section-desc">
+                    Các bộ dữ liệu chuẩn đã được đóng gói sẵn trong thư mục <code>data-json/</code>. Bạn có thể tải về máy để chỉnh sửa/chia sẻ hoặc bấm nạp lại trực tiếp vào trình duyệt.
+                </p>
+
+                <div class="nh-json-list">
+                    <div class="nh-json-row">
+                        <div>
+                            <div class="nh-json-name">kanji_n4.json</div>
+                            <div class="nh-json-meta">563 chữ Kanji N4 + 2.205 từ vựng On/Kun & cách nhớ Mazii</div>
+                        </div>
+                        <div class="nh-json-btns">
+                            <a href="data-json/kanji_n4.json" download="kanji_n4.json" class="kj-btn kj-btn-sm">
+                                <i class="bi bi-download"></i> Tải
+                            </a>
+                            <button type="button" class="kj-btn kj-btn-sm" disabled="@isBusy" @onclick='() => ReimportBundledKanjiAsync()'>
+                                <i class="bi bi-arrow-repeat"></i> Nạp lại
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="nh-json-row">
+                        <div>
+                            <div class="nh-json-name">jlpt_n4_kanji_200.json</div>
+                            <div class="nh-json-meta">200 câu trắc nghiệm Kanji JLPT N4 (Mondai 1 & 2)</div>
+                        </div>
+                        <div class="nh-json-btns">
+                            <a href="data-json/jlpt_n4_kanji_200.json" download="jlpt_n4_kanji_200.json" class="kj-btn kj-btn-sm">
+                                <i class="bi bi-download"></i> Tải
+                            </a>
+                            <button type="button" class="kj-btn kj-btn-sm" disabled="@isBusy" @onclick='() => ReimportBundledJlptAsync("data-json/jlpt_n4_kanji_200.json", "JLPT N4 Kanji 200 câu")'>
+                                <i class="bi bi-arrow-repeat"></i> Nạp lại
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="nh-json-row">
+                        <div>
+                            <div class="nh-json-name">jlpt_n4_mondai3_200.json</div>
+                            <div class="nh-json-meta">200 câu Từ vựng Mondai 3 JLPT N4 (文脈規定)</div>
+                        </div>
+                        <div class="nh-json-btns">
+                            <a href="data-json/jlpt_n4_mondai3_200.json" download="jlpt_n4_mondai3_200.json" class="kj-btn kj-btn-sm">
+                                <i class="bi bi-download"></i> Tải
+                            </a>
+                            <button type="button" class="kj-btn kj-btn-sm" disabled="@isBusy" @onclick='() => ReimportBundledJlptAsync("data-json/jlpt_n4_mondai3_200.json", "JLPT N4 Mondai 3 200 câu")'>
+                                <i class="bi bi-arrow-repeat"></i> Nạp lại
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Progress Backup & Restore -->
+            <div class="kj-card">
+                <h3 class="nh-section-title mb-2">
+                    <i class="bi bi-cloud-arrow-down-fill text-success"></i> Sao lưu & Đồng bộ tiến độ
+                </h3>
+                <p class="nh-section-desc">
+                    Vì đây là web tĩnh (Cloudflare Pages), toàn bộ tiến độ học, số lần tập viết, bookmark và lịch sử thi thử được lưu cục bộ trong <strong>IndexedDB</strong> của trình duyệt. Hãy xuất file sao lưu khi muốn chuyển sang điện thoại hoặc máy tính khác.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="button" class="kj-btn kj-btn-primary" disabled="@isBusy" @onclick="ExportFullBackupAsync">
+                        <i class="bi bi-download"></i> Xuất file sao lưu tiến độ (.json)
+                    </button>
+
+                    <label class="kj-btn nh-file-btn @(isBusy ? "disabled" : "")">
+                        <i class="bi bi-upload"></i> @(isBusy ? "Đang xử lý..." : "Khôi phục từ file sao lưu")
+                        <InputFile @key="backupInputKey" OnChange="ImportFullBackupAsync" accept=".json,application/json,text/plain" style="display:none;" />
+                    </label>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(backupInlineStatus))
+                {
+                    <div class="nh-toast @(backupInlineError ? "is-error" : "is-success") mt-3 mb-0" role="status">
+                        <i class="bi @(backupInlineError ? "bi-exclamation-triangle-fill" : "bi-check-circle-fill")"></i>
+                        <span>@backupInlineStatus</span>
+                    </div>
+                }
+
+                <div class="nh-tip-box mt-3">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span>
+                        Muốn thêm bộ Kanji N3/N2 mới? Vào <a href="/kanji/manage">Quản lý Kanji → Nhập JSON</a>.
+                        Muốn thêm bộ đề JLPT mới? Vào <a href="/jlpt">Luyện thi JLPT → Nhập JSON</a>.
+                    </span>
+                </div>
+            </div>
+        </section>
+    }
+</div>
+
+@code {
+    private bool isLoading = true;
+    private bool isBusy;
+    private bool lightTheme;
+    private bool canInstallApp;
+    private bool isStandaloneApp;
+    private int backupInputKey;
+    private string? statusMessage;
+    private bool statusIsError;
+    private string? backupInlineStatus;
+    private bool backupInlineError;
+
+    private int totalKanji;
+    private int learnedKanji;
+    private int totalVocab;
+    private JlptExamSetSummaryDto? kanjiSet;
+    private JlptExamSetSummaryDto? mondai3Set;
+
+    private IJSObjectReference? jsModule;
+
+    private int KanjiPercent => totalKanji > 0 ? (int)Math.Round(learnedKanji * 100.0 / totalKanji) : 0;
+    private int JlptKanjiPercent => kanjiSet is { TotalQuestions: > 0 } ? (int)Math.Round(kanjiSet.MasteredCount * 100.0 / kanjiSet.TotalQuestions) : 0;
+    private int JlptMondai3Percent => mondai3Set is { TotalQuestions: > 0 } ? (int)Math.Round(mondai3Set.MasteredCount * 100.0 / mondai3Set.TotalQuestions) : 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDashboardAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./kanji-pad.js");
+                string savedJson = await jsModule.InvokeAsync<string>("loadSettings");
+                if (!string.IsNullOrWhiteSpace(savedJson))
+                {
+                    var settings = JsonSerializer.Deserialize<KanjiUserSettingsModel>(savedJson, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                    if (settings is not null)
+                    {
+                        lightTheme = settings.LightTheme;
+                        await jsModule.InvokeVoidAsync("applyTheme", lightTheme);
+                    }
+                }
+
+                isStandaloneApp = await JS.InvokeAsync<bool>("nihongoPwa.isStandalone");
+                canInstallApp = await JS.InvokeAsync<bool>("nihongoPwa.canInstall");
+                StateHasChanged();
+            }
+            catch
+            {
+                // Ignore JS init errors
+            }
+        }
+    }
+
+    private async Task PromptInstallAppAsync()
+    {
+        try
+        {
+            string outcome = await JS.InvokeAsync<string>("nihongoPwa.promptInstall");
+            if (outcome == "accepted")
+            {
+                canInstallApp = false;
+                statusIsError = false;
+                statusMessage = "Đang cài đặt NihongoWeb về màn hình chính của bạn!";
+            }
+        }
+        catch
+        {
+            // Ignore install prompt errors
+        }
+    }
+
+    private async Task LoadDashboardAsync()
+    {
+        isLoading = true;
+        try
+        {
+            var groupsTask = KanjiSvc.GetGroupsWithStatsAsync();
+            var setsTask = JlptSvc.GetExamSetsWithStatsAsync();
+            await Task.WhenAll(groupsTask, setsTask);
+
+            var groups = groupsTask.Result;
+            totalKanji = groups.Sum(g => g.TotalKanji);
+            learnedKanji = groups.Sum(g => g.LearnedKanji);
+            totalVocab = groups.Sum(g => g.TotalVocabularies);
+
+            var sets = setsTask.Result;
+            kanjiSet = sets.FirstOrDefault(s => string.Equals(s.Code, JlptService.DefaultN4KanjiSetCode, StringComparison.OrdinalIgnoreCase))
+                       ?? sets.FirstOrDefault();
+            mondai3Set = sets.FirstOrDefault(s => string.Equals(s.Code, JlptService.DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase));
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task ToggleThemeAsync()
+    {
+        lightTheme = !lightTheme;
+        if (jsModule is not null)
+        {
+            KanjiUserSettingsModel settings = new();
+            try
+            {
+                string savedJson = await jsModule.InvokeAsync<string>("loadSettings");
+                if (!string.IsNullOrWhiteSpace(savedJson))
+                {
+                    settings = JsonSerializer.Deserialize<KanjiUserSettingsModel>(savedJson, new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+                }
+            }
+            catch { }
+
+            settings.LightTheme = lightTheme;
+            string updated = JsonSerializer.Serialize(settings, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+            await jsModule.InvokeVoidAsync("saveSettings", updated);
+            await jsModule.InvokeVoidAsync("applyTheme", lightTheme);
+        }
+    }
+
+    private async Task ReimportBundledKanjiAsync()
+    {
+        isBusy = true;
+        statusMessage = null;
+        try
+        {
+            string rawJson = await Http.GetStringAsync("data-json/kanji_n4.json");
+            var res = await KanjiSvc.ExecuteJsonImportAsync(rawJson, new KanjiImportOptions
+            {
+                TargetMode = KanjiImportTargetMode.NewGroup,
+                NewGroupName = "Kanji N4",
+                NewGroupDescription = "563 chữ Kanji N4 mở rộng kèm âm On/Kun, cách nhớ và từ vựng ghép",
+                DuplicateStrategy = KanjiDuplicateStrategy.UpdateKeepProgress
+            });
+            statusIsError = !res.Success;
+            statusMessage = res.Message;
+            await LoadDashboardAsync();
+        }
+        catch (Exception ex)
+        {
+            statusIsError = true;
+            statusMessage = $"Lỗi nạp kanji_n4.json: {ex.Message}";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task ReimportBundledJlptAsync(string url, string label)
+    {
+        isBusy = true;
+        statusMessage = null;
+        try
+        {
+            string rawJson = await Http.GetStringAsync(url);
+            var res = await JlptSvc.ImportExamSetJsonAsync(rawJson);
+            statusIsError = !res.Success;
+            statusMessage = res.Success ? $"[{label}] {res.Message}" : res.Message;
+            await LoadDashboardAsync();
+        }
+        catch (Exception ex)
+        {
+            statusIsError = true;
+            statusMessage = $"Lỗi nạp {label}: {ex.Message}";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private sealed class CompactProgressBackupEnvelope
+    {
+        public string App { get; set; } = "NihongoWeb";
+        public int Version { get; set; } = 2;
+        public DateTime ExportedAtUtc { get; set; } = DateTime.UtcNow;
+        public List<KanjiService.KanjiProgressEntry> KanjiProgress { get; set; } = new();
+        public List<JlptService.JlptQuestionProgressEntry> JlptProgress { get; set; } = new();
+        public List<JlptService.JlptSessionProgressEntry> JlptSessions { get; set; } = new();
+    }
+
+    private async Task ExportFullBackupAsync()
+    {
+        isBusy = true;
+        try
+        {
+            var kanjiProg = await KanjiSvc.ExportProgressOnlyAsync();
+            var (jlptProg, jlptSessions) = await JlptSvc.ExportProgressOnlyAsync();
+
+            var backup = new CompactProgressBackupEnvelope
+            {
+                KanjiProgress = kanjiProg,
+                JlptProgress = jlptProg,
+                JlptSessions = jlptSessions
+            };
+
+            string json = JsonSerializer.Serialize(backup, new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            });
+
+            jsModule ??= await JS.InvokeAsync<IJSObjectReference>("import", "./kanji-pad.js");
+            string fileName = $"nihongoweb_progress_{DateTime.Now:yyyyMMdd_HHmm}.json";
+            await jsModule.InvokeVoidAsync("downloadTextFile", fileName, json);
+
+            string msg = $"Đã xuất file tiến độ gọn nhẹ {fileName} ({Math.Max(1, json.Length / 1024)} KB).";
+            statusIsError = false;
+            statusMessage = msg;
+            backupInlineError = false;
+            backupInlineStatus = msg;
+        }
+        catch (Exception ex)
+        {
+            string errMsg = $"Xuất sao lưu thất bại: {ex.Message}";
+            statusIsError = true;
+            statusMessage = errMsg;
+            backupInlineError = true;
+            backupInlineStatus = errMsg;
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task ImportFullBackupAsync(InputFileChangeEventArgs e)
+    {
+        isBusy = true;
+        statusMessage = null;
+        backupInlineError = false;
+        backupInlineStatus = "Đang đọc file tiến độ JSON và lưu vào trình duyệt...";
+        StateHasChanged();
+        await Task.Yield();
+
+        try
+        {
+            var file = e.File;
+            await using var stream = file.OpenReadStream(maxAllowedSize: 25 * 1024 * 1024);
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+            string raw = await reader.ReadToEndAsync();
+
+            using var doc = JsonDocument.Parse(raw);
+            var root = doc.RootElement;
+
+            var jsonOpts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+            bool restoredKanji = false;
+            bool restoredJlpt = false;
+            var errors = new List<string>();
+
+            // Format v2 (Compact progress-only JSON ~15-30 KB — fast on mobile)
+            bool isCompact =
+                root.TryGetProperty("KanjiProgress", out _) || root.TryGetProperty("kanjiProgress", out _) ||
+                root.TryGetProperty("JlptProgress", out _) || root.TryGetProperty("jlptProgress", out _);
+
+            if (isCompact)
+            {
+                if (root.TryGetProperty("KanjiProgress", out var kpProp) || root.TryGetProperty("kanjiProgress", out kpProp))
+                {
+                    var entries = JsonSerializer.Deserialize<List<KanjiService.KanjiProgressEntry>>(kpProp.GetRawText(), jsonOpts);
+                    var (ok, _, err) = await KanjiSvc.ImportProgressOnlyAsync(entries);
+                    restoredKanji = ok;
+                    if (!ok && !string.IsNullOrWhiteSpace(err)) errors.Add($"Kanji: {err}");
+                }
+
+                List<JlptService.JlptQuestionProgressEntry>? qEntries = null;
+                List<JlptService.JlptSessionProgressEntry>? sEntries = null;
+                if (root.TryGetProperty("JlptProgress", out var jpProp) || root.TryGetProperty("jlptProgress", out jpProp))
+                {
+                    qEntries = JsonSerializer.Deserialize<List<JlptService.JlptQuestionProgressEntry>>(jpProp.GetRawText(), jsonOpts);
+                }
+                if (root.TryGetProperty("JlptSessions", out var jsProp) || root.TryGetProperty("jlptSessions", out jsProp))
+                {
+                    sEntries = JsonSerializer.Deserialize<List<JlptService.JlptSessionProgressEntry>>(jsProp.GetRawText(), jsonOpts);
+                }
+                if (qEntries is not null || sEntries is not null)
+                {
+                    var (ok, _, _, err) = await JlptSvc.ImportProgressOnlyAsync(qEntries, sEntries);
+                    restoredJlpt = ok;
+                    if (!ok && !string.IsNullOrWhiteSpace(err)) errors.Add($"JLPT: {err}");
+                }
+            }
+            else
+            {
+                // Format v1 (Legacy full state backup ~2 MB)
+                if (root.TryGetProperty("KanjiState", out var kProp) || root.TryGetProperty("kanjiState", out kProp))
+                {
+                    var (ok, err) = await KanjiSvc.ImportRawStateJsonAsync(kProp.GetRawText());
+                    restoredKanji = ok;
+                    if (!ok && !string.IsNullOrWhiteSpace(err)) errors.Add($"Kanji: {err}");
+                }
+
+                if (root.TryGetProperty("JlptState", out var jProp) || root.TryGetProperty("jlptState", out jProp))
+                {
+                    var (ok, err) = await JlptSvc.ImportRawStateJsonAsync(jProp.GetRawText());
+                    restoredJlpt = ok;
+                    if (!ok && !string.IsNullOrWhiteSpace(err)) errors.Add($"JLPT: {err}");
+                }
+            }
+
+            if (!restoredKanji && !restoredJlpt)
+            {
+                string detail = errors.Count > 0
+                    ? $"Khôi phục thất bại: {string.Join(" | ", errors)}"
+                    : "File JSON không đúng định dạng sao lưu tiến độ NihongoWeb.";
+                statusIsError = true;
+                statusMessage = detail;
+                backupInlineError = true;
+                backupInlineStatus = detail;
+            }
+            else
+            {
+                await LoadDashboardAsync();
+                int jlptDone = (kanjiSet?.MasteredCount ?? 0) + (mondai3Set?.MasteredCount ?? 0);
+                int jlptTotal = (kanjiSet?.TotalQuestions ?? 0) + (mondai3Set?.TotalQuestions ?? 0);
+                string msg = $"Khôi phục & lưu IndexedDB thành công! Kanji: {learnedKanji}/{totalKanji} chữ đã học • JLPT: {jlptDone}/{jlptTotal} câu đúng.";
+                if (errors.Count > 0)
+                {
+                    msg += $" (Cảnh báo: {string.Join(" | ", errors)})";
+                }
+                statusIsError = false;
+                statusMessage = msg;
+                backupInlineError = false;
+                backupInlineStatus = msg;
+            }
+        }
+        catch (Exception ex)
+        {
+            string errMsg = $"Khôi phục thất bại: {ex.Message}";
+            statusIsError = true;
+            statusMessage = errMsg;
+            backupInlineError = true;
+            backupInlineStatus = errMsg;
+        }
+        finally
+        {
+            isBusy = false;
+            backupInputKey++;
+            StateHasChanged();
+        }
+    }
+}

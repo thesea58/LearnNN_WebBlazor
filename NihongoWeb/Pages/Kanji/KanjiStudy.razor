@@ -1,0 +1,883 @@
+@page "/kanji/study"
+@layout KanjiLayout
+@using System.Text.Json
+@inject IKanjiService KanjiService
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<PageTitle>Ôn tập Kanji &amp; Từ vựng</PageTitle>
+
+<div class="kj-study-root">
+    <!-- #region: Sticky Top Bar -->
+    <header class="kj-topbar">
+        <div class="kj-topbar-inner">
+            <div class="d-flex align-items-center gap-2">
+                @if (inSession)
+                {
+                    <button type="button" class="kj-icon-btn" aria-label="Thoát phiên ôn tập" @onclick="ExitSession">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                    <span class="fw-bold" style="font-size: 0.96rem;">@ActiveModeTitle</span>
+                }
+                else
+                {
+                    <a href="@BackToGridUrl" class="kj-icon-btn" aria-label="Quay lại lưới Kanji">
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+                    <h1 class="h6 fw-bold mb-0">Ôn tập Kanji &amp; Từ vựng</h1>
+                }
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                @if (inSession && !sessionCompleted)
+                {
+                    <span class="kj-session-counter">@SessionProgressText</span>
+                }
+                else
+                {
+                    <a href="/kanji/manage" class="kj-icon-btn kj-icon-btn-surface" aria-label="Quản lý từ vựng và nhập JSON">
+                        <i class="bi bi-folder2-open"></i>
+                    </a>
+                }
+            </div>
+        </div>
+    </header>
+    <!-- #endregion: Sticky Top Bar -->
+
+    <main class="kj-study-main">
+        @if (isLoading)
+        {
+            <div class="kj-center-box">
+                <div class="spinner-border" style="color: var(--kj-accent);" role="status">
+                    <span class="visually-hidden">Đang tải...</span>
+                </div>
+            </div>
+        }
+        else if (!inSession)
+        {
+            <!-- #region: Study Setup Screen -->
+            <div class="kj-setup-wrap">
+                <a href="@(selectedGroupId > 0 ? $"/kanji/lessons?groupId={selectedGroupId}" : "/kanji/lessons")"
+                   class="kj-card d-flex align-items-center justify-content-between gap-3 text-decoration-none"
+                   style="border-color: color-mix(in srgb, var(--kj-accent) 45%, transparent); color: var(--kj-text);">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kj-mode-icon mb-0" style="background: var(--kj-accent-soft); color: var(--kj-accent); flex-shrink: 0;">
+                            <i class="bi bi-journal-check"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Học theo bài (5 chữ / bài)</div>
+                            <div class="small" style="color: var(--kj-text-secondary);">
+                                Chia nhóm theo đúng thứ tự dữ liệu, luyện viết theo nét xanh → đỏ &amp; trắc nghiệm ghi nhớ từng bước.
+                            </div>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-right fs-5" style="color: var(--kj-accent);"></i>
+                </a>
+
+                <div class="kj-card">
+                    <h2 class="h6 fw-bold mb-3">
+                        <i class="bi bi-sliders me-2" style="color: var(--kj-accent);"></i>Thiết lập phiên ôn tập
+                    </h2>
+
+                    <div class="kj-setup-grid">
+                        <div>
+                            <label class="kj-field-label" for="studyGroupSelect">Nhóm Kanji</label>
+                            <select id="studyGroupSelect" class="kj-select" @bind="selectedGroupId">
+                                <option value="0">Tất cả nhóm (@groups.Sum(g => g.TotalKanji) chữ)</option>
+                                @foreach (var g in groups)
+                                {
+                                    <option @key="g.Id" value="@g.Id">@g.Name (@g.LearnedKanji/@g.TotalKanji đã học)</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="kj-field-label" for="studyFilterSelect">Lọc theo tiến độ</label>
+                            <select id="studyFilterSelect" class="kj-select" @bind="progressFilter">
+                                <option value="@KanjiProgressFilter.All">Tất cả chữ Kanji</option>
+                                <option value="@KanjiProgressFilter.UnlearnedOnly">Chỉ chữ Chưa học</option>
+                                <option value="@KanjiProgressFilter.LearnedOnly">Chỉ chữ Đã học (ôn lại)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="kj-field-label" for="studyLimitSelect">Số lượng thẻ / câu hỏi</label>
+                            <select id="studyLimitSelect" class="kj-select" @bind="sessionLimit">
+                                <option value="10">10 chữ</option>
+                                <option value="20">20 chữ</option>
+                                <option value="30">30 chữ</option>
+                                <option value="0">Tất cả trong nhóm</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="kj-field-label" for="quizTypeSelect">Kiểu trắc nghiệm (Quiz)</label>
+                            <select id="quizTypeSelect" class="kj-select" @bind="quizType">
+                                <option value="@KanjiQuizType.Mixed">Hỗn hợp (Hán Việt + Từ vựng + Hiragana)</option>
+                                <option value="@KanjiQuizType.KanjiToHanViet">Chữ Kanji → Âm Hán Việt</option>
+                                <option value="@KanjiQuizType.VocabToMeaning">Từ vựng Kanji → Nghĩa tiếng Việt</option>
+                                <option value="@KanjiQuizType.VocabToHiragana">Từ vựng Kanji → Cách đọc Hiragana</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(setupError))
+                    {
+                        <div class="kj-alert-warn mt-3" role="alert">
+                            <i class="bi bi-exclamation-circle-fill"></i>
+                            <span>@setupError</span>
+                        </div>
+                    }
+                </div>
+
+                <!-- 3 Mode Cards -->
+                <div class="kj-mode-grid">
+                    <button type="button"
+                            class="kj-mode-card"
+                            disabled="@isStarting"
+                            @onclick="() => StartSessionAsync(KanjiStudyMode.Flashcard)">
+                        <div class="kj-mode-icon" style="background: var(--kj-accent-soft); color: var(--kj-accent);">
+                            <i class="bi bi-layers-fill"></i>
+                        </div>
+                        <div class="kj-mode-title">Flashcard Kanji</div>
+                        <div class="kj-mode-desc">
+                            Lật thẻ học mặt chữ, Hán Việt, âm On/Kun, từ ghép có phát âm tiếng Nhật và đánh dấu tiến độ trực tiếp.
+                        </div>
+                        <span class="kj-mode-cta">Bắt đầu học <i class="bi bi-arrow-right"></i></span>
+                    </button>
+
+                    <button type="button"
+                            class="kj-mode-card"
+                            disabled="@isStarting"
+                            @onclick="() => StartSessionAsync(KanjiStudyMode.Quiz)">
+                        <div class="kj-mode-icon" style="background: var(--kj-on-soft); color: var(--kj-on);">
+                            <i class="bi bi-patch-question-fill"></i>
+                        </div>
+                        <div class="kj-mode-title">Trắc nghiệm 4 đáp án</div>
+                        <div class="kj-mode-desc">
+                            Kiểm tra nhanh âm Hán Việt, cách đọc Hiragana và nghĩa từ ghép Kanji kèm giải thích tức thì.
+                        </div>
+                        <span class="kj-mode-cta">Làm bài Quiz <i class="bi bi-arrow-right"></i></span>
+                    </button>
+
+                    <button type="button"
+                            class="kj-mode-card"
+                            disabled="@isStarting"
+                            @onclick="() => StartSessionAsync(KanjiStudyMode.WritingDrill)">
+                        <div class="kj-mode-icon" style="background: var(--kj-kun-soft); color: var(--kj-kun);">
+                            <i class="bi bi-brush-fill"></i>
+                        </div>
+                        <div class="kj-mode-title">Luyện viết từ trí nhớ</div>
+                        <div class="kj-mode-desc">
+                            Ẩn mặt chữ Kanji, chỉ hiện Hán Việt &amp; gợi ý từ vựng để bạn tự viết tay rồi đối chiếu nét chuẩn KanjiVG.
+                        </div>
+                        <span class="kj-mode-cta">Luyện viết ngay <i class="bi bi-arrow-right"></i></span>
+                    </button>
+                </div>
+            </div>
+            <!-- #endregion: Study Setup Screen -->
+        }
+        else if (sessionCompleted)
+        {
+            <!-- #region: Session Summary Screen -->
+            <div class="kj-summary-wrap">
+                <div class="kj-card text-center py-4 px-3">
+                    <div class="kj-summary-badge">
+                        <i class="bi bi-trophy-fill"></i>
+                    </div>
+                    <h2 class="h4 fw-bold mb-1">Hoàn thành phiên ôn tập!</h2>
+                    <p class="mb-4" style="color: var(--kj-text-secondary);">
+                        @if (activeMode == KanjiStudyMode.Quiz)
+                        {
+                            <span>Bạn trả lời đúng <strong style="color: var(--kj-accent);">@sessionGoodCount / @quizQuestions.Count</strong> câu (@SummaryPercent%).</span>
+                        }
+                        else
+                        {
+                            <span>Đã ghi nhận thuộc/đạt <strong style="color: var(--kj-accent);">@sessionGoodCount / @deckItems.Count</strong> chữ Kanji.</span>
+                        }
+                    </p>
+
+                    @if (activeMode == KanjiStudyMode.Quiz && correctQuizKanjiIds.Count > 0 && !bulkMarkedQuizLearned)
+                    {
+                        <div class="mb-4">
+                            <button type="button"
+                                    class="kj-btn kj-btn-success"
+                                    disabled="@isBusy"
+                                    @onclick="MarkCorrectQuizKanjiLearnedAsync">
+                                <i class="bi bi-check-all"></i>
+                                Đánh dấu Đã học cho @correctQuizKanjiIds.Count chữ trả lời đúng
+                            </button>
+                        </div>
+                    }
+                    else if (bulkMarkedQuizLearned)
+                    {
+                        <div class="mb-4 small fw-semibold" style="color: var(--kj-success);">
+                            <i class="bi bi-check-circle-fill me-1"></i> Đã cập nhật trạng thái Đã học vào SQLite!
+                        </div>
+                    }
+
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <button type="button" class="kj-btn kj-btn-primary" @onclick="() => StartSessionAsync(activeMode)">
+                            <i class="bi bi-arrow-clockwise"></i> Học vòng mới
+                        </button>
+                        <button type="button" class="kj-btn" @onclick="ExitSession">
+                            <i class="bi bi-sliders"></i> Đổi chế độ
+                        </button>
+                        <a href="@BackToGridUrl" class="kj-btn">
+                            <i class="bi bi-grid-3x3-gap"></i> Về lưới Kanji
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- #endregion: Session Summary Screen -->
+        }
+        else if (activeMode == KanjiStudyMode.Flashcard && CurrentCard is not null)
+        {
+            <!-- #region: Flashcard Study Mode -->
+            <div class="kj-session-wrap">
+                <div class="kj-session-progress-bar">
+                    <div class="kj-session-progress-fill" style="width: @($"{SessionProgressPercent.ToString(System.Globalization.CultureInfo.InvariantCulture)}%");"></div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <button type="button" class="kj-chip @(reverseFlashcard ? "active" : "")" @onclick="ToggleReverseFlashcard">
+                        <i class="bi bi-arrow-left-right"></i>
+                        @(reverseFlashcard ? "Mặt trước: Hán Việt" : "Mặt trước: Chữ Kanji")
+                    </button>
+                    <a href="/kanji/practice/@CurrentCard.Id?groupId=@CurrentCard.KanjiGroupId" class="kj-chip">
+                        <i class="bi bi-brush"></i> Mở bảng viết
+                    </a>
+                </div>
+
+                <div class="kj-flashcard @(isCardFlipped ? "is-flipped" : "")"
+                     role="button"
+                     tabindex="0"
+                     aria-label="Chạm để lật thẻ Kanji"
+                     @onclick="FlipCard">
+                    @if (!isCardFlipped)
+                    {
+                        <div class="kj-fc-face kj-fc-front">
+                            <span class="kj-fc-hint-pill">Chạm để xem đáp án</span>
+                            @if (!reverseFlashcard)
+                            {
+                                <div class="kj-fc-kanji kj-font-kanji @(CurrentCard.IsLearned ? "is-learned" : "")">@CurrentCard.Character</div>
+                            }
+                            else
+                            {
+                                <div class="kj-fc-hanviet-front">@CurrentCard.HanViet</div>
+                                @if (!string.IsNullOrWhiteSpace(CurrentCard.MeaningNote))
+                                {
+                                    <p class="small mb-0" style="color: var(--kj-text-secondary);">@CurrentCard.MeaningNote</p>
+                                }
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="kj-fc-face kj-fc-back">
+                            <div class="kj-fc-back-head">
+                                <span class="kj-fc-mini-kanji kj-font-kanji">@CurrentCard.Character</span>
+                                <div>
+                                    <div class="kj-fc-hanviet">@CurrentCard.HanViet</div>
+                                    @if (!string.IsNullOrWhiteSpace(CurrentCard.MeaningNote))
+                                    {
+                                        <div class="small" style="color: var(--kj-text-secondary);">@CurrentCard.MeaningNote</div>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="kj-fc-readings">
+                                @foreach (var r in CurrentCard.Readings)
+                                {
+                                    bool isOn = r.ReadingType.Equals("On", StringComparison.OrdinalIgnoreCase);
+                                    <div @key="r.Id" class="kj-fc-reading-group">
+                                        <span class="@(isOn ? "kj-badge-on" : "kj-badge-kun")">
+                                            @(isOn ? "On" : "Kun"): @r.Reading
+                                        </span>
+                                        <div class="kj-fc-vocab-list">
+                                            @foreach (var v in r.Vocabularies)
+                                            {
+                                                <button type="button"
+                                                        @key="v.Id"
+                                                        class="kj-fc-vocab-pill"
+                                                        @onclick:stopPropagation="true"
+                                                        @onclick="() => SpeakAsync(v.Word)">
+                                                    <span class="kj-font-kanji fw-semibold">@v.Word</span>
+                                                    <span style="color: var(--kj-text-secondary);">(@v.Hiragana)</span>
+                                                    <span>– @v.Meaning</span>
+                                                    <i class="bi bi-volume-up" style="color: var(--kj-accent);"></i>
+                                                </button>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(CurrentCard.Mnemonic))
+                            {
+                                <div class="mt-2" @onclick:stopPropagation="true">
+                                    <KanjiMnemonicCard Mnemonic="@CurrentCard.Mnemonic" Compact="true" />
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="kj-fc-actions">
+                    @if (!isCardFlipped)
+                    {
+                        <button type="button" class="kj-btn kj-btn-primary w-100" @onclick="FlipCard">
+                            <i class="bi bi-arrow-repeat"></i> Lật thẻ xem nghĩa &amp; âm đọc
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button"
+                                class="kj-btn kj-btn-danger flex-fill"
+                                disabled="@isBusy"
+                                @onclick="() => RateFlashcardAsync(false)">
+                            <i class="bi bi-x-circle"></i> Chưa thuộc
+                        </button>
+                        <button type="button"
+                                class="kj-btn kj-btn-success flex-fill"
+                                disabled="@isBusy"
+                                @onclick="() => RateFlashcardAsync(true)">
+                            <i class="bi bi-check-circle-fill"></i> Đã học ✓
+                        </button>
+                    }
+                </div>
+            </div>
+            <!-- #endregion: Flashcard Study Mode -->
+        }
+        else if (activeMode == KanjiStudyMode.Quiz && CurrentQuestion is not null)
+        {
+            <!-- #region: Quiz 4-Choice Mode -->
+            <div class="kj-session-wrap">
+                <div class="kj-session-progress-bar">
+                    <div class="kj-session-progress-fill" style="width: @($"{SessionProgressPercent.ToString(System.Globalization.CultureInfo.InvariantCulture)}%");"></div>
+                </div>
+
+                <div class="kj-card kj-quiz-card">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="kj-badge-on">@CurrentQuestion.PromptBadge</span>
+                        @if (!string.IsNullOrWhiteSpace(CurrentQuestion.SpeakText))
+                        {
+                            <button type="button"
+                                    class="kj-icon-btn kj-icon-btn-surface"
+                                    aria-label="Nghe phát âm tiếng Nhật"
+                                    @onclick="() => SpeakAsync(CurrentQuestion.SpeakText)">
+                                <i class="bi bi-volume-up-fill"></i>
+                            </button>
+                        }
+                    </div>
+
+                    <div class="kj-quiz-prompt kj-font-kanji">@CurrentQuestion.PromptMain</div>
+                    @if (!string.IsNullOrWhiteSpace(CurrentQuestion.PromptSub))
+                    {
+                        <div class="kj-quiz-sub">@CurrentQuestion.PromptSub</div>
+                    }
+
+                    <div class="kj-quiz-options">
+                        @foreach (var opt in CurrentQuestion.Options)
+                        {
+                            string optClass = "kj-quiz-option";
+                            if (quizAnswered)
+                            {
+                                if (opt == CurrentQuestion.CorrectAnswer)
+                                {
+                                    optClass += " is-correct";
+                                }
+                                else if (opt == selectedQuizOption)
+                                {
+                                    optClass += " is-wrong";
+                                }
+                            }
+
+                            <button type="button"
+                                    @key="opt"
+                                    class="@optClass"
+                                    disabled="@quizAnswered"
+                                    @onclick="() => SubmitQuizAnswerAsync(opt)">
+                                <span>@opt</span>
+                                @if (quizAnswered && opt == CurrentQuestion.CorrectAnswer)
+                                {
+                                    <i class="bi bi-check-circle-fill"></i>
+                                }
+                                else if (quizAnswered && opt == selectedQuizOption && opt != CurrentQuestion.CorrectAnswer)
+                                {
+                                    <i class="bi bi-x-circle-fill"></i>
+                                }
+                            </button>
+                        }
+                    </div>
+
+                    @if (quizAnswered)
+                    {
+                        <div class="kj-quiz-explain @(selectedQuizOption == CurrentQuestion.CorrectAnswer ? "is-correct" : "is-wrong")">
+                            <div class="fw-bold mb-1">
+                                @(selectedQuizOption == CurrentQuestion.CorrectAnswer ? "Chính xác!" : "Chưa chính xác!")
+                            </div>
+                            <div class="small">@CurrentQuestion.Explanation</div>
+                        </div>
+
+                        <button type="button" class="kj-btn kj-btn-primary w-100 mt-3" @onclick="NextQuizQuestion">
+                            <span>@(currentIndex + 1 >= quizQuestions.Count ? "Xem kết quả" : "Câu tiếp theo")</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                    }
+                </div>
+            </div>
+            <!-- #endregion: Quiz 4-Choice Mode -->
+        }
+        else if (activeMode == KanjiStudyMode.WritingDrill && CurrentCard is not null)
+        {
+            <!-- #region: Memory Writing Drill Mode -->
+            <div class="kj-session-wrap">
+                <div class="kj-session-progress-bar">
+                    <div class="kj-session-progress-fill" style="width: @($"{SessionProgressPercent.ToString(System.Globalization.CultureInfo.InvariantCulture)}%");"></div>
+                </div>
+
+                <div class="kj-card kj-drill-prompt-card mb-3">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <div>
+                            <div class="small fw-semibold" style="color: var(--kj-text-muted);">HÃY VIẾT CHỮ KANJI CHO ÂM HÁN VIỆT:</div>
+                            <div class="kj-drill-hanviet">@CurrentCard.HanViet</div>
+                        </div>
+                        @if (drillRevealed)
+                        {
+                            <div class="kj-drill-reveal-glyph kj-font-kanji">@CurrentCard.Character</div>
+                        }
+                    </div>
+
+                    <div class="kj-drill-clues">
+                        @foreach (var clue in GetDrillClues(CurrentCard))
+                        {
+                            <span @key="clue" class="kj-drill-clue-chip">@clue</span>
+                        }
+                    </div>
+
+                    @if (drillRevealed && !string.IsNullOrWhiteSpace(CurrentCard.Mnemonic))
+                    {
+                        <div class="mt-3">
+                            <KanjiMnemonicCard Mnemonic="@CurrentCard.Mnemonic" Compact="true" />
+                        </div>
+                    }
+                </div>
+
+                <div class="kj-card">
+                    <KanjiWritingPad @ref="drillPadRef"
+                                     Character="@CurrentCard.Character"
+                                     HideCharacter="@(!drillRevealed)"
+                                     ShowRecordButton="false"
+                                     SoundEnabled="@settings.SoundEnabled"
+                                     LightTheme="@settings.LightTheme"
+                                     DefaultShowGhost="true"
+                                     DefaultShowStrokeNumbers="true" />
+
+                    <div class="kj-fc-actions mt-3">
+                        @if (!drillRevealed)
+                        {
+                            <button type="button" class="kj-btn kj-btn-primary w-100" @onclick="RevealDrillAnswer">
+                                <i class="bi bi-eye-fill"></i> Hiện chữ mẫu đối chiếu
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    class="kj-btn kj-btn-danger flex-fill"
+                                    disabled="@isBusy"
+                                    @onclick="() => RateWritingDrillAsync(false)">
+                                <i class="bi bi-arrow-counterclockwise"></i> Cần viết lại
+                            </button>
+                            <button type="button"
+                                    class="kj-btn kj-btn-success flex-fill"
+                                    disabled="@isBusy"
+                                    @onclick="() => RateWritingDrillAsync(true)">
+                                <i class="bi bi-check-circle-fill"></i> Viết đúng ✓
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+            <!-- #endregion: Memory Writing Drill Mode -->
+        }
+    </main>
+</div>
+
+@code {
+    #region Query Parameters
+
+    [SupplyParameterFromQuery(Name = "groupId")]
+    public int? QueryGroupId { get; set; }
+
+    #endregion
+
+    #region Private State
+
+    private List<KanjiGroupStatsDto> groups = new();
+    private int selectedGroupId;
+    private KanjiProgressFilter progressFilter = KanjiProgressFilter.UnlearnedOnly;
+    private KanjiQuizType quizType = KanjiQuizType.Mixed;
+    private int sessionLimit = 10;
+
+    private bool isLoading = true;
+    private bool isStarting;
+    private bool isBusy;
+    private string? setupError;
+
+    // Active session state
+    private bool inSession;
+    private bool sessionCompleted;
+    private KanjiStudyMode activeMode = KanjiStudyMode.Flashcard;
+    private List<KanjiItem> deckItems = new();
+    private List<KanjiQuizQuestionDto> quizQuestions = new();
+    private int currentIndex;
+    private int sessionGoodCount;
+
+    // Flashcard state
+    private bool isCardFlipped;
+    private bool reverseFlashcard;
+
+    // Quiz state
+    private bool quizAnswered;
+    private string? selectedQuizOption;
+    private HashSet<int> correctQuizKanjiIds = new();
+    private bool bulkMarkedQuizLearned;
+
+    // Writing drill state
+    private bool drillRevealed;
+    private KanjiWritingPad? drillPadRef;
+
+    private KanjiUserSettingsModel settings = new();
+    private IJSObjectReference? jsModule;
+
+    private KanjiItem? CurrentCard => (currentIndex >= 0 && currentIndex < deckItems.Count) ? deckItems[currentIndex] : null;
+    private KanjiQuizQuestionDto? CurrentQuestion => (currentIndex >= 0 && currentIndex < quizQuestions.Count) ? quizQuestions[currentIndex] : null;
+
+    private int TotalInSession => activeMode == KanjiStudyMode.Quiz ? quizQuestions.Count : deckItems.Count;
+    private string SessionProgressText => TotalInSession > 0 ? $"{currentIndex + 1} / {TotalInSession}" : "";
+    private double SessionProgressPercent => TotalInSession > 0 ? Math.Round((double)(currentIndex + 1) * 100 / TotalInSession, 1) : 0;
+    private double SummaryPercent => TotalInSession > 0 ? Math.Round((double)sessionGoodCount * 100 / TotalInSession, 1) : 0;
+
+    private string ActiveModeTitle => activeMode switch
+    {
+        KanjiStudyMode.Flashcard => "Flashcard Kanji",
+        KanjiStudyMode.Quiz => "Trắc nghiệm Kanji",
+        KanjiStudyMode.WritingDrill => "Luyện viết từ trí nhớ",
+        _ => "Ôn tập Kanji"
+    };
+
+    private string BackToGridUrl => selectedGroupId > 0 ? $"/kanji?groupId={selectedGroupId}" : "/kanji";
+
+    #endregion
+
+    #region Lifecycle
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        try
+        {
+            groups = await KanjiService.GetGroupsWithStatsAsync();
+            if (QueryGroupId.HasValue && groups.Any(g => g.Id == QueryGroupId.Value))
+            {
+                selectedGroupId = QueryGroupId.Value;
+            }
+            else
+            {
+                selectedGroupId = groups.FirstOrDefault()?.Id ?? 0;
+            }
+
+            // Default to All if all items in selected group are already learned
+            var target = groups.FirstOrDefault(g => g.Id == selectedGroupId);
+            if (target is not null && target.UnlearnedKanji == 0)
+            {
+                progressFilter = KanjiProgressFilter.All;
+            }
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./kanji-pad.js");
+            string savedJson = await jsModule.InvokeAsync<string>("loadSettings");
+            if (!string.IsNullOrWhiteSpace(savedJson))
+            {
+                try
+                {
+                    var loaded = JsonSerializer.Deserialize<KanjiUserSettingsModel>(savedJson);
+                    if (loaded is not null) settings = loaded;
+                }
+                catch { }
+            }
+            await jsModule.InvokeVoidAsync("applyTheme", settings.LightTheme);
+            StateHasChanged();
+        }
+    }
+
+    #endregion
+
+    #region Session Control
+
+    private async Task StartSessionAsync(KanjiStudyMode mode)
+    {
+        if (isStarting) return;
+        isStarting = true;
+        setupError = null;
+
+        try
+        {
+            activeMode = mode;
+            currentIndex = 0;
+            sessionGoodCount = 0;
+            sessionCompleted = false;
+            isCardFlipped = false;
+            quizAnswered = false;
+            selectedQuizOption = null;
+            correctQuizKanjiIds.Clear();
+            bulkMarkedQuizLearned = false;
+            drillRevealed = false;
+
+            int? groupArg = selectedGroupId > 0 ? selectedGroupId : null;
+
+            if (mode == KanjiStudyMode.Quiz)
+            {
+                int limit = sessionLimit > 0 ? sessionLimit : 50;
+                quizQuestions = await KanjiService.GenerateQuizAsync(groupArg, progressFilter, quizType, limit);
+                if (quizQuestions.Count == 0)
+                {
+                    setupError = "Không đủ chữ Kanji phù hợp bộ lọc để tạo bài trắc nghiệm. Hãy chọn \"Tất cả chữ Kanji\" hoặc thêm dữ liệu.";
+                    return;
+                }
+            }
+            else
+            {
+                var items = await KanjiService.GetKanjiItemsWithDetailsAsync(groupArg, progressFilter, shuffle: true);
+                if (items.Count == 0)
+                {
+                    setupError = "Không có chữ Kanji nào khớp bộ lọc hiện tại. Hãy thử chọn \"Tất cả chữ Kanji\".";
+                    return;
+                }
+
+                deckItems = sessionLimit > 0 ? items.Take(sessionLimit).ToList() : items;
+            }
+
+            inSession = true;
+        }
+        finally
+        {
+            isStarting = false;
+        }
+    }
+
+    private void ExitSession()
+    {
+        inSession = false;
+        sessionCompleted = false;
+        setupError = null;
+    }
+
+    #endregion
+
+    #region Flashcard Handlers
+
+    private void FlipCard() => isCardFlipped = !isCardFlipped;
+
+    private void ToggleReverseFlashcard()
+    {
+        reverseFlashcard = !reverseFlashcard;
+        isCardFlipped = false;
+    }
+
+    private async Task RateFlashcardAsync(bool learned)
+    {
+        if (isBusy || CurrentCard is null) return;
+        isBusy = true;
+        try
+        {
+            await KanjiService.SetLearnedAsync(CurrentCard.Id, learned);
+            CurrentCard.IsLearned = learned;
+
+            if (learned) sessionGoodCount++;
+
+            if (settings.SoundEnabled && jsModule is not null)
+            {
+                await jsModule.InvokeVoidAsync("playFeedbackTone", learned ? "success" : "tap");
+            }
+
+            isCardFlipped = false;
+            if (currentIndex + 1 >= deckItems.Count)
+            {
+                await FinishSessionAsync();
+            }
+            else
+            {
+                currentIndex++;
+            }
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    #endregion
+
+    #region Quiz Handlers
+
+    private async Task SubmitQuizAnswerAsync(string option)
+    {
+        if (quizAnswered || CurrentQuestion is null) return;
+        quizAnswered = true;
+        selectedQuizOption = option;
+
+        bool isCorrect = option == CurrentQuestion.CorrectAnswer;
+        if (isCorrect)
+        {
+            sessionGoodCount++;
+            correctQuizKanjiIds.Add(CurrentQuestion.KanjiItemId);
+        }
+
+        if (settings.SoundEnabled && jsModule is not null)
+        {
+            await jsModule.InvokeVoidAsync("playFeedbackTone", isCorrect ? "success" : "error");
+        }
+    }
+
+    private async Task NextQuizQuestion()
+    {
+        quizAnswered = false;
+        selectedQuizOption = null;
+
+        if (currentIndex + 1 >= quizQuestions.Count)
+        {
+            await FinishSessionAsync();
+        }
+        else
+        {
+            currentIndex++;
+        }
+    }
+
+    private async Task MarkCorrectQuizKanjiLearnedAsync()
+    {
+        if (isBusy || correctQuizKanjiIds.Count == 0) return;
+        isBusy = true;
+        try
+        {
+            foreach (int id in correctQuizKanjiIds)
+            {
+                await KanjiService.SetLearnedAsync(id, true);
+            }
+            bulkMarkedQuizLearned = true;
+            groups = await KanjiService.GetGroupsWithStatsAsync();
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    #endregion
+
+    #region Writing Drill Handlers
+
+    private void RevealDrillAnswer()
+    {
+        drillRevealed = true;
+    }
+
+    private async Task RateWritingDrillAsync(bool passed)
+    {
+        if (isBusy || CurrentCard is null) return;
+        isBusy = true;
+        try
+        {
+            await KanjiService.RecordWritePracticeAsync(CurrentCard.Id, markLearned: passed);
+            if (!passed)
+            {
+                await KanjiService.SetLearnedAsync(CurrentCard.Id, false);
+            }
+            else
+            {
+                sessionGoodCount++;
+            }
+
+            if (settings.SoundEnabled && jsModule is not null)
+            {
+                await jsModule.InvokeVoidAsync("playFeedbackTone", passed ? "write" : "tap");
+            }
+
+            drillRevealed = false;
+            if (drillPadRef is not null)
+            {
+                await drillPadRef.ClearAsync();
+            }
+
+            if (currentIndex + 1 >= deckItems.Count)
+            {
+                await FinishSessionAsync();
+            }
+            else
+            {
+                currentIndex++;
+            }
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private static List<string> GetDrillClues(KanjiItem item)
+    {
+        var clues = new List<string>();
+        foreach (var r in item.Readings.Take(3))
+        {
+            string prefix = r.ReadingType.Equals("On", StringComparison.OrdinalIgnoreCase) ? "On" : "Kun";
+            clues.Add($"{prefix}: {r.Reading}");
+            var v = r.Vocabularies.FirstOrDefault();
+            if (v is not null)
+            {
+                clues.Add($"{v.Hiragana} ({v.Meaning})");
+            }
+        }
+        return clues;
+    }
+
+    #endregion
+
+    #region Helpers & Disposal
+
+    private async Task FinishSessionAsync()
+    {
+        sessionCompleted = true;
+        groups = await KanjiService.GetGroupsWithStatsAsync();
+        if (settings.SoundEnabled && jsModule is not null)
+        {
+            await jsModule.InvokeVoidAsync("playFeedbackTone", "complete");
+        }
+    }
+
+    private async Task SpeakAsync(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text) || jsModule is null) return;
+        await jsModule.InvokeVoidAsync("speakJapanese", text, 0.88);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (jsModule is not null)
+        {
+            try { await jsModule.DisposeAsync(); } catch { }
+        }
+    }
+
+    #endregion
+}

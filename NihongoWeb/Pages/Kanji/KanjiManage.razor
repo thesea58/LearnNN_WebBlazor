@@ -1,0 +1,1134 @@
+@page "/kanji/manage"
+@layout KanjiLayout
+@using System.Text
+@using System.Text.Json
+@inject IKanjiService KanjiService
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<PageTitle>Quản lý Nhóm Kanji &amp; Nhập JSON</PageTitle>
+
+<div class="kj-manage-root">
+    <!-- #region: Sticky Top Bar -->
+    <header class="kj-topbar">
+        <div class="kj-topbar-inner">
+            <div class="d-flex align-items-center gap-2">
+                <a href="/kanji" class="kj-icon-btn" aria-label="Quay lại lưới Kanji">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <h1 class="h6 fw-bold mb-0">Quản lý Kanji &amp; Nhập JSON</h1>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <button type="button"
+                        class="kj-icon-btn kj-icon-btn-accent"
+                        aria-label="Thêm một chữ Kanji mới"
+                        @onclick="OpenCreateKanjiModal">
+                    <i class="bi bi-plus-lg"></i>
+                    <span class="d-none d-sm-inline">Thêm Kanji</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- #endregion: Sticky Top Bar -->
+
+    <main class="kj-container kj-manage-main">
+        <!-- #region: Mode Tabs -->
+        <div class="kj-manage-tabs" role="tablist" aria-label="Phân mục quản lý Kanji">
+            <button type="button"
+                    role="tab"
+                    aria-selected="@(activeTab == "import" ? "true" : "false")"
+                    class="kj-manage-tab @(activeTab == "import" ? "active" : "")"
+                    @onclick='() => activeTab = "import"'>
+                <i class="bi bi-filetype-json"></i>
+                <span>Nhập JSON hàng loạt</span>
+            </button>
+
+            <button type="button"
+                    role="tab"
+                    aria-selected="@(activeTab == "groups" ? "true" : "false")"
+                    class="kj-manage-tab @(activeTab == "groups" ? "active" : "")"
+                    @onclick='() => activeTab = "groups"'>
+                <i class="bi bi-collection-fill"></i>
+                <span>Nhóm Kanji (@groups.Count)</span>
+            </button>
+
+            <button type="button"
+                    role="tab"
+                    aria-selected="@(activeTab == "kanji" ? "true" : "false")"
+                    class="kj-manage-tab @(activeTab == "kanji" ? "active" : "")"
+                    @onclick="SwitchToKanjiTabAsync">
+                <i class="bi bi-journal-text"></i>
+                <span>Chữ &amp; Từ vựng</span>
+            </button>
+        </div>
+        <!-- #endregion: Mode Tabs -->
+
+        @if (isLoading)
+        {
+            <div class="kj-loading-box">
+                <div class="spinner-border" style="color: var(--kj-accent);" role="status">
+                    <span class="visually-hidden">Đang tải...</span>
+                </div>
+            </div>
+        }
+        else if (activeTab == "import")
+        {
+            <!-- #region: Bulk JSON Import Tab -->
+            <section class="kj-import-layout">
+                <div class="kj-card">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <div>
+                            <h2 class="h6 fw-bold mb-1">
+                                <i class="bi bi-cloud-upload me-2" style="color: var(--kj-accent);"></i>Nhập nhiều Kanji &amp; Nhóm từ bằng JSON
+                            </h2>
+                            <p class="small mb-0" style="color: var(--kj-text-secondary);">
+                                Hỗ trợ trực tiếp file cấu trúc giống <code>kanji_n4.json</code> hoặc gói nhiều nhóm cùng lúc.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="kj-import-options-grid mb-3">
+                        <div>
+                            <label class="kj-form-label" for="importTargetMode">Đích nhập dữ liệu</label>
+                            <select id="importTargetMode" class="kj-select" @bind="importOptions.TargetMode">
+                                <option value="@KanjiImportTargetMode.NewGroup">Tạo nhóm Kanji mới</option>
+                                <option value="@KanjiImportTargetMode.ExistingGroup">Nhập vào nhóm có sẵn</option>
+                                <option value="@KanjiImportTargetMode.MultiGroupFromJson">Tự động tạo nhiều nhóm từ JSON (groups[])</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="kj-form-label" for="importDupStrategy">Khi gặp chữ Kanji trùng trong nhóm</label>
+                            <select id="importDupStrategy" class="kj-select" @bind="importOptions.DuplicateStrategy">
+                                <option value="@KanjiDuplicateStrategy.Skip">Bỏ qua chữ đã có (an toàn)</option>
+                                <option value="@KanjiDuplicateStrategy.UpdateKeepProgress">Cập nhật âm đọc &amp; từ vựng (giữ tiến độ đã học)</option>
+                            </select>
+                        </div>
+
+                        @if (importOptions.TargetMode == KanjiImportTargetMode.NewGroup)
+                        {
+                            <div>
+                                <label class="kj-form-label" for="newGroupNameInput">Tên nhóm mới *</label>
+                                <input id="newGroupNameInput"
+                                       type="text"
+                                       maxlength="120"
+                                       class="kj-input"
+                                       placeholder="VD: Kanji N5, Minna Bài 26..."
+                                       @bind="importOptions.NewGroupName" />
+                            </div>
+                            <div>
+                                <label class="kj-form-label" for="newGroupDescInput">Mô tả nhóm (tùy chọn)</label>
+                                <input id="newGroupDescInput"
+                                       type="text"
+                                       maxlength="500"
+                                       class="kj-input"
+                                       placeholder="VD: Bộ 110 chữ Kanji sơ cấp N5"
+                                       @bind="importOptions.NewGroupDescription" />
+                            </div>
+                        }
+                        else if (importOptions.TargetMode == KanjiImportTargetMode.ExistingGroup)
+                        {
+                            <div style="grid-column: 1 / -1;">
+                                <label class="kj-form-label" for="existingGroupSelect">Chọn nhóm đích *</label>
+                                <select id="existingGroupSelect" class="kj-select" @bind="importOptions.ExistingGroupId">
+                                    @foreach (var g in groups)
+                                    {
+                                        <option @key="g.Id" value="@g.Id">@g.Name (@g.TotalKanji chữ hiện có)</option>
+                                    }
+                                </select>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- File Upload & Sample Buttons -->
+                    <div class="kj-upload-bar mb-2">
+                        <label class="kj-btn kj-file-upload-label">
+                            <i class="bi bi-folder2-open"></i>
+                            <span>Chọn file .json</span>
+                            <InputFile OnChange="HandleJsonFileSelectedAsync" accept=".json,application/json" style="display: none;" />
+                        </label>
+
+                        <button type="button" class="kj-chip" @onclick="InsertSingleGroupSample">
+                            <i class="bi bi-code-square"></i> Mẫu chuẩn (kanji_n4)
+                        </button>
+                        <button type="button" class="kj-chip" @onclick="InsertMultiGroupSample">
+                            <i class="bi bi-collection"></i> Mẫu nhiều nhóm
+                        </button>
+                        @if (!string.IsNullOrWhiteSpace(rawJsonInput))
+                        {
+                            <button type="button" class="kj-chip" @onclick="ClearImportInput">
+                                <i class="bi bi-trash3"></i> Xóa trắng
+                            </button>
+                        }
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(uploadedFileName))
+                    {
+                        <div class="small mb-2" style="color: var(--kj-kun);">
+                            <i class="bi bi-file-earmark-check me-1"></i>Đã nạp file: <strong>@uploadedFileName</strong>
+                        </div>
+                    }
+
+                    <label class="kj-form-label" for="rawJsonTextarea">Nội dung JSON</label>
+                    <textarea id="rawJsonTextarea"
+                              class="kj-textarea kj-json-textarea"
+                              rows="11"
+                              spellcheck="false"
+                              placeholder='Dán mảng JSON [{"kanji":"新","han_viet":"TÂN","am_on":[...],"am_kun":[...]}] hoặc chọn file .json ở trên...'
+                              @bind="rawJsonInput"></textarea>
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <button type="button"
+                                class="kj-btn"
+                                disabled="@(isPreviewing || isImporting)"
+                                @onclick="RunImportPreviewAsync">
+                            <i class="bi bi-search"></i>
+                            <span>@(isPreviewing ? "Đang kiểm tra..." : "Kiểm tra & Xem trước")</span>
+                        </button>
+
+                        <button type="button"
+                                class="kj-btn kj-btn-primary"
+                                disabled="@(isImporting || string.IsNullOrWhiteSpace(rawJsonInput))"
+                                @onclick="ExecuteImportAsync">
+                            @if (isImporting)
+                            {
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                <span>Đang nhập dữ liệu...</span>
+                            }
+                            else
+                            {
+                                <i class="bi bi-check2-circle"></i>
+                                <span>Xác nhận Nhập dữ liệu</span>
+                            }
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preview / Result Panel -->
+                @if (importResult is not null)
+                {
+                    <div class="kj-card @(importResult.Success ? "kj-border-success" : "kj-border-danger")">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <div>
+                                <h3 class="h6 fw-bold mb-1" style="color: @(importResult.Success ? "var(--kj-success)" : "var(--kj-danger)");">
+                                    <i class="bi @(importResult.Success ? "bi-check-circle-fill" : "bi-x-circle-fill") me-1"></i>
+                                    @(importResult.Success ? "Nhập dữ liệu thành công!" : "Không thể nhập dữ liệu")
+                                </h3>
+                                <p class="mb-0 small">@importResult.Message</p>
+                            </div>
+
+                            @if (importResult.Success && importResult.PrimaryGroupId.HasValue)
+                            {
+                                <a href="/kanji?groupId=@importResult.PrimaryGroupId.Value" class="kj-btn kj-btn-primary">
+                                    Mở lưới Kanji ngay <i class="bi bi-arrow-right"></i>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @if (importPreview is not null)
+                {
+                    <div class="kj-card">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                            <h3 class="h6 fw-bold mb-0">Kết quả xem trước JSON</h3>
+                            <span class="kj-badge-on">@importPreview.DetectedFormat</span>
+                        </div>
+
+                        @if (importPreview.Errors.Count > 0)
+                        {
+                            <div class="kj-feedback-box kj-feedback-error mb-2">
+                                @foreach (var err in importPreview.Errors)
+                                {
+                                    <div @key="err"><i class="bi bi-x-circle me-1"></i>@err</div>
+                                }
+                            </div>
+                        }
+
+                        @if (importPreview.Warnings.Count > 0)
+                        {
+                            <div class="kj-feedback-box kj-feedback-warn mb-2">
+                                @foreach (var warn in importPreview.Warnings.Take(8))
+                                {
+                                    <div @key="warn"><i class="bi bi-exclamation-triangle me-1"></i>@warn</div>
+                                }
+                                @if (importPreview.Warnings.Count > 8)
+                                {
+                                    <div>... và @(importPreview.Warnings.Count - 8) cảnh báo khác.</div>
+                                }
+                            </div>
+                        }
+
+                        @if (importPreview.IsValid)
+                        {
+                            <div class="kj-preview-stats mb-3">
+                                <div class="kj-mini-stat">
+                                    <span class="kj-mini-stat-val">@importPreview.TotalGroups</span>
+                                    <span class="kj-mini-stat-lbl">Nhóm</span>
+                                </div>
+                                <div class="kj-mini-stat">
+                                    <span class="kj-mini-stat-val" style="color: var(--kj-accent);">+@importPreview.TotalNewKanji</span>
+                                    <span class="kj-mini-stat-lbl">Kanji mới</span>
+                                </div>
+                                <div class="kj-mini-stat">
+                                    <span class="kj-mini-stat-val">@importPreview.TotalDuplicateKanji</span>
+                                    <span class="kj-mini-stat-lbl">Trùng lặp</span>
+                                </div>
+                                <div class="kj-mini-stat">
+                                    <span class="kj-mini-stat-val" style="color: var(--kj-kun);">@importPreview.TotalVocabularies</span>
+                                    <span class="kj-mini-stat-lbl">Từ vựng</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-column gap-2">
+                                @foreach (var gPrev in importPreview.Groups)
+                                {
+                                    <div @key="gPrev.GroupName" class="kj-preview-group-item">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                                            <strong>@gPrev.GroupName</strong>
+                                            <span class="small" style="color: var(--kj-text-secondary);">
+                                                @(gPrev.GroupAlreadyExists ? "Nhóm có sẵn" : "Tạo nhóm mới") •
+                                                @gPrev.TotalKanjiInPayload Kanji • @gPrev.TotalVocabCount từ vựng
+                                            </span>
+                                        </div>
+                                        <div class="kj-sample-chars kj-font-kanji">
+                                            @string.Join("  ", gPrev.SampleCharacters)@(gPrev.TotalKanjiInPayload > gPrev.SampleCharacters.Count ? "  ..." : "")
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+            <!-- #endregion: Bulk JSON Import Tab -->
+        }
+        else if (activeTab == "groups")
+        {
+            <!-- #region: Groups Management Tab -->
+            <section class="d-flex flex-column gap-3">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="kj-btn kj-btn-primary" @onclick="OpenCreateGroupModal">
+                            <i class="bi bi-folder-plus"></i> Tạo nhóm Kanji mới
+                        </button>
+                        <button type="button" class="kj-btn" disabled="@isBusy" @onclick="ExportAllGroupsAsync">
+                            <i class="bi bi-download"></i> Sao lưu tất cả (.json)
+                        </button>
+                    </div>
+                </div>
+
+                @if (groups.Count == 0)
+                {
+                    <div class="kj-card text-center py-4">
+                        <p class="mb-3" style="color: var(--kj-text-secondary);">Chưa có nhóm Kanji nào. Tạo nhóm mới hoặc nhập từ JSON ngay!</p>
+                        <button type="button" class="kj-btn kj-btn-primary" @onclick='() => activeTab = "import"'>
+                            <i class="bi bi-filetype-json"></i> Nhập dữ liệu JSON
+                        </button>
+                    </div>
+                }
+                else
+                {
+                    <div class="kj-groups-grid">
+                        @foreach (var grp in groups)
+                        {
+                            <div @key="grp.Id" class="kj-card kj-group-card">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <div>
+                                        <h2 class="h6 fw-bold mb-1">@grp.Name</h2>
+                                        @if (!string.IsNullOrWhiteSpace(grp.Description))
+                                        {
+                                            <p class="small mb-0" style="color: var(--kj-text-secondary);">@grp.Description</p>
+                                        }
+                                    </div>
+                                    <span class="kj-badge-on">@grp.ProgressPercent%</span>
+                                </div>
+
+                                <div class="kj-group-progress-bar my-2">
+                                    <div class="kj-group-progress-fill" style="width: @($"{grp.ProgressPercent.ToString(System.Globalization.CultureInfo.InvariantCulture)}%");"></div>
+                                </div>
+
+                                <div class="kj-group-metrics mb-3">
+                                    <span><strong style="color: var(--kj-accent);">@grp.LearnedKanji</strong> / @grp.TotalKanji chữ</span>
+                                    <span>• @grp.TotalVocabularies từ vựng</span>
+                                    <span>• @grp.TotalWrites lượt viết</span>
+                                </div>
+
+                                <div class="kj-group-actions">
+                                    <a href="/kanji?groupId=@grp.Id" class="kj-btn kj-btn-primary">
+                                        <i class="bi bi-grid-3x3-gap"></i> Học lưới
+                                    </a>
+                                    <button type="button" class="kj-btn" disabled="@isBusy" @onclick="() => ExportSingleGroupAsync(grp.Id)">
+                                        <i class="bi bi-download"></i> Xuất JSON
+                                    </button>
+                                    <button type="button" class="kj-btn" @onclick="() => OpenEditGroupModal(grp)">
+                                        <i class="bi bi-pencil"></i> Sửa
+                                    </button>
+                                    <button type="button" class="kj-btn" @onclick="() => RequestResetGroupProgress(grp)">
+                                        <i class="bi bi-arrow-counterclockwise"></i> Reset
+                                    </button>
+                                    <button type="button" class="kj-btn kj-btn-danger" @onclick="() => RequestDeleteGroup(grp)">
+                                        <i class="bi bi-trash3"></i> Xóa
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+            <!-- #endregion: Groups Management Tab -->
+        }
+        else if (activeTab == "kanji")
+        {
+            <!-- #region: Kanji & Vocab CRUD List Tab -->
+            <section class="d-flex flex-column gap-3">
+                <div class="kj-card kj-kanji-toolbar">
+                    <select class="kj-select"
+                            style="max-width: 260px;"
+                            value="@manageGroupId"
+                            aria-label="Lọc danh sách chữ theo nhóm"
+                            @onchange="HandleManageGroupChangedAsync">
+                        <option value="0">Tất cả nhóm</option>
+                        @foreach (var g in groups)
+                        {
+                            <option @key="g.Id" value="@g.Id">@g.Name (@g.TotalKanji)</option>
+                        }
+                    </select>
+
+                    <input type="search"
+                           class="kj-input"
+                           placeholder="Tìm theo Kanji, Hán Việt, âm đọc, nghĩa..."
+                           aria-label="Tìm chữ Kanji trong danh sách quản lý"
+                           @bind="manageSearch"
+                           @bind:event="oninput" />
+
+                    <button type="button" class="kj-btn kj-btn-primary" @onclick="OpenCreateKanjiModal">
+                        <i class="bi bi-plus-lg"></i> Thêm chữ mới
+                    </button>
+                </div>
+
+                @if (FilteredManageKanji.Count == 0)
+                {
+                    <div class="kj-card text-center py-4" style="color: var(--kj-text-secondary);">
+                        Không tìm thấy chữ Kanji nào khớp bộ lọc.
+                    </div>
+                }
+                else
+                {
+                    <div class="kj-manage-list">
+                        @foreach (var item in FilteredManageKanji)
+                        {
+                            int vocabCount = item.Readings.Sum(r => r.Vocabularies.Count);
+                            string onText = string.Join(", ", item.Readings.Where(r => r.ReadingType == "On").Select(r => r.Reading));
+                            string kunText = string.Join(", ", item.Readings.Where(r => r.ReadingType == "Kun").Select(r => r.Reading));
+
+                            <div @key="item.Id" class="kj-manage-row">
+                                <div class="kj-manage-row-left">
+                                    <button type="button"
+                                            class="kj-manage-glyph kj-font-kanji @(item.IsLearned ? "is-learned" : "")"
+                                            title="Nhấn để chuyển trạng thái Đã học / Chưa học"
+                                            aria-label="Chuyển trạng thái học cho chữ @item.Character"
+                                            @onclick="() => ToggleKanjiLearnedInListAsync(item)">
+                                        @item.Character
+                                    </button>
+
+                                    <div class="min-w-0">
+                                        <div class="d-flex align-items-center flex-wrap gap-2">
+                                            <strong>@item.HanViet</strong>
+                                            <span class="small" style="color: var(--kj-text-muted);">@(item.KanjiGroup?.Name)</span>
+                                            <span class="small" style="color: var(--kj-text-secondary);">• @vocabCount từ vựng</span>
+                                        </div>
+                                        <div class="kj-manage-readings">
+                                            @if (!string.IsNullOrEmpty(onText))
+                                            {
+                                                <span style="color: var(--kj-on);">On: @onText</span>
+                                            }
+                                            @if (!string.IsNullOrEmpty(kunText))
+                                            {
+                                                <span style="color: var(--kj-kun);">Kun: @kunText</span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="kj-manage-row-actions">
+                                    <a href="/kanji/practice/@item.Id?groupId=@item.KanjiGroupId"
+                                       class="kj-icon-btn kj-icon-btn-surface"
+                                       title="Luyện viết & xem chi tiết"
+                                       aria-label="Luyện viết chữ @item.Character">
+                                        <i class="bi bi-brush"></i>
+                                    </a>
+                                    <button type="button"
+                                            class="kj-icon-btn kj-icon-btn-surface"
+                                            title="Chỉnh sửa chữ & từ vựng"
+                                            aria-label="Chỉnh sửa chữ @item.Character"
+                                            @onclick="() => OpenEditKanjiModal(item)">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button type="button"
+                                            class="kj-icon-btn kj-icon-btn-surface"
+                                            style="color: var(--kj-danger);"
+                                            title="Xóa chữ Kanji"
+                                            aria-label="Xóa chữ @item.Character"
+                                            @onclick="() => RequestDeleteKanji(item)">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+            <!-- #endregion: Kanji & Vocab CRUD List Tab -->
+        }
+    </main>
+
+    <!-- #region: Group Create/Edit Modal -->
+    @if (showGroupModal)
+    {
+        <div class="kj-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kjGroupModalTitle">
+            <div class="kj-modal-dialog" style="max-width: 480px;">
+                <div class="kj-modal-header">
+                    <h2 id="kjGroupModalTitle" class="h6 fw-bold mb-0">
+                        @(groupForm.Id > 0 ? "Chỉnh sửa nhóm Kanji" : "Tạo nhóm Kanji mới")
+                    </h2>
+                    <button type="button" class="kj-icon-btn" disabled="@isBusy" aria-label="Đóng" @onclick="() => showGroupModal = false">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <div class="kj-modal-body d-flex flex-column gap-3">
+                    @if (!string.IsNullOrEmpty(groupModalError))
+                    {
+                        <div class="kj-feedback-box kj-feedback-error">@groupModalError</div>
+                    }
+                    <div>
+                        <label class="kj-form-label" for="modalGroupName">Tên nhóm *</label>
+                        <input id="modalGroupName" type="text" maxlength="120" class="kj-input" placeholder="VD: Kanji N5, JLPT N3..." @bind="groupForm.Name" />
+                    </div>
+                    <div>
+                        <label class="kj-form-label" for="modalGroupDesc">Mô tả (tùy chọn)</label>
+                        <textarea id="modalGroupDesc" rows="3" maxlength="500" class="kj-textarea" placeholder="Ghi chú ngắn về bộ chữ Kanji này..." @bind="groupForm.Description"></textarea>
+                    </div>
+                </div>
+
+                <div class="kj-modal-footer">
+                    <button type="button" class="kj-btn" disabled="@isBusy" @onclick="() => showGroupModal = false">Hủy</button>
+                    <button type="button" class="kj-btn kj-btn-primary" disabled="@isBusy" @onclick="SaveGroupAsync">
+                        @(isBusy ? "Đang lưu..." : "Lưu nhóm")
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+    <!-- #endregion: Group Create/Edit Modal -->
+
+    <!-- #region: Confirmation Modal (Delete / Reset) -->
+    @if (confirmDialog is not null)
+    {
+        <div class="kj-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kjConfirmTitle">
+            <div class="kj-modal-dialog" style="max-width: 440px;">
+                <div class="kj-modal-header">
+                    <h2 id="kjConfirmTitle" class="h6 fw-bold mb-0">@confirmDialog.Title</h2>
+                    <button type="button" class="kj-icon-btn" disabled="@isBusy" aria-label="Đóng" @onclick="() => confirmDialog = null">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                <div class="kj-modal-body">
+                    <p class="mb-0" style="color: var(--kj-text-secondary);">@confirmDialog.Message</p>
+                </div>
+                <div class="kj-modal-footer">
+                    <button type="button" class="kj-btn" disabled="@isBusy" @onclick="() => confirmDialog = null">Hủy</button>
+                    <button type="button"
+                            class="kj-btn @(confirmDialog.IsDanger ? "kj-btn-danger" : "kj-btn-primary")"
+                            disabled="@isBusy"
+                            @onclick="ConfirmActionAsync">
+                        @(isBusy ? "Đang xử lý..." : confirmDialog.ConfirmLabel)
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+    <!-- #endregion: Confirmation Modal -->
+
+    <!-- #region: Kanji Add/Edit Form Modal -->
+    <KanjiFormModal IsVisible="@showKanjiModal"
+                    Groups="@groups"
+                    EditingItem="@editingKanjiItem"
+                    DefaultGroupId="@(manageGroupId > 0 ? manageGroupId : (groups.FirstOrDefault()?.Id ?? 0))"
+                    OnClose="() => showKanjiModal = false"
+                    OnSaved="HandleKanjiSavedAsync" />
+    <!-- #endregion: Kanji Add/Edit Form Modal -->
+
+    @if (!string.IsNullOrEmpty(toastMessage))
+    {
+        <div class="kj-toast @(toastIsError ? "kj-toast-danger" : "kj-toast-success")" role="status" aria-live="polite">
+            <i class="bi @(toastIsError ? "bi-exclamation-circle-fill" : "bi-check-circle-fill")"
+               style="color: @(toastIsError ? "var(--kj-danger)" : "var(--kj-success)");"></i>
+            <span>@toastMessage</span>
+        </div>
+    }
+</div>
+
+@code {
+    #region Private State
+
+    private string activeTab = "import";
+    private bool isLoading = true;
+    private bool isBusy;
+    private bool isPreviewing;
+    private bool isImporting;
+
+    private List<KanjiGroupStatsDto> groups = new();
+    private List<KanjiItem> manageKanjiItems = new();
+    private int manageGroupId;
+    private string manageSearch = string.Empty;
+
+    // Import tab state
+    private KanjiImportOptions importOptions = new();
+    private string rawJsonInput = string.Empty;
+    private string? uploadedFileName;
+    private KanjiImportPreviewDto? importPreview;
+    private KanjiImportResultDto? importResult;
+
+    // Modals state
+    private bool showGroupModal;
+    private KanjiGroupFormModel groupForm = new();
+    private string? groupModalError;
+
+    private bool showKanjiModal;
+    private KanjiItem? editingKanjiItem;
+
+    private ConfirmRequest? confirmDialog;
+
+    private string? toastMessage;
+    private bool toastIsError;
+    private CancellationTokenSource? toastCts;
+    private IJSObjectReference? jsModule;
+
+    private List<KanjiItem> FilteredManageKanji
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(manageSearch))
+            {
+                return manageKanjiItems;
+            }
+
+            string raw = manageSearch.Trim().ToLowerInvariant();
+            string ascii = Services.KanjiService.RemoveVietnameseDiacritics(raw);
+
+            return manageKanjiItems.Where(k =>
+                k.Character.Contains(raw, StringComparison.OrdinalIgnoreCase) ||
+                k.HanViet.Contains(raw, StringComparison.OrdinalIgnoreCase) ||
+                Services.KanjiService.RemoveVietnameseDiacritics(k.HanViet).Contains(ascii, StringComparison.Ordinal) ||
+                k.Readings.Any(r =>
+                    r.Reading.Contains(raw, StringComparison.OrdinalIgnoreCase) ||
+                    r.Vocabularies.Any(v =>
+                        v.Word.Contains(raw, StringComparison.OrdinalIgnoreCase) ||
+                        v.Hiragana.Contains(raw, StringComparison.OrdinalIgnoreCase) ||
+                        v.Meaning.Contains(raw, StringComparison.OrdinalIgnoreCase) ||
+                        Services.KanjiService.RemoveVietnameseDiacritics(v.Meaning).Contains(ascii, StringComparison.Ordinal))))
+                .ToList();
+        }
+    }
+
+    private sealed record ConfirmRequest(string Title, string Message, string ConfirmLabel, bool IsDanger, Func<Task> Action);
+
+    #endregion
+
+    #region Lifecycle
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ReloadGroupsAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./kanji-pad.js");
+            string savedJson = await jsModule.InvokeAsync<string>("loadSettings");
+            if (!string.IsNullOrWhiteSpace(savedJson))
+            {
+                try
+                {
+                    var loaded = JsonSerializer.Deserialize<KanjiUserSettingsModel>(savedJson);
+                    if (loaded is not null)
+                    {
+                        await jsModule.InvokeVoidAsync("applyTheme", loaded.LightTheme);
+                    }
+                }
+                catch { }
+            }
+        }
+    }
+
+    private async Task ReloadGroupsAsync()
+    {
+        isLoading = true;
+        try
+        {
+            groups = await KanjiService.GetGroupsWithStatsAsync();
+            if (!importOptions.ExistingGroupId.HasValue || !groups.Any(g => g.Id == importOptions.ExistingGroupId.Value))
+            {
+                importOptions.ExistingGroupId = groups.FirstOrDefault()?.Id;
+            }
+            if (manageGroupId == 0 && groups.Count > 0)
+            {
+                manageGroupId = groups[0].Id;
+            }
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task SwitchToKanjiTabAsync()
+    {
+        activeTab = "kanji";
+        await ReloadManageKanjiAsync();
+    }
+
+    private async Task ReloadManageKanjiAsync()
+    {
+        manageKanjiItems = await KanjiService.GetKanjiItemsWithDetailsAsync(
+            manageGroupId > 0 ? manageGroupId : null,
+            KanjiProgressFilter.All,
+            shuffle: false);
+    }
+
+    private async Task HandleManageGroupChangedAsync(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int newId))
+        {
+            manageGroupId = newId;
+            await ReloadManageKanjiAsync();
+        }
+    }
+
+    #endregion
+
+    #region Bulk JSON Import Actions
+
+    private async Task HandleJsonFileSelectedAsync(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file is null) return;
+
+        // Limit file size to 5 MB to protect Blazor Server circuit memory
+        const long maxBytes = 5 * 1024 * 1024;
+        if (file.Size > maxBytes)
+        {
+            ShowToast("File JSON vượt quá giới hạn 5MB.", isError: true);
+            return;
+        }
+
+        try
+        {
+            await using var stream = file.OpenReadStream(maxBytes);
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+            rawJsonInput = await reader.ReadToEndAsync();
+            uploadedFileName = file.Name;
+
+            // Suggest group name from file name if creating a new group and name is empty
+            if (importOptions.TargetMode == KanjiImportTargetMode.NewGroup &&
+                string.IsNullOrWhiteSpace(importOptions.NewGroupName))
+            {
+                importOptions.NewGroupName = Path.GetFileNameWithoutExtension(file.Name)
+                    .Replace('_', ' ')
+                    .Replace('-', ' ');
+            }
+
+            importResult = null;
+            await RunImportPreviewAsync();
+        }
+        catch (Exception ex)
+        {
+            ShowToast($"Không thể đọc file: {ex.Message}", isError: true);
+        }
+    }
+
+    private void InsertSingleGroupSample()
+    {
+        importOptions.TargetMode = KanjiImportTargetMode.NewGroup;
+        if (string.IsNullOrWhiteSpace(importOptions.NewGroupName))
+        {
+            importOptions.NewGroupName = "Kanji N5 Mẫu";
+        }
+        uploadedFileName = null;
+        importResult = null;
+        importPreview = null;
+        rawJsonInput = """
+[
+  {
+    "kanji": "日",
+    "han_viet": "NHẬT",
+    "cach_nho": "Bộ thủ chính: Bộ 日 (Nhật - mặt trời).\nPhân tích cấu tạo (Chiết tự): Hình khung chữ nhật với một nét ngang ở giữa.\nMẹo nhớ tượng hình: Hình ông mặt trời tròn đầy được vuông hóa với vệt sáng giữa tâm — biểu thị mặt trời và ngày (日 - NHẬT).",
+    "am_on": [
+      {
+        "am": "ニチ / ジツ",
+        "tu_vung": [
+          { "kanji": "日本", "hiragana": "にほん", "tieng_viet": "Nhật Bản" },
+          { "kanji": "毎日", "hiragana": "まいにち", "tieng_viet": "Mỗi ngày" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "ひ / -か",
+        "tu_vung": [
+          { "kanji": "三日", "hiragana": "みっか", "tieng_viet": "Ngày mùng 3" }
+        ]
+      }
+    ]
+  },
+  {
+    "kanji": "月",
+    "han_viet": "NGUYỆT",
+    "am_on": [
+      {
+        "am": "ゲツ / ガツ",
+        "tu_vung": [
+          { "kanji": "一月", "hiragana": "いちがつ", "tieng_viet": "Tháng 1" },
+          { "kanji": "月曜日", "hiragana": "げつようび", "tieng_viet": "Thứ Hai" }
+        ]
+      }
+    ],
+    "am_kun": [
+      {
+        "am": "つき",
+        "tu_vung": [
+          { "kanji": "今月", "hiragana": "こんげつ", "tieng_viet": "Tháng này" }
+        ]
+      }
+    ]
+  }
+]
+""";
+    }
+
+    private void InsertMultiGroupSample()
+    {
+        importOptions.TargetMode = KanjiImportTargetMode.MultiGroupFromJson;
+        uploadedFileName = null;
+        importResult = null;
+        importPreview = null;
+        rawJsonInput = """
+{
+  "groups": [
+    {
+      "name": "Kanji N5 - Số đếm",
+      "description": "Các chữ Hán chỉ số cơ bản",
+      "items": [
+        {
+          "kanji": "一",
+          "han_viet": "NHẤT",
+          "am_on": [{ "am": "イチ", "tu_vung": [{ "kanji": "一番", "hiragana": "いちばん", "tieng_viet": "Số một, nhất" }] }],
+          "am_kun": [{ "am": "ひと.つ", "tu_vung": [{ "kanji": "一つ", "hiragana": "ひとつ", "tieng_viet": "Một cái" }] }]
+        }
+      ]
+    },
+    {
+      "name": "Kanji N5 - Thiên nhiên",
+      "description": "Núi sông, cây cối",
+      "items": [
+        {
+          "kanji": "山",
+          "han_viet": "SƠN",
+          "am_on": [{ "am": "サン", "tu_vung": [{ "kanji": "富士山", "hiragana": "ふじさん", "tieng_viet": "Núi Phú Sĩ" }] }],
+          "am_kun": [{ "am": "やま", "tu_vung": [{ "kanji": "山", "hiragana": "やま", "tieng_viet": "Ngọn núi" }] }]
+        }
+      ]
+    }
+  ]
+}
+""";
+    }
+
+    private void ClearImportInput()
+    {
+        rawJsonInput = string.Empty;
+        uploadedFileName = null;
+        importPreview = null;
+        importResult = null;
+    }
+
+    private async Task RunImportPreviewAsync()
+    {
+        if (isPreviewing) return;
+        isPreviewing = true;
+        importResult = null;
+        try
+        {
+            importPreview = await KanjiService.PreviewJsonImportAsync(rawJsonInput, importOptions);
+        }
+        finally
+        {
+            isPreviewing = false;
+        }
+    }
+
+    private async Task ExecuteImportAsync()
+    {
+        if (isImporting) return;
+        isImporting = true;
+        try
+        {
+            importResult = await KanjiService.ExecuteJsonImportAsync(rawJsonInput, importOptions);
+            if (importResult.Success)
+            {
+                await ReloadGroupsAsync();
+                importPreview = null;
+                ShowToast(importResult.Message);
+            }
+            else
+            {
+                ShowToast(importResult.Message, isError: true);
+            }
+        }
+        finally
+        {
+            isImporting = false;
+        }
+    }
+
+    #endregion
+
+    #region Group CRUD Actions
+
+    private void OpenCreateGroupModal()
+    {
+        groupModalError = null;
+        groupForm = new KanjiGroupFormModel();
+        showGroupModal = true;
+    }
+
+    private void OpenEditGroupModal(KanjiGroupStatsDto grp)
+    {
+        groupModalError = null;
+        groupForm = new KanjiGroupFormModel
+        {
+            Id = grp.Id,
+            Name = grp.Name,
+            Description = grp.Description
+        };
+        showGroupModal = true;
+    }
+
+    private async Task SaveGroupAsync()
+    {
+        if (isBusy) return;
+        groupModalError = null;
+        isBusy = true;
+
+        try
+        {
+            if (groupForm.Id > 0)
+            {
+                var (ok, msg) = await KanjiService.UpdateGroupAsync(groupForm);
+                if (!ok) { groupModalError = msg; return; }
+                showGroupModal = false;
+                await ReloadGroupsAsync();
+                ShowToast(msg);
+            }
+            else
+            {
+                var (ok, msg, _) = await KanjiService.CreateGroupAsync(groupForm);
+                if (!ok) { groupModalError = msg; return; }
+                showGroupModal = false;
+                await ReloadGroupsAsync();
+                ShowToast(msg);
+            }
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private void RequestResetGroupProgress(KanjiGroupStatsDto grp)
+    {
+        confirmDialog = new ConfirmRequest(
+            "Đặt lại tiến độ học?",
+            $"Toàn bộ {grp.LearnedKanji} chữ đã học trong nhóm \"{grp.Name}\" sẽ chuyển về Chưa học.",
+            "Đặt lại tiến độ",
+            false,
+            async () =>
+            {
+                var (ok, msg) = await KanjiService.ResetGroupProgressAsync(grp.Id);
+                await ReloadGroupsAsync();
+                ShowToast(msg, !ok);
+            });
+    }
+
+    private void RequestDeleteGroup(KanjiGroupStatsDto grp)
+    {
+        confirmDialog = new ConfirmRequest(
+            "Xóa nhóm Kanji?",
+            $"Bạn có chắc chắn muốn xóa nhóm \"{grp.Name}\" cùng toàn bộ {grp.TotalKanji} chữ Kanji và {grp.TotalVocabularies} từ vựng bên trong?",
+            "Xóa vĩnh viễn",
+            true,
+            async () =>
+            {
+                var (ok, msg) = await KanjiService.DeleteGroupAsync(grp.Id);
+                await ReloadGroupsAsync();
+                if (activeTab == "kanji") await ReloadManageKanjiAsync();
+                ShowToast(msg, !ok);
+            });
+    }
+
+    private async Task ExportSingleGroupAsync(int groupId)
+    {
+        if (isBusy || jsModule is null) return;
+        isBusy = true;
+        try
+        {
+            var (fileName, json) = await KanjiService.ExportGroupToJsonAsync(groupId);
+            await jsModule.InvokeVoidAsync("downloadTextFile", fileName, json);
+            ShowToast($"Đã xuất file {fileName}");
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task ExportAllGroupsAsync()
+    {
+        if (isBusy || jsModule is null) return;
+        isBusy = true;
+        try
+        {
+            var (fileName, json) = await KanjiService.ExportAllGroupsToJsonAsync();
+            await jsModule.InvokeVoidAsync("downloadTextFile", fileName, json);
+            ShowToast($"Đã sao lưu tất cả nhóm vào {fileName}");
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    #endregion
+
+    #region Kanji Item CRUD Actions
+
+    private void OpenCreateKanjiModal()
+    {
+        if (groups.Count == 0)
+        {
+            ShowToast("Vui lòng tạo ít nhất 1 nhóm Kanji trước khi thêm chữ.", isError: true);
+            activeTab = "groups";
+            OpenCreateGroupModal();
+            return;
+        }
+
+        editingKanjiItem = null;
+        showKanjiModal = true;
+    }
+
+    private void OpenEditKanjiModal(KanjiItem item)
+    {
+        editingKanjiItem = item;
+        showKanjiModal = true;
+    }
+
+    private async Task HandleKanjiSavedAsync(string message)
+    {
+        showKanjiModal = false;
+        await ReloadGroupsAsync();
+        if (activeTab == "kanji")
+        {
+            await ReloadManageKanjiAsync();
+        }
+        ShowToast(message);
+    }
+
+    private async Task ToggleKanjiLearnedInListAsync(KanjiItem item)
+    {
+        if (isBusy) return;
+        isBusy = true;
+        try
+        {
+            item.IsLearned = await KanjiService.ToggleLearnedAsync(item.Id);
+            await ReloadGroupsAsync();
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private void RequestDeleteKanji(KanjiItem item)
+    {
+        confirmDialog = new ConfirmRequest(
+            "Xóa chữ Kanji?",
+            $"Bạn có chắc chắn muốn xóa chữ \"{item.Character}\" ({item.HanViet}) và toàn bộ từ vựng liên kết?",
+            "Xóa chữ này",
+            true,
+            async () =>
+            {
+                var (ok, msg) = await KanjiService.DeleteKanjiAsync(item.Id);
+                await ReloadGroupsAsync();
+                await ReloadManageKanjiAsync();
+                ShowToast(msg, !ok);
+            });
+    }
+
+    private async Task ConfirmActionAsync()
+    {
+        if (isBusy || confirmDialog is null) return;
+        isBusy = true;
+        try
+        {
+            await confirmDialog.Action();
+            confirmDialog = null;
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    #endregion
+
+    #region Toast & Disposal
+
+    private void ShowToast(string message, bool isError = false)
+    {
+        toastCts?.Cancel();
+        toastCts?.Dispose();
+        toastCts = new CancellationTokenSource();
+        var token = toastCts.Token;
+
+        toastMessage = message;
+        toastIsError = isError;
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(3400, token);
+                toastMessage = null;
+                await InvokeAsync(StateHasChanged);
+            }
+            catch (TaskCanceledException) { }
+        });
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        toastCts?.Cancel();
+        toastCts?.Dispose();
+        if (jsModule is not null)
+        {
+            try { await jsModule.DisposeAsync(); } catch { }
+        }
+    }
+
+    #endregion
+}

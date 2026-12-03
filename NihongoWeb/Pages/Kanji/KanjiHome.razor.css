@@ -1,0 +1,406 @@
+.kj-home-root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.kj-home-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.kj-group-picker {
+    -webkit-appearance: none;
+    appearance: none;
+    max-width: 260px;
+    min-height: 44px;
+    padding: 0.35rem 2.2rem 0.35rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--kj-border-strong);
+    background-color: var(--kj-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239CA9BC' d='M2.2 4.2L6 8l3.8-3.8-.9-.9L6 6.2 3.1 3.3z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    color: var(--kj-text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+.kj-group-picker option {
+    background: var(--kj-bg-elevated);
+    color: var(--kj-text);
+}
+
+.kj-home-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+}
+
+.kj-btn-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+/* Compact Progress & Filter Strip */
+.kj-home-subbar {
+    padding: 0.7rem 1rem 0.4rem;
+}
+
+.kj-subbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.kj-progress-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.kj-progress-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.kj-group-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.kj-progress-count {
+    font-size: 0.86rem;
+    color: var(--kj-text-secondary);
+}
+
+.kj-progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--kj-surface);
+    overflow: hidden;
+}
+
+.kj-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--kj-accent), #F4976C);
+    transition: width 0.25s ease;
+}
+
+.kj-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.kj-filter-pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.kj-chip-mark-active {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(245, 158, 11, 0.5);
+    color: #FBBF24;
+}
+
+html[data-kanji-theme="light"] .kj-chip-mark-active {
+    color: #B45309;
+}
+
+/* Main Kanji Grid Area (Inspired by Screenshot) */
+.kj-grid-stage {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.5rem 0.85rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.kj-kanji-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.35rem 0.2rem;
+}
+
+.kj-grid-with-caption {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 0.5rem 0.35rem;
+}
+
+.kj-kanji-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 54px;
+    padding: 0.35rem 0.15rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--kj-text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease, border-color 0.14s ease;
+}
+
+.kj-kanji-cell:active {
+    transform: scale(0.92);
+    background: var(--kj-surface);
+}
+
+.kj-kanji-cell.is-learned {
+    color: var(--kj-accent);
+}
+
+.kj-kanji-cell.is-quick-mark {
+    border-color: var(--kj-border);
+    background: color-mix(in srgb, var(--kj-surface) 45%, transparent);
+}
+
+.kj-kanji-cell.is-quick-mark.is-learned {
+    background: var(--kj-accent-soft);
+    border-color: color-mix(in srgb, var(--kj-accent) 45%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .kj-kanji-cell:hover {
+        background: var(--kj-surface);
+        border-color: var(--kj-border);
+    }
+
+    .kj-kanji-cell.is-learned:hover {
+        background: var(--kj-accent-soft);
+    }
+}
+
+.kj-kanji-char {
+    font-size: 1.95rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.kj-kanji-caption {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--kj-text-muted);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kj-kanji-cell.is-learned .kj-kanji-caption {
+    color: color-mix(in srgb, var(--kj-accent) 88%, var(--kj-text));
+}
+
+/* Sticky Bottom Search Bar (Directly inspired by user screenshot) */
+.kj-bottom-search-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    padding: 0.65rem 1rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, var(--kj-bg) 78%, transparent);
+    pointer-events: none;
+}
+
+.kj-search-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    pointer-events: auto;
+}
+
+.kj-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--kj-text-muted);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.kj-search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 2.9rem 0.65rem 2.65rem;
+    border-radius: 14px;
+    border: 1px solid var(--kj-border);
+    background: var(--kj-input-bg);
+    color: var(--kj-text);
+    font-size: 0.95rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.kj-search-input::placeholder {
+    color: var(--kj-text-muted);
+}
+
+.kj-search-input:focus {
+    outline: none;
+    border-color: var(--kj-accent);
+    box-shadow: 0 0 0 3px var(--kj-accent-soft), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.kj-search-clear {
+    position: absolute;
+    right: 0.3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--kj-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Empty & Loading States */
+.kj-loading-state,
+.kj-empty-state {
+    min-height: 45dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--kj-text-secondary);
+}
+
+.kj-empty-glyph {
+    font-size: 4rem;
+    color: var(--kj-text-muted);
+    opacity: 0.55;
+    margin-bottom: 0.5rem;
+}
+
+/* Settings Modal Items */
+.kj-setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+}
+
+/* Tablet Layout */
+@media (max-width: 1023.98px) {
+    .kj-kanji-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+
+    .kj-grid-with-caption {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+}
+
+/* Mobile Layout (<= 767.98px) - 8 columns default matching screenshot */
+@media (max-width: 767.98px) {
+    .kj-btn-label {
+        display: none;
+    }
+
+    .kj-group-picker {
+        width: 100%;
+        min-width: 0;
+        max-width: 150px;
+        font-size: 16px !important;
+        padding: 0.3rem 1.75rem 0.3rem 0.55rem;
+        background-position: right 0.55rem center;
+    }
+
+    .kj-home-actions {
+        gap: 0.2rem;
+    }
+
+    .kj-home-actions .kj-icon-btn {
+        padding: 0;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .kj-grid-stage {
+        padding: 0.35rem 0.4rem calc(5.2rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .kj-kanji-grid,
+    .kj-grid-with-caption {
+        grid-template-columns: repeat(var(--kj-mobile-cols, 8), minmax(0, 1fr));
+        gap: 0.15rem 0.05rem;
+    }
+
+    .kj-kanji-cell {
+        min-height: 46px;
+        padding: 0.28rem 0.05rem;
+        border-radius: 8px;
+    }
+
+    .kj-kanji-char {
+        font-size: 1.55rem;
+    }
+
+    .kj-search-input {
+        font-size: 16px !important;
+    }
+}
+
+/* Mobile Landscape Grid Density & Safe-Area (height <= 540px; never affects PC >= 1024x768) */
+@media (orientation: landscape) and (max-height: 540px) {
+    .kj-home-subbar {
+        padding: 0.35rem max(0.85rem, env(safe-area-inset-right, 0px)) 0.25rem max(0.85rem, env(safe-area-inset-left, 0px));
+    }
+
+    .kj-grid-stage {
+        padding: 0.25rem max(0.75rem, env(safe-area-inset-right, 0px)) calc(4.2rem + env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
+    }
+
+    .kj-kanji-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .kj-kanji-char {
+        font-size: 1.85rem;
+    }
+
+    .kj-bottom-search-bar {
+        padding: 0.35rem max(0.85rem, env(safe-area-inset-right, 0px)) max(0.4rem, env(safe-area-inset-bottom, 0px)) max(0.85rem, env(safe-area-inset-left, 0px));
+    }
+
+    .kj-search-input {
+        min-height: 42px;
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
+    }
+}

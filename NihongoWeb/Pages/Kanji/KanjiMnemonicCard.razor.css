@@ -1,0 +1,167 @@
+.kj-mn-card {
+    background: var(--kj-surface);
+    border: 1px solid color-mix(in srgb, var(--kj-warning) 32%, var(--kj-border));
+    border-radius: 16px;
+    padding: 1.05rem 1.15rem;
+    box-shadow: var(--kj-shadow);
+    max-width: 100%;
+}
+
+.kj-mn-card.is-compact {
+    padding: 0.8rem 0.9rem;
+    border-radius: 14px;
+    box-shadow: none;
+    background: color-mix(in srgb, var(--kj-warning) 6%, var(--kj-bg));
+}
+
+.kj-mn-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+}
+
+.kj-mn-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--kj-warning);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+html[data-kanji-theme="light"] .kj-mn-badge {
+    background: rgba(217, 119, 6, 0.12);
+    color: #B45309;
+}
+
+.kj-mn-subtitle {
+    font-size: 0.78rem;
+    color: var(--kj-text-muted);
+    font-weight: 600;
+}
+
+.kj-mn-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    text-align: left;
+}
+
+.kj-mn-row {
+    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    background: var(--kj-bg);
+    border: 1px solid var(--kj-border);
+    max-width: 100%;
+}
+
+.kj-mn-card.is-compact .kj-mn-row,
+.kj-mn-collapsible.is-compact .kj-mn-row {
+    padding: 0.48rem 0.65rem;
+    border-radius: 10px;
+}
+
+.kj-mn-row.is-story {
+    background: color-mix(in srgb, var(--kj-warning) 9%, var(--kj-bg));
+    border-color: color-mix(in srgb, var(--kj-warning) 28%, var(--kj-border));
+}
+
+.kj-mn-row-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.2rem;
+    color: var(--kj-text-secondary);
+}
+
+.kj-mn-row.is-radical .kj-mn-row-label {
+    color: var(--kj-on);
+}
+
+.kj-mn-row.is-structure .kj-mn-row-label {
+    color: var(--kj-kun);
+}
+
+.kj-mn-row.is-story .kj-mn-row-label {
+    color: var(--kj-warning);
+}
+
+html[data-kanji-theme="light"] .kj-mn-row.is-story .kj-mn-row-label {
+    color: #B45309;
+}
+
+.kj-mn-row-text {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--kj-text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.kj-mn-card.is-compact .kj-mn-row-text,
+.kj-mn-collapsible.is-compact .kj-mn-row-text {
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+/* Collapsible Variant (Mobile Writing Pad / Guided Lessons) */
+.kj-mn-collapsible {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--kj-warning) 30%, var(--kj-border));
+    background: var(--kj-surface);
+    overflow: hidden;
+}
+
+.kj-mn-toggle {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    border: none;
+    background: transparent;
+    color: var(--kj-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+}
+
+.kj-mn-toggle-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.kj-mn-toggle-icon {
+    color: var(--kj-warning);
+    flex-shrink: 0;
+}
+
+html[data-kanji-theme="light"] .kj-mn-toggle-icon {
+    color: #D97706;
+}
+
+.kj-mn-toggle:focus-visible {
+    outline: 2px solid var(--kj-accent);
+    outline-offset: -2px;
+}
+
+.kj-mn-collapse-content {
+    padding: 0 0.75rem 0.75rem;
+}
