@@ -28,8 +28,8 @@
     --kj-paper-grid: rgba(255, 255, 255, 0.12);
     --kj-ghost: rgba(232, 238, 246, 0.14);
     --kj-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-    --kj-font-ui: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
-    --kj-font-kanji: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', 'MS Mincho', Georgia, serif;
+    --kj-font-ui: 'Inter', 'UD Digi Kyokasho NK-R', 'UD Digi Kyokasho N-R', 'YuKyokasho', 'Klee', 'Klee One', 'HGKyokashotai', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    --kj-font-kanji: 'UD Digi Kyokasho N-R', 'UD Digi Kyokasho NK-R', 'UD Digi Kyokasho NP-R', 'YuKyokasho', 'Klee', 'Klee One', 'HGKyokashotai', 'DFPKyokasho-W3', 'Yu Mincho', 'Noto Serif JP', serif;
 }
 
 html[data-kanji-theme="light"] {
@@ -340,6 +340,22 @@ html[data-kanji-theme="light"] .kj-btn-danger {
     font-size: 0.88rem;
 }
 
+.jlpt-badge-m3 {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.16);
+    color: #38BDF8;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+html[data-kanji-theme="light"] .jlpt-badge-m3 {
+    background: rgba(2, 132, 199, 0.12);
+    color: #0369A1;
+}
+
 /* Modal Backdrop & Ergonomic Sticky Sheet */
 .kj-modal-backdrop {
     position: fixed;
@@ -443,5 +459,36 @@ html[data-kanji-theme="light"] .kj-btn-danger {
         width: calc(100vw - 24px) !important;
         max-width: 100%;
         border-radius: 16px;
+    }
+}
+
+/* Mobile Landscape Ergonomics (Phone rotated sideways, height <= 540px; never affects PC >= 1024x768) */
+@media (orientation: landscape) and (max-height: 540px) {
+    .kj-topbar {
+        padding: calc(0.22rem + env(safe-area-inset-top, 0px)) max(0.85rem, env(safe-area-inset-right, 0px)) 0.22rem max(0.85rem, env(safe-area-inset-left, 0px));
+    }
+
+    .kj-topbar-inner {
+        max-width: 100%;
+        min-height: 40px;
+    }
+
+    .kj-container {
+        max-width: 100%;
+        padding: 0.45rem max(0.85rem, env(safe-area-inset-right, 0px)) 0.75rem max(0.85rem, env(safe-area-inset-left, 0px));
+    }
+
+    .kj-modal-dialog {
+        max-height: calc(100dvh - 16px);
+        max-width: min(640px, calc(100vw - 24px));
+    }
+
+    .kj-modal-header,
+    .kj-modal-footer {
+        padding: 0.55rem 0.95rem;
+    }
+
+    .kj-modal-body {
+        padding: 0.75rem 0.95rem;
     }
 }

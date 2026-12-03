@@ -8,7 +8,7 @@
 
 ## Mục 1: 🌳 Cây thư mục hiện tại (Directory Tree)
 
-> Cập nhật lần cuối: 2026-10-07
+> Cập nhật lần cuối: 2026-12-03
 
 ```
 LearnNN_WebBlazor/                          # 🏠 Repository root
@@ -29,7 +29,18 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   ├── 📄 template_importData.csv          #    File mẫu CSV import dữ liệu cho web
 │   ├── 📄 toeic_600_essential_words_en_vi.json # Dữ liệu 600 từ vựng TOEIC (Anh - Việt)
 │   ├── 📄 convert_json_to_csv.py           #    Script Python chuyển đổi JSON sang CSV import
-│   └── 📄 toeic_600_words_import.csv       #    File kết quả CSV sẵn sàng import vào Web
+│   ├── 📄 toeic_600_words_import.csv       #    File kết quả CSV sẵn sàng import vào Web
+│   └── 📁 nihongo/                         #    Dữ liệu & script đồng bộ từ vựng/Kanji tiếng Nhật N4
+│       ├── 📄 vocab_n4.json                #    Bộ 517 từ vựng tiếng Nhật N4 (Đông Du Bài 21–40)
+│       ├── 📄 kanji_n4.json                #    Dữ liệu gốc 145 chữ Kanji N4 cơ sở
+│       ├── 📄 kanji_n4_supplement.json     #    Dữ liệu sưu tầm 418 chữ Kanji mới (Hán Việt, cách nhớ Mazii, On/Kun & từ vựng)
+│       ├── 📄 analyze_and_sync_kanji_n4.py #    Script Python phân tích & đồng bộ từ vựng/Kanji vào Seed/kanji_n4.json
+│       ├── 📄 tong-on-200-cau-kanji-jlpt-n4.docx # Tài liệu gốc 200 câu ôn tập Kanji JLPT N4 (Mondai 1 & 2)
+│       ├── 📄 convert_jlpt_docx_to_json.py #    Script Python chuyển đổi 200 câu Kanji JLPT N4 từ DOCX sang JSON chuẩn
+│       ├── 📄 jlpt_n4_kanji_200.json       #    Bộ 200 câu trắc nghiệm Kanji JLPT N4 (120 Mondai 1 + 80 Mondai 2) đã chuẩn hóa JSON
+│       ├── 📄 tong-on-200-cau-tu-vung-mondai3-jlpt-n4.docx # Tài liệu gốc 200 câu Từ vựng Mondai 3 JLPT N4 (文脈規定)
+│       ├── 📄 convert_jlpt_mondai3_docx_to_json.py # Script Python chuyển đổi 200 câu Mondai 3 sang JSON (đáp án thuần Hiragana/Katakana + Kanji khi giải thích)
+│       └── 📄 jlpt_n4_mondai3_200.json     #    Bộ 200 câu Từ vựng Mondai 3 JLPT N4 (4 phần, 800 đáp án thuần Hiragana/Katakana, Furigana & giải thích Kanji)
 │
 ├── 📁 docs/                                # 📚 Tài liệu dự án
 │   ├── 📄 PROJECT_MAP.md                   # ★ BẢN ĐỒ KIẾN TRÚC (file này)
@@ -81,9 +92,14 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │       ├── 📄 KanjiGroup.cs            #    Entity: Nhóm chữ Kanji (phân hệ Kanji độc lập)
 │   │       ├── 📄 KanjiItem.cs             #    Entity: Chữ Kanji, Hán Việt, trạng thái đã học & số lượt viết
 │   │       ├── 📄 KanjiReading.cs          #    Entity: Nhóm âm đọc On/Kun của chữ Kanji
-│   │       └── 📄 KanjiVocabulary.cs       #    Entity: Từ vựng ghép tiếng Nhật (Kanji, Hiragana, nghĩa Việt)
+│   │       ├── 📄 KanjiVocabulary.cs       #    Entity: Từ vựng ghép tiếng Nhật (Kanji, Hiragana, nghĩa Việt)
+│   │       ├── 📄 JlptExamSet.cs           #    Entity: Bộ đề luyện thi JLPT độc lập (tiêu đề, cấp độ, mẹo làm bài)
+│   │       ├── 📄 JlptQuestion.cs          #    Entity: Câu hỏi 4 đáp án JLPT (câu gạch chân, giải thích, tiến độ, bookmark)
+│   │       └── 📄 JlptPracticeSession.cs   #    Entity: Lịch sử phiên luyện tập / thi thử JLPT đã hoàn thành
 │   │   └── 📁 Seed/                        #    Dữ liệu khởi tạo chuẩn đóng gói kèm app
-│   │       └── 📄 kanji_n4.json            #    145 chữ Kanji N4 + 364 từ vựng ghép (nạp lần đầu khi rỗng)
+│   │       ├── 📄 kanji_n4.json            #    563 chữ Kanji N4 mở rộng + 2.205 từ vựng ghép theo âm On/Kun (nạp & đồng bộ tự động)
+│   │       ├── 📄 jlpt_n4_kanji_200.json   #    200 câu Kanji JLPT N4 (4 phần, 120 Mondai 1 + 80 Mondai 2) nạp tự động khi khởi động
+│   │       └── 📄 jlpt_n4_mondai3_200.json #    200 câu Từ vựng Mondai 3 JLPT N4 (4 phần, đáp án Hiragana/Katakana, Kanji chỉ hiện khi giải thích)
 │   │
 │   ├── 📁 Models/                          # 📦 ViewModels / DTOs
 │   │   ├── 📄 AlertType.cs                 #    Enum: Kiểu thông báo (Success, Warning, Error, Info)
@@ -113,6 +129,9 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │       ├── 📄 KanjiFormModel.cs        #    Form model CRUD nhóm Kanji, chữ Kanji, âm đọc & từ vựng
 │   │       ├── 📄 KanjiImportModels.cs     #    Tùy chọn, xem trước & kết quả nhập hàng loạt JSON
 │   │       └── 📄 KanjiStudyModels.cs      #    DTO lưới, thống kê nhóm, câu hỏi Quiz, thứ tự nét KanjiVG & cài đặt
+│   │   └── 📁 Jlpt/                        #    Models & DTOs cho phân hệ luyện thi JLPT độc lập
+│   │       ├── 📄 JlptJsonDto.cs           #    Schema JSON bộ đề JLPT chuẩn (seed, import/export)
+│   │       └── 📄 JlptPracticeModels.cs    #    Enum chế độ/bộ lọc, thống kê bộ đề/phần, DTO câu hỏi & kết quả import
 │   │
 │   ├── 📁 Services/                        # ⚡ Business Logic Layer
 │   │   ├── 📄 IVocabularyService.cs        #    Interface – Contract cho vocabulary CRUD
@@ -127,6 +146,8 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │   ├── 📄 KanjiService.cs              #    Implementation – Xử lý Kanji SQLite, nhập/xuất JSON & seed N4
 │   │   ├── 📄 IKanjiStrokeService.cs       #    Interface – Lấy và lưu đệm thứ tự nét KanjiVG
 │   │   ├── 📄 KanjiStrokeService.cs        #    Implementation – Tải/cache SVG KanjiVG với fallback ngoại tuyến
+│   │   ├── 📄 IJlptService.cs              #    Interface – Nghiệp vụ phân hệ luyện thi JLPT (seed, lọc đề, tiến độ, JSON)
+│   │   ├── 📄 JlptService.cs               #    Implementation – Quản lý bộ đề JLPT SQLite, chấm điểm, lịch sử & nhập/xuất JSON
 │   │   └── 📁 Ai/                          #    Services & Executors tích hợp AI
 │   │       ├── 📄 ILenientJsonParser.cs    #    Interface parser JSON khoan dung
 │   │       ├── 📄 LenientJsonParser.cs     #    Implementation parser JSON tự sửa lỗi cú pháp & prompt sửa
@@ -175,11 +196,17 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │   │       └── 📄 WordFormModal.razor  #    Modal form thêm/sửa từ vựng với validation
 │   │   │   └── 📁 Kanji/                   #    Pages phân hệ học viết & từ vựng Kanji độc lập (/kanji/*)
 │   │   │       ├── 📄 KanjiHome.razor      #    Lưới Kanji tối giản dark-mode, tô màu tiến độ, tìm kiếm & cài đặt (/kanji)
-│   │   │       ├── 📄 KanjiPractice.razor  #    Chi tiết Kanji (On/Kun, từ vựng, TTS JP) & luyện viết (/kanji/practice/{id})
+│   │   │       ├── 📄 KanjiLessons.razor   #    Chia danh sách 5 chữ/bài theo thứ tự dữ liệu, tập viết theo nét xanh->đỏ & trắc nghiệm ghi nhớ (/kanji/lessons)
+│   │   │       ├── 📄 KanjiPractice.razor  #    Chi tiết Kanji (On/Kun, cách nhớ Mazii, từ vựng, TTS JP) & luyện viết (/kanji/practice/{id})
+│   │   │       ├── 📄 KanjiMnemonicCard.razor # Thẻ hiển thị cách nhớ Hán tự kiểu Mazii (Bộ thủ, Chiết tự, Mẹo tượng hình) tái sử dụng
 │   │   │       ├── 📄 KanjiWritingPad.razor #   Bảng vẽ HTML5 Canvas + hướng dẫn thứ tự nét KanjiVG tái sử dụng
 │   │   │       ├── 📄 KanjiStudy.razor     #    Ôn tập Flashcard, Trắc nghiệm 4 đáp án & Luyện viết từ trí nhớ (/kanji/study)
 │   │   │       ├── 📄 KanjiManage.razor    #    Quản lý nhóm, CRUD chữ/từ vựng & Nhập/Xuất hàng loạt JSON (/kanji/manage)
-│   │   │       └── 📄 KanjiFormModal.razor #    Modal thêm/sửa chữ Kanji cùng danh sách động âm On/Kun & từ vựng
+│   │   │       └── 📄 KanjiFormModal.razor #    Modal thêm/sửa chữ Kanji cùng danh sách động âm On/Kun, từ vựng & cách nhớ Mazii
+│   │   │   └── 📁 Jlpt/                    #    Pages phân hệ luyện thi & thi thử JLPT độc lập (/jlpt/*)
+│   │   │       ├── 📄 JlptHome.razor       #    Trung tâm Luyện JLPT: 4 phần 50 câu, tùy chỉnh, mẹo Sensei Minchan, kho 200 câu & JSON (/jlpt)
+│   │   │       ├── 📄 JlptPractice.razor   #    Phòng Luyện tập tức thì & Thi thử bấm giờ JLPT, bảng nhảy câu, tổng kết & ôn câu sai (/jlpt/practice)
+│   │   │       └── 📄 JlptSentenceView.razor #  Component hiển thị câu JLPT có Furigana (<ruby>) chỉ trên các từ Kanji ngoài từ để hỏi
 │   │   └── 📁 Shared/                      #    Shared/reusable UI components
 │   │       ├── 📄 AlertMessage.razor       #    Component thông báo kết quả (auto-dismiss)
 │   │       ├── 📄 ConfirmDeleteModal.razor #    Modal xác nhận xóa tái sử dụng cho các trang
@@ -196,6 +223,11 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │   ├── 📄 20261008..._AddAiInfrastructure.cs
 │   │   ├── 📄 20261008..._AddTrapTypeToAnswerLog.cs
 │   │   ├── 📄 20261121..._AddKanjiModule.cs
+│   │   ├── 📄 20261122..._AddKanjiMnemonic.cs
+│   │   ├── 📄 20261201..._AddJlptModule.cs
+│   │   ├── 📄 20261201..._AddJlptSentenceFurigana.cs
+│   │   ├── 📄 20261201..._AddJlptSentenceTranslation.cs
+│   │   ├── 📄 20261202..._AddJlptOptionsKanji.cs
 │   │   └── 📄 AppDbContextModelSnapshot.cs
 │   │
 │   ├── 📁 Properties/                      # ⚙️ Project properties
@@ -222,7 +254,24 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │           └── 📁 bootstrap/              #    Bootstrap 5
 │
 ├── 📄 LearnNN_WebBlazor.slnx               # Solution file định dạng XML (.NET 10 / Visual Studio 2022+)
+├── 📁 NihongoWeb/                          # 🇯🇵 WEB TĨNH TIẾNG NHẬT ĐỘC LẬP (Blazor WebAssembly .NET 10 -> Cloudflare Pages)
+│   ├── 📄 NihongoWeb.csproj                #    Project Blazor WebAssembly standalone (.NET 10)
+│   ├── 📄 Program.cs                       #    Entry point WASM – DI BrowserDbStore, KanjiService, JlptService, KanjiStrokeService
+│   ├── 📄 App.razor                        #    Router SPA cho /, /kanji/*, /jlpt/*
+│   ├── 📄 _Imports.razor                   #    Global usings
+│   ├── 📄 deploy-cloudflare.ps1            #    Script build/publish & deploy Cloudflare Workers Static Assets bằng cf CLI
+│   ├── 📄 export-progress-from-sqlite.py   #    Script trích xuất tiến độ gọn nhẹ v2 (~55 KB) từ Source/LearnNN_VocabDB.db
+│   ├── 📄 cloudflare.config.ts             #    Cấu hình Cloudflare CLI (SPA single-page-application)
+│   ├── 📄 README.md                        #    Hướng dẫn chạy local, cài PWA, deploy Cloudflare & Import/Backup JSON
+│   ├── 📁 data-json/                       #    3 file JSON N4 có sẵn để import (kanji_n4, jlpt_n4_kanji_200, jlpt_n4_mondai3_200)
+│   ├── 📁 Data/Entities/                   #    Entity Kanji* và Jlpt* (tách độc lập, không cần EF Core)
+│   ├── 📁 Models/                          #    DTO & Form models cho Kanji và JLPT
+│   ├── 📁 Services/                        #    BrowserDbStore (IndexedDB), KanjiService, KanjiStrokeService, JlptService
+│   ├── 📁 Layout/                          #    KanjiLayout.razor
+│   ├── 📁 Pages/                           #    Home.razor (Hub Tiếng Nhật + tải JSON + Backup/Restore + nút cài PWA), Kanji/*, Jlpt/*
+│   └── 📁 wwwroot/                         #    index.html, manifest.webmanifest, service-worker.js, icons/, _headers, nihongo-db.js, kanji.css, kanji-pad.js, data-json/*
 ├── 📄 AGENTS.md                            # Điểm vào cho AI Agent: trỏ tới PROJECT_MAP & các rule
+├── 📄 start-local.bat                      # Script 1-Click build lại & khởi chạy LearnNN local trên cổng 5186 (Windows)
 ├── 📄 start-mobile.bat                     # Script 1-Click khởi chạy app & mở Dev Tunnel ra điện thoại (Windows)
 ├── 📁 Tests/                               # 🧪 AUTOMATED TESTS & BASELINES
 │   └── 📁 LearnNN_WebBlazor.Tests/         #    Project test Playwright .NET + NUnit + SkiaSharp (.NET 10)
@@ -241,6 +290,7 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │       ├── 📄 MobilePerformanceTests.cs   # Kiểm thử hiệu năng mobile, nén Brotli/Gzip và Web Vitals LCP/CLS (Task 24.11)
 │       ├── 📄 MobileAccessibilityTests.cs # Kiểm thử trợ năng mobile: lang=vi, focus-visible, aria-label nút icon (Task 24.12)
 │       ├── 📄 KanjiModuleTests.cs          # Kiểm thử E2E phân hệ Kanji độc lập (lưới, tiến độ, canvas viết, ôn tập, nhập JSON)
+│       ├── 📄 JlptModuleTests.cs           # Kiểm thử E2E phân hệ Luyện JLPT độc lập (nút trang chủ, 200 câu N4, luyện tập, thi thử, WebKit)
 │       ├── 📁 Helpers/                     # Tiện ích test (Blazor readiness, Image comparison, Overflow check)
 │       └── 📁 Baselines/                   # 20 ảnh chụp màn hình PC chuẩn cho 10 routes
 │
@@ -408,6 +458,17 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 | 2026-10-19 | Style – Quiz Mobile Compact Spacing | `Source/Components/Pages/Study/QuizPractice.razor`, `Source/wwwroot/study.css` | Tối ưu công thái học trắc nghiệm trên di động: thu gọn khoảng cách thừa giữa topbar, progress bar, card padding, typography và các nút lựa chọn A/B/C/D, giúp hiển thị trọn vẹn câu hỏi và đáp án trên màn hình điện thoại mà không cần scroll |
 | 2026-10-19 | Fix – Study Hub Mobile Touch on iOS 16 Web App | `Source/Components/Pages/Study/StudyHub.razor`, `Source/wwwroot/study.css`, `Source/Components/Layout/ReconnectModal.razor.css`, `start-mobile.ps1`, `Tests/LearnNN_WebBlazor.Tests/StudyMobileTests.cs` | Khắc phục triệt để lỗi không ấn được trò chơi học bài trên iPhone 11 Pro / iOS 16: cho phép chạm toàn bộ thẻ card (.study-mode-card), bọc :hover trong @media (hover: hover) loại bỏ lỗi double-tap hover bug của WebKit, thêm min-touch-target >= 44px trên mobile, cảnh báo khi bộ lọc có 0 từ, sửa cú pháp CSS nesting trong ReconnectModal.razor.css, cấu hình devtunnel anonymous access cho Blazor WebSockets, sửa lỗi encoding UTF-8 BOM cho start-mobile.ps1 trong PowerShell 5.1, bảo toàn 100% desktop baseline PC |
 | 2026-11-22 | Task 26 – Standalone Kanji Writing & Vocabulary Module | `[NEW] Source/Data/Seed/kanji_n4.json`, `[NEW] Source/Data/Entities/Kanji*.cs`, `Source/Data/AppDbContext.cs`, `Source/Migrations/*AddKanjiModule*`, `[NEW] Source/Models/Kanji/*`, `[NEW] Source/Services/IKanjiService.cs`, `KanjiService.cs`, `IKanjiStrokeService.cs`, `KanjiStrokeService.cs`, `[NEW] Source/Components/Layout/KanjiLayout.razor`, `[NEW] Source/Components/Pages/Kanji/*`, `[NEW] Source/wwwroot/kanji.css`, `kanji-pad.js`, `Source/Program.cs`, `Source/Components/_Imports.razor`, `[NEW] Tests/LearnNN_WebBlazor.Tests/KanjiModuleTests.cs`, `docs/PROJECT_MAP.md`, `docs/task/README.md` | Xây dựng phân hệ học luyện viết và từ vựng Kanji hoàn toàn độc lập tại `/kanji/*` (Layout riêng dark-slate tối giản bám sát ảnh mẫu, không ảnh hưởng trang tiếng Anh cũ & giữ 100% baseline PC): lưới Kanji tô màu tiến độ 2 trạng thái lưu SQLite, seed sẵn 145 chữ N4 từ `kanji_n4.json`, trang chi tiết On/Kun & từ vựng có phát âm `ja-JP`, bảng vẽ Canvas độ phân giải cao kèm thứ tự nét KanjiVG (fallback ngoại tuyến), ôn tập Flashcard/Quiz/Writing Drill, quản lý nhóm, CRUD chữ/từ vựng và nhập/xuất hàng loạt JSON (1 nhóm & nhiều nhóm) |
+| 2026-11-22 | Kanji Enhancements – Tab Persistence, Swipe, Home Link & 5-Word Guided Lessons | `Source/Components/Pages/Home.razor`, `Source/Components/Pages/Kanji/KanjiPractice.razor`, `KanjiHome.razor`, `KanjiStudy.razor`, `[NEW] Source/Components/Pages/Kanji/KanjiLessons.razor`, `KanjiLessons.razor.css`, `Source/Models/Kanji/KanjiStudyModels.cs`, `Source/Services/IKanjiService.cs`, `KanjiService.cs`, `Source/wwwroot/kanji-pad.js`, `Tests/LearnNN_WebBlazor.Tests/KanjiModuleTests.cs`, `docs/PROJECT_MAP.md` | Bổ sung giữ tab đang mở & vuốt trái/phải đổi chữ (chống xung đột vùng vẽ Canvas) trên `/kanji/practice`, thêm nút Học Kanji trên trang chủ `/`, xây dựng lộ trình học theo bài 5 chữ/bài theo thứ tự dữ liệu (`/kanji/lessons`) với động cơ chấm nét KanjiVG có chấm xanh bắt đầu → chấm đỏ kết thúc, nút phát hướng dẫn nét xanh dương, trắc nghiệm ghi nhớ xen kẽ 2–4 đáp án và tự đánh dấu Đã học vào SQLite khi hoàn thành bài |
+| 2026-11-22 | Kanji Mazii-style Mnemonics (`cach_nho`) | `Source/Data/Seed/kanji_n4.json`, `Source/Data/Entities/KanjiItem.cs`, `[NEW] Source/Migrations/*AddKanjiMnemonic*`, `Source/Models/Kanji/*`, `Source/Services/KanjiService.cs`, `[NEW] Source/Components/Pages/Kanji/KanjiMnemonicCard.razor`, `KanjiMnemonicCard.razor.css`, `Source/Components/Pages/Kanji/KanjiPractice.razor`, `KanjiStudy.razor`, `KanjiLessons.razor`, `KanjiFormModal.razor`, `KanjiManage.razor`, `Tests/LearnNN_WebBlazor.Tests/KanjiModuleTests.cs`, `docs/PROJECT_MAP.md` | Bổ sung trường `cach_nho` (Bộ thủ chính, Phân tích cấu tạo / Chiết tự, Mẹo nhớ tượng hình kiểu Mazii) cho toàn bộ 145 chữ Kanji N4 trong `kanji_n4.json`, thêm cột `Mnemonic` (SQLite migration + tự động backfill không ghi đè dữ liệu cũ), hỗ trợ nhập/xuất JSON & chỉnh sửa trên form, và xây dựng component `KanjiMnemonicCard` hiển thị trên Practice, Flashcard, Writing Drill và Guided Lessons (PC & Mobile không tràn ngang) |
+| 2026-11-25 | Kanji N4 Dataset Expansion from `vocab_n4.json` | `Source/Data/Seed/kanji_n4.json`, `[NEW] CrawData/nihongo/analyze_and_sync_kanji_n4.py`, `[NEW] CrawData/nihongo/kanji_n4_supplement.json`, `Source/Services/KanjiService.cs`, `Tests/LearnNN_WebBlazor.Tests/KanjiModuleTests.cs`, `docs/PROJECT_MAP.md` | Phân tích `CrawData/nihongo/vocab_n4.json` (517 từ Đông Du Bài 21–40) bằng Python: bổ sung 119 từ vựng mới vào đúng nhóm `am_on`/`am_kun` của 83 chữ Kanji đã có, thêm mới 418 chữ Kanji chưa có kèm đầy đủ Hán Việt, cách nhớ 3 phần kiểu Mazii (`cach_nho`), âm On/Kun và từ vựng sưu tầm (nâng `kanji_n4.json` lên 563 chữ Kanji & 2.205 lượt từ vựng), đồng thời tự động đồng bộ không phá hủy tiến độ vào nhóm `Kanji N4` trong SQLite |
+| 2026-12-01 | Task 27 – JLPT N4 200-Question JSON & Practice Module (`/jlpt`) | `[NEW] CrawData/nihongo/convert_jlpt_docx_to_json.py`, `[NEW] CrawData/nihongo/jlpt_n4_kanji_200.json`, `[NEW] Source/Data/Seed/jlpt_n4_kanji_200.json`, `[NEW] Source/Data/Entities/Jlpt*.cs`, `Source/Data/AppDbContext.cs`, `[NEW] Source/Migrations/20261201000234_AddJlptModule*`, `[NEW] Source/Models/Jlpt/*`, `[NEW] Source/Services/IJlptService.cs`, `JlptService.cs`, `Source/Program.cs`, `Source/LearnNN_WebBlazor.csproj`, `Source/Components/_Imports.razor`, `Source/Components/Pages/Home.razor`, `[NEW] Source/Components/Pages/Jlpt/*`, `[NEW] Tests/LearnNN_WebBlazor.Tests/JlptModuleTests.cs`, `docs/PROJECT_MAP.md`, `docs/task/README.md` | Chuyển đổi `tong-on-200-cau-kanji-jlpt-n4.docx` thành JSON chuẩn hóa (200 câu: 120 Mondai 1 + 80 Mondai 2, 4 phần, mẹo làm bài Sensei Minchan, sửa 5 lỗi đính chính từ file gốc), thêm nút **Luyện JLPT** bên cạnh **Học Kanji** trên trang chủ `/` và xây dựng phân hệ luyện thi JLPT độc lập tại `/jlpt` và `/jlpt/practice` (Luyện tập tức thì có giải thích & TTS `ja-JP`, Thi thử bấm giờ có bảng nhảy câu & lịch sử điểm, Ôn câu sai / Đánh dấu sao lưu SQLite, Kho 200 câu tra cứu không dấu và Nhập/Xuất JSON) |
+| 2026-12-01 | JLPT Non-Target Furigana (`<ruby><rt>`) | `CrawData/nihongo/convert_jlpt_docx_to_json.py`, `CrawData/nihongo/jlpt_n4_kanji_200.json`, `Source/Data/Seed/jlpt_n4_kanji_200.json`, `Source/Data/Entities/JlptQuestion.cs`, `[NEW] Source/Migrations/20261201085056_AddJlptSentenceFurigana*`, `Source/Models/Jlpt/*`, `Source/Services/JlptService.cs`, `[NEW] Source/Components/Pages/Jlpt/JlptSentenceView.razor`, `JlptSentenceView.razor.css`, `JlptPractice.razor`, `JlptHome.razor`, `Tests/LearnNN_WebBlazor.Tests/JlptModuleTests.cs`, `docs/PROJECT_MAP.md` | Bổ sung trường `sentence_furigana` (chuẩn `{Kanji|hiragana}` theo đúng ngữ cảnh cho toàn bộ 200 câu, chỉ chú âm trên các chữ Kanji nằm ngoài từ để hỏi), tự động backfill không phá hủy tiến độ vào SQLite, xây dựng component `JlptSentenceView` hiển thị `<ruby><rt>` kèm nút bật/tắt Furigana trên phòng luyện/thi và kho tra cứu 200 câu |
+| 2026-12-01 | Mobile Landscape Mode & Zero-Scroll Cockpit | `Source/wwwroot/manifest.webmanifest`, `Source/wwwroot/kanji.css`, `Source/Components/Pages/Jlpt/JlptPractice.razor`, `JlptPractice.razor.css`, `JlptHome.razor.css`, `Source/Components/Pages/Kanji/KanjiHome.razor.css`, `KanjiPractice.razor.css`, `KanjiWritingPad.razor.css`, `KanjiLessons.razor.css`, `KanjiStudy.razor.css`, `Source/Components/Layout/MainLayout.razor.css`, `MobileBottomNav.razor.css`, `Tests/LearnNN_WebBlazor.Tests/JlptModuleTests.cs`, `docs/PROJECT_MAP.md` | Mở khóa xoay ngang trong `manifest.webmanifest` (`orientation: any`) và thiết kế bố cục 2 cột chuyên biệt cho màn hình điện thoại xoay ngang (`@media (orientation: landscape) and (max-height: 540px)`, không chạm PC `>= 1024x768`): phóng to cỡ chữ tiếng Nhật & Furigana trên `/jlpt/practice`, sắp xếp toàn bộ câu hỏi + 4 đáp án + giải thích + nút Tiếp theo / Thi thử hiển thị gọn trong 1 màn hình không cần cuộn, đồng thời tối ưu xoay ngang cho các trang Kanji & layout di động |
+| 2026-12-01 | Configure `start-local.bat` for LearnNN | `start-local.bat`, `docs/PROJECT_MAP.md` | Chuyển cấu hình `start-local.bat` sang dự án `Source\LearnNN_WebBlazor.csproj` trên cổng `5186`, tự động dừng tiến trình cũ đang khóa `.exe`/cổng `5186`, build lại, `pushd Source` để dùng đúng `Source\LearnNN_VocabDB.db` và tự mở trình duyệt |
+| 2026-12-01 | JLPT Full Sentence Translation (`sentence_translation_vi`) | `CrawData/nihongo/convert_jlpt_docx_to_json.py`, `CrawData/nihongo/jlpt_n4_kanji_200.json`, `Source/Data/Seed/jlpt_n4_kanji_200.json`, `Source/Data/Entities/JlptQuestion.cs`, `[NEW] Source/Migrations/20261201162402_AddJlptSentenceTranslation*`, `Source/Models/Jlpt/*`, `Source/Services/JlptService.cs`, `Source/Components/Pages/Jlpt/JlptPractice.razor`, `JlptPractice.razor.css`, `JlptHome.razor`, `Tests/LearnNN_WebBlazor.Tests/JlptModuleTests.cs`, `docs/PROJECT_MAP.md` | Bổ sung bản dịch tiếng Việt đầy đủ (`sentence_translation_vi`) cho cả 200 câu đề JLPT N4, tự động backfill vào SQLite không mất tiến độ và hiển thị khối **Dịch câu** ngay sau khi chọn đáp án, trên màn hình tổng kết/xem lại và trong kho 200 câu tra cứu (giữ gọn không tràn trên cả xoay dọc & xoay ngang điện thoại) |
+| 2026-12-02 | Japanese Kyokasho Primary Font | `Source/Components/Layout/KanjiLayout.razor`, `Source/wwwroot/kanji.css`, `Source/Components/Pages/Home.razor`, `Source/Components/Pages/Jlpt/JlptSentenceView.razor.css`, `JlptPractice.razor.css`, `Source/Components/Pages/Kanji/KanjiPractice.razor.css`, `KanjiLessons.razor.css`, `Tests/LearnNN_WebBlazor.Tests/JlptModuleTests.cs`, `docs/PROJECT_MAP.md` | Chuyển font chữ chính cho toàn bộ nội dung tiếng Nhật (Kanji, Hiragana, Katakana, Furigana) sang bộ font **Kyokasho** (`UD Digi Kyokasho N-R/NK-R`, `YuKyokasho`, `Klee` & Google Fonts `Klee One`) thay cho `Noto Serif JP` / `Yu Mincho` |
+| 2026-12-03 | Task 28 – JLPT N4 Mondai 3 (問題3) & Quick Switcher (`問題1+2` / `問題3`) | `[NEW] CrawData/nihongo/convert_jlpt_mondai3_docx_to_json.py`, `[NEW] CrawData/nihongo/jlpt_n4_mondai3_200.json`, `[NEW] Source/Data/Seed/jlpt_n4_mondai3_200.json`, `Source/Data/Entities/JlptQuestion.cs`, `[NEW] Source/Migrations/20261202173457_AddJlptOptionsKanji*`, `Source/Models/Jlpt/*`, `Source/Services/IJlptService.cs`, `JlptService.cs`, `Source/LearnNN_WebBlazor.csproj`, `Source/Components/Pages/Home.razor`, `Source/Components/Pages/Jlpt/*`, `Source/wwwroot/kanji.css`, `Tests/LearnNN_WebBlazor.Tests/JlptModuleTests.cs`, `docs/PROJECT_MAP.md`, `docs/task/README.md` | Tạo 2 nút **問題1+2** (`/jlpt`) và **問題3** (`/jlpt/mondai3`) trên Trang chủ và thanh chuyển nhanh trên trang JLPT; chuyển đổi 200 câu Từ vựng Mondai 3 từ DOCX sang JSON (4 phần, 800 đáp án thuần Hiragana/Katakana không lộ Kanji khi làm bài, lưu `options_kanji` vào SQLite chỉ hiển thị Kanji khi giải thích/xem lại, Furigana toàn câu ngoài chỗ trống `＿＿＿`, dịch câu và phân tích bẫy) |
+| 2026-12-03 | Tách web tĩnh Tiếng Nhật (`NihongoWeb/`) cho Cloudflare Pages | `[NEW] NihongoWeb/*`, `docs/PROJECT_MAP.md` | Tách toàn bộ 2 phân hệ Kanji (`/kanji/*`) và JLPT (`/jlpt/*`) sang project Blazor WebAssembly (.NET 10) độc lập tại `NihongoWeb/` (không ảnh hưởng `Source/`), thay SQLite bằng IndexedDB (`nihongo-db.js` + `BrowserDbStore`), đóng gói sẵn 3 file JSON N4 trong `data-json/` & `wwwroot/data-json/` (tự động nạp sẵn + tải/import lại), trang chủ `/` có Backup/Restore toàn bộ tiến độ, sẵn `_redirects`/`_headers`/`404.html` và script `deploy-cloudflare.ps1` |
 
 
 

@@ -27,6 +27,11 @@ public class AppDbContext : DbContext
     public DbSet<KanjiReading> KanjiReadings => Set<KanjiReading>();
     public DbSet<KanjiVocabulary> KanjiVocabularies => Set<KanjiVocabulary>();
 
+    // JLPT standalone practice module tables (isolated from English and Kanji writing tables)
+    public DbSet<JlptExamSet> JlptExamSets => Set<JlptExamSet>();
+    public DbSet<JlptQuestion> JlptQuestions => Set<JlptQuestion>();
+    public DbSet<JlptPracticeSession> JlptPracticeSessions => Set<JlptPracticeSession>();
+
     /// <summary>
     /// Configures entity schemas, indexes, default values, and relationships using Fluent API.
     /// </summary>
@@ -179,6 +184,47 @@ public class AppDbContext : DbContext
             entity.HasOne(v => v.KanjiReading)
                   .WithMany(r => r.Vocabularies)
                   .HasForeignKey(v => v.KanjiReadingId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+        #endregion
+
+        #region JLPT Module Configuration
+        modelBuilder.Entity<JlptExamSet>(entity =>
+        {
+            entity.HasIndex(s => s.Code).IsUnique();
+            entity.HasIndex(s => s.Level);
+            entity.Property(s => s.DisplayOrder).HasDefaultValue(0);
+            entity.Property(s => s.CreatedAt).HasDefaultValueSql("datetime('now')");
+        });
+
+        modelBuilder.Entity<JlptQuestion>(entity =>
+        {
+            entity.HasIndex(q => q.JlptExamSetId);
+            entity.HasIndex(q => new { q.JlptExamSetId, q.QuestionNumber }).IsUnique();
+            entity.HasIndex(q => new { q.JlptExamSetId, q.PartNumber });
+            entity.HasIndex(q => new { q.JlptExamSetId, q.MondaiType });
+            entity.HasIndex(q => q.IsBookmarked);
+            entity.HasIndex(q => q.LastAnswerCorrect);
+            entity.Property(q => q.AttemptCount).HasDefaultValue(0);
+            entity.Property(q => q.CorrectCount).HasDefaultValue(0);
+            entity.Property(q => q.WrongCount).HasDefaultValue(0);
+            entity.Property(q => q.IsBookmarked).HasDefaultValue(false);
+
+            entity.HasOne(q => q.ExamSet)
+                  .WithMany(s => s.Questions)
+                  .HasForeignKey(q => q.JlptExamSetId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<JlptPracticeSession>(entity =>
+        {
+            entity.HasIndex(s => s.JlptExamSetId);
+            entity.HasIndex(s => s.CompletedAt);
+            entity.Property(s => s.CompletedAt).HasDefaultValueSql("datetime('now')");
+
+            entity.HasOne(s => s.ExamSet)
+                  .WithMany(e => e.Sessions)
+                  .HasForeignKey(s => s.JlptExamSetId)
                   .OnDelete(DeleteBehavior.Cascade);
         });
         #endregion

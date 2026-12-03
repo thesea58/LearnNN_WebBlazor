@@ -29,6 +29,10 @@
             </div>
 
             <div class="kj-home-actions">
+                <a href="@BuildLessonsUrl()" class="kj-icon-btn kj-icon-btn-accent" aria-label="Học Kanji theo bài (5 chữ mỗi bài)">
+                    <i class="bi bi-journal-check"></i>
+                    <span class="kj-btn-label">Bài học</span>
+                </a>
                 <a href="@BuildStudyUrl()" class="kj-icon-btn kj-icon-btn-soft" aria-label="Ôn tập Flashcard và Trắc nghiệm Kanji">
                     <i class="bi bi-layers-fill"></i>
                     <span class="kj-btn-label">Ôn tập</span>
@@ -501,6 +505,9 @@
         searchTerm = string.Empty;
         progressFilter = KanjiProgressFilter.All;
     }
+
+    private string BuildLessonsUrl() =>
+        selectedGroupId > 0 ? $"/kanji/lessons?groupId={selectedGroupId}" : "/kanji/lessons";
 
     private string BuildStudyUrl() =>
         selectedGroupId > 0 ? $"/kanji/study?groupId={selectedGroupId}" : "/kanji/study";

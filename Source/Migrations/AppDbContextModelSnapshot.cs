@@ -136,6 +136,251 @@ namespace LearnNN_WebBlazor.Migrations
                     b.ToTable("AnswerLogs");
                 });
 
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.JlptExamSet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasDefaultValueSql("datetime('now')");
+
+                    b.Property<int>("DisplayOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.Property<string>("Level")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceName")
+                        .HasMaxLength(120)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("StudyTipsJson")
+                        .HasMaxLength(4000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Subtitle")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("Level");
+
+                    b.ToTable("JlptExamSets");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.JlptPracticeSession", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CompletedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasDefaultValueSql("datetime('now')");
+
+                    b.Property<int>("CorrectAnswers")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DurationSeconds")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("JlptExamSetId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Mode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ScopeLabel")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TotalQuestions")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompletedAt");
+
+                    b.HasIndex("JlptExamSetId");
+
+                    b.ToTable("JlptPracticeSessions");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.JlptQuestion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AttemptCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.Property<int>("CorrectCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.Property<int>("CorrectOption")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Explanation")
+                        .IsRequired()
+                        .HasMaxLength(800)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("HanViet")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsBookmarked")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(false);
+
+                    b.Property<int>("JlptExamSetId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("KanjiWord")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool?>("LastAnswerCorrect")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("LastAnsweredAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MeaningVi")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MondaiLabel")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MondaiType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Option1")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Option2")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Option3")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Option4")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OptionsKanjiJson")
+                        .HasMaxLength(600)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PartNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PartTitle")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("QuestionNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Reading")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Sentence")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SentenceFurigana")
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SentenceTranslationVi")
+                        .HasMaxLength(600)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TargetText")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("WrongCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsBookmarked");
+
+                    b.HasIndex("JlptExamSetId");
+
+                    b.HasIndex("LastAnswerCorrect");
+
+                    b.HasIndex("JlptExamSetId", "MondaiType");
+
+                    b.HasIndex("JlptExamSetId", "PartNumber");
+
+                    b.HasIndex("JlptExamSetId", "QuestionNumber")
+                        .IsUnique();
+
+                    b.ToTable("JlptQuestions");
+                });
+
             modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiGroup", b =>
                 {
                     b.Property<int>("Id")
@@ -211,6 +456,10 @@ namespace LearnNN_WebBlazor.Migrations
 
                     b.Property<string>("MeaningNote")
                         .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Mnemonic")
+                        .HasMaxLength(1500)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -820,6 +1069,28 @@ namespace LearnNN_WebBlazor.Migrations
                     b.Navigation("SkillTag");
                 });
 
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.JlptPracticeSession", b =>
+                {
+                    b.HasOne("LearnNN_WebBlazor.Data.Entities.JlptExamSet", "ExamSet")
+                        .WithMany("Sessions")
+                        .HasForeignKey("JlptExamSetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExamSet");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.JlptQuestion", b =>
+                {
+                    b.HasOne("LearnNN_WebBlazor.Data.Entities.JlptExamSet", "ExamSet")
+                        .WithMany("Questions")
+                        .HasForeignKey("JlptExamSetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExamSet");
+                });
+
             modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiItem", b =>
                 {
                     b.HasOne("LearnNN_WebBlazor.Data.Entities.KanjiGroup", "KanjiGroup")
@@ -894,6 +1165,13 @@ namespace LearnNN_WebBlazor.Migrations
                         .IsRequired();
 
                     b.Navigation("Word");
+                });
+
+            modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.JlptExamSet", b =>
+                {
+                    b.Navigation("Questions");
+
+                    b.Navigation("Sessions");
                 });
 
             modelBuilder.Entity("LearnNN_WebBlazor.Data.Entities.KanjiGroup", b =>

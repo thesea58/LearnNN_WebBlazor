@@ -1,0 +1,1200 @@
+@page "/jlpt/practice"
+@layout KanjiLayout
+@rendermode InteractiveServer
+@using System.Text.Json
+@inject IJlptService JlptService
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<PageTitle>@(sessionMode == JlptSessionMode.MockExam ? "Thi thử JLPT" : "Luyện tập JLPT") - LearnNN</PageTitle>
+
+<div class="jlpt-practice-root" tabindex="0" @onkeydown="HandleKeyDownAsync">
+    <!-- #region: Sticky Practice Top Bar -->
+    <header class="kj-topbar">
+        <div class="kj-topbar-inner">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+                <a href="@BackToHubUrl"
+                   class="kj-icon-btn"
+                   aria-label="Thoát về trang Luyện JLPT"
+                   title="Về trang Luyện JLPT">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+                <div class="jlpt-top-meta">
+                    <span class="@(sessionMode == JlptSessionMode.MockExam ? "kj-badge-on" : "kj-badge-kun")"
+                          style="font-size: 0.74rem; padding: 0.16rem 0.55rem;">
+                        @(sessionMode == JlptSessionMode.MockExam ? "Thi thử" : "Luyện tập")
+                    </span>
+                    @if (!sessionCompleted && questions.Count > 0)
+                    {
+                        <span class="jlpt-timer-pill @(IsLowTime ? "is-low" : "")" aria-label="Đồng hồ thời gian làm bài">
+                            <i class="bi @(sessionMode == JlptSessionMode.MockExam ? "bi-hourglass-split" : "bi-stopwatch")" aria-hidden="true"></i>
+                            <span>@DisplayTimerText</span>
+                        </span>
+                    }
+                </div>
+            </div>
+
+            @if (!isLoading && questions.Count > 0 && !sessionCompleted && CurrentQuestion is not null)
+            {
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button"
+                            class="kj-icon-btn kj-icon-btn-surface"
+                            style="font-size: 0.86rem; font-weight: 700; padding: 0 0.75rem;"
+                            aria-label="Mở bảng danh sách câu hỏi"
+                            @onclick="() => showNavigator = true">
+                        <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                        <span>@(currentIndex + 1) / @questions.Count</span>
+                    </button>
+
+                    <button type="button"
+                            class="kj-icon-btn"
+                            aria-label="@(CurrentQuestion.IsBookmarked ? "Bỏ đánh dấu sao câu hiện tại" : "Đánh dấu sao câu hiện tại để ôn lại")"
+                            aria-pressed="@CurrentQuestion.IsBookmarked"
+                            disabled="@isTogglingBookmark"
+                            @onclick="() => ToggleBookmarkAsync(CurrentQuestion)">
+                        <i class="bi @(CurrentQuestion.IsBookmarked ? "bi-star-fill" : "bi-star")"
+                           style="color: @(CurrentQuestion.IsBookmarked ? "#FBBF24" : "var(--kj-text-secondary)");"></i>
+                    </button>
+                </div>
+            }
+        </div>
+    </header>
+    <!-- #endregion: Sticky Practice Top Bar -->
+
+    <main class="jlpt-practice-main">
+        @if (isLoading)
+        {
+            <div class="jlpt-center-box">
+                <div class="spinner-border" style="color: var(--kj-accent);" role="status">
+                    <span class="visually-hidden">Đang chuẩn bị đề...</span>
+                </div>
+                <p class="mt-2 mb-0 small" style="color: var(--kj-text-secondary);">Đang tải câu hỏi JLPT...</p>
+            </div>
+        }
+        else if (questions.Count == 0)
+        {
+            <!-- #region: Empty Filter State -->
+            <div class="kj-card text-center py-5">
+                <div class="fs-1 mb-2" style="color: var(--kj-text-muted);">無</div>
+                <h1 class="h5 fw-bold mb-2">Không có câu hỏi nào khớp bộ lọc</h1>
+                <p class="small mb-4" style="color: var(--kj-text-secondary);">
+                    @(FilterParam == "wrong"
+                        ? "Tuyệt vời! Bạn hiện không có câu làm sai nào trong phạm vi đã chọn."
+                        : FilterParam == "bookmarked"
+                            ? "Bạn chưa gắn sao ⭐ câu nào trong phạm vi này."
+                            : "Hãy thử đổi bộ lọc hoặc chọn luyện toàn bộ bộ đề.")
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="@BackToHubUrl" class="kj-btn kj-btn-primary">
+                        <i class="bi bi-arrow-left"></i> Quay lại chọn chế độ
+                    </a>
+                </div>
+            </div>
+            <!-- #endregion: Empty Filter State -->
+        }
+        else if (sessionCompleted)
+        {
+            <!-- #region: Session Summary & Detailed Review -->
+            <div class="jlpt-summary-wrap">
+                <div class="kj-card jlpt-summary-card">
+                    <div class="jlpt-summary-badge @(ScorePercent >= 80 ? "is-excellent" : ScorePercent >= 60 ? "is-pass" : "is-retry")">
+                        <i class="bi @(ScorePercent >= 80 ? "bi-trophy-fill" : ScorePercent >= 60 ? "bi-patch-check-fill" : "bi-arrow-repeat")"></i>
+                    </div>
+
+                    <h1 class="h4 fw-bold mb-1">
+                        @(sessionMode == JlptSessionMode.MockExam ? "Kết quả bài thi thử JLPT" : "Hoàn thành phiên luyện tập!")
+                    </h1>
+                    <p class="small mb-3" style="color: var(--kj-text-secondary);">
+                        @ScopeLabel • Thời gian: <strong>@FormatClock(elapsedSeconds)</strong>
+                    </p>
+
+                    <div class="jlpt-score-hero">
+                        <span class="jlpt-score-big">@CorrectTotal</span>
+                        <span class="jlpt-score-slash">/ @questions.Count</span>
+                        <span class="jlpt-score-pct @(ScorePercent >= 60 ? "is-pass" : "is-retry")">@ScorePercent%</span>
+                    </div>
+
+                    <div class="jlpt-score-verdict mb-3">
+                        @if (ScorePercent >= 85)
+                        {
+                            <span><i class="bi bi-stars me-1"></i> @(IsMondai3Session ? "Xuất sắc! Bạn nắm rất chắc từ vựng và ngữ cảnh Mondai 3 N4." : "Xuất sắc! Bạn nắm rất chắc mặt chữ và bẫy Kanji N4.")</span>
+                        }
+                        else if (ScorePercent >= 60)
+                        {
+                            <span><i class="bi bi-check-circle-fill me-1"></i> Đạt chuẩn JLPT! Xem lại các câu sai bên dưới để bứt phá lên 90%+.</span>
+                        }
+                        else
+                        {
+                            <span><i class="bi bi-lightning-fill me-1"></i> Cần ôn thêm! Hãy bấm "Luyện lại câu sai" để diệt dứt điểm các bẫy vừa gặp.</span>
+                        }
+                    </div>
+
+                    <div class="jlpt-breakdown-row mb-4">
+                        @if (Mondai1Total > 0)
+                        {
+                            <div class="jlpt-breakdown-chip">
+                                <span class="kj-badge-on" style="font-size: 0.74rem;">Mondai 1</span>
+                                <strong>@Mondai1Correct / @Mondai1Total</strong>
+                            </div>
+                        }
+                        @if (Mondai2Total > 0)
+                        {
+                            <div class="jlpt-breakdown-chip">
+                                <span class="kj-badge-kun" style="font-size: 0.74rem;">Mondai 2</span>
+                                <strong>@Mondai2Correct / @Mondai2Total</strong>
+                            </div>
+                        }
+                        @if (Mondai3Total > 0)
+                        {
+                            <div class="jlpt-breakdown-chip">
+                                <span class="jlpt-badge-m3" style="font-size: 0.74rem;">Mondai 3</span>
+                                <strong>@Mondai3Correct / @Mondai3Total</strong>
+                            </div>
+                        }
+                        <div class="jlpt-breakdown-chip">
+                            <span class="small" style="color: var(--kj-text-muted);">Câu sai</span>
+                            <strong style="color: #F87171;">@WrongQuestionIds.Count</strong>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        @if (WrongQuestionIds.Count > 0)
+                        {
+                            <button type="button"
+                                    class="kj-btn kj-btn-primary"
+                                    @onclick="RetryWrongQuestionsOnly">
+                                <i class="bi bi-arrow-repeat"></i> Luyện lại @WrongQuestionIds.Count câu sai
+                            </button>
+                        }
+                        <button type="button" class="kj-btn" disabled="@isBusy" @onclick="RestartFreshSessionAsync">
+                            <i class="bi bi-arrow-clockwise"></i> Làm vòng mới
+                        </button>
+                        <a href="@BackToHubUrl" class="kj-btn">
+                            <i class="bi bi-house-door"></i> Về trang Luyện JLPT
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Detailed Answer Review List -->
+                <div class="kj-card">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <h2 class="h6 fw-bold mb-0">
+                            <i class="bi bi-list-check me-2" style="color: var(--kj-accent);" aria-hidden="true"></i>
+                            Xem lại đáp án &amp; giải thích chi tiết
+                        </h2>
+                        <div class="d-flex flex-wrap gap-1">
+                            <button type="button" class="kj-chip @(reviewFilter == 0 ? "active" : "")" @onclick="() => reviewFilter = 0">
+                                Tất cả (@questions.Count)
+                            </button>
+                            <button type="button" class="kj-chip @(reviewFilter == 1 ? "active" : "")" @onclick="() => reviewFilter = 1">
+                                Câu sai (@WrongQuestionIds.Count)
+                            </button>
+                            <button type="button" class="kj-chip @(reviewFilter == 2 ? "active" : "")" @onclick="() => reviewFilter = 2">
+                                Câu đúng (@CorrectTotal)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="jlpt-review-list">
+                        @foreach (var item in ReviewQuestions)
+                        {
+                            var q = item.Question;
+                            int? picked = item.SelectedOption;
+                            bool isRight = picked.HasValue && picked.Value == q.CorrectOption;
+
+                            <article @key="q.Id" class="jlpt-review-item @(isRight ? "is-correct" : "is-wrong")">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <span class="jlpt-qnum-pill">Câu #@q.QuestionNumber</span>
+                                        <span class="@GetMondaiBadgeClass(q.MondaiType)" style="font-size: 0.72rem; padding: 0.14rem 0.45rem;">
+                                            Mondai @q.MondaiType
+                                        </span>
+                                        <span class="small fw-bold" style="color: @(isRight ? "var(--kj-success)" : "#F87171");">
+                                            @(isRight ? "✓ Chính xác" : picked.HasValue ? "✗ Chưa đúng" : "— Bỏ trống")
+                                        </span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <button type="button"
+                                                class="kj-icon-btn"
+                                                aria-label="Nghe câu số @q.QuestionNumber"
+                                                @onclick="() => SpeakSentenceAsync(q, includeAnswer: true)">
+                                            <i class="bi bi-volume-up-fill" style="color: var(--kj-accent);"></i>
+                                        </button>
+                                        <button type="button"
+                                                class="kj-icon-btn"
+                                                aria-label="@(q.IsBookmarked ? $"Bỏ sao câu {q.QuestionNumber}" : $"Gắn sao câu {q.QuestionNumber}")"
+                                                disabled="@isTogglingBookmark"
+                                                @onclick="() => ToggleBookmarkAsync(q)">
+                                            <i class="bi @(q.IsBookmarked ? "bi-star-fill" : "bi-star")"
+                                               style="color: @(q.IsBookmarked ? "#FBBF24" : "var(--kj-text-muted)");"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="jlpt-review-sentence kj-font-kanji mb-2">
+                                    <JlptSentenceView Sentence="@q.Sentence"
+                                                      SentenceFurigana="@q.SentenceFurigana"
+                                                      TargetText="@q.TargetText"
+                                                      FilledBlankText="@(q.MondaiType == 3 ? (q.GetDistinctOptionKanji(q.CorrectOption) ?? q.CorrectOptionText) : null)"
+                                                      ShowFurigana="@showFurigana"
+                                                      Compact="true" />
+                                </div>
+
+                                @if (!string.IsNullOrWhiteSpace(q.SentenceTranslationVi))
+                                {
+                                    <div class="jlpt-review-translation small mb-2">
+                                        <i class="bi bi-translate me-1" style="color: var(--kj-kun);" aria-hidden="true"></i>
+                                        <strong>Dịch câu:</strong> @q.SentenceTranslationVi
+                                    </div>
+                                }
+
+                                <div class="d-flex flex-wrap gap-3 small mb-2">
+                                    <span>
+                                        Đáp án đúng:
+                                        <strong class="kj-font-kanji" style="color: var(--kj-success);">@q.CorrectOption. @q.FormatOptionWithKanji(q.CorrectOption)</strong>
+                                    </span>
+                                    @if (!isRight && picked.HasValue && picked.Value >= 1 && picked.Value <= q.Options.Count)
+                                    {
+                                        <span>
+                                            Bạn chọn:
+                                            <strong class="kj-font-kanji" style="color: #F87171;">@picked.Value. @q.FormatOptionWithKanji(picked.Value)</strong>
+                                        </span>
+                                    }
+                                </div>
+
+                                <div class="jlpt-review-meta">
+                                    <div class="d-flex flex-wrap align-items-baseline gap-2 mb-1">
+                                        <strong class="kj-font-kanji" style="color: var(--kj-accent);">@q.KanjiWord</strong>
+                                        @if (!string.IsNullOrWhiteSpace(q.Reading) && !string.Equals(q.Reading, q.KanjiWord, StringComparison.Ordinal))
+                                        {
+                                            <span style="color: var(--kj-text-secondary);">(@q.Reading)</span>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(q.HanViet))
+                                        {
+                                            <strong style="color: var(--kj-on);">@q.HanViet</strong>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(q.MeaningVi))
+                                        {
+                                            <span>— @q.MeaningVi</span>
+                                        }
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(q.Explanation))
+                                    {
+                                        <div class="small" style="color: var(--kj-text-secondary);">
+                                            <i class="bi bi-lightbulb me-1" style="color: #FBBF24;"></i>@q.Explanation
+                                        </div>
+                                    }
+                                </div>
+                            </article>
+                        }
+                    </div>
+                </div>
+            </div>
+            <!-- #endregion: Session Summary & Detailed Review -->
+        }
+        else if (CurrentQuestion is not null)
+        {
+            <!-- #region: Active Question Card -->
+            bool hasSelectedCurrent = selectedAnswers.TryGetValue(CurrentQuestion.Id, out int currentSelected);
+            bool revealNow = sessionMode == JlptSessionMode.Practice && hasSelectedCurrent;
+
+            <div class="jlpt-session-wrap">
+                <!-- Progress Track -->
+                <div class="jlpt-session-progress">
+                    <div class="jlpt-session-progress-fill"
+                         style="width: @($"{ProgressPercent.ToString(System.Globalization.CultureInfo.InvariantCulture)}%");"></div>
+                </div>
+
+                <div class="kj-card jlpt-question-card @(revealNow ? "is-answered" : "") @(sessionMode == JlptSessionMode.MockExam ? "is-exam-mode" : "")">
+                    <!-- Question Metadata Row -->
+                    <div class="jlpt-q-head">
+                        <div class="d-flex flex-wrap align-items-center gap-2 min-w-0">
+                            <span class="jlpt-qnum-pill">Câu #@CurrentQuestion.QuestionNumber</span>
+                            <span class="@GetMondaiBadgeClass(CurrentQuestion.MondaiType)"
+                                  style="font-size: 0.78rem;">
+                                @CurrentQuestion.MondaiLabel
+                            </span>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            <button type="button"
+                                    class="kj-chip jlpt-furi-toggle @(showFurigana ? "active" : "")"
+                                    aria-pressed="@showFurigana"
+                                    aria-label="@(showFurigana ? "Ẩn Hiragana trên các từ ngoài đề" : "Hiện Hiragana trên các từ ngoài đề")"
+                                    title="Bật/tắt Hiragana trên các từ Kanji ngoài từ để hỏi"
+                                    @onclick="() => showFurigana = !showFurigana">
+                                <span>あ</span>
+                                <span class="d-none d-sm-inline">Furigana</span>
+                            </button>
+                            <button type="button"
+                                    class="kj-icon-btn kj-icon-btn-surface"
+                                    aria-label="Nghe đọc câu tiếng Nhật"
+                                    title="Nghe đọc câu (ja-JP)"
+                                    @onclick="() => SpeakSentenceAsync(CurrentQuestion, includeAnswer: revealNow)">
+                                <i class="bi bi-volume-up-fill" style="color: var(--kj-accent);"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Exam Prompt Instruction -->
+                    <div class="jlpt-q-instruction">
+                        @(CurrentQuestion.MondaiType switch
+                        {
+                            1 => "Chọn cách đọc Hiragana đúng cho phần gạch chân:",
+                            2 => "Chọn chữ Hán đúng cho phần gạch chân:",
+                            3 => "Chọn từ thích hợp nhất (Hiragana / Katakana) để điền vào chỗ trống:",
+                            _ => "Chọn đáp án đúng nhất:"
+                        })
+                    </div>
+
+                    <!-- Authentic JLPT Underlined / Fill-in-the-Blank Sentence -->
+                    <div class="jlpt-sentence-stage kj-font-kanji">
+                        <JlptSentenceView Sentence="@CurrentQuestion.Sentence"
+                                          SentenceFurigana="@CurrentQuestion.SentenceFurigana"
+                                          TargetText="@CurrentQuestion.TargetText"
+                                          FilledBlankText="@(revealNow && CurrentQuestion.MondaiType == 3 ? (CurrentQuestion.GetDistinctOptionKanji(CurrentQuestion.CorrectOption) ?? CurrentQuestion.CorrectOptionText) : null)"
+                                          ShowFurigana="@showFurigana" />
+                    </div>
+
+                    <!-- 4 Multiple Choice Options (Pure Hiragana/Katakana in Mondai 3; Kanji revealed strictly upon explanation) -->
+                    <div class="jlpt-options-grid" role="group" aria-label="4 lựa chọn đáp án">
+                        @for (int i = 0; i < CurrentQuestion.Options.Count; i++)
+                        {
+                            int optNum = i + 1;
+                            string optText = CurrentQuestion.Options[i];
+                            string? revealedKanji = revealNow ? CurrentQuestion.GetDistinctOptionKanji(optNum) : null;
+                            string optClass = "jlpt-option-btn";
+
+                            if (revealNow)
+                            {
+                                if (optNum == CurrentQuestion.CorrectOption)
+                                {
+                                    optClass += " is-correct";
+                                }
+                                else if (optNum == currentSelected)
+                                {
+                                    optClass += " is-wrong";
+                                }
+                            }
+                            else if (hasSelectedCurrent && optNum == currentSelected)
+                            {
+                                optClass += " is-selected";
+                            }
+
+                            <button type="button"
+                                    @key="optNum"
+                                    class="@optClass"
+                                    disabled="@(revealNow || isSubmitting)"
+                                    @onclick="() => SelectOptionAsync(optNum)">
+                                <span class="jlpt-opt-badge">@optNum</span>
+                                <span class="jlpt-opt-text @(CurrentQuestion.MondaiType == 2 ? "kj-font-kanji" : "")">
+                                    <span>@optText</span>
+                                    @if (!string.IsNullOrEmpty(revealedKanji))
+                                    {
+                                        <span class="jlpt-opt-kanji-reveal kj-font-kanji">@revealedKanji</span>
+                                    }
+                                </span>
+                                @if (revealNow && optNum == CurrentQuestion.CorrectOption)
+                                {
+                                    <i class="bi bi-check-circle-fill jlpt-opt-icon" aria-hidden="true"></i>
+                                }
+                                else if (revealNow && optNum == currentSelected && optNum != CurrentQuestion.CorrectOption)
+                                {
+                                    <i class="bi bi-x-circle-fill jlpt-opt-icon" aria-hidden="true"></i>
+                                }
+                            </button>
+                        }
+                    </div>
+
+                    <!-- Instant Explanation Panel (Practice Mode) -->
+                    @if (revealNow)
+                    {
+                        bool isCorrectAnswer = currentSelected == CurrentQuestion.CorrectOption;
+                        <div class="jlpt-explain-box @(isCorrectAnswer ? "is-correct" : "is-wrong")" role="status">
+                            <div class="jlpt-explain-head d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <div class="fw-bold d-flex align-items-center gap-2">
+                                    <i class="bi @(isCorrectAnswer ? "bi-check-circle-fill" : "bi-x-circle-fill")"></i>
+                                    <span>@(isCorrectAnswer ? "Chính xác!" : $"Chưa chính xác — Đáp án đúng là {CurrentQuestion.CorrectOption}. {CurrentQuestion.FormatOptionWithKanji(CurrentQuestion.CorrectOption)}")</span>
+                                </div>
+                                <button type="button"
+                                        class="kj-icon-btn"
+                                        style="min-width: 38px; min-height: 38px; font-size: 1rem;"
+                                        aria-label="Nghe đọc từ khóa @CurrentQuestion.KanjiWord"
+                                        @onclick="() => SpeakWordAsync(CurrentQuestion)">
+                                    <i class="bi bi-volume-up"></i>
+                                </button>
+                            </div>
+
+                            <div class="jlpt-explain-word-row">
+                                <span class="jlpt-explain-kanji kj-font-kanji">@CurrentQuestion.KanjiWord</span>
+                                @if (!string.IsNullOrWhiteSpace(CurrentQuestion.Reading) && !string.Equals(CurrentQuestion.Reading, CurrentQuestion.KanjiWord, StringComparison.Ordinal))
+                                {
+                                    <span class="jlpt-explain-reading">@CurrentQuestion.Reading</span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(CurrentQuestion.HanViet))
+                                {
+                                    <span class="jlpt-explain-hv">@CurrentQuestion.HanViet</span>
+                                }
+                            </div>
+
+                            <div class="jlpt-explain-meaning">
+                                <strong>Nghĩa:</strong> @CurrentQuestion.MeaningVi
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(CurrentQuestion.SentenceTranslationVi))
+                            {
+                                <div class="jlpt-explain-translation">
+                                    <i class="bi bi-translate" style="color: var(--kj-kun);" aria-hidden="true"></i>
+                                    <span><strong>Dịch câu:</strong> @CurrentQuestion.SentenceTranslationVi</span>
+                                </div>
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(CurrentQuestion.Explanation))
+                            {
+                                <div class="jlpt-explain-tip">
+                                    <i class="bi bi-lightbulb-fill" style="color: #FBBF24;" aria-hidden="true"></i>
+                                    <span>@CurrentQuestion.Explanation</span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="jlpt-next-bar mt-3">
+                            <button type="button"
+                                    class="kj-btn kj-btn-primary w-100"
+                                    disabled="@isSubmitting"
+                                    @onclick="AdvancePracticeAsync">
+                                <span>@(currentIndex + 1 >= questions.Count ? "Xem tổng kết kết quả" : "Câu tiếp theo")</span>
+                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    }
+
+                    <!-- Navigation Controls (Mock Exam Mode) -->
+                    @if (sessionMode == JlptSessionMode.MockExam)
+                    {
+                        <div class="jlpt-exam-controls">
+                            <div class="jlpt-exam-footer">
+                                <button type="button"
+                                        class="kj-btn"
+                                        disabled="@(currentIndex <= 0)"
+                                        @onclick="PrevQuestion">
+                                    <i class="bi bi-arrow-left"></i> Trước
+                                </button>
+
+                                <span class="small fw-semibold" style="color: var(--kj-text-secondary);">
+                                    Đã chọn: <strong>@selectedAnswers.Count</strong>/@questions.Count
+                                </span>
+
+                                @if (currentIndex + 1 < questions.Count)
+                                {
+                                    <button type="button" class="kj-btn kj-btn-primary" @onclick="NextQuestion">
+                                        Tiếp <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="kj-btn kj-btn-success"
+                                            disabled="@isSubmitting"
+                                            @onclick="RequestSubmitExam">
+                                        <i class="bi bi-send-check-fill"></i> Nộp bài
+                                    </button>
+                                }
+                            </div>
+
+                            @if (currentIndex + 1 < questions.Count && selectedAnswers.Count > 0)
+                            {
+                                <div class="jlpt-exam-submit-now text-center mt-2">
+                                    <button type="button"
+                                            class="kj-chip"
+                                            disabled="@isSubmitting"
+                                            @onclick="RequestSubmitExam">
+                                        <i class="bi bi-send-check"></i> Nộp bài ngay (@selectedAnswers.Count/@questions.Count câu)
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Keyboard Hint on Desktop -->
+                <div class="jlpt-kbd-hint d-none d-md-flex">
+                    <span><kbd>1</kbd>–<kbd>4</kbd> Chọn đáp án</span>
+                    <span><kbd>Enter</kbd> / <kbd>→</kbd> Câu tiếp theo</span>
+                    @if (sessionMode == JlptSessionMode.MockExam)
+                    {
+                        <span><kbd>←</kbd> Câu trước</span>
+                    }
+                </div>
+            </div>
+            <!-- #endregion: Active Question Card -->
+        }
+    </main>
+
+    <!-- #region: Question Navigator Modal -->
+    @if (showNavigator && questions.Count > 0)
+    {
+        <div class="kj-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jlptNavTitle">
+            <div class="kj-modal-dialog" style="max-width: 520px;">
+                <div class="kj-modal-header">
+                    <h2 id="jlptNavTitle" class="h6 fw-bold mb-0">
+                        <i class="bi bi-grid-3x3-gap me-2" style="color: var(--kj-accent);"></i>
+                        Danh sách câu hỏi (@selectedAnswers.Count/@questions.Count đã trả lời)
+                    </h2>
+                    <button type="button" class="kj-icon-btn" aria-label="Đóng bảng câu hỏi" @onclick="() => showNavigator = false">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                <div class="kj-modal-body">
+                    <div class="jlpt-nav-grid">
+                        @for (int i = 0; i < questions.Count; i++)
+                        {
+                            int idx = i;
+                            var q = questions[idx];
+                            bool answered = selectedAnswers.TryGetValue(q.Id, out int ansVal);
+                            string cellClass = "jlpt-nav-cell";
+                            if (idx == currentIndex) cellClass += " is-current";
+                            if (answered)
+                            {
+                                if (sessionMode == JlptSessionMode.Practice)
+                                {
+                                    cellClass += ansVal == q.CorrectOption ? " is-correct" : " is-wrong";
+                                }
+                                else
+                                {
+                                    cellClass += " is-answered";
+                                }
+                            }
+
+                            <button type="button"
+                                    @key="q.Id"
+                                    class="@cellClass"
+                                    aria-label="Chuyển tới câu @(idx + 1)"
+                                    @onclick="() => JumpToQuestion(idx)">
+                                <span>@(idx + 1)</span>
+                                @if (q.IsBookmarked)
+                                {
+                                    <span class="jlpt-nav-star" aria-hidden="true">★</span>
+                                }
+                            </button>
+                        }
+                    </div>
+                </div>
+                <div class="kj-modal-footer">
+                    @if (sessionMode == JlptSessionMode.MockExam && !sessionCompleted)
+                    {
+                        <button type="button" class="kj-btn kj-btn-success" disabled="@isSubmitting" @onclick="RequestSubmitExam">
+                            <i class="bi bi-send-check-fill"></i> Nộp bài
+                        </button>
+                    }
+                    <button type="button" class="kj-btn kj-btn-primary" @onclick="() => showNavigator = false">Đóng</button>
+                </div>
+            </div>
+        </div>
+    }
+    <!-- #endregion: Question Navigator Modal -->
+
+    <!-- #region: Submit Exam Confirmation Modal -->
+    @if (showSubmitConfirm)
+    {
+        int unanswered = questions.Count - selectedAnswers.Count;
+        <div class="kj-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jlptSubmitTitle">
+            <div class="kj-modal-dialog" style="max-width: 440px;">
+                <div class="kj-modal-header">
+                    <h2 id="jlptSubmitTitle" class="h6 fw-bold mb-0">Xác nhận nộp bài thi thử</h2>
+                    <button type="button" class="kj-icon-btn" aria-label="Đóng hộp thoại nộp bài" @onclick="() => showSubmitConfirm = false">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                <div class="kj-modal-body">
+                    <p class="mb-0 small" style="color: var(--kj-text-secondary); line-height: 1.55;">
+                        @if (unanswered > 0)
+                        {
+                            <span>Bạn còn <strong style="color: #F87171;">@unanswered câu chưa chọn đáp án</strong>. Các câu bỏ trống sẽ tính là sai. Bạn vẫn muốn nộp bài ngay?</span>
+                        }
+                        else
+                        {
+                            <span>Bạn đã trả lời đầy đủ <strong>@questions.Count / @questions.Count</strong> câu hỏi. Sẵn sàng chấm điểm?</span>
+                        }
+                    </p>
+                </div>
+                <div class="kj-modal-footer">
+                    <button type="button" class="kj-btn" @onclick="() => showSubmitConfirm = false">Làm tiếp</button>
+                    <button type="button" class="kj-btn kj-btn-primary" disabled="@isSubmitting" @onclick="CompleteSessionAsync">
+                        <i class="bi bi-send-check-fill"></i> @(isSubmitting ? "Đang chấm..." : "Nộp bài ngay")
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+    <!-- #endregion: Submit Exam Confirmation Modal -->
+</div>
+
+@code {
+    #region Query Parameters
+
+    [SupplyParameterFromQuery(Name = "setId")]
+    public int? SetIdParam { get; set; }
+
+    [SupplyParameterFromQuery(Name = "set")]
+    public string? SetCodeParam { get; set; }
+
+    [SupplyParameterFromQuery(Name = "mode")]
+    public string? ModeParam { get; set; }
+
+    [SupplyParameterFromQuery(Name = "part")]
+    public int? PartParam { get; set; }
+
+    [SupplyParameterFromQuery(Name = "mondai")]
+    public string? MondaiParam { get; set; }
+
+    [SupplyParameterFromQuery(Name = "filter")]
+    public string? FilterParam { get; set; }
+
+    [SupplyParameterFromQuery(Name = "limit")]
+    public int? LimitParam { get; set; }
+
+    [SupplyParameterFromQuery(Name = "shuffle")]
+    public bool? ShuffleParam { get; set; }
+
+    #endregion
+
+    #region Private State
+
+    private int activeSetId;
+    private JlptSessionMode sessionMode = JlptSessionMode.Practice;
+    private List<JlptQuestionItemDto> questions = new();
+    private Dictionary<int, int> selectedAnswers = new();
+
+    private int currentIndex;
+    private bool isLoading = true;
+    private bool isBusy;
+    private bool isSubmitting;
+    private bool isTogglingBookmark;
+    private bool sessionCompleted;
+    private bool showNavigator;
+    private bool showSubmitConfirm;
+    private bool showFurigana = true;
+    private int reviewFilter; // 0 = All, 1 = Wrong, 2 = Correct
+
+    // Timer state
+    private int elapsedSeconds;
+    private int examDurationSeconds;
+    private CancellationTokenSource? timerCts;
+
+    // Shared settings & JS interop
+    private KanjiUserSettingsModel settings = new();
+    private IJSObjectReference? jsModule;
+    private string? loadedQueryKey;
+
+    private JlptQuestionItemDto? CurrentQuestion =>
+        currentIndex >= 0 && currentIndex < questions.Count ? questions[currentIndex] : null;
+
+    private string BackToHubUrl => IsMondai3Session
+        ? "/jlpt/mondai3"
+        : (activeSetId > 0 ? $"/jlpt?setId={activeSetId}" : "/jlpt");
+
+    private bool IsMondai3Session => questions.Count > 0 && questions.All(q => q.MondaiType == 3);
+
+    private double ProgressPercent =>
+        questions.Count > 0 ? Math.Round((double)(currentIndex + 1) * 100 / questions.Count, 1) : 0;
+
+    private int RemainingSeconds => Math.Max(0, examDurationSeconds - elapsedSeconds);
+    private bool IsLowTime => sessionMode == JlptSessionMode.MockExam && RemainingSeconds <= 60;
+
+    private string DisplayTimerText => sessionMode == JlptSessionMode.MockExam
+        ? FormatClock(RemainingSeconds)
+        : FormatClock(elapsedSeconds);
+
+    private int CorrectTotal => questions.Count(q =>
+        selectedAnswers.TryGetValue(q.Id, out int pick) && pick == q.CorrectOption);
+
+    private double ScorePercent =>
+        questions.Count > 0 ? Math.Round((double)CorrectTotal * 100 / questions.Count, 1) : 0;
+
+    private int Mondai1Total => questions.Count(q => q.MondaiType == 1);
+    private int Mondai1Correct => questions.Count(q =>
+        q.MondaiType == 1 && selectedAnswers.TryGetValue(q.Id, out int pick) && pick == q.CorrectOption);
+
+    private int Mondai2Total => questions.Count(q => q.MondaiType == 2);
+    private int Mondai2Correct => questions.Count(q =>
+        q.MondaiType == 2 && selectedAnswers.TryGetValue(q.Id, out int pick) && pick == q.CorrectOption);
+
+    private int Mondai3Total => questions.Count(q => q.MondaiType == 3);
+    private int Mondai3Correct => questions.Count(q =>
+        q.MondaiType == 3 && selectedAnswers.TryGetValue(q.Id, out int pick) && pick == q.CorrectOption);
+
+    private List<int> WrongQuestionIds => questions
+        .Where(q => !selectedAnswers.TryGetValue(q.Id, out int pick) || pick != q.CorrectOption)
+        .Select(q => q.Id)
+        .ToList();
+
+    private IEnumerable<(JlptQuestionItemDto Question, int? SelectedOption)> ReviewQuestions
+    {
+        get
+        {
+            foreach (var q in questions)
+            {
+                int? picked = selectedAnswers.TryGetValue(q.Id, out int v) ? v : null;
+                bool isRight = picked.HasValue && picked.Value == q.CorrectOption;
+
+                if (reviewFilter == 1 && isRight) continue;
+                if (reviewFilter == 2 && !isRight) continue;
+                yield return (q, picked);
+            }
+        }
+    }
+
+    private string ScopeLabel
+    {
+        get
+        {
+            var chunks = new List<string>();
+            if (PartParam.HasValue && PartParam.Value > 0) chunks.Add($"Phần {PartParam.Value}");
+            else chunks.Add("Tổng hợp");
+
+            if (MondaiParam == "1") chunks.Add("Mondai 1");
+            else if (MondaiParam == "2") chunks.Add("Mondai 2");
+            else if (MondaiParam == "3" || IsMondai3Session) chunks.Add("Mondai 3");
+
+            if (FilterParam == "wrong") chunks.Add("Câu làm sai");
+            else if (FilterParam == "bookmarked") chunks.Add("Câu đánh dấu");
+            else if (FilterParam == "unanswered") chunks.Add("Câu chưa làm");
+
+            chunks.Add($"{questions.Count} câu");
+            return string.Join(" • ", chunks);
+        }
+    }
+
+    #endregion
+
+    #region Lifecycle
+
+    protected override async Task OnParametersSetAsync()
+    {
+        string currentKey = $"{SetIdParam}|{SetCodeParam}|{ModeParam}|{PartParam}|{MondaiParam}|{FilterParam}|{LimitParam}|{ShuffleParam}";
+        if (!string.Equals(loadedQueryKey, currentKey, StringComparison.Ordinal))
+        {
+            loadedQueryKey = currentKey;
+            await InitializeSessionAsync();
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./kanji-pad.js");
+            string savedJson = await jsModule.InvokeAsync<string>("loadSettings");
+            if (!string.IsNullOrWhiteSpace(savedJson))
+            {
+                try
+                {
+                    var loaded = JsonSerializer.Deserialize<KanjiUserSettingsModel>(savedJson);
+                    if (loaded is not null) settings = loaded;
+                }
+                catch { }
+            }
+            await jsModule.InvokeVoidAsync("applyTheme", settings.LightTheme);
+            StateHasChanged();
+        }
+    }
+
+    #endregion
+
+    #region Session Setup & Timer
+
+    private async Task InitializeSessionAsync()
+    {
+        StopTimer();
+        isLoading = true;
+        sessionCompleted = false;
+        showNavigator = false;
+        showSubmitConfirm = false;
+        selectedAnswers.Clear();
+        currentIndex = 0;
+        elapsedSeconds = 0;
+        reviewFilter = 0;
+
+        try
+        {
+            sessionMode = string.Equals(ModeParam, "exam", StringComparison.OrdinalIgnoreCase)
+                ? JlptSessionMode.MockExam
+                : JlptSessionMode.Practice;
+
+            if (SetIdParam.HasValue && SetIdParam.Value > 0)
+            {
+                activeSetId = SetIdParam.Value;
+            }
+            else
+            {
+                var sets = await JlptService.GetExamSetsWithStatsAsync();
+                if (!string.IsNullOrWhiteSpace(SetCodeParam))
+                {
+                    activeSetId = sets.FirstOrDefault(s => string.Equals(s.Code, SetCodeParam.Trim(), StringComparison.OrdinalIgnoreCase))?.Id ?? 0;
+                }
+                else if (MondaiParam == "3")
+                {
+                    activeSetId = sets.FirstOrDefault(s => s.HasMondai3)?.Id ?? 0;
+                }
+
+                if (activeSetId <= 0)
+                {
+                    activeSetId = sets.FirstOrDefault(s => string.Equals(s.Code, Services.JlptService.DefaultN4KanjiSetCode, StringComparison.OrdinalIgnoreCase))?.Id
+                        ?? sets.FirstOrDefault()?.Id ?? 0;
+                }
+            }
+
+            if (activeSetId <= 0)
+            {
+                questions = [];
+                return;
+            }
+
+            var options = new JlptSessionFilterOptions
+            {
+                ExamSetId = activeSetId,
+                PartNumber = PartParam.HasValue && PartParam.Value > 0 ? PartParam.Value : null,
+                MondaiFilter = MondaiParam switch
+                {
+                    "1" => JlptMondaiFilter.Mondai1,
+                    "2" => JlptMondaiFilter.Mondai2,
+                    "3" => JlptMondaiFilter.Mondai3,
+                    _ => JlptMondaiFilter.All
+                },
+                QuestionFilter = FilterParam?.ToLowerInvariant() switch
+                {
+                    "unanswered" => JlptQuestionFilter.Unanswered,
+                    "wrong" => JlptQuestionFilter.WrongOnly,
+                    "bookmarked" => JlptQuestionFilter.BookmarkedOnly,
+                    "mastered" => JlptQuestionFilter.MasteredOnly,
+                    _ => JlptQuestionFilter.All
+                },
+                Limit = LimitParam ?? 20,
+                ShuffleQuestions = ShuffleParam ?? true
+            };
+
+            questions = await JlptService.GetSessionQuestionsAsync(options);
+
+            // Allocate ~36 seconds per question in Mock Exam mode (e.g., 25 questions = 15 minutes)
+            examDurationSeconds = Math.Max(180, questions.Count * 36);
+
+            if (questions.Count > 0)
+            {
+                StartTimer();
+            }
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void StartTimer()
+    {
+        StopTimer();
+        timerCts = new CancellationTokenSource();
+        var token = timerCts.Token;
+
+        _ = Task.Run(async () =>
+        {
+            using var periodic = new PeriodicTimer(TimeSpan.FromSeconds(1));
+            try
+            {
+                while (await periodic.WaitForNextTickAsync(token))
+                {
+                    elapsedSeconds++;
+                    if (sessionMode == JlptSessionMode.MockExam && elapsedSeconds >= examDurationSeconds)
+                    {
+                        await InvokeAsync(CompleteSessionAsync);
+                        break;
+                    }
+                    await InvokeAsync(StateHasChanged);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Timer stopped normally on completion or component disposal
+            }
+        }, token);
+    }
+
+    private void StopTimer()
+    {
+        timerCts?.Cancel();
+        timerCts?.Dispose();
+        timerCts = null;
+    }
+
+    #endregion
+
+    #region Question Interaction Handlers
+
+    private async Task SelectOptionAsync(int optionNumber)
+    {
+        if (isSubmitting || sessionCompleted || CurrentQuestion is null) return;
+
+        if (sessionMode == JlptSessionMode.Practice)
+        {
+            // Ignore double clicks once already answered in Practice mode
+            if (selectedAnswers.ContainsKey(CurrentQuestion.Id)) return;
+
+            isSubmitting = true;
+            try
+            {
+                selectedAnswers[CurrentQuestion.Id] = optionNumber;
+                bool isCorrect = optionNumber == CurrentQuestion.CorrectOption;
+                await JlptService.RecordAnswerAsync(CurrentQuestion.Id, isCorrect);
+
+                if (settings.SoundEnabled && jsModule is not null)
+                {
+                    await jsModule.InvokeVoidAsync("playFeedbackTone", isCorrect ? "success" : "error");
+                }
+            }
+            finally
+            {
+                isSubmitting = false;
+            }
+        }
+        else
+        {
+            // Mock Exam mode: allow selecting and changing choice before submitting
+            selectedAnswers[CurrentQuestion.Id] = optionNumber;
+            if (settings.SoundEnabled && jsModule is not null)
+            {
+                await jsModule.InvokeVoidAsync("playFeedbackTone", "tap");
+            }
+        }
+    }
+
+    private async Task AdvancePracticeAsync()
+    {
+        if (isSubmitting || sessionCompleted) return;
+
+        if (currentIndex + 1 >= questions.Count)
+        {
+            await CompleteSessionAsync();
+        }
+        else
+        {
+            currentIndex++;
+        }
+    }
+
+    private void PrevQuestion()
+    {
+        if (currentIndex > 0) currentIndex--;
+    }
+
+    private void NextQuestion()
+    {
+        if (currentIndex + 1 < questions.Count) currentIndex++;
+    }
+
+    private void JumpToQuestion(int index)
+    {
+        if (index >= 0 && index < questions.Count)
+        {
+            currentIndex = index;
+        }
+        showNavigator = false;
+    }
+
+    private void RequestSubmitExam()
+    {
+        showNavigator = false;
+        showSubmitConfirm = true;
+    }
+
+    private async Task CompleteSessionAsync()
+    {
+        if (isSubmitting || sessionCompleted) return;
+        isSubmitting = true;
+        showSubmitConfirm = false;
+        showNavigator = false;
+        StopTimer();
+
+        try
+        {
+            // In Mock Exam mode, persist all question outcomes atomically on submission
+            if (sessionMode == JlptSessionMode.MockExam)
+            {
+                var batch = questions.Select(q =>
+                    (q.Id, selectedAnswers.TryGetValue(q.Id, out int pick) && pick == q.CorrectOption));
+                await JlptService.RecordBatchAnswersAsync(batch);
+            }
+
+            if (activeSetId > 0 && questions.Count > 0)
+            {
+                await JlptService.SavePracticeSessionAsync(new JlptPracticeSession
+                {
+                    JlptExamSetId = activeSetId,
+                    Mode = sessionMode == JlptSessionMode.MockExam ? "MockExam" : "Practice",
+                    ScopeLabel = ScopeLabel,
+                    TotalQuestions = questions.Count,
+                    CorrectAnswers = CorrectTotal,
+                    DurationSeconds = elapsedSeconds
+                });
+            }
+
+            sessionCompleted = true;
+
+            if (settings.SoundEnabled && jsModule is not null)
+            {
+                await jsModule.InvokeVoidAsync("playFeedbackTone", ScorePercent >= 60 ? "complete" : "tap");
+            }
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    private void RetryWrongQuestionsOnly()
+    {
+        var wrongIds = WrongQuestionIds.ToHashSet();
+        var retryDeck = questions.Where(q => wrongIds.Contains(q.Id)).ToList();
+        if (retryDeck.Count == 0) return;
+
+        questions = retryDeck;
+        selectedAnswers.Clear();
+        sessionMode = JlptSessionMode.Practice;
+        sessionCompleted = false;
+        currentIndex = 0;
+        elapsedSeconds = 0;
+        reviewFilter = 0;
+        StartTimer();
+    }
+
+    private async Task RestartFreshSessionAsync()
+    {
+        if (isBusy) return;
+        isBusy = true;
+        try
+        {
+            await InitializeSessionAsync();
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task ToggleBookmarkAsync(JlptQuestionItemDto question)
+    {
+        if (isTogglingBookmark) return;
+        isTogglingBookmark = true;
+        try
+        {
+            bool state = await JlptService.ToggleBookmarkAsync(question.Id);
+            question.IsBookmarked = state;
+        }
+        finally
+        {
+            isTogglingBookmark = false;
+        }
+    }
+
+    private async Task SpeakSentenceAsync(JlptQuestionItemDto q, bool includeAnswer)
+    {
+        if (jsModule is null || string.IsNullOrWhiteSpace(q.Sentence)) return;
+        string spoken = q.Sentence;
+        if (q.MondaiType == 3 && spoken.Contains("＿＿＿", StringComparison.Ordinal))
+        {
+            spoken = spoken.Replace("＿＿＿", includeAnswer ? q.CorrectOptionText : "、", StringComparison.Ordinal);
+        }
+        await jsModule.InvokeVoidAsync("speakJapanese", spoken);
+    }
+
+    private async Task SpeakWordAsync(JlptQuestionItemDto q)
+    {
+        if (jsModule is null) return;
+        string spoken = !string.IsNullOrWhiteSpace(q.KanjiWord) && !q.KanjiWord.Contains('〜')
+            ? q.KanjiWord
+            : q.CorrectOptionText;
+        if (!string.IsNullOrWhiteSpace(spoken))
+        {
+            await jsModule.InvokeVoidAsync("speakJapanese", spoken);
+        }
+    }
+
+    private static string GetMondaiBadgeClass(int mondaiType) => mondaiType switch
+    {
+        1 => "kj-badge-on",
+        2 => "kj-badge-kun",
+        3 => "jlpt-badge-m3",
+        _ => "kj-badge-on"
+    };
+
+    private async Task HandleKeyDownAsync(KeyboardEventArgs e)
+    {
+        if (isLoading || sessionCompleted || showNavigator || showSubmitConfirm || CurrentQuestion is null)
+        {
+            return;
+        }
+
+        switch (e.Key)
+        {
+            case "1":
+                await SelectOptionAsync(1);
+                break;
+            case "2":
+                await SelectOptionAsync(2);
+                break;
+            case "3":
+                await SelectOptionAsync(3);
+                break;
+            case "4":
+                await SelectOptionAsync(4);
+                break;
+            case "Enter":
+            case "ArrowRight":
+                if (sessionMode == JlptSessionMode.Practice && selectedAnswers.ContainsKey(CurrentQuestion.Id))
+                {
+                    await AdvancePracticeAsync();
+                }
+                else if (sessionMode == JlptSessionMode.MockExam)
+                {
+                    NextQuestion();
+                }
+                break;
+            case "ArrowLeft":
+                if (sessionMode == JlptSessionMode.MockExam)
+                {
+                    PrevQuestion();
+                }
+                break;
+        }
+    }
+
+    #endregion
+
+    #region Helpers & Disposal
+
+    private static string FormatClock(int totalSeconds)
+    {
+        int mins = totalSeconds / 60;
+        int secs = totalSeconds % 60;
+        return $"{mins:D2}:{secs:D2}";
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        StopTimer();
+
+        if (jsModule is not null)
+        {
+            try
+            {
+                await jsModule.DisposeAsync();
+            }
+            catch
+            {
+                // Ignore disconnected circuit exceptions
+            }
+        }
+    }
+
+    #endregion
+}

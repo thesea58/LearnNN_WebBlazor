@@ -410,3 +410,58 @@ html[data-kanji-theme="light"] .kj-quiz-option.is-wrong {
         padding: 0.75rem 0.75rem 1.8rem;
     }
 }
+
+/* Mobile Landscape Ergonomics (height <= 540px; never affects PC >= 1024x768) */
+@media (orientation: landscape) and (max-height: 540px) {
+    .kj-study-main {
+        max-width: 100%;
+        padding: 0.35rem max(0.85rem, env(safe-area-inset-right, 0px)) 0.75rem max(0.85rem, env(safe-area-inset-left, 0px));
+    }
+
+    .kj-session-wrap,
+    .kj-summary-wrap {
+        max-width: 100%;
+    }
+
+    .kj-setup-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kj-mode-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .kj-flashcard {
+        min-height: 175px;
+        padding: 0.85rem 1rem;
+    }
+
+    .kj-fc-kanji {
+        font-size: clamp(4.2rem, 11vw, 5.5rem);
+    }
+
+    .kj-fc-actions {
+        margin-top: 0.55rem;
+    }
+
+    .kj-quiz-prompt {
+        font-size: clamp(2.6rem, 7vw, 3.6rem);
+        margin-bottom: 0.2rem;
+    }
+
+    .kj-quiz-sub {
+        margin-bottom: 0.65rem;
+    }
+
+    .kj-quiz-options {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.45rem;
+    }
+
+    .kj-quiz-option {
+        min-height: 46px;
+        padding: 0.45rem 0.75rem;
+        font-size: 1.05rem;
+    }
+}

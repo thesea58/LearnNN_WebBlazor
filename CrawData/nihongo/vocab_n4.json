@@ -1,0 +1,5172 @@
+[
+    {
+        "id": "fd5e4886-9eba-4a06-9a5f-b3c553b8d8cf",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "を取り替える",
+        "hiragana": "とりかえる",
+        "meaning": "Đổi, thay mới",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "e97066d9-6d76-4795-b06b-43410071b22f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "に参る",
+        "hiragana": "まいる",
+        "meaning": "Đi, đến",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "deba8f8e-cc0d-4a20-b08a-544b87631567",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "にお目にかかる",
+        "hiragana": "おめにかかる",
+        "meaning": "Gặp",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "d6afae2c-b77b-46ad-8891-56892a5b8184",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "展覧会",
+        "hiragana": "てんらんかい",
+        "meaning": "Hội triển lãm",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "b80ae7d0-a94e-4be0-88f0-5195233ee6e9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "におる",
+        "hiragana": "おる",
+        "meaning": "Ở, có ở",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "a3d2faab-2813-4d30-a6f9-bf4e331e1205",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "お宅",
+        "hiragana": "おたく",
+        "meaning": "Nhà của người khác",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "9f8cff6c-b752-462d-bd1a-ca53647ff0ed",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "奥様",
+        "hiragana": "おくさま",
+        "meaning": "Vợ của người khác",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "94868406-5aef-4b69-b083-ea6ee4cab93a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "を拝見する",
+        "hiragana": "はいけんする",
+        "meaning": "Xem",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "90dafd53-3db1-43bf-a9ea-ffa31f9a611f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "を致す",
+        "hiragana": "いたす",
+        "meaning": "Làm",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "8cd91c43-feef-4c71-b51c-54a06ac4a5cb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "を紹介する",
+        "hiragana": "しょうかいする",
+        "meaning": "Giới thiệu",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "8b9c275a-ce20-44bd-9086-37cced950423",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "を伺う",
+        "hiragana": "うかがう",
+        "meaning": "Đi, đến, hỏi, thăm",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "87eab8f8-5a41-48e1-ba72-d584f43b321f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "と申す",
+        "hiragana": "もうす",
+        "meaning": "Nói là, tên là",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "822e7f90-cce3-4e4d-b2a0-a1a21486e287",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "計画",
+        "hiragana": "けいかく",
+        "meaning": "Kế hoạch",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "7a900313-1683-4b65-ac70-5a2c66869e8b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "に挨拶する",
+        "hiragana": "あいさつする",
+        "meaning": "Chào, chào hỏi",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "7a4dd469-1691-4321-8979-3af861bcd74b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "スケジュール",
+        "hiragana": "スケジュール",
+        "meaning": "Kế hoạch, lịch trình",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "7956cb39-4846-4516-8819-00122ff731c2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "に差し上げる",
+        "hiragana": "さしあげる",
+        "meaning": "Biếu",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "631e8804-9862-4757-abef-07c71e116e3b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "を訪問する",
+        "hiragana": "ほうもんする",
+        "meaning": "Thăm, đi thăm",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "610d7bea-62ef-4e17-a584-62ff57f4e834",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "生産",
+        "hiragana": "せいさん",
+        "meaning": "Sự sản xuất",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "54573c4d-5813-4eec-aa99-de8a01ab428c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "を用意する",
+        "hiragana": "よういする",
+        "meaning": "Chuẩn bị",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "4e4eec64-524f-4675-9113-cb4e5ff7457b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "出発",
+        "hiragana": "しゅっぱつ",
+        "meaning": "Xuất phát, sự khởi đầu",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "4a460a31-400c-4054-ae4b-6d382bf743e6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "を/と存じる",
+        "hiragana": "ぞんじる",
+        "meaning": "Biết, biết đến, nghĩ",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "3bb83321-6b56-47b9-b2a6-5ed26c25fc7d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "謙譲語",
+        "hiragana": "けんじょうご",
+        "meaning": "Khiêm nhường ngữ",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "353e4c06-b358-49ef-9611-40bd30413d83",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "皆様",
+        "hiragana": "みなさま",
+        "meaning": "Quý vị, mọi người",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "24b03078-9d0b-4b01-8b8c-5db5855e5d08",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "を遠慮する",
+        "hiragana": "えんりょする",
+        "meaning": "Ngại, khách sáo",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "0a36d294-cc43-4e8c-9ff0-2d0e8141a6e0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 40",
+        "kanji": "サンプル",
+        "hiragana": "サンプル",
+        "meaning": "Hàng mẫu, mẫu",
+        "created_at": "2026-05-03T15:56:54.482853+00:00"
+    },
+    {
+        "id": "f8788d75-f1ed-4872-80ad-6ed0945f898f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "確認",
+        "hiragana": "かくにん",
+        "meaning": "Việc xác nhận",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "f5f9cff9-314a-43ea-93de-065d302edc59",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "をご存じだ",
+        "hiragana": "ごぞんじだ",
+        "meaning": "Biết",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "eebd6ae2-e514-4958-9869-c58b3fccdc50",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "禁煙席",
+        "hiragana": "きんえんせき",
+        "meaning": "Chỗ cấm hút thuốc",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "ea6d7b85-4b55-42fd-aee7-eff4da157286",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "白線",
+        "hiragana": "はくせん",
+        "meaning": "Vạch trắng",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "e714c976-03c7-40ac-8756-6a3fe3e6ed64",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "を召し上がる",
+        "hiragana": "めしあがる",
+        "meaning": "Ăn, uống",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "e4735129-e8bd-4c92-89ec-b66fb02aee4e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "がお亡くなりになる",
+        "hiragana": "おなくなりになる",
+        "meaning": "Mất, qua đời",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "da711b7b-f4e2-4e04-97c8-ccbbe3cba64d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "をご覧になる",
+        "hiragana": "ごらんになる",
+        "meaning": "Xem",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "ca8c5375-6993-4b93-8c9d-a53ee6d925d3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "連絡先",
+        "hiragana": "れんらくさき",
+        "meaning": "Địa chỉ liên lạc",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "bd7f18d6-c0e7-4fe4-980e-d4129ab5f6c7",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "を過ごす",
+        "hiragana": "すごす",
+        "meaning": "Trải qua",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "ac7fe437-56fa-476c-a0ea-d1ee1bfe57a4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "におかけになる",
+        "hiragana": "おかけになる",
+        "meaning": "Ngồi",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "a0742b5c-e8bb-43aa-acba-8fa92cbf95a0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "をなさる",
+        "hiragana": "なさる",
+        "meaning": "Làm",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "9ff10d6b-72e0-4159-8894-b3b8583dac15",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "保健証",
+        "hiragana": "ほけんしょう",
+        "meaning": "Thẻ bảo hiểm",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "9b04cd51-9b74-47f2-9bb8-f425161b53ad",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "自宅",
+        "hiragana": "じたく",
+        "meaning": "Nhà, nhà riêng",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "94a8f2d9-4e03-409f-8fca-f2571c971d4a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "列",
+        "hiragana": "れつ",
+        "meaning": "Hàng, hàng lối",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "93597c31-d74e-4a00-a05e-cdb1440077f9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "喫煙席",
+        "hiragana": "きつえんせき",
+        "meaning": "Chỗ được hút thuốc",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "933ddc0d-b1cd-41ba-b118-01ab7d126571",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "がお休みになる",
+        "hiragana": "おやすみになる",
+        "meaning": "Ngủ, nghỉ",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "62f520c0-ec34-4d2c-a10c-6ae28c016066",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "横",
+        "hiragana": "よこ",
+        "meaning": "Bên cạnh",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "3f9d5394-d844-462b-9e1a-ce31c5fceda4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "とおっしゃる",
+        "hiragana": "おっしゃる",
+        "meaning": "Nói",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "1ef82229-533a-4ad7-97b8-3c27d1b5c634",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "尊敬語",
+        "hiragana": "そんけいご",
+        "meaning": "Tôn kính ngữ",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "182f8579-fee3-4596-8dda-7062d2223e05",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "へ/にいらっしゃる",
+        "hiragana": "いらっしゃる",
+        "meaning": "Đi, đến, ở",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "177fa4ce-263c-4a1c-b3b8-31a4cabcb597",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "副社長",
+        "hiragana": "ふくしゃちょう",
+        "meaning": "Phó giám đốc",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "1387d7a9-39c2-46ea-bc3e-8bc931b1f656",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "に勤める",
+        "hiragana": "つとめる",
+        "meaning": "Làm việc",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "00d50e64-567e-4883-9e57-859485f2c2e9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 39",
+        "kanji": "内側",
+        "hiragana": "うちがわ",
+        "meaning": "Phía bên trong",
+        "created_at": "2026-05-03T15:56:54.05804+00:00"
+    },
+    {
+        "id": "fc9df42d-eccf-406a-b2ef-14073682a57d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "が驚く",
+        "hiragana": "おどろく",
+        "meaning": "Kinh ngạc, ngạc nhiên",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "f79ec4ab-1d01-44e2-9303-c1c4739781b6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "上司",
+        "hiragana": "じょうし",
+        "meaning": "Cấp trên",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "f6cc9495-b3f0-4d13-a7a7-bfc25a630255",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "生徒",
+        "hiragana": "せいと",
+        "meaning": "Học trò, học sinh",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "f06bec88-e005-40f8-8698-0c3949d8c7cb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "に願う",
+        "hiragana": "ねがう",
+        "meaning": "Mong, mong muốn",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "e9409c6a-3fc9-447c-b928-c6261009afab",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "ががっかりする",
+        "hiragana": "がっかりする",
+        "meaning": "Thất vọng",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "e071fd52-55d1-442b-8a02-ace44ad78664",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "歯医者",
+        "hiragana": "はいしゃ",
+        "meaning": "Nha sĩ",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "df111f34-053e-4f31-aedc-577ae8d4eddf",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "会長",
+        "hiragana": "かいちょう",
+        "meaning": "Hội trưởng",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "cc0e5bb8-d8bf-450b-b943-ef07e7d87192",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "がびっくりする",
+        "hiragana": "びっくりする",
+        "meaning": "Giật mình",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "cac0b4f6-2ce1-41a0-af52-e275de6b6fee",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "同僚",
+        "hiragana": "どうりょう",
+        "meaning": "Đồng nghiệp",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "c679adde-3cf0-4080-8116-63ac76da716c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "が安心する",
+        "hiragana": "あんしんする",
+        "meaning": "An tâm",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "c5e73af2-94e0-4115-bdcb-2acaf0700d87",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "後輩",
+        "hiragana": "こうはい",
+        "meaning": "Hậu bối, kohai",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "c3c3edad-d3a6-4cc7-9a82-3e7f315c60df",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "親",
+        "hiragana": "おや",
+        "meaning": "Cha mẹ, phụ huynh",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "c281667d-7b79-4550-b76e-d5431f4dc374",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "命令する",
+        "hiragana": "命令する",
+        "meaning": "Ra lệnh",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "bcfc786c-5130-49d9-a4b1-83bcc8a9fd79",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "が喜ぶ",
+        "hiragana": "よろこぶ",
+        "meaning": "Vui mừng, vui sướng",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "94726455-ced1-43fa-ac8a-64a35d20fff4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "が早退する",
+        "hiragana": "そうたいする",
+        "meaning": "Về sớm",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "894f8cb0-45a2-40d8-b8de-5fe087e6f965",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "冗談",
+        "hiragana": "じょうだん",
+        "meaning": "Sự nói đùa",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "845ae0ad-c56a-45be-bde6-7c73d56e9bd6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "部下",
+        "hiragana": "ぶか",
+        "meaning": "Cấp dưới",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "5ff86a00-cdad-4106-84e0-36759ecea7f7",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "塾",
+        "hiragana": "じゅく",
+        "meaning": "Trường dạy thêm",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "5c132057-c7f1-47bf-b73d-bb4d8e0c95f5",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "本を選ぶ",
+        "hiragana": "えらぶ",
+        "meaning": "Lựa chọn, chọn",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "5b9dfa74-b9ab-4f5b-a787-1936cd20de0b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "残業する",
+        "hiragana": "ざんぎょうする",
+        "meaning": "Tăng ca",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "3aa5998f-0559-43c7-8ebf-c31aedea2a30",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "先輩",
+        "hiragana": "せんぱい",
+        "meaning": "Tiền bối, senpai",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "35695c9d-2d67-4fc3-94f9-2d51260b0e89",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "不注意",
+        "hiragana": "ふちゅうい",
+        "meaning": "Không chú ý, bị nhắc nhở",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "339c1ed2-20de-4144-9a8e-da1dd51a1ca1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "大家",
+        "hiragana": "おおや",
+        "meaning": "Chủ nhà cho thuê",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "23bd6a7e-d282-4c60-8f33-2acbbf4b7c56",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "に頼む",
+        "hiragana": "たのむ",
+        "meaning": "Nhờ, nhờ vả",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "1b7030c9-9ff1-47c3-a9ec-02cbcab0253d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "部長",
+        "hiragana": "ぶちょう",
+        "meaning": "Trưởng phòng",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "0d66bee3-9d8a-408b-8184-a9bf0d472ea8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "けがをする",
+        "hiragana": "けがをする",
+        "meaning": "Bị thương",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "0618d644-6f3f-4c91-8214-787661198f88",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 37+38",
+        "kanji": "課長",
+        "hiragana": "かちょう",
+        "meaning": "Trưởng ban",
+        "created_at": "2026-05-03T15:56:53.623073+00:00"
+    },
+    {
+        "id": "f632fa63-b698-4800-b403-109362f1644f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "おしゃべり",
+        "hiragana": "おしゃべり",
+        "meaning": "Sự tán gẫu, nói chuyện phiếm",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "f59743b9-2b14-4e2b-8a10-75c10118e6fc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "つなみ",
+        "hiragana": "つなみ",
+        "meaning": "Sóng thần",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "d7858dbc-f4f4-4acb-b5f5-02a5c3f533c6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "曲",
+        "hiragana": "きょく",
+        "meaning": "Ca khúc",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "d76b5385-0a10-40fa-9022-a76840e41e97",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "おかしい",
+        "hiragana": "おかしい",
+        "meaning": "Kỳ lạ, kì cục",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "d400568f-110d-42f2-95b5-1a3c6925c58a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "ふるさと",
+        "hiragana": "ふるさと",
+        "meaning": "Quê hương",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "bd09a70e-38a6-407f-91f2-7cfadc6e5ba8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "水があふれる",
+        "hiragana": "あふれる",
+        "meaning": "Tràn ngập, tràn lan",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "bce4efbf-515f-47ae-a712-5ec21b5b2384",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "弟を怒る",
+        "hiragana": "おこる",
+        "meaning": "Nổi giận",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "b70b05be-f595-4bbf-836c-d058397dfbab",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "吐く",
+        "hiragana": "はく",
+        "meaning": "Nôn, ói",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "af83ddf3-c2b9-470c-9478-de7268a7c533",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "度に",
+        "hiragana": "たびに",
+        "meaning": "Cứ mỗi lần",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "98e48d3b-80a3-4724-b7a7-c358842e97df",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "懐かしい",
+        "hiragana": "なつかしい",
+        "meaning": "Hoài niệm",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "9781a31f-7741-4fc6-bb3e-d203e54b73c0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "帰宅",
+        "hiragana": "きたく",
+        "meaning": "Sự về nhà, trở về",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "8b187446-4ec9-4539-bf71-9821db35002a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "子供時代を思い出す",
+        "hiragana": "おもいだす",
+        "meaning": "Nhớ, nhớ về",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "87e24e1a-4d20-43eb-85a3-5032531a98c1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "実は",
+        "hiragana": "じつは",
+        "meaning": "Thực ra thì...",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "7af88a20-acc0-4656-86d8-1157fd34362f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "お年寄り",
+        "hiragana": "おとしより",
+        "meaning": "Người già",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "73acd8a7-9c1f-4bce-91a3-7dde1a845a57",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "途中で",
+        "hiragana": "とちゅうで",
+        "meaning": "Giữa đường, giữa chừng",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "4d67f2e3-e001-4a41-955d-9c672886e463",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "毎回",
+        "hiragana": "まいかい",
+        "meaning": "Mỗi lần",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "4a20ccfd-fcac-475e-a0ed-06a17687d5a6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "通勤",
+        "hiragana": "つうきん",
+        "meaning": "Sự đi làm",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "35c6a7f8-268d-45ac-9d2e-00e2f9e3f410",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "健康診断",
+        "hiragana": "けんこうしんだん",
+        "meaning": "Sự khám sức khỏe",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "163bb331-5781-4f9a-b688-b3b752cd40c2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "つい",
+        "hiragana": "つい",
+        "meaning": "Lỡ, trót",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "0b4f55e3-7486-4cbf-9791-b96d0c243717",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "知り合い",
+        "hiragana": "しりあい",
+        "meaning": "Sự quen biết, người quen",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "03cfce0b-3e16-4272-8abf-af244c1d32ac",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 36",
+        "kanji": "夫と離婚する",
+        "hiragana": "りこんする",
+        "meaning": "Ly hôn",
+        "created_at": "2026-05-03T15:56:53.194017+00:00"
+    },
+    {
+        "id": "fe612aa6-c654-422c-8583-7fe67b0749fd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "鉄",
+        "hiragana": "てつ",
+        "meaning": "Sắt",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "f67faf52-349a-4e57-9d27-190eb3ce7a27",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "子供をほめる",
+        "hiragana": "ほめる",
+        "meaning": "Khen",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "f6694dd4-c68f-414a-bc7f-1d12e6256a4b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "いれずみ",
+        "hiragana": "いれずみ",
+        "meaning": "Hình xăm, sự xăm mình",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "f39328e3-8349-4542-a9c5-4e72bb0c5c73",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "誘いを断る",
+        "hiragana": "ことわる",
+        "meaning": "Từ chối",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "f26d222a-952c-48a1-8849-6354574c70f2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "足を踏む",
+        "hiragana": "ふむ",
+        "meaning": "Đạp, giẫm",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "e8c09ff1-85fb-4ba5-852e-b9c04990b8ec",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "深刻",
+        "hiragana": "しんこく",
+        "meaning": "Trầm trọng, hệ trọng",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "e72e9040-16a1-479e-8b63-b6c77011c777",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "豆腐",
+        "hiragana": "とうふ",
+        "meaning": "Đậu hũ, đậu phụ",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "e54e7004-f98d-4790-b995-0d5193ec0da9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "肩をたたく",
+        "hiragana": "たたく",
+        "meaning": "Vỗ, đánh, đập, tát",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "e00fae4b-cf94-4b0d-9d4a-97d4219bd179",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "ボールをける",
+        "hiragana": "ける",
+        "meaning": "Đá",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "de7666a8-d599-44e9-953d-bf5c962453c6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "財布を盗む",
+        "hiragana": "ぬすむ",
+        "meaning": "Trộm, cắp",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "dbe5b583-db18-4e1b-b261-e54c55789fe8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "サウジアラビア",
+        "hiragana": "サウジアラビア",
+        "meaning": "Ả Rập Xê-út",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "d1b009df-bef6-4121-b2f1-533d4ff5d4fa",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "竹",
+        "hiragana": "たけ",
+        "meaning": "Tre, trúc",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "cfdd35a6-6177-4748-bb25-d8e5460d27d6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "家族を愛する",
+        "hiragana": "愛する",
+        "meaning": "Yêu, thương",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "cfd1f36b-f048-477a-920c-3d80a01de81a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "背中",
+        "hiragana": "せなか",
+        "meaning": "Lưng",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "caf05517-575a-465c-a2c3-b0f332689aa8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "肩",
+        "hiragana": "かた",
+        "meaning": "Vai",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "c90484d3-fcba-4a10-a3b7-2ee5a9d7ab0d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "〜言葉に翻訳する",
+        "hiragana": "ほんやくする",
+        "meaning": "Dịch, phiên dịch",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "be0369b2-2083-4029-b1ea-fc3690456adb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "日本から輸入する",
+        "hiragana": "ゆにゅうする",
+        "meaning": "Nhập khẩu",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "bd949d5d-5d5f-4942-af00-f12a7c74111c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "色々",
+        "hiragana": "いろいろ",
+        "meaning": "Nhiều, đủ loại",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "b34195b6-5d47-40ae-8fc5-e9a0517337ad",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "泥棒をおいかける",
+        "hiragana": "おいかける",
+        "meaning": "Đuổi theo",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "ae27aa5c-3055-4dc9-a434-68ff0710d26b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "製品",
+        "hiragana": "せいひん",
+        "meaning": "Sản phẩm",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "ad6a5939-70f3-48a0-8f31-103b2ff64cca",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "橋",
+        "hiragana": "はし",
+        "meaning": "Cây cầu",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "a3df3bdd-117a-4156-89c6-8cacffdd51fa",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "アイドル",
+        "hiragana": "アイドル",
+        "meaning": "Thần tượng",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "9f682f63-73a3-444a-9c15-c9bb258d9603",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "友達を招待する",
+        "hiragana": "しょうたいする",
+        "meaning": "Mời, mời tiệc",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "9325b125-abcb-4157-a793-4737d1066ead",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "礼儀正しい",
+        "hiragana": "れいぎただしい",
+        "meaning": "Lễ phép, lịch thiệp",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "87396eaa-8259-4a11-8489-b9edbfc7a9ce",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "米",
+        "hiragana": "こめ",
+        "meaning": "Lúa, gạo",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "8736900b-2c41-4fcd-a19a-6f5e7c3e8c4a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "酔っ払い",
+        "hiragana": "よっぱらい",
+        "meaning": "Người say rượu",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "86c28d09-757a-4ca9-95bd-acd3c2d64c1f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "麦",
+        "hiragana": "むぎ",
+        "meaning": "Lúa mạch",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "85e26545-1129-4657-ab55-f332d8a22b7a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "絵を描く",
+        "hiragana": "かく・えがく",
+        "meaning": "Vẽ",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "8579a601-9fb0-457e-bac4-04def7807bbd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "チーズ",
+        "hiragana": "チーズ",
+        "meaning": "Phô mai",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "7898a7a4-bc04-440e-a7bf-5e14b568002d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "大陸",
+        "hiragana": "たいりく",
+        "meaning": "Đại lục, lục địa",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "6dd5ebf5-7b50-4f78-a8dd-a667cfcecc41",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "人々が騒ぐ",
+        "hiragana": "さわぐ",
+        "meaning": "Làm ồn, gây ồn ào",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "6802ab44-1afc-4188-9d1d-9dc7a66685df",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "子供を叱る",
+        "hiragana": "しかる",
+        "meaning": "La, mắng",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "67c6b9a1-79ba-4051-a1ee-31d2c89d1fc6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "おおみそか",
+        "hiragana": "おおみそか",
+        "meaning": "Ngày giao thừa, 30 tết",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "5c449959-ba54-4261-af46-ea3370d65a88",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "色々な国に輸出する",
+        "hiragana": "ゆしゅつする",
+        "meaning": "Xuất khẩu",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "54a86360-0a15-41c2-a6d3-13aa7f2f92d3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "名たんていコナン",
+        "hiragana": "めいたんていコナン",
+        "meaning": "Thám tử lừng danh Conan",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "53e98b90-f881-40e3-942b-0f30c27eef7f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "少子化問題",
+        "hiragana": "しょうしかもんだい",
+        "meaning": "Vấn đề tỷ lệ sinh giảm",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "4d1149ba-37ef-4743-bcee-930f5a75ff0e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "大豆",
+        "hiragana": "だいず",
+        "meaning": "Đậu nành",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "46f3126f-8e55-49e4-999f-43ff3660e5a1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "建築家",
+        "hiragana": "けんちくか",
+        "meaning": "Kiến trúc sư",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "42956ae0-cc9d-499b-a118-6ae8fbd4e383",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "迷惑",
+        "hiragana": "めいわく",
+        "meaning": "Phiền, phiền toái",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "3f4f41bc-ea1f-45b2-b66f-0df753f36bc6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "手をかむ",
+        "hiragana": "かむ",
+        "meaning": "Cắn",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "3f1b8601-d65d-4b84-bf25-5d680048919c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "恋人を振る",
+        "hiragana": "ふる",
+        "meaning": "Bỏ người yêu",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "3aa8ebae-2493-4d35-81d3-300b8280cc08",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "風邪",
+        "hiragana": "かぜ",
+        "meaning": "Cảm, bệnh cảm",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "3074c185-da67-4c70-9dd6-ebeec77889da",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "今後",
+        "hiragana": "こんご",
+        "meaning": "Từ giờ trở đi, sau này",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "2c913463-f25b-4004-86ca-f6248948bf61",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "大陸を発見する",
+        "hiragana": "発見する",
+        "meaning": "Phát hiện",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "213d99d2-881b-44e6-9531-e8033d31b346",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "原因",
+        "hiragana": "げんいん",
+        "meaning": "Nguyên nhân",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "14afce5d-58e9-4aa5-800b-02edf01af037",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "石油",
+        "hiragana": "せきゆ",
+        "meaning": "Dầu hỏa",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "11e39143-6c07-466b-81c3-c1769862e08d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "背中を押す",
+        "hiragana": "おす",
+        "meaning": "Xô, đẩy",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "110a2859-95e5-48ea-a1d9-7b5ff1766592",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "寝不足",
+        "hiragana": "ねぶそく",
+        "meaning": "Sự thiếu ngủ",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "03d3280a-6b96-4eb2-82ab-1677fac42491",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 35",
+        "kanji": "電話を発明する",
+        "hiragana": "はつめいする",
+        "meaning": "Phát minh",
+        "created_at": "2026-05-03T15:56:52.754198+00:00"
+    },
+    {
+        "id": "fe961a23-1184-460f-b356-a14527e03d6c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "顔色",
+        "hiragana": "かおいろ",
+        "meaning": "Sắc mặt",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "ef057af2-ca4c-405c-acaa-2eba4d66adaf",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "それでも",
+        "hiragana": "それでも",
+        "meaning": "Cho dù vậy",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "e30117ea-3124-42dd-a7c5-f71da3da5452",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "たとえ〜",
+        "hiragana": "たとえ〜",
+        "meaning": "Cho dù, giả như",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "dd165525-6cb4-489e-93dc-4f0b1f14e2a5",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "料金",
+        "hiragana": "りょうきん",
+        "meaning": "Tiền phí, chi phí",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "cc472a60-f037-4159-bb3a-24903170af02",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "航空便",
+        "hiragana": "こうくうびん",
+        "meaning": "Gửi đường hàng không",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "c738a1e4-e7a9-4461-bdca-ac4c44dbace1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "荷物が届く",
+        "hiragana": "とどく",
+        "meaning": "Đến, được gửi đến",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "c5f0f099-f474-4005-a52f-3b5c9d2f81a0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "なかなか〜ない",
+        "hiragana": "なかなか〜ない",
+        "meaning": "Mãi mà không ~",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "b262ea86-e465-4c99-98fe-c4036ca0071b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "目覚まし時計",
+        "hiragana": "めざましどけい",
+        "meaning": "Đồng hồ báo thức",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "ad1f6922-db3a-4084-8d21-78bb89b2c9dc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "が太る",
+        "hiragana": "ふとる",
+        "meaning": "Mập, béo",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "9639e1d6-130e-4d56-91f8-271eed732336",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "時計をセットする",
+        "hiragana": "セットする",
+        "meaning": "Cài đặt giờ",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "71e8947a-275c-416b-87fb-718989bb9080",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "いくら〜",
+        "hiragana": "いくら〜",
+        "meaning": "Cho dù ~ bao nhiêu",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "633b9ead-6816-4737-b745-91579ab8de26",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "結婚に賛成する",
+        "hiragana": "さんせいする",
+        "meaning": "Tán thành, đồng ý",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "55892cde-2b43-4da5-9549-6b2bca607bbd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "メモを取る",
+        "hiragana": "メモをとる",
+        "meaning": "Ghi chú",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "55569011-b38b-4150-bce2-e9529b13a2a8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "かきとめ",
+        "hiragana": "かきとめ",
+        "meaning": "Gửi bảo đảm",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "4dba2f27-e6f1-4caf-953a-c0a302a8ab9d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "どんなに〜",
+        "hiragana": "どんなに〜",
+        "meaning": "Cho dù ~ đến mức nào",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "47ccfaed-47b3-4d4a-91ca-a1a453dbdceb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "船便",
+        "hiragana": "ふなびん",
+        "meaning": "Gửi đường tàu",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "39d50152-b1b5-4e12-ad1c-14b2ed84ae3f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "機械が動く",
+        "hiragana": "うごく",
+        "meaning": "Hoạt động, chuyển động",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "362763a4-bc5c-42f6-8b04-631b9857395f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "ちゃんと",
+        "hiragana": "ちゃんと",
+        "meaning": "Đàng hoàng",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "2efc3772-6e33-4f37-b8c7-a7261df84202",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "足がすべる",
+        "hiragana": "すべる",
+        "meaning": "Trượt chân",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "20ded26a-479d-4023-8e48-9aba334c3108",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "それなのに、〜",
+        "hiragana": "それなのに、〜",
+        "meaning": "Thế mà, vậy mà",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "158d430b-344f-44eb-b3cf-b4890771ae51",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "速達",
+        "hiragana": "そくたつ",
+        "meaning": "Gửi phát nhanh",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "00f28266-b0d0-45e0-9cf5-f5104ee58739",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 34",
+        "kanji": "席",
+        "hiragana": "せき",
+        "meaning": "Chỗ ngồi, chỗ",
+        "created_at": "2026-05-03T15:56:52.324192+00:00"
+    },
+    {
+        "id": "fd42c3eb-90da-45ac-9b8e-8e4c4f668a7a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "汗",
+        "hiragana": "あせ",
+        "meaning": "Mồ hôi",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "f8cc447c-a285-4967-89d4-5f4f92bbe64f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "お見舞い",
+        "hiragana": "おみまい",
+        "meaning": "Việc thăm người bệnh",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "ed94ec55-feea-4338-ab27-8728aac6e2d6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "データ",
+        "hiragana": "データ",
+        "meaning": "Dữ liệu",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "de02fe59-fcbd-4644-be3a-e1e6029f719e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "虫",
+        "hiragana": "むし",
+        "meaning": "Côn trùng",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "da8551cf-e199-4ade-8437-3470293d88c1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "大学を受験する",
+        "hiragana": "受験する",
+        "meaning": "Dự thi",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "d7b5667f-e0e1-4aa2-9713-c8f3d0269aee",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "本物",
+        "hiragana": "ほんもの",
+        "meaning": "Hàng thật, đồ thật",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "d236a93a-7ece-4c4f-b6f2-4b2b0e81765b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "シートベルト",
+        "hiragana": "シートベルト",
+        "meaning": "Dây an toàn",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "bd4e8995-d704-49b0-ba4c-1567cd35701c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "お城",
+        "hiragana": "おしろ",
+        "meaning": "Tòa thành",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "bb76ff01-676f-4c69-b230-f0f24a26264a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "人口が増える",
+        "hiragana": "ふえる",
+        "meaning": "Tăng",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "af59d5d7-5ae7-426f-bc0c-d9507a124daf",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "船",
+        "hiragana": "ふね",
+        "meaning": "Tàu, thuyền",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "abb397c4-db45-468f-b7e5-9b8c258086d9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "心",
+        "hiragana": "こころ",
+        "meaning": "Tâm hồn",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "a1a56f0f-86a7-4a6e-af51-afbf308890dd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "日本語を学ぶ",
+        "hiragana": "まなぶ",
+        "meaning": "Học tập",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "964f7f40-0904-4fc7-8215-03e7742753e7",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "温度",
+        "hiragana": "おんど",
+        "meaning": "Nhiệt độ",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "8e582e2d-4cc9-4885-92ec-994ee33cddd3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "怒り出す",
+        "hiragana": "おこりだす",
+        "meaning": "Nổi giận",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "8e2b9f4e-185d-43c5-8a67-07de192d27c6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "神様",
+        "hiragana": "かみさま",
+        "meaning": "Vị thần",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "849b7a21-8d59-41d3-9721-a55784b9785b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "皮をむく",
+        "hiragana": "むく",
+        "meaning": "Gọt vỏ",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "800649b4-1fc1-4473-8aee-5c0ac7d43d14",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "医学",
+        "hiragana": "いがく",
+        "meaning": "Y học",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "6f49c62a-5873-4087-8f5b-e7236b12f217",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "技術が進む",
+        "hiragana": "すすむ",
+        "meaning": "Tiến bộ, tiến triển",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "68c2fd74-2560-4b87-bd27-876bde9923db",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "教育",
+        "hiragana": "きょういく",
+        "meaning": "Giáo dục",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "62b5e2c6-3790-4359-9e78-71d4379b06c1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "人口が減る",
+        "hiragana": "へる",
+        "meaning": "Giảm",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "5c946bea-2660-4423-b925-8669361c44f2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "美しい",
+        "hiragana": "うつくしい",
+        "meaning": "Đẹp",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "5342eb4b-6b8d-4a59-bcb0-3de77388a703",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "汗が出る",
+        "hiragana": "あせがでる",
+        "meaning": "Ra mồ hôi",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "500fa269-2228-4b79-8f0b-df9d26c7a124",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "モデル",
+        "hiragana": "モデル",
+        "meaning": "Người mẫu",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "4e3b3d91-b9d5-4724-a1b0-f53399f64a99",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "本当",
+        "hiragana": "ほんとう",
+        "meaning": "Sự thật",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "4dabe89d-507b-4dd9-9843-e8635f507e6d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "卵焼き",
+        "hiragana": "たまごやき",
+        "meaning": "Món trứng rán",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "43e47419-15b7-42df-b213-3cc041617a6a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "遠慮する",
+        "hiragana": "えんりょする",
+        "meaning": "Ngại, ngại ngần",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "41c6776e-2143-41fc-a104-0c7ef2226943",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "砂糖",
+        "hiragana": "さとう",
+        "meaning": "Đường, đường ăn",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "3af6f531-69e1-4f21-8526-8466d0378694",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "コンビニに寄る",
+        "hiragana": "よる",
+        "meaning": "Ghé vào",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "378e17b0-f035-4669-81d2-53bd636bf437",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "石",
+        "hiragana": "いし",
+        "meaning": "Hòn đá",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "2cfee313-ec0d-4f53-9451-b81b09d9e42a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "柔らかい",
+        "hiragana": "やわらかい",
+        "meaning": "Mềm",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "2a9fd810-17e3-437c-afe0-8c67c2585754",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "夢",
+        "hiragana": "ゆめ",
+        "meaning": "Giấc mơ, ước mơ",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "247b56df-dab9-4cac-838c-d89ff032d347",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "科学",
+        "hiragana": "かがく",
+        "meaning": "Khoa học",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "1d626cad-6b25-44de-955c-1630240e1e1a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "ぬいぐるみ",
+        "hiragana": "ぬいぐるみ",
+        "meaning": "Gấu bông",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "11d3f329-d144-4076-9357-0df8a73aa9b8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "技術",
+        "hiragana": "ぎじゅつ",
+        "meaning": "Kỹ thuật",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "0ef6269a-533f-4a70-a59b-da1ff0ca69f4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "オンラインショッピング",
+        "hiragana": "オンラインショッピング",
+        "meaning": "Mua sắm trực tuyến",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "0cda636a-2539-49f5-804c-eace8530ad77",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "うそ",
+        "hiragana": "うそ",
+        "meaning": "Lời nói dối, chuyện bịa",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "0a42721f-9cea-4751-8747-3e786520fcbc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "夜中",
+        "hiragana": "よなか",
+        "meaning": "Nửa đêm",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "068db240-2742-4e07-b9ce-c930cff44789",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 33",
+        "kanji": "外食",
+        "hiragana": "がいしょく",
+        "meaning": "Việc ăn ngoài, ăn tiệm",
+        "created_at": "2026-05-03T15:56:51.884032+00:00"
+    },
+    {
+        "id": "eed4fab5-7f29-4340-af4c-d6982cc2f9cb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "弱い",
+        "hiragana": "よわい",
+        "meaning": "Yếu",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "ebc7e960-d20f-4704-bdfc-017270779b15",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "火事",
+        "hiragana": "かじ",
+        "meaning": "Hỏa hoạn",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "de31b340-7e8a-4800-8b6b-ee9bf64f546b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "声がする",
+        "hiragana": "こえがする",
+        "meaning": "Có giọng nói",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "d409e3a3-9403-4064-b7fb-05274afdc3ca",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "変",
+        "hiragana": "へん",
+        "meaning": "Kỳ lạ, kì cục",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "d14a00b8-76d8-4d54-9eed-48fe0c9b4e53",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "事故を起こす",
+        "hiragana": "おこす",
+        "meaning": "Gây ra",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "c78cae38-b401-4dda-afa9-98b6f1cf97fb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "留守",
+        "hiragana": "るす",
+        "meaning": "Sự vắng nhà",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "bc3d72ac-dd87-4653-8189-8cd07dc45323",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "必要",
+        "hiragana": "ひつよう",
+        "meaning": "Cần, cần thiết",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "b432a5f9-835e-4913-8998-04f66adc33ca",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "匂いがする",
+        "hiragana": "においがする",
+        "meaning": "Có mùi",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "b2257056-248e-4a85-aee8-1e752f308d5a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "調理師",
+        "hiragana": "ちょうりし",
+        "meaning": "Đầu bếp",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "ab1035c4-2b4b-4eaa-8edb-d10953849265",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "〜の家を訪ねる",
+        "hiragana": "たずねる",
+        "meaning": "Thăm, viếng thăm",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "9bdfcb97-eee0-49cb-b7d2-e9069dc70d23",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "〜以上",
+        "hiragana": "〜いじょう",
+        "meaning": "Trên ~",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "95917a1e-7d5d-470e-a464-4c6eb2a7abba",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "ベル",
+        "hiragana": "ベル",
+        "meaning": "Chuông",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "8fdc07da-d692-4577-8a1e-51edd0022afa",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "強い",
+        "hiragana": "つよい",
+        "meaning": "Mạnh",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "84c857bd-ee04-4734-a5f8-d2c1df5ec5b5",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "留守番をする",
+        "hiragana": "るすばんをする",
+        "meaning": "Trông nhà, giữ nhà",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "79f0a6a8-3215-42db-8db3-432a4c76a8b2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "犬が吠える",
+        "hiragana": "ほえる",
+        "meaning": "Sủa",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "549b3a8d-0ddc-40c0-8893-369d01872e18",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "泥棒",
+        "hiragana": "どろぼう",
+        "meaning": "Kẻ trộm",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "520ad7a4-2ee5-41a5-8e06-df51de242014",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "ベルが鳴る",
+        "hiragana": "なる",
+        "meaning": "Reo",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "3b4e4296-59bc-45a0-a543-4a1bd975df53",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "木の葉",
+        "hiragana": "このは",
+        "meaning": "Lá cây",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "32c4af0b-5110-4d99-808c-1528cc5ac79b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "キッチン",
+        "hiragana": "キッチン",
+        "meaning": "Nhà bếp",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "30406cde-1dc8-40ac-bf09-6223a58b82fc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "濃い",
+        "hiragana": "こい",
+        "meaning": "Đậm đà, đậm đặc",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "303e052f-9eac-4a69-a8f3-f6d5e4c5778f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "薄い",
+        "hiragana": "うすい",
+        "meaning": "Nhạt, lạt, mờ, mỏng",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "2c421a65-69ea-4b5a-aa85-af6f082c0e4e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "食べ物が残る",
+        "hiragana": "のこる",
+        "meaning": "Còn sót lại, còn lại",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "196cf5a3-332f-4f1c-a541-5e2d3eb90734",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "音がする",
+        "hiragana": "おとがする",
+        "meaning": "Có âm thanh",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "11dabbff-1cc7-4524-adde-0bc180c8e56c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "場合",
+        "hiragana": "ばあい",
+        "meaning": "Trường hợp",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "0547ad64-eaf1-4f0d-891f-90f3f0a82ffe",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 32",
+        "kanji": "味がする",
+        "hiragana": "あじがする",
+        "meaning": "Có vị",
+        "created_at": "2026-05-03T15:56:51.453574+00:00"
+    },
+    {
+        "id": "ff931cba-f0f1-48e2-ba86-80fd1a3cd892",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "掃除機",
+        "hiragana": "そうじき",
+        "meaning": "Máy hút bụi",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "f8f0277e-7752-49c8-bc55-f7ffa8646cdc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "景色",
+        "hiragana": "けしき",
+        "meaning": "Phong cảnh",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "f725a25a-7b72-46dc-9b65-cf6431b048c6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "管理人",
+        "hiragana": "かんりにん",
+        "meaning": "Người quản lý",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "de713877-a061-4ab8-99fe-c650a1b310dd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "先生を出迎える",
+        "hiragana": "でむかえる",
+        "meaning": "Đón, ra đón",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "d416d981-0896-492c-a9f7-8975f42ade88",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "それで",
+        "hiragana": "それで",
+        "meaning": "Vì vậy, vì thế",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "c7eb4363-80a5-4889-907e-6f8b8499db0f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "子供を連れて行く",
+        "hiragana": "つれていく",
+        "meaning": "Dẫn đi",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "b0a49cc3-8eae-42bb-ad91-2f248323b915",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "美容院",
+        "hiragana": "びよういん",
+        "meaning": "Tiệm tóc nữ, mỹ viện",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "a5f7310a-7246-46fa-a086-172ca66f5d17",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "吐き気",
+        "hiragana": "はきけ",
+        "meaning": "Sự buồn nôn",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "9d3b144b-a498-4874-a932-8ce1f1ac59a8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "駐車場",
+        "hiragana": "ちゅうしゃじょう",
+        "meaning": "Bãi đậu xe",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "9cc828c4-1c20-4e5e-acd6-2b6ea04a9cf7",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "友だちを見送る",
+        "hiragana": "みおくる",
+        "meaning": "Tiễn",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "664e0deb-2eaf-4729-8404-a850050570e3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "それに",
+        "hiragana": "それに",
+        "meaning": "Hơn nữa, thêm vào đó",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "58a0bf61-0a1d-4f88-8002-b69b38520a20",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "給料",
+        "hiragana": "きゅうりょう",
+        "meaning": "Tiền lương",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "563b9c1c-d569-486d-bd40-cc9f690a7529",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "昔話",
+        "hiragana": "むかしばなし",
+        "meaning": "Chuyện cổ tích, chuyện xưa",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "528cb6c6-c2ed-4ed1-9763-df8398dedd3f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "彼を食事に誘う",
+        "hiragana": "さそう",
+        "meaning": "Rủ, mời",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "35e2cd25-d3d1-43c6-8f60-c39699b48cab",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "おかゆ",
+        "hiragana": "おかゆ",
+        "meaning": "Món cháo",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "229dfb6f-6ce7-49a8-9d23-ba9e94876d04",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "学生に人気がある",
+        "hiragana": "人気がある",
+        "meaning": "Được yêu thích",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "1cecc68c-2da3-4de8-a252-4fcb1cb19cf9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "観光地",
+        "hiragana": "かんこうち",
+        "meaning": "Nơi tham quan",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "13962020-038c-4944-8b9b-b70849608872",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "コンビニでお金を払う",
+        "hiragana": "はらう",
+        "meaning": "Trả tiền, đóng tiền",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "09149185-0b4b-4571-904d-68fb647a17ac",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "品物",
+        "hiragana": "しなもの",
+        "meaning": "Hàng hóa",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "0545661d-f80e-4624-8f0f-8c1e9a7cd622",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 31",
+        "kanji": "ボーナス",
+        "hiragana": "ボーナス",
+        "meaning": "Tiền thưởng",
+        "created_at": "2026-05-03T15:56:51.009805+00:00"
+    },
+    {
+        "id": "ffbcaed4-d91c-428a-b61b-fb3d1680a1c3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "命令",
+        "hiragana": "めいれい",
+        "meaning": "Sự ra lệnh",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "eea605bc-6dff-4c7a-8bb7-3081ba60a92e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "警察",
+        "hiragana": "けいさつ",
+        "meaning": "Cảnh sát",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "d2ed7d7b-e970-47b6-bb39-311212a9102a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "京都府",
+        "hiragana": "きょうとふ",
+        "meaning": "Kyoto phủ",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "b9fff9a1-6a5a-487c-a4cf-da3cadcf537f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "友達を泊める",
+        "hiragana": "とめる",
+        "meaning": "Cho trọ lại",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "b4758556-86f3-4812-a83a-fe87ab2294f8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "飲食",
+        "hiragana": "いんしょく",
+        "meaning": "Ẩm thực, sự ăn uống",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "b28e41bf-c30f-4a4c-9a1d-4ae59f9434aa",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "家具",
+        "hiragana": "かぐ",
+        "meaning": "Đồ nội thất",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "ad40f6b0-84fc-4332-ad97-c5b2edc22f16",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "彼女と付き合う",
+        "hiragana": "つきあう",
+        "meaning": "Kết giao, giao du",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "aca558d0-8357-48f3-b73d-5d177f2aab35",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "説明書",
+        "hiragana": "せつめいしょ",
+        "meaning": "Bản giải thích",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "a6e0d3df-bcd4-49ff-b81b-c13d651deddc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "和食",
+        "hiragana": "わしょく",
+        "meaning": "Món Nhật",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "9d259558-f467-4743-ab13-53b78503c31d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "うわさ",
+        "hiragana": "うわさ",
+        "meaning": "Tin đồn, lời đồn",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "8ae31a42-f154-4fed-9998-e2133bd20ab4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "東京都",
+        "hiragana": "とうきょうと",
+        "meaning": "Tokyo",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "8aaa0b7d-4504-4a30-94ce-e720e9de9f44",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "禁止",
+        "hiragana": "きんし",
+        "meaning": "Sự cấm chỉ, ngăn cấm",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "78b10bca-7af7-4894-bcdf-47a2014be6ce",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "禁煙",
+        "hiragana": "きんえん",
+        "meaning": "Sự cấm hút thuốc",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "6f1bd7e2-fa45-412d-9790-8f5ebe23c8ee",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "お知らせ",
+        "hiragana": "おしらせ",
+        "meaning": "Thông báo",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "6c9968d7-0f22-49c8-a45e-0026f55bda82",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "大阪府",
+        "hiragana": "おおさかふ",
+        "meaning": "Osaka phủ",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "682a3ccd-a793-45cc-bcb9-600c5b3320f3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "特別",
+        "hiragana": "とくべつ",
+        "meaning": "Đặc biệt",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "6266dde4-186a-4147-87b2-424cf79cee09",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "星",
+        "hiragana": "ほし",
+        "meaning": "Sao",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "506ae726-ffd7-4a3d-9431-b8729c0e0bf6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "洋食",
+        "hiragana": "ようしょく",
+        "meaning": "Món Tây",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "3f00f702-e74c-4ac8-8848-66b02ded2b5d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "同じことをくり返す",
+        "hiragana": "くりかえす",
+        "meaning": "Lặp lại",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "29315317-5a65-4b85-ad52-e1bbb16a16bb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "未満",
+        "hiragana": "みまん",
+        "meaning": "Chưa tới, dưới",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "281118c2-ef43-43b9-acd1-a7ef030eec9a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "伝統的",
+        "hiragana": "でんとうてき",
+        "meaning": "Mang tính truyền thống",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "20d349e5-8fff-440e-b690-c57b438ae057",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "矢印",
+        "hiragana": "やじるし",
+        "meaning": "Mũi tên",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "19833fb2-a14a-4a17-8932-014148234661",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "ダンスクラブ",
+        "hiragana": "ダンスクラブ",
+        "meaning": "Vũ trường",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "13cee304-0139-43ee-ab08-488743554d5f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "天気予報",
+        "hiragana": "てんきよほう",
+        "meaning": "Dự báo thời tiết",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "0ffc61d4-1001-4f23-af56-bb5410a8225e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "家具を組み立てる",
+        "hiragana": "くみたてる",
+        "meaning": "Lắp ráp",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "0d99774c-93a7-4d5d-b313-2e64a58740c9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "都道府県",
+        "hiragana": "とどうふけん",
+        "meaning": "Đơn vị hành chính ở Nhật",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "05f9a86c-ad56-4d3f-ba7a-21bf2a1314c2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 29+30",
+        "kanji": "北海道",
+        "hiragana": "ほっかいどう",
+        "meaning": "Hokkaido",
+        "created_at": "2026-05-03T15:56:50.561528+00:00"
+    },
+    {
+        "id": "ff7d0083-76fb-4b09-b1f5-c01d88022a7a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "必ず",
+        "hiragana": "かならず",
+        "meaning": "Nhất định",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "e7d4ba7f-886e-4182-8da9-3a006f541547",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "試験を行う",
+        "hiragana": "おこなう",
+        "meaning": "Tổ chức, tiến hành",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "c7d81aa1-6938-431e-b248-261b28555e57",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "コロナにかかる",
+        "hiragana": "コロナにかかる",
+        "meaning": "Bị nhiễm Corona",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "b29eb4ec-4e10-42be-b695-cb000de38e9e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "内容",
+        "hiragana": "ないよう",
+        "meaning": "Nội dung",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "a08f4cfa-4ade-41f5-9312-9aa1cf2d1b0e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "機械",
+        "hiragana": "きかい",
+        "meaning": "Máy móc",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "94b43938-f77d-4bc1-9205-b83b070ede03",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "操作を間違える",
+        "hiragana": "まちがえる",
+        "meaning": "Nhầm lẫn",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "8c4acefe-db43-4db9-a5ef-2560fe88981a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "担当する",
+        "hiragana": "たんとうする",
+        "meaning": "Phụ trách, đảm đương",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "843cc51a-08af-4054-9eb8-39d9e35e8890",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "できるだけ／なるべく",
+        "hiragana": "できるだけ／なるべく",
+        "meaning": "Cố hết sức mình",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "7d92287d-d4f5-4174-bb50-b0131a2b3232",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "北海道に転勤する",
+        "hiragana": "てんきんする",
+        "meaning": "Chuyển công tác",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "6e8db30e-4607-4a00-bf33-df1deadbd5cd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "スパゲッティ",
+        "hiragana": "スパゲッティ",
+        "meaning": "Món mì ống",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "6e0cebac-3f32-4f29-988c-f6bd19a3f292",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "プレゼンテーション",
+        "hiragana": "プレゼンテーション",
+        "meaning": "Sự giới thiệu, thuyết trình",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "587b20a2-23fc-4ede-b54c-b25192c80ec3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "給料から貯金する",
+        "hiragana": "ちょきんする",
+        "meaning": "Để dành tiền",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "514ff4bd-1a22-4828-a4f6-c59a9f32d704",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "長期",
+        "hiragana": "ちょうき",
+        "meaning": "Dài hạn",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "3ddec8c2-6c4a-4d90-9b31-eb6151be02f0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "おもちゃ",
+        "hiragana": "おもちゃ",
+        "meaning": "Đồ chơi",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "37ead63a-2161-4579-b112-1309397d2f4f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "うそをつく",
+        "hiragana": "うそをつく",
+        "meaning": "Nói dối",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "359ae987-b6cf-4df6-aa31-b3983354b4a8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "都会",
+        "hiragana": "とかい",
+        "meaning": "Đô hội, thành thị",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "2927ef19-8db2-4479-86b4-4cd606f9041c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "階段",
+        "hiragana": "かいだん",
+        "meaning": "Cầu thang",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "286338ad-57a7-40db-80c8-c2f25d50e2ed",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "〜学校に転校する",
+        "hiragana": "に〜てんこうする",
+        "meaning": "Chuyển trường",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "2773f0a9-8c96-4419-9a21-d3ca5769cbcc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "美術館",
+        "hiragana": "びじゅつかん",
+        "meaning": "Bảo tàng mỹ thuật",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "208ec049-5624-4c9d-b42f-a423e6f94215",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "場所",
+        "hiragana": "ばしょ",
+        "meaning": "Địa điểm, nơi chốn",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "0dea4807-42fe-495b-8560-2aff65c0d048",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "辞書で調べる",
+        "hiragana": "しらべる",
+        "meaning": "Tìm hiểu, tra cứu",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "082ef18a-919b-4604-82a6-ac385481ad47",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "駐車する",
+        "hiragana": "ちゅうしゃする",
+        "meaning": "Đỗ xe, đậu xe",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "07fc8945-698e-4a3f-b349-030b49eea628",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "建物",
+        "hiragana": "たてもの",
+        "meaning": "Tòa nhà",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "0427379e-0a7f-46c0-be4f-3ee2167b14fd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 28",
+        "kanji": "感想",
+        "hiragana": "かんそう",
+        "meaning": "Cảm tưởng",
+        "created_at": "2026-05-03T15:56:50.117588+00:00"
+    },
+    {
+        "id": "feafced9-901d-4d4a-a1d3-334535630ed8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "勉強に役立つ",
+        "hiragana": "やくだつ",
+        "meaning": "Có ích",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "fe70cdd0-db4a-4e4c-bb78-ddfed70ba89e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "事実",
+        "hiragana": "じじつ",
+        "meaning": "Sự thật",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "ec043031-7b36-4ef4-bee1-26774d338dcb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "伝言",
+        "hiragana": "でんごん",
+        "meaning": "Lời nhắn, tin nhắn",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "e61145c5-6601-4c1f-a82e-6a6f3ec102b8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "一生懸命",
+        "hiragana": "いっしょうけんめい",
+        "meaning": "Cố gắng hết sức",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "d3e4c60a-dd54-4117-8d17-3e13a8cfca3c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "選手",
+        "hiragana": "せんしゅ",
+        "meaning": "Cầu thủ, tuyển thủ",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "c9b07d68-9fc8-4ad3-8262-b4dc65ae9e35",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "台風が近づく",
+        "hiragana": "ちかづく",
+        "meaning": "Đến gần",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "c02630ef-c7ec-4254-8ca8-a76741d40b42",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "厳しい",
+        "hiragana": "きびしい",
+        "meaning": "Nghiêm khắc",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "bb4229f2-ef1c-4d87-a7bf-e4420572f5fb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "学校に通う",
+        "hiragana": "かよう",
+        "meaning": "Đi học, đi làm",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "a32373f7-c2ba-4059-99e6-9d8446849bd1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "運転免許",
+        "hiragana": "うんてんめんきょ",
+        "meaning": "Giấy phép lái xe",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "9980ce17-0797-4ea0-9703-eccf9e55cebc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "事実を認める",
+        "hiragana": "みとめる",
+        "meaning": "Công nhận, thừa nhận",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "8944792f-f3d6-467d-9498-454a8795a2b4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "きつい",
+        "hiragana": "きつい",
+        "meaning": "Khó khăn, vất vả",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "885bb9dc-f2cd-468f-9300-e4918b8ce826",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "面接",
+        "hiragana": "めんせつ",
+        "meaning": "Phỏng vấn",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "7d4e672e-0580-4abc-b55b-4ee77df7dbbe",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "下を向く",
+        "hiragana": "したをむく",
+        "meaning": "Cúi xuống, nhìn xuống",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "75774ac0-71e5-47ae-bb73-e592590ad983",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "目的",
+        "hiragana": "もくてき",
+        "meaning": "Mục đích",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "695b3270-f2fa-4d8e-96fa-6ccdfa772101",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "文句",
+        "hiragana": "もんく",
+        "meaning": "Sự than phiền, phàn nàn",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "69327ade-af5f-47cc-97e9-d523ba0ebcc6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "恥ずかしい",
+        "hiragana": "はずかしい",
+        "meaning": "Mắc cỡ, xấu hổ",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "5f05b894-b073-49c4-854c-e0e46dda71b0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "ひも",
+        "hiragana": "ひも",
+        "meaning": "Dây, sợi dây",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "5d168001-54e4-420b-943d-1697ebb52485",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "幸せ",
+        "hiragana": "しあわせ",
+        "meaning": "Hạnh phúc",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "4476ce43-15b1-4312-8425-19acecb92229",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "教習所",
+        "hiragana": "きょうしゅうじょ",
+        "meaning": "Trường dạy lái xe",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "33d00e6a-f1c9-4963-b987-a28fcb28125a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "気持ちを伝える",
+        "hiragana": "つたえる",
+        "meaning": "Truyền đạt, nhắn gửi",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "2a1a95e5-44a1-48bf-8c04-09ef4e675f54",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "顔をする",
+        "hiragana": "かおをする",
+        "meaning": "Có gương mặt",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "13e43925-d173-4b30-bcc9-0ea2f7e8c725",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 27",
+        "kanji": "家を建てる",
+        "hiragana": "たてる",
+        "meaning": "Xây, xây dựng",
+        "created_at": "2026-05-03T15:56:49.682487+00:00"
+    },
+    {
+        "id": "fe8e1304-fe15-4a66-a3e7-5922e87ce320",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "それなら",
+        "hiragana": "それなら",
+        "meaning": "Nếu vậy",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "fd604d7e-da82-439d-b117-e050587c96a1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "大学院に進学する",
+        "hiragana": "進学する",
+        "meaning": "Học lên",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "db30272d-52b1-4a55-b001-51e4ecd8365f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "送別会",
+        "hiragana": "そうべつかい",
+        "meaning": "Tiệc chia tay",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "cd555a50-4999-4eb5-b697-2c3be843bcb5",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "大学院",
+        "hiragana": "だいがくいん",
+        "meaning": "Cao học",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "cc1f492a-5548-4952-94d7-859def3b546f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "会議を欠席する",
+        "hiragana": "欠席する",
+        "meaning": "Vắng mặt",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "cb8ebf97-e180-4467-a1b5-364ac8b06750",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "空が晴れる",
+        "hiragana": "はれる",
+        "meaning": "Trời nắng, quang đãng",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "b90231ed-6526-4cc6-a97b-7387f435667e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "試験を受ける",
+        "hiragana": "うける",
+        "meaning": "Dự thi",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "b82ad320-6e03-40cb-aaba-4b49ed1c63c9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "会議の日を決める",
+        "hiragana": "きめる",
+        "meaning": "Quyết định",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "a48e8672-b231-4648-b730-8124e747fbb6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "運動会",
+        "hiragana": "うんどうかい",
+        "meaning": "Hội thao",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "a0c4c16f-773c-4f82-a04c-28f387b3dc5a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "優勝",
+        "hiragana": "ゆうしょう",
+        "meaning": "Vô địch, chiến thắng",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "815fda8c-f98d-47f8-9812-76b88fd011e4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "歓迎会",
+        "hiragana": "かんげいかい",
+        "meaning": "Hoan nghênh hội, tiệc đón mừng",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "7cb449f3-c263-498f-b6cd-0e6e46a6f375",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "賞金",
+        "hiragana": "しょうきん",
+        "meaning": "Tiền thưởng",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "6e52ccf0-f508-4057-a222-b27faea983f0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "能力試験",
+        "hiragana": "のうりょくしけん",
+        "meaning": "Kỳ thi năng lực",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "4c938566-1b5d-4a96-aade-239dd7fc1e88",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "値段",
+        "hiragana": "ねだん",
+        "meaning": "Giá cả",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "4507f0dc-b320-456b-879f-6c25234eea70",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "文化祭",
+        "hiragana": "ぶんかさい",
+        "meaning": "Lễ hội văn hóa",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "3ac1f724-f455-4c91-a75d-9d79944803fd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "予定",
+        "hiragana": "よてい",
+        "meaning": "Dự định",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "343ee484-7250-4700-ae7c-7200d021e6a1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "試験に受かる",
+        "hiragana": "うかる",
+        "meaning": "Thi đậu",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "23eb6af9-680a-4724-ba5e-3b8e7e8e4b3a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "説明会",
+        "hiragana": "せつめいかい",
+        "meaning": "Buổi hội thảo",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "1a52b6cc-64ce-474b-b5bd-248d9372c84d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "連休",
+        "hiragana": "れんきゅう",
+        "meaning": "Kỳ nghỉ dài",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "17f44d68-2545-4e1e-8a67-24296ee84b16",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 26",
+        "kanji": "経験を積む",
+        "hiragana": "つむ",
+        "meaning": "Tích lũy kinh nghiệm",
+        "created_at": "2026-05-03T15:56:49.221839+00:00"
+    },
+    {
+        "id": "e06ee415-aeb7-4ba9-8888-efae657fc16f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "他の〜",
+        "hiragana": "ほかの〜",
+        "meaning": "~ khác",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "dbe7e56b-cf9d-4f64-8a97-d4352557e3a0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "交通事故が起こる",
+        "hiragana": "おこる",
+        "meaning": "Xảy ra",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "da31a4da-69c0-4a1b-9791-73aed7e6bf53",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "お腹が空く",
+        "hiragana": "おなかがすく",
+        "meaning": "Đói bụng",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "d859da4b-2630-49b9-903c-d73ee4828628",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "道に迷う",
+        "hiragana": "みちにまよう",
+        "meaning": "Lạc đường",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "d3e57870-aa5e-4921-bdb1-01e5d51dd0ea",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "言葉",
+        "hiragana": "ことば",
+        "meaning": "Lời nói, ngôn từ",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "d34b38a6-58ec-43ef-9c0d-b90358feae1e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "邪魔",
+        "hiragana": "じゃま",
+        "meaning": "Cản trở",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "d0f6c2ec-8602-4f78-8a1e-bfbaff5c2aab",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "地震",
+        "hiragana": "じしん",
+        "meaning": "Động đất",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "d0911604-37b2-4620-b874-a968305b6b5e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "悲しい",
+        "hiragana": "かなしい",
+        "meaning": "Buồn bã, đau thương",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "c222b7b8-25ca-4176-b2a1-44d5156b8d68",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "道が混む",
+        "hiragana": "こむ",
+        "meaning": "Đông đúc, chen chúc",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "b74ff469-6e64-42b6-99df-656a337d0511",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "人が亡くなる",
+        "hiragana": "なくなる",
+        "meaning": "Mất, qua đời",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "b29d55b0-da10-4f90-9d96-332ab7faca99",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "シンプル",
+        "hiragana": "シンプル",
+        "meaning": "Đơn giản",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "b1e90583-67fa-4edf-9ec5-7b7f4182a8dd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "静か",
+        "hiragana": "しずか",
+        "meaning": "Ít nói, yên tĩnh",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "a0ad1150-4ece-47d0-bbe6-f08a254fad40",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "具合が悪い",
+        "hiragana": "ぐあいがわるい",
+        "meaning": "Tình hình sức khỏe xấu",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "9c5654af-f38a-4e5c-96ac-b4f84125f684",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "具合がいい",
+        "hiragana": "ぐあいがいい",
+        "meaning": "Tình hình sức khỏe tốt",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "8db87923-5b2e-43e6-9145-0b9e80e94279",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "狭い",
+        "hiragana": "せまい",
+        "meaning": "Hẹp, chật",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "8726a547-2727-49ce-92bb-b6759254008f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "Vますにくい",
+        "hiragana": "Vますにくい",
+        "meaning": "Khó ~",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "80b74895-1b22-49e9-ab86-a54fca818b4a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "試験に合格する",
+        "hiragana": "合格する",
+        "meaning": "Đậu kỳ thi",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "6c9ec2ea-f33f-47fc-ba38-8080a35c305c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "車に注意する",
+        "hiragana": "注意する",
+        "meaning": "Chú ý, nhắc nhở",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "6101638f-d92b-491f-8a2c-db97b19b607e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "兄とけんかする",
+        "hiragana": "けんかする",
+        "meaning": "Cãi nhau, đánh nhau",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "60d2b987-84be-4ccb-8a33-2df0c929bb4e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "約束を守る",
+        "hiragana": "まもる",
+        "meaning": "Tuân thủ, bảo vệ",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "6064b68c-0d24-409d-af80-79bb7039c310",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "骨",
+        "hiragana": "ほね",
+        "meaning": "Xương",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "596bdd95-112a-4aaf-b5d3-317e267027f4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "バイクが故障する",
+        "hiragana": "故障する",
+        "meaning": "Bị hỏng, trục trặc",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "55867efa-14e1-4277-9d99-a35e05f45203",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "交通事故",
+        "hiragana": "こうつうじこ",
+        "meaning": "Tai nạn giao thông",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "536aa831-eeb0-4340-bbe6-e42895550eba",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "Vますやすい",
+        "hiragana": "Vますやすい",
+        "meaning": "Dễ ~",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "4d468f0c-2fc7-45ab-a34c-6b6bdaa508d9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "楽しみ",
+        "hiragana": "たのしみ",
+        "meaning": "Niềm vui, mong chờ",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "452b4ff2-c578-4bc2-b5f7-c33d024977ad",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "洗濯物が乾く",
+        "hiragana": "かわく",
+        "meaning": "Khô, ráo",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "44b8f4d7-7ddc-4661-a106-d4608aa8f222",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "操作",
+        "hiragana": "そうさ",
+        "meaning": "Thao tác",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "39d1826c-7fae-48be-aeb4-d29fd623042c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "洗濯物",
+        "hiragana": "せんたくもの",
+        "meaning": "Đồ giặt, quần áo giặt",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "38945f26-e7d4-4f4e-a4bd-70ea2d26ce9c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "コミュニケーション",
+        "hiragana": "コミュニケーション",
+        "meaning": "Sự giao tiếp",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "32005eb6-d08d-4e83-a1f8-b7d10e04d286",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "台風",
+        "hiragana": "たいふう",
+        "meaning": "Bão",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "30fba0c5-8b3b-4d93-a60c-1baac67eb15a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "汚い",
+        "hiragana": "きたない",
+        "meaning": "Dơ",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "30445eb8-7d0e-47dd-8bf2-968b8506437e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "行事",
+        "hiragana": "ぎょうじ",
+        "meaning": "Lễ hội, sự kiện",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "2d172d1c-59b9-4677-b157-f5c50c31b6de",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "大雨",
+        "hiragana": "おおあめ",
+        "meaning": "Mưa to",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "27fbccdc-96fe-4163-86ed-09a9c73ed0be",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "のどがかわく",
+        "hiragana": "のどがかわく",
+        "meaning": "Khát nước",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "218600bf-039b-435b-b66b-ecef87d8f3ef",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "暖かい",
+        "hiragana": "あたたかい",
+        "meaning": "Ấm áp",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "21424128-b0ff-4014-acdd-8d3df6ea856b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "固い",
+        "hiragana": "かたい",
+        "meaning": "Cứng",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "1a4549f3-d673-4b50-b4d8-66bb136d51d2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "複雑",
+        "hiragana": "ふくざつ",
+        "meaning": "Phức tạp",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "1832a892-310d-420c-9fbd-e18299c010cc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "機能",
+        "hiragana": "きのう",
+        "meaning": "Chức năng",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "161ea569-ee42-4ba1-bc60-03fa349f1785",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "しまった！",
+        "hiragana": "しまった！",
+        "meaning": "Thôi rồi!, Hỏng rồi!",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "15a775aa-7e5b-402b-a8e8-8b734326bbb1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "書類",
+        "hiragana": "しょるい",
+        "meaning": "Giấy tờ, văn thư",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "0de5f06b-88f7-4a43-8c3e-7b91296bca63",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "大火事",
+        "hiragana": "おおかじ",
+        "meaning": "Cháy lớn",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "03efabf3-5538-4b69-b470-14e5acaa35bd",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 25",
+        "kanji": "残念",
+        "hiragana": "ざんねん",
+        "meaning": "Đáng tiếc, tiếc",
+        "created_at": "2026-05-03T15:56:48.801628+00:00"
+    },
+    {
+        "id": "fc4f1ad7-7247-4a7a-b001-cc7e64e7c6ef",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "びわ湖",
+        "hiragana": "びわこ",
+        "meaning": "Hồ Biwa",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "f406daca-b1c7-4de6-be90-7d989a05fcfb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "ジャズ",
+        "hiragana": "ジャズ",
+        "meaning": "Nhạc Jazz",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "f1c17b99-b792-45cb-aa2e-da3b31511a45",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "生活に慣れる",
+        "hiragana": "なれる",
+        "meaning": "Quen với",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "eeafe4c1-c3cd-4714-91da-fcf3afcc5327",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "期末試験",
+        "hiragana": "きまつしけん",
+        "meaning": "Kỳ thi cuối khóa",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "e4436d7f-2e02-44ad-aaeb-e49f1ffa47fa",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "卓球",
+        "hiragana": "たっきゅう",
+        "meaning": "Bóng bàn",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "de75a107-0831-494b-940d-6bb539efc808",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "祖父",
+        "hiragana": "そふ",
+        "meaning": "Ông tôi",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "da7ca5d8-4d85-4d41-befa-c9763a337b8f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "寂しい",
+        "hiragana": "さびしい",
+        "meaning": "Buồn, vắng vẻ",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "da41bfa8-9f37-4cc1-937f-8e764a8eef7f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "修理",
+        "hiragana": "しゅうり",
+        "meaning": "Việc sửa chữa",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "d31c7f46-b859-4f1d-9402-d981cfdee807",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "空を飛ぶ",
+        "hiragana": "とぶ",
+        "meaning": "Bay",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "cba59f1e-846d-4fbc-a0e0-85e60551175a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "〜歳",
+        "hiragana": "〜さい",
+        "meaning": "~ tuổi",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "c79f48ee-c93f-48e7-bf19-a3cc295354d9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "数を数える",
+        "hiragana": "かぞえる",
+        "meaning": "Đếm",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "c1a99e3e-3b34-4112-bf6c-52aaa5d953a1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "公衆電話",
+        "hiragana": "こうしゅうでんわ",
+        "meaning": "Điện thoại công cộng",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "b9980e27-a9e5-43e1-8ae4-3aa359829f2b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "波の音",
+        "hiragana": "なみのおと",
+        "meaning": "Tiếng sóng",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "9d582e94-183c-4284-ae6d-aed63f1556fe",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "ピアノを弾く",
+        "hiragana": "ひく",
+        "meaning": "Chơi, đánh đàn",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "9c0f9e6d-810b-4a84-8b9f-634bc8697875",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "点数",
+        "hiragana": "てんすう",
+        "meaning": "Điểm số",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "8d4fc904-2224-4ad4-95ac-c8bcda170774",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "泣き声",
+        "hiragana": "なきごえ",
+        "meaning": "Tiếng khóc",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "88c9e039-36da-4afa-9e2a-726be227469e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "習慣",
+        "hiragana": "しゅうかん",
+        "meaning": "Thói quen, tập quán",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "85f85370-5bdc-447e-a870-b0334cc76b8a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "ベランダ",
+        "hiragana": "ベランダ",
+        "meaning": "Ban công",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "81397c73-2a39-4408-be0b-68b3bb3f5c45",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "真面目",
+        "hiragana": "まじめ",
+        "meaning": "Nghiêm túc, chăm chỉ",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "7e9a45da-1cd8-41bb-b38f-90333b963914",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "初め",
+        "hiragana": "はじめ",
+        "meaning": "Lúc đầu, ban đầu",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "7d958245-dfb3-41c2-9518-9aed6c68e8ff",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "が聞こえる",
+        "hiragana": "きこえる",
+        "meaning": "Nghe thấy",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "78684404-e752-42e1-94b7-d4f99412135c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "祖母",
+        "hiragana": "そぼ",
+        "meaning": "Bà tôi",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "5b8efedb-c511-4f01-8713-d9de7ade499a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "笑い声",
+        "hiragana": "わらいごえ",
+        "meaning": "Tiếng cười",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "573214f0-2960-44a3-8093-339d3d8fed36",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "やっと",
+        "hiragana": "やっと",
+        "meaning": "Cuối cùng",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "4f67c358-91fe-480d-91a9-06ecb4ddb491",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "息子",
+        "hiragana": "むすこ",
+        "meaning": "Con trai mình",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "4cd85685-22e4-48a0-8f37-0210a362ad51",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "一人暮らし",
+        "hiragana": "ひとりぐらし",
+        "meaning": "Việc sống một mình",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "3f9ffd0a-e043-4cbb-8b8b-d8cfc5260d7d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "ペットを飼う",
+        "hiragana": "かう",
+        "meaning": "Nuôi",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "3f79e08f-d3b4-4a1a-a97b-90e3679a8e56",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "が見える",
+        "hiragana": "みえる",
+        "meaning": "Nhìn thấy",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "3bc45b1d-4043-4587-891b-7687621fdb77",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "日本語を聞き取る",
+        "hiragana": "ききとる",
+        "meaning": "Nghe hiểu",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "373a5c08-7ee4-4e7c-af9f-c377c6b6b8da",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "電話に出る",
+        "hiragana": "電話にでる",
+        "meaning": "Nghe điện thoại, bắt máy",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "2a9f015a-0369-4bd6-b820-6334d08ffc94",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "事故にあう",
+        "hiragana": "事故にあう",
+        "meaning": "Gặp tai nạn",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "299b3e6c-a328-4194-9ae8-a6295507799a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "新鮮",
+        "hiragana": "しんせん",
+        "meaning": "Tươi, mới",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "25de809e-a8eb-4d5b-a867-ed65071910b2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "家事",
+        "hiragana": "かじ",
+        "meaning": "Việc nhà",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "224ce525-7d39-41bc-ac2b-bd2f66a18ac3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "母語",
+        "hiragana": "ぼご",
+        "meaning": "Tiếng mẹ đẻ",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "1b7d373f-258f-4f01-8e6c-93cde791b849",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "N/ danh động từ + 中",
+        "hiragana": "〜ちゅう",
+        "meaning": "Đang ~",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "0911b4da-8f64-4447-9c3e-e0a75e7e9bae",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "ができる",
+        "hiragana": "できる",
+        "meaning": "Hoàn thành, có được",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "07dea113-1917-43fa-95f5-dc3c1d35642c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "娘",
+        "hiragana": "むすめ",
+        "meaning": "Con gái mình",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "03805769-531f-40bf-83c2-91b4cd122152",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "虫の声",
+        "hiragana": "むしのこえ",
+        "meaning": "Tiếng côn trùng",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "02bfc353-0641-45e5-a5d7-ef436940716c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 24",
+        "kanji": "バス停",
+        "hiragana": "バスてい",
+        "meaning": "Trạm xe buýt",
+        "created_at": "2026-05-03T15:56:48.315747+00:00"
+    },
+    {
+        "id": "ff311ee1-5efd-4bdd-ba24-2952de6d3127",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "次の課をよしゅうする",
+        "hiragana": "予習する",
+        "meaning": "Chuẩn bị bài",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "f7bf60b9-953b-4311-9793-ea88b5c13ed1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "床がぬれる",
+        "hiragana": "ぬれる",
+        "meaning": "Bị ướt",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "e9f920a5-edf6-48c9-bede-0f888b0784d6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "荷物をじゅんびする",
+        "hiragana": "準備する",
+        "meaning": "Chuẩn bị",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "d0539615-7b91-4564-bd46-f0bdd986eea2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "元の所",
+        "hiragana": "もとのところ",
+        "meaning": "Chỗ cũ",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "c6a2e35d-3948-41e5-ada2-164a0306e1e1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "窓ガラス",
+        "hiragana": "まどガラス",
+        "meaning": "Kính cửa sổ",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "b75d263c-2973-42cc-901c-320172e1fc0a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "帰国",
+        "hiragana": "きこく",
+        "meaning": "Việc về nước",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "b3a6ff14-47bd-410a-a3c4-f82dee0340db",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "本を戻す",
+        "hiragana": "もどす",
+        "meaning": "Trả lại, hoàn lại",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "a7695de7-2f9e-4fea-a786-387263d353c6",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "スリッパ",
+        "hiragana": "スリッパ",
+        "meaning": "Dép đi trong nhà",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "9f554e08-e0ca-4a9c-9119-a62d16c37750",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "情報",
+        "hiragana": "じょうほう",
+        "meaning": "Thông tin",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "99152741-b478-444f-99a9-7d6f131a231b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "花びん",
+        "hiragana": "かびん",
+        "meaning": "Bình hoa",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "905b4301-37c0-454c-a929-8474e8b34a9d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "本棚",
+        "hiragana": "ほんだな",
+        "meaning": "Kệ sách",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "8cd1b759-c725-42c3-98a0-c35788929245",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "物置",
+        "hiragana": "ものおき",
+        "meaning": "Kho cất đồ",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "868bc069-9642-426f-a43a-a20174822ff1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "花を飾る",
+        "hiragana": "かざる",
+        "meaning": "Trang trí",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "7ba077e2-0012-4935-8c4e-2a5d48b243fe",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "壁",
+        "hiragana": "かべ",
+        "meaning": "Tường",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "716fdf83-06f2-4013-9642-e1bc665e3a4f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "床",
+        "hiragana": "ゆか",
+        "meaning": "Sàn nhà",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "70c8f3eb-c1e6-44a8-b6a9-05c46a87b1fa",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "〜先",
+        "hiragana": "〜さき",
+        "meaning": "Nơi, chỗ",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "678a736e-9a45-4ab9-a40a-3250afc3bb45",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "論文",
+        "hiragana": "ろんぶん",
+        "meaning": "Luận văn",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "42d156f2-1800-4930-ada0-aab84644b44e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "ものの中にしまう",
+        "hiragana": "しまう",
+        "meaning": "Cất, cất vào",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "417ef0be-be96-48ba-97fb-10c4baac147e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "荷物を置く",
+        "hiragana": "おく",
+        "meaning": "Đặt, để",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "2f7c9ef8-d7e2-4c87-9597-c737d3e2a008",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "リサイクル",
+        "hiragana": "リサイクル",
+        "meaning": "Sự tái chế",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "2a4c21a1-4101-43ba-8b29-98feeb3b6db3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "皮",
+        "hiragana": "かわ",
+        "meaning": "Vỏ",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "1db538bb-c11e-4d63-9c49-b9f4f9b98f4c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "スーツ",
+        "hiragana": "スーツ",
+        "meaning": "Đồ vest",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "1a2a2198-c2d5-48f2-b478-2c073ec77541",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "彼にれんらくする",
+        "hiragana": "連絡する",
+        "meaning": "Liên lạc",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "0a4db509-f8cc-4264-a793-fb4aac96a60b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "〜ことに気が付く",
+        "hiragana": "きがつく",
+        "meaning": "Nhận ra, nhận thấy",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "0a1ec558-8c3e-4590-a107-d32cd4003a25",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "食器",
+        "hiragana": "しょっき",
+        "meaning": "Dụng cụ ăn uống",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "06ab7c69-4bc7-4c5d-9617-bc9a43260441",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "生",
+        "hiragana": "なま",
+        "meaning": "Đồ tươi sống",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "040baa45-91fb-40eb-9da9-182cd6684805",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 23",
+        "kanji": "袋",
+        "hiragana": "ふくろ",
+        "meaning": "Cái bao, cái túi",
+        "created_at": "2026-05-03T15:56:47.884237+00:00"
+    },
+    {
+        "id": "fbaeb9b1-3359-4101-a15f-248a64754ec8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "奨学金",
+        "hiragana": "しょうがくきん",
+        "meaning": "Học bổng",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "f7c16b5f-f01b-40fa-a23f-2343d87f0fe0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "成績",
+        "hiragana": "せいせき",
+        "meaning": "Thành tích",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "eeb75edc-db52-4293-92de-a353aab8aaa7",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "Vる気がない",
+        "hiragana": "Vるきがない",
+        "meaning": "Không muốn V~",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "e28c4d4d-fc74-44fb-9a51-f8227988939e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "楽器",
+        "hiragana": "がっき",
+        "meaning": "Nhạc cụ",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "dde2d860-8f45-42f4-ae73-af9f958beb25",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "最近",
+        "hiragana": "さいきん",
+        "meaning": "Dạo gần đây",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "d532369e-c822-4558-906a-7a5d130dc341",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "道を通る",
+        "hiragana": "とおる",
+        "meaning": "Đi qua đường",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "d32ac36f-cf93-49dd-a53e-6c66723574c1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "宝くじが当たる",
+        "hiragana": "あたる",
+        "meaning": "Trúng vé số",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "cfca2c05-60a3-4733-9a91-496d8a166f36",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "つまみ",
+        "hiragana": "つまみ",
+        "meaning": "Nút, núm, tay cầm",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "c4a1aefb-7d4d-4fcf-b69a-8f662aa0478f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "角",
+        "hiragana": "かど",
+        "meaning": "Góc đường",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "c124ba72-0381-4be3-89c5-391fbce9c95b",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "〜量",
+        "hiragana": "〜りょう",
+        "meaning": "Lượng ~",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "b30dc045-6d9c-4dd1-a02a-0a067b0f9f1a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "マル",
+        "hiragana": "マル",
+        "meaning": "Dấu tròn ○",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "b267c0d7-b1f4-4da2-a363-b70735170065",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "中止",
+        "hiragana": "ちゅうし",
+        "meaning": "Sự dừng lại, hoãn lại",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "b03ee6cf-f521-4369-a311-744a0394c2f8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "駅に着く",
+        "hiragana": "つく",
+        "meaning": "Đến, đến nơi",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "ab995b82-e63b-4d12-9f58-77432b7603ca",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "キャンプ",
+        "hiragana": "キャンプ",
+        "meaning": "Cắm trại",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "ab6b24dd-288e-46cf-9570-1ecda50d5c00",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "相手",
+        "hiragana": "あいて",
+        "meaning": "Đối phương",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "9f5c1bb2-06c5-4dde-a955-092e6c6eb66c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "橋を渡る",
+        "hiragana": "わたる",
+        "meaning": "Băng qua cầu",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "9f0fe02e-7ea8-44b4-8983-30ddd5f07991",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "嬉しい",
+        "hiragana": "うれしい",
+        "meaning": "Vui, vui mừng",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "9a142599-a15f-4546-bd18-6cf0ada529dc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "眠い",
+        "hiragana": "ねむい",
+        "meaning": "Buồn ngủ",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "99ea1b50-8688-455e-be7b-465d51d363fc",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "一量を減らす",
+        "hiragana": "へらす",
+        "meaning": "Làm giảm",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "90d43e7a-1f11-4e53-8fef-cdd6a0509fce",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "都合が悪い",
+        "hiragana": "つごうがわるい",
+        "meaning": "Không tiện, kẹt",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "90192955-edc6-444c-a4fd-24e13b1ca4a4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "質問",
+        "hiragana": "しつもん",
+        "meaning": "Câu hỏi",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "846fe876-8996-4d1c-8b18-36e6919ab207",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "時間に間に合う",
+        "hiragana": "まにあう",
+        "meaning": "Kịp giờ",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "7e8466a2-fe1e-4575-ad6f-5c266773327c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "ハイキング",
+        "hiragana": "ハイキング",
+        "meaning": "Việc đi bộ trong rừng núi",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "7631dac9-f803-4aef-818c-7475fb7ad9d3",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "がやせる",
+        "hiragana": "やせる",
+        "meaning": "Gầy, ốm",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "6e493502-60c5-4332-8854-e2e1ea9915b9",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "資料が足りる",
+        "hiragana": "たりる",
+        "meaning": "Đủ",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "690a1c47-fbf3-488c-81ab-c1887d88cd0d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "イベント",
+        "hiragana": "イベント",
+        "meaning": "Sự kiện",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "601d437e-b89b-4dd2-883b-1fc522da519e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "試合に勝つ",
+        "hiragana": "かつ",
+        "meaning": "Thắng",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "5bec70eb-d27b-4d43-8f80-72410f7cb1b4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "氷",
+        "hiragana": "こおり",
+        "meaning": "Nước đá",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "592d4844-4685-489b-bcf2-01ffa3d8db95",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "イベントに参加する",
+        "hiragana": "参加する",
+        "meaning": "Tham gia",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "58dba832-f095-4d5e-907c-e52979905c10",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "氷が解ける",
+        "hiragana": "とける",
+        "meaning": "Tan, tan ra",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "58784eec-deae-44ee-903a-4019eedbdc26",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "右側",
+        "hiragana": "みぎがわ",
+        "meaning": "Phía bên phải",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "564ecae6-fa61-4e15-a009-829d7257d730",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "角を曲がる",
+        "hiragana": "まがる",
+        "meaning": "Cua, quẹo, rẽ",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "375a2d80-0c2c-4fd7-8bdd-94b63f54cba8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "試合に負ける",
+        "hiragana": "まける",
+        "meaning": "Thua",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "33a7b4fc-e10e-473f-9aec-520c3261e195",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "生活に困る",
+        "hiragana": "こまる",
+        "meaning": "Khó khăn",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "31b8fc84-3384-41a0-8feb-94f69e7b8940",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "交差点",
+        "hiragana": "こうさてん",
+        "meaning": "Giao lộ",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "30a78a92-6622-44d7-95d5-ef9a0cc8a9f8",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "交流",
+        "hiragana": "こうりゅう",
+        "meaning": "Sự giao lưu",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "1a4e9fa7-fb4d-4f7a-889f-ceb0697112a0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "嫌",
+        "hiragana": "いや",
+        "meaning": "Ghét, khó chịu",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "077360d8-b23d-44bf-a258-a0af10a740fa",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "左側",
+        "hiragana": "ひだりがわ",
+        "meaning": "Phía bên trái",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "0065cf59-fbb3-4855-a2f5-09ca0ef2536e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 22",
+        "kanji": "つまみを回す",
+        "hiragana": "まわす",
+        "meaning": "Quay, xoay",
+        "created_at": "2026-05-03T15:56:47.43714+00:00"
+    },
+    {
+        "id": "fbd02739-d9d5-443c-9432-64feaaa523e2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "気持ちが悪い",
+        "hiragana": "きもちがわるい",
+        "meaning": "Cảm giác khó chịu",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "f0697f12-5445-4235-97dd-dce50d3fd600",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "写真を撮る",
+        "hiragana": "とる",
+        "meaning": "Chụp hình",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "ebda0a7a-4c4f-4f76-ab66-e806c9175146",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "かぎを探す",
+        "hiragana": "さがす",
+        "meaning": "Tìm, kiếm",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "d7301bed-14b6-4e1e-98fb-6b1258d469f0",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "嫌い",
+        "hiragana": "きらい",
+        "meaning": "Ghét",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "c457802b-65d1-4596-984f-5c2a86e002fb",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "痛い",
+        "hiragana": "いたい",
+        "meaning": "Đau",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "b53ef30c-6e97-4d2a-9105-ed3fed8986e5",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "自分に似合う",
+        "hiragana": "にあう",
+        "meaning": "Hợp, phù hợp",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "b40dda67-4508-4072-b283-45a3c992e842",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "大阪に引っ越しする",
+        "hiragana": "ひっこしする",
+        "meaning": "Chuyển nhà",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "b3454b0b-d35b-479f-ba5b-9a323305b5ef",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "試験に合格する",
+        "hiragana": "合格する",
+        "meaning": "Đậu, đạt",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "b221ba5e-1c78-46fb-91ef-e67e23f7af0c",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "部屋を掃除する",
+        "hiragana": "掃除する",
+        "meaning": "Dọn dẹp",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "aef5aa6e-b27b-4a5b-9d60-8f543c2f257d",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "理由",
+        "hiragana": "りゆう",
+        "meaning": "Lý do",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "abf7d416-8cb8-4144-b515-9923bf5e2f00",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "サイズが合う",
+        "hiragana": "あう",
+        "meaning": "Vừa",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "93ddf4cc-0d93-491c-b800-8c3dd12e44a7",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "健康",
+        "hiragana": "けんこう",
+        "meaning": "Sức khỏe",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "8ce4cb9c-372b-4ed0-8358-c9610df90ee1",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "自分が間違う",
+        "hiragana": "まちがう",
+        "meaning": "Nhầm lẫn, sai lầm",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "88cc7493-ecea-4daf-a0d0-7e4b19873400",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "無理",
+        "hiragana": "むり",
+        "meaning": "Quá sức, không thể",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "85658a0a-cdd2-414d-82be-4407f6b4690a",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "くつを履く",
+        "hiragana": "はく",
+        "meaning": "Mang, mặc",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "6ff03886-a354-4c1f-9435-b13a43639338",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "漢字を覚える",
+        "hiragana": "おぼえる",
+        "meaning": "Ghi nhớ, học thuộc",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "5dddb0ec-0e48-49c7-88f0-ffa8e1bbf970",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "友だちに／と相談する",
+        "hiragana": "相談する",
+        "meaning": "Thảo luận, bàn bạc",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "5d84d3b2-b078-4d3c-af43-f8c864c330f4",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "試験に落ちる",
+        "hiragana": "おちる",
+        "meaning": "Rớt, rơi, rụng",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "5cf2f6b5-db72-447a-82d2-3d1f3f17a7ad",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "気持ちがいい",
+        "hiragana": "きもちがいい",
+        "meaning": "Cảm giác dễ chịu",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "49a4f797-0134-423b-b41c-87d174a2c83e",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "この辺",
+        "hiragana": "このへん",
+        "meaning": "Vùng này, khu này",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "37e97e9a-174a-434a-8e01-c4c29f664905",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "勉強を頑張る",
+        "hiragana": "がんばる",
+        "meaning": "Cố gắng",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "346bc22d-6a7a-44ba-9912-6bfd76982802",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "怖い",
+        "hiragana": "こわい",
+        "meaning": "Sợ",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "21c19a4f-f445-4282-92e7-725bf2571e33",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "作文を直す",
+        "hiragana": "なおす",
+        "meaning": "Sửa chữa",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "1de90ef8-de3d-4bcb-a8ac-189b2a5450f2",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "子供を育てる",
+        "hiragana": "そだてる",
+        "meaning": "Nuôi dạy, nuôi lớn",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "1adf9219-34db-4eff-b326-9a5cb932fb73",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "タバコを止める",
+        "hiragana": "やめる",
+        "meaning": "Bỏ thuốc",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "196c4b58-0859-4c77-b5d9-4a4652a5b29f",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "仕事を辞める",
+        "hiragana": "やめる",
+        "meaning": "Bỏ việc",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    },
+    {
+        "id": "028c285b-fe5d-444b-b7d8-14c7c8316e31",
+        "book": "Đông Du",
+        "level": "N4",
+        "chapter": "Bài 21",
+        "kanji": "調子",
+        "hiragana": "ちょうし",
+        "meaning": "Tình trạng",
+        "created_at": "2026-05-03T15:56:46.947933+00:00"
+    }
+]

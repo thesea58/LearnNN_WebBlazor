@@ -25,10 +25,16 @@ public class KanjiItem
     public string HanViet { get; set; } = string.Empty;
 
     /// <summary>
-    /// Optional concise Vietnamese meaning or mnemonic note for this Kanji.
+    /// Optional concise Vietnamese meaning or short note for this Kanji.
     /// </summary>
     [MaxLength(300, ErrorMessage = "Ghi chú nghĩa tối đa 300 ký tự")]
     public string? MeaningNote { get; set; }
+
+    /// <summary>
+    /// Optional Mazii-style radical breakdown, component analysis, and visual mnemonic text for remembering the character shape.
+    /// </summary>
+    [MaxLength(1500, ErrorMessage = "Cách nhớ mặt chữ tối đa 1500 ký tự")]
+    public string? Mnemonic { get; set; }
 
     /// <summary>
     /// Preserves the canonical curriculum sequence on the Kanji grid.

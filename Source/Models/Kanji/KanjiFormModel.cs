@@ -24,6 +24,9 @@ public class KanjiFormModel
     [MaxLength(300, ErrorMessage = "Ghi chú nghĩa tối đa 300 ký tự")]
     public string? MeaningNote { get; set; }
 
+    [MaxLength(1500, ErrorMessage = "Cách nhớ mặt chữ tối đa 1500 ký tự")]
+    public string? Mnemonic { get; set; }
+
     public bool IsLearned { get; set; }
 
     public List<KanjiReadingFormModel> Readings { get; set; } = new();

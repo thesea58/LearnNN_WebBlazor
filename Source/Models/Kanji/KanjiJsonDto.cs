@@ -18,6 +18,10 @@ public class KanjiJsonItemDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? MeaningNote { get; set; }
 
+    [JsonPropertyName("cach_nho")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? CachNho { get; set; }
+
     [JsonPropertyName("am_on")]
     public List<KanjiJsonReadingDto> AmOn { get; set; } = new();
 

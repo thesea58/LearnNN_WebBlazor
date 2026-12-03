@@ -41,6 +41,9 @@ public class KanjiModuleTests : PageTest
     [TestCase(390, 844, "/kanji/study")]
     [TestCase(1366, 768, "/kanji/manage")]
     [TestCase(390, 844, "/kanji/manage")]
+    [TestCase(1366, 768, "/kanji/lessons")]
+    [TestCase(390, 844, "/kanji/lessons")]
+    [TestCase(360, 640, "/kanji/lessons")]
     public async Task KanjiRoutes_NoOverflow_NoConsoleErrors_AndIsolatedLayoutAsync(int width, int height, string route)
     {
         await Page.SetViewportSizeAsync(width, height);
@@ -151,11 +154,15 @@ public class KanjiModuleTests : PageTest
         await Page.WaitForSelectorAsync(".kj-draw-canvas", new() { State = WaitForSelectorState.Visible });
         await Page.WaitForTimeoutAsync(500);
 
-        // Verify Kanji detail content (Hán Việt MINH + vocab 明日)
+        // Verify Kanji detail content (Hán Việt MINH + Mazii mnemonic + vocab 明日)
         string bodyText = await Page.Locator(".kj-detail-column").InnerTextAsync();
         Assert.Multiple(() =>
         {
             Assert.That(bodyText, Does.Contain("MINH"));
+            Assert.That(bodyText, Does.Contain("Cách nhớ mặt chữ"));
+            Assert.That(bodyText, Does.Contain("Bộ thủ chính"));
+            Assert.That(bodyText, Does.Contain("Phân tích cấu tạo (Chiết tự)"));
+            Assert.That(bodyText, Does.Contain("Mẹo nhớ tượng hình"));
             Assert.That(bodyText, Does.Contain("明日"));
             Assert.That(bodyText, Does.Contain("Ngày mai"));
         });
@@ -218,25 +225,25 @@ public class KanjiModuleTests : PageTest
 
         Assert.Multiple(() =>
         {
-            Assert.That(seqAfterNext, Does.Contain("2 / 145"));
+            Assert.That(seqAfterNext, Does.Contain("2 / 563"));
             Assert.That(vocabSelectedAfterNext, Is.EqualTo("true"),
                 "Active 'Từ vựng' tab must be preserved when advancing to the next Kanji.");
             Assert.That(detailAfterNext, Does.Contain("TRIỀU"));
         });
 
-        // B. Swipe left on vocab panel -> advances to 3/145 (曜, DIỆU) while staying on "Từ vựng" tab
+        // B. Swipe left on vocab panel -> advances to 3/563 (曜, DIỆU) while staying on "Từ vựng" tab
         await DispatchTouchSwipeAsync(Page, ".kj-hero-card", startX: 310, endX: 90, y: 200);
         await Page.WaitForTimeoutAsync(600);
 
-        Assert.That(await Page.Locator(".kj-seq-counter").InnerTextAsync(), Does.Contain("3 / 145"));
+        Assert.That(await Page.Locator(".kj-seq-counter").InnerTextAsync(), Does.Contain("3 / 563"));
         Assert.That(await Page.GetByRole(AriaRole.Tab, new() { Name = "Từ vựng" }).GetAttributeAsync("aria-selected"), Is.EqualTo("true"));
         Assert.That(await Page.Locator(".kj-detail-column").InnerTextAsync(), Does.Contain("DIỆU"));
 
-        // C. Swipe right on vocab panel -> returns to 2/145 (朝, TRIỀU) while staying on "Từ vựng" tab
+        // C. Swipe right on vocab panel -> returns to 2/563 (朝, TRIỀU) while staying on "Từ vựng" tab
         await DispatchTouchSwipeAsync(Page, ".kj-hero-card", startX: 90, endX: 310, y: 200);
         await Page.WaitForTimeoutAsync(600);
 
-        Assert.That(await Page.Locator(".kj-seq-counter").InnerTextAsync(), Does.Contain("2 / 145"));
+        Assert.That(await Page.Locator(".kj-seq-counter").InnerTextAsync(), Does.Contain("2 / 563"));
         Assert.That(await Page.GetByRole(AriaRole.Tab, new() { Name = "Từ vựng" }).GetAttributeAsync("aria-selected"), Is.EqualTo("true"));
 
         // D. Switch to "Luyện viết" tab: swipe inside canvas must NOT navigate, swipe on banner MUST navigate & keep "Luyện viết" tab
@@ -245,12 +252,12 @@ public class KanjiModuleTests : PageTest
 
         await DispatchTouchSwipeAsync(Page, ".kj-draw-canvas", startX: 300, endX: 100, y: 400);
         await Page.WaitForTimeoutAsync(450);
-        Assert.That(await Page.Locator(".kj-seq-counter").InnerTextAsync(), Does.Contain("2 / 145"),
+        Assert.That(await Page.Locator(".kj-seq-counter").InnerTextAsync(), Does.Contain("2 / 563"),
             "Swiping inside the handwriting canvas must NOT trigger page navigation.");
 
         await DispatchTouchSwipeAsync(Page, ".kj-mobile-kanji-banner", startX: 310, endX: 90, y: 170);
         await Page.WaitForTimeoutAsync(600);
-        Assert.That(await Page.Locator(".kj-seq-counter").InnerTextAsync(), Does.Contain("3 / 145"),
+        Assert.That(await Page.Locator(".kj-seq-counter").InnerTextAsync(), Does.Contain("3 / 563"),
             "Swiping outside the canvas on 'Luyện viết' tab should advance to the next Kanji.");
         Assert.That(await Page.GetByRole(AriaRole.Tab, new() { Name = "Luyện viết" }).GetAttributeAsync("aria-selected"), Is.EqualTo("true"),
             "Active 'Luyện viết' tab must be preserved after swipe navigation.");
@@ -441,6 +448,127 @@ public class KanjiModuleTests : PageTest
         await Page.WaitForSelectorAsync(".kj-kanji-grid", new() { State = WaitForSelectorState.Visible });
 
         Assert.That(errors, Is.Empty, $"Unexpected console errors: {string.Join(" | ", errors)}");
+    }
+
+    [Test]
+    public async Task KanjiLessons_Divides145N4Into29LessonsOf5_AndRunsGuidedWritingAndQuizAsync()
+    {
+        await Page.SetViewportSizeAsync(390, 844);
+        var errors = AttachErrorListeners(Page);
+
+        await BlazorTestHelper.NavigateAndStabilizeAsync(Page, "/kanji/lessons", ".kj-lesson-grid");
+
+        // A. Confirm 563 seeded Kanji divided into 113 sequential lessons of up to 5 Kanji each
+        var lessonCards = Page.Locator(".kj-lesson-card");
+        int lessonCount = await lessonCards.CountAsync();
+        Assert.That(lessonCount, Is.EqualTo(113), "563 Kanji divided by 5 per lesson must produce 113 lessons.");
+
+        string lesson1Text = await lessonCards.Nth(0).InnerTextAsync();
+        Assert.Multiple(() =>
+        {
+            Assert.That(lesson1Text, Does.Contain("Bài 1"));
+            Assert.That(lesson1Text, Does.Contain("明"));
+            Assert.That(lesson1Text, Does.Contain("朝"));
+            Assert.That(lesson1Text, Does.Contain("曜"));
+            Assert.That(lesson1Text, Does.Contain("昼"));
+            Assert.That(lesson1Text, Does.Contain("夜"));
+        });
+
+        string? captureDir = Environment.GetEnvironmentVariable("KANJI_CAPTURE_DIR");
+        if (!string.IsNullOrWhiteSpace(captureDir))
+        {
+            Directory.CreateDirectory(captureDir);
+            await Page.ScreenshotAsync(new() { Path = Path.Combine(captureDir, "kanji_lessons_list_mobile.png") });
+        }
+
+        // B. Launch Lesson 1 in Full mode -> first step is Guided Writing for 明 (MINH) with green/red dots and blue Play button
+        await lessonCards.Nth(0).ClickAsync();
+        await Page.WaitForSelectorAsync(".kj-guided-canvas", new() { State = WaitForSelectorState.Visible });
+        await Page.WaitForTimeoutAsync(900); // wait for KanjiVG stroke data to render
+
+        string writePrimary = await Page.Locator(".kj-write-primary").InnerTextAsync();
+        Assert.That(writePrimary.Trim(), Is.EqualTo("MINH"));
+
+        // Tap the circular sky-blue Play hint button
+        await Page.Locator(".kj-blue-play-btn").ClickAsync();
+        await Page.WaitForTimeoutAsync(300);
+
+        if (!string.IsNullOrWhiteSpace(captureDir))
+        {
+            await Page.ScreenshotAsync(new() { Path = Path.Combine(captureDir, "kanji_lesson_write_mobile.png") });
+        }
+
+        var writeOverflow = await OverflowHelper.CheckOverflowAsync(Page);
+        Assert.That(writeOverflow.IsOverflowing, Is.False);
+
+        // C. Exit and launch Lesson 1 in QuizOnly mode -> verify recognition quiz screen ("Đâu là...") & bottom options
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Thoát bài học về danh sách bài" }).ClickAsync();
+        await Page.WaitForSelectorAsync(".kj-lesson-grid", new() { State = WaitForSelectorState.Visible });
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Chỉ trắc nghiệm nhớ từ" }).ClickAsync();
+        await Page.Locator(".kj-lesson-card").Nth(0).ClickAsync();
+        await Page.WaitForSelectorAsync(".kj-lesson-option-btn", new() { State = WaitForSelectorState.Visible });
+        await Page.WaitForTimeoutAsync(300);
+
+        if (!string.IsNullOrWhiteSpace(captureDir))
+        {
+            await Page.ScreenshotAsync(new() { Path = Path.Combine(captureDir, "kanji_lesson_quiz_mobile.png") });
+        }
+
+        string quizHero = (await Page.Locator(".kj-quiz-hero-kanji").InnerTextAsync()).Trim();
+        string quizRuleBadge = (await Page.Locator(".kj-rule-pill").InnerTextAsync()).Trim();
+        string allOptionsText = await Page.Locator(".kj-lesson-options-stack").InnerTextAsync();
+        int optionCount = await Page.Locator(".kj-lesson-option-btn").CountAsync();
+        var quizOverflow = await OverflowHelper.CheckOverflowAsync(Page);
+
+        Assert.Multiple(() =>
+        {
+            // 明 uses Okurigana Kun (明るい -> あかるい, never bare 明 with dictionary dot あか.るい)
+            Assert.That(quizHero, Is.EqualTo("明るい"));
+            Assert.That(quizRuleBadge, Does.Contain("Âm Kun"));
+            Assert.That(allOptionsText, Does.Contain("あかるい"));
+            Assert.That(allOptionsText, Does.Not.Contain("."), "Quiz reading options must not contain raw dictionary dots.");
+            Assert.That(optionCount, Is.GreaterThanOrEqualTo(2));
+            Assert.That(quizOverflow.IsOverflowing, Is.False);
+            Assert.That(errors, Is.Empty, $"Unexpected console errors: {string.Join(" | ", errors)}");
+        });
+    }
+
+    [Test]
+    public async Task KanjiPractice_DisplaysMaziiMnemonicForNightKanji_AndMobileCollapsibleHasNoOverflowAsync()
+    {
+        await Page.SetViewportSizeAsync(1366, 768);
+        var errors = AttachErrorListeners(Page);
+
+        // Open 5th Kanji (夜 - DẠ) from grid
+        await BlazorTestHelper.NavigateAndStabilizeAsync(Page, "/kanji", ".kj-kanji-grid");
+        await Page.Locator(".kj-kanji-cell").Nth(4).ClickAsync();
+        await Page.WaitForURLAsync("**/kanji/practice/**", new() { WaitUntil = WaitUntilState.Commit });
+        await Page.WaitForSelectorAsync(".kj-mn-card", new() { State = WaitForSelectorState.Visible });
+
+        string mnemonicText = await Page.Locator(".kj-mn-card").InnerTextAsync();
+        Assert.Multiple(() =>
+        {
+            Assert.That(mnemonicText, Does.Contain("Bộ 夕 (Tịch - chiều tối)"));
+            Assert.That(mnemonicText, Does.Contain("Phân tích cấu tạo (Chiết tự)"));
+            Assert.That(mnemonicText, Does.Contain("Mẹo nhớ tượng hình"));
+            Assert.That(mnemonicText, Does.Contain("ban đêm (夜)"));
+        });
+
+        // Switch to mobile viewport (360x640) and expand collapsible mnemonic on Writing tab
+        await Page.SetViewportSizeAsync(360, 640);
+        await Page.WaitForTimeoutAsync(250);
+
+        var mobileToggle = Page.Locator(".kj-mobile-mnemonic-peek .kj-mn-toggle");
+        await mobileToggle.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+        await mobileToggle.ClickAsync();
+        await Page.WaitForSelectorAsync(".kj-mobile-mnemonic-peek .kj-mn-collapse-content", new() { State = WaitForSelectorState.Visible });
+
+        var mobileOverflow = await OverflowHelper.CheckOverflowAsync(Page);
+        Assert.Multiple(() =>
+        {
+            Assert.That(mobileOverflow.IsOverflowing, Is.False, "Expanding Mazii mnemonic on 360px mobile must not cause horizontal overflow.");
+            Assert.That(errors, Is.Empty, $"Unexpected console errors: {string.Join(" | ", errors)}");
+        });
     }
 
     #endregion

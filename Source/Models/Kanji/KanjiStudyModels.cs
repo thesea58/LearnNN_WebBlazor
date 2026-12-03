@@ -31,6 +31,7 @@ public class KanjiGridCellDto
     public string Character { get; set; } = string.Empty;
     public string HanViet { get; set; } = string.Empty;
     public string? MeaningNote { get; set; }
+    public string? Mnemonic { get; set; }
     public int DisplayOrder { get; set; }
     public bool IsLearned { get; set; }
     public int WriteCount { get; set; }
@@ -130,4 +131,77 @@ public class KanjiUserSettingsModel
     public bool SoundEnabled { get; set; } = true;
     public bool ShowGhostByDefault { get; set; } = true;
     public bool ShowStrokeNumbersByDefault { get; set; } = true;
+}
+
+/// <summary>
+/// Represents a 5-character sequential lesson slice within a Kanji group.
+/// <para>VN: Đại diện cho một bài học gồm tối đa 5 chữ Kanji liên tiếp theo thứ tự dữ liệu của nhóm.</para>
+/// </summary>
+public class KanjiLessonSummaryDto
+{
+    public int LessonNumber { get; set; }
+    public int StartIndex { get; set; }
+    public int EndIndex { get; set; }
+    public List<KanjiGridCellDto> Items { get; set; } = new();
+
+    public int LearnedCount => Items.Count(i => i.IsLearned);
+    public bool IsCompleted => Items.Count > 0 && LearnedCount == Items.Count;
+    public double ProgressPercent => Items.Count > 0 ? Math.Round((double)LearnedCount * 100 / Items.Count, 1) : 0;
+}
+
+/// <summary>
+/// Step types inside an interactive guided Kanji memory lesson.
+/// <para>VN: Các loại bước luyện tập trong một bài học ghi nhớ và luyện viết Kanji có hướng dẫn.</para>
+/// </summary>
+public enum KanjiLessonStepType
+{
+    WriteGuided = 0,
+    QuizReading = 1,
+    QuizMeaning = 2,
+    QuizVocab = 3,
+    WriteRecall = 4
+}
+
+/// <summary>
+/// Selectable lesson curriculum modes inside the guided lesson settings.
+/// <para>VN: Các chế độ bài học có thể chọn trong cài đặt phiên học theo bài.</para>
+/// </summary>
+public enum KanjiLessonMode
+{
+    Full = 0,
+    WritingOnly = 1,
+    QuizOnly = 2
+}
+
+/// <summary>
+/// Represents a single interactive prompt step within a 5-word guided memory lesson.
+/// <para>VN: Đại diện cho một bước tương tác đơn lẻ trong bài học ghi nhớ 5 từ Kanji.</para>
+/// </summary>
+public class KanjiLessonStepDto
+{
+    public Guid StepKey { get; set; } = Guid.NewGuid();
+    public KanjiLessonStepType StepType { get; set; }
+    public int KanjiItemId { get; set; }
+    public string KanjiCharacter { get; set; } = string.Empty;
+    public string HanViet { get; set; } = string.Empty;
+    public string Instruction { get; set; } = string.Empty;
+    public string PromptPrimary { get; set; } = string.Empty;
+    public string? PromptSecondary { get; set; }
+    public string? PromptTertiary { get; set; }
+    public string? SpeakText { get; set; }
+    public string? CorrectAnswer { get; set; }
+    public List<string> Options { get; set; } = new();
+    public bool IsRetry { get; set; }
+
+    /// <summary>Optional badge indicating the Japanese On/Kun reading rule applied to this prompt.</summary>
+    public string? ReadingRuleBadge { get; set; }
+
+    /// <summary>Reading rule category ("Kun" or "On") used for subtle badge styling.</summary>
+    public string? ReadingRuleKind { get; set; }
+
+    /// <summary>Short pedagogical explanation displayed when the learner misses a question.</summary>
+    public string? ExplanationNote { get; set; }
+
+    /// <summary>Optional Mazii-style radical and visual mnemonic text for remembering the Kanji shape.</summary>
+    public string? Mnemonic { get; set; }
 }

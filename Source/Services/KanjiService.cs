@@ -41,9 +41,10 @@ public class KanjiService(
     {
         await using var db = await dbFactory.CreateDbContextAsync();
 
-        // Skip seeding if at least one group already exists in the database
+        // If groups already exist, non-destructively sync newly added seed Kanji, vocabularies, and missing mnemonics
         if (await db.KanjiGroups.AnyAsync())
         {
+            await SyncDefaultSeedAdditionsAndMnemonicsAsync(db);
             return;
         }
 
@@ -61,7 +62,7 @@ public class KanjiService(
             {
                 TargetMode = KanjiImportTargetMode.NewGroup,
                 NewGroupName = "Kanji N4",
-                NewGroupDescription = "145 chữ Kanji trình độ JLPT N4 kèm âm On/Kun và từ vựng ghép",
+                NewGroupDescription = "563 chữ Kanji N4 mở rộng kèm âm On/Kun, cách nhớ và từ vựng ghép",
                 DuplicateStrategy = KanjiDuplicateStrategy.Skip
             };
 
@@ -291,6 +292,7 @@ public class KanjiService(
                 Character = k.Character,
                 HanViet = k.HanViet,
                 MeaningNote = k.MeaningNote,
+                Mnemonic = k.Mnemonic,
                 DisplayOrder = k.DisplayOrder,
                 IsLearned = k.IsLearned,
                 WriteCount = k.WriteCount
@@ -461,6 +463,7 @@ public class KanjiService(
             Character = character,
             HanViet = hanViet,
             MeaningNote = string.IsNullOrWhiteSpace(model.MeaningNote) ? null : model.MeaningNote.Trim(),
+            Mnemonic = string.IsNullOrWhiteSpace(model.Mnemonic) ? null : model.Mnemonic.Trim(),
             DisplayOrder = nextOrder,
             IsLearned = model.IsLearned,
             LearnedAt = model.IsLearned ? DateTime.UtcNow : null,
@@ -511,6 +514,7 @@ public class KanjiService(
         existing.Character = character;
         existing.HanViet = hanViet;
         existing.MeaningNote = string.IsNullOrWhiteSpace(model.MeaningNote) ? null : model.MeaningNote.Trim();
+        existing.Mnemonic = string.IsNullOrWhiteSpace(model.Mnemonic) ? null : model.Mnemonic.Trim();
         existing.IsLearned = model.IsLearned;
         existing.LearnedAt = model.IsLearned ? (existing.LearnedAt ?? DateTime.UtcNow) : null;
         existing.UpdatedAt = DateTime.UtcNow;
@@ -720,6 +724,10 @@ public class KanjiService(
                         {
                             existingItem.MeaningNote = dto.MeaningNote.Trim();
                         }
+                        if (!string.IsNullOrWhiteSpace(dto.CachNho))
+                        {
+                            existingItem.Mnemonic = dto.CachNho.Trim();
+                        }
                         existingItem.UpdatedAt = DateTime.UtcNow;
 
                         db.KanjiReadings.RemoveRange(existingItem.Readings);
@@ -738,6 +746,7 @@ public class KanjiService(
                             Character = dto.Kanji,
                             HanViet = dto.HanViet.ToUpperInvariant(),
                             MeaningNote = string.IsNullOrWhiteSpace(dto.MeaningNote) ? null : dto.MeaningNote.Trim(),
+                            Mnemonic = string.IsNullOrWhiteSpace(dto.CachNho) ? null : dto.CachNho.Trim(),
                             DisplayOrder = nextKanjiOrder++,
                             IsLearned = false,
                             WriteCount = 0,
@@ -932,9 +941,373 @@ public class KanjiService(
         return questions;
     }
 
+    /// <inheritdoc />
+    public async Task<List<KanjiLessonSummaryDto>> GetLessonsForGroupAsync(int groupId, int lessonSize = 5)
+    {
+        if (lessonSize <= 0) lessonSize = 5;
+
+        var orderedCells = await GetGridCellsAsync(groupId);
+        var lessons = new List<KanjiLessonSummaryDto>();
+
+        for (int i = 0; i < orderedCells.Count; i += lessonSize)
+        {
+            var chunk = orderedCells.Skip(i).Take(lessonSize).ToList();
+            lessons.Add(new KanjiLessonSummaryDto
+            {
+                LessonNumber = (i / lessonSize) + 1,
+                StartIndex = i + 1,
+                EndIndex = i + chunk.Count,
+                Items = chunk
+            });
+        }
+
+        return lessons;
+    }
+
+    /// <inheritdoc />
+    public async Task<(List<KanjiItem> LessonItems, List<KanjiLessonStepDto> Steps)> BuildLessonSessionAsync(
+        int groupId,
+        int lessonNumber,
+        KanjiLessonMode mode = KanjiLessonMode.Full,
+        int lessonSize = 5)
+    {
+        if (lessonSize <= 0) lessonSize = 5;
+        if (lessonNumber <= 0) lessonNumber = 1;
+
+        var allGroupItems = await GetKanjiItemsWithDetailsAsync(groupId, KanjiProgressFilter.All, shuffle: false);
+        int skip = (lessonNumber - 1) * lessonSize;
+        var lessonItems = allGroupItems.Skip(skip).Take(lessonSize).ToList();
+
+        if (lessonItems.Count == 0)
+        {
+            return (new List<KanjiItem>(), new List<KanjiLessonStepDto>());
+        }
+
+        // Resolve linguistically accurate Japanese usage (Standalone Kun, Okurigana Kun, Standalone On, or Compound On)
+        var allUsages = allGroupItems.ToDictionary(k => k.Id, ResolveCanonicalUsage);
+        var lessonUsages = lessonItems.Select(k => allUsages[k.Id]).ToList();
+
+        // Build clean Hiragana/Kana distractor pools with zero dictionary dots (.)
+        var groupReadingPool = allUsages.Values
+            .Select(u => u.Reading)
+            .Where(r => !string.IsNullOrWhiteSpace(r))
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        var groupHanVietPool = allGroupItems
+            .Select(k => k.HanViet)
+            .Where(h => !string.IsNullOrWhiteSpace(h))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        var lessonHanViets = lessonItems
+            .Select(k => k.HanViet)
+            .Where(h => !string.IsNullOrWhiteSpace(h))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        var groupCompoundReadingPool = allGroupItems
+            .SelectMany(k => k.Readings.Where(r => r.ReadingType.Equals("On", StringComparison.OrdinalIgnoreCase)))
+            .SelectMany(r => r.Vocabularies)
+            .Where(v => v.Word.Length >= 2)
+            .Select(v => CleanPrimaryKana(v.Hiragana))
+            .Where(h => !string.IsNullOrWhiteSpace(h))
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        var groupVocabMeaningPool = allGroupItems
+            .SelectMany(k => k.Readings)
+            .SelectMany(r => r.Vocabularies)
+            .Select(v => v.Meaning)
+            .Where(m => !string.IsNullOrWhiteSpace(m))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        var lessonReadings = lessonUsages
+            .Select(u => u.Reading)
+            .Where(r => !string.IsNullOrWhiteSpace(r))
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        var steps = new List<KanjiLessonStepDto>();
+        var rng = Random.Shared;
+
+        if (mode == KanjiLessonMode.WritingOnly)
+        {
+            foreach (var item in lessonItems)
+            {
+                steps.Add(BuildWriteStep(item, allUsages[item.Id], isRecall: false));
+            }
+
+            var recallOrder = lessonItems.ToList();
+            ShuffleList(recallOrder);
+            foreach (var item in recallOrder)
+            {
+                steps.Add(BuildWriteStep(item, allUsages[item.Id], isRecall: true));
+            }
+
+            return (lessonItems, steps);
+        }
+
+        if (mode == KanjiLessonMode.QuizOnly)
+        {
+            int choices = Math.Min(4, Math.Max(2, lessonItems.Count));
+            foreach (var item in lessonItems)
+            {
+                var usage = allUsages[item.Id];
+                steps.Add(BuildLessonReadingQuizStep(item, usage, lessonReadings, groupReadingPool, choices, rng));
+                steps.Add(BuildLessonHanVietQuizStep(item, usage, lessonHanViets, groupHanVietPool, choices, rng));
+                var compoundStep = BuildLessonCompoundStep(item, usage, groupCompoundReadingPool, groupVocabMeaningPool, 4, rng);
+                if (compoundStep is not null) steps.Add(compoundStep);
+            }
+
+            return (lessonItems, steps);
+        }
+
+        // Full guided memory curriculum (interleaved progressive scaffolding matching visual examples):
+        // Phase A: Introduce first 2 Kanji with guided tracing, then immediate 2-choice reading & Hán Việt checks
+        int firstBatchCount = Math.Min(2, lessonItems.Count);
+        for (int i = 0; i < firstBatchCount; i++)
+        {
+            var item = lessonItems[i];
+            steps.Add(BuildWriteStep(item, allUsages[item.Id], isRecall: false));
+        }
+
+        for (int i = 0; i < firstBatchCount; i++)
+        {
+            var item = lessonItems[i];
+            var usage = allUsages[item.Id];
+            steps.Add(BuildLessonReadingQuizStep(item, usage, lessonReadings, groupReadingPool, choiceCount: 2, rng));
+            steps.Add(BuildLessonHanVietQuizStep(item, usage, lessonHanViets, groupHanVietPool, choiceCount: 2, rng));
+        }
+
+        // Phase B: Introduce remaining Kanji (3rd..5th) with guided tracing followed by progressively wider recognition checks
+        for (int i = firstBatchCount; i < lessonItems.Count; i++)
+        {
+            var item = lessonItems[i];
+            var usage = allUsages[item.Id];
+            int choiceCount = Math.Min(4, i + 1);
+            steps.Add(BuildWriteStep(item, usage, isRecall: false));
+            steps.Add(BuildLessonReadingQuizStep(item, usage, lessonReadings, groupReadingPool, choiceCount, rng));
+            steps.Add(BuildLessonHanVietQuizStep(item, usage, lessonHanViets, groupHanVietPool, choiceCount, rng));
+        }
+
+        // Phase C: Compound On-yomi / vocabulary reinforcement (contrasts standalone Kun vs compound On readings)
+        foreach (var item in lessonItems)
+        {
+            var compoundStep = BuildLessonCompoundStep(
+                item,
+                allUsages[item.Id],
+                groupCompoundReadingPool,
+                groupVocabMeaningPool,
+                choiceCount: Math.Min(4, Math.Max(2, lessonItems.Count)),
+                rng);
+            if (compoundStep is not null)
+            {
+                steps.Add(compoundStep);
+            }
+        }
+
+        // Phase D: Memory recall writing round (guide hidden by default; auto-hints if missed twice)
+        var recallItems = lessonItems.ToList();
+        ShuffleList(recallItems);
+        foreach (var item in recallItems)
+        {
+            steps.Add(BuildWriteStep(item, allUsages[item.Id], isRecall: true));
+        }
+
+        return (lessonItems, steps);
+    }
+
     #endregion
 
     #region Private Helpers
+
+    private async Task SyncDefaultSeedAdditionsAndMnemonicsAsync(AppDbContext db)
+    {
+        string? seedPath = ResolveSeedFilePath();
+        if (string.IsNullOrWhiteSpace(seedPath))
+        {
+            return;
+        }
+
+        try
+        {
+            string rawJson = await File.ReadAllTextAsync(seedPath, Encoding.UTF8);
+            var seedItems = JsonSerializer.Deserialize<List<KanjiJsonItemDto>>(rawJson.Trim().TrimStart('\uFEFF'), ReadJsonOptions);
+            if (seedItems is null || seedItems.Count == 0)
+            {
+                return;
+            }
+
+            bool changed = false;
+
+            // A. Non-destructively sync new Kanji and missing vocabularies into the default "Kanji N4" group while keeping progress intact
+            var defaultGroup = await db.KanjiGroups
+                .Include(g => g.KanjiItems)
+                    .ThenInclude(k => k.Readings)
+                        .ThenInclude(r => r.Vocabularies)
+                .FirstOrDefaultAsync(g => g.Name.ToLower() == "kanji n4");
+
+            if (defaultGroup is not null)
+            {
+                if (defaultGroup.Description is not null && defaultGroup.Description.StartsWith("145 chữ Kanji", StringComparison.Ordinal))
+                {
+                    defaultGroup.Description = "563 chữ Kanji N4 mở rộng kèm âm On/Kun, cách nhớ và từ vựng ghép";
+                    changed = true;
+                }
+
+                var existingMap = defaultGroup.KanjiItems.ToDictionary(k => k.Character, StringComparer.Ordinal);
+                int nextOrder = defaultGroup.KanjiItems.Count > 0
+                    ? defaultGroup.KanjiItems.Max(k => k.DisplayOrder) + 1
+                    : 0;
+
+                int addedKanji = 0;
+                int addedVocab = 0;
+
+                foreach (var dto in seedItems)
+                {
+                    string ch = dto.Kanji?.Trim() ?? string.Empty;
+                    if (string.IsNullOrWhiteSpace(ch)) continue;
+
+                    if (!existingMap.TryGetValue(ch, out var existingItem))
+                    {
+                        var newReadings = BuildReadingEntitiesFromJson(dto);
+                        var newItem = new KanjiItem
+                        {
+                            KanjiGroupId = defaultGroup.Id,
+                            Character = ch,
+                            HanViet = (dto.HanViet ?? "?").Trim().ToUpperInvariant(),
+                            MeaningNote = string.IsNullOrWhiteSpace(dto.MeaningNote) ? null : dto.MeaningNote.Trim(),
+                            Mnemonic = string.IsNullOrWhiteSpace(dto.CachNho) ? null : dto.CachNho.Trim(),
+                            DisplayOrder = nextOrder++,
+                            IsLearned = false,
+                            WriteCount = 0,
+                            CreatedAt = DateTime.UtcNow,
+                            Readings = newReadings
+                        };
+                        db.KanjiItems.Add(newItem);
+                        existingMap[ch] = newItem;
+                        addedKanji++;
+                        addedVocab += newReadings.Sum(r => r.Vocabularies.Count);
+                        changed = true;
+                    }
+                    else
+                    {
+                        var existingWords = existingItem.Readings
+                            .SelectMany(r => r.Vocabularies)
+                            .Select(v => v.Word)
+                            .ToHashSet(StringComparer.Ordinal);
+
+                        int nextReadingOrder = existingItem.Readings.Count > 0
+                            ? existingItem.Readings.Max(r => r.DisplayOrder) + 1
+                            : 0;
+
+                        foreach (var (rtype, rlist) in new[] { ("On", dto.AmOn ?? []), ("Kun", dto.AmKun ?? []) })
+                        {
+                            foreach (var rdto in rlist)
+                            {
+                                string rText = string.IsNullOrWhiteSpace(rdto.Am) ? "-" : rdto.Am.Trim();
+                                var targetReading = existingItem.Readings.FirstOrDefault(r =>
+                                    r.ReadingType.Equals(rtype, StringComparison.OrdinalIgnoreCase) &&
+                                    string.Equals(r.Reading, rText, StringComparison.Ordinal));
+
+                                foreach (var vdto in rdto.TuVung ?? [])
+                                {
+                                    string word = vdto.Kanji?.Trim() ?? string.Empty;
+                                    if (string.IsNullOrWhiteSpace(word) || !existingWords.Add(word))
+                                    {
+                                        continue;
+                                    }
+
+                                    if (targetReading is null)
+                                    {
+                                        targetReading = new KanjiReading
+                                        {
+                                            KanjiItemId = existingItem.Id,
+                                            ReadingType = rtype,
+                                            Reading = rText,
+                                            DisplayOrder = nextReadingOrder++,
+                                            Vocabularies = new List<KanjiVocabulary>()
+                                        };
+                                        existingItem.Readings.Add(targetReading);
+                                    }
+
+                                    int nextVocabOrder = targetReading.Vocabularies.Count > 0
+                                        ? targetReading.Vocabularies.Max(v => v.DisplayOrder) + 1
+                                        : 0;
+
+                                    targetReading.Vocabularies.Add(new KanjiVocabulary
+                                    {
+                                        Word = word,
+                                        Hiragana = vdto.Hiragana?.Trim() ?? string.Empty,
+                                        Meaning = vdto.TiengViet?.Trim() ?? string.Empty,
+                                        DisplayOrder = nextVocabOrder
+                                    });
+                                    addedVocab++;
+                                    changed = true;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (addedKanji > 0 || addedVocab > 0)
+                {
+                    logger.LogInformation("Synced default Kanji N4 group from seed: +{AddedKanji} Kanji, +{AddedVocab} vocabularies.",
+                        addedKanji, addedVocab);
+                }
+            }
+
+            // B. Backfill missing Mazii-style mnemonics across any group
+            bool hasMissingMnemonic = await db.KanjiItems.AnyAsync(k => k.Mnemonic == null || k.Mnemonic == "");
+            if (hasMissingMnemonic)
+            {
+                var mnemonicByChar = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var dto in seedItems)
+                {
+                    string ch = dto.Kanji?.Trim() ?? string.Empty;
+                    string mnemonic = dto.CachNho?.Trim() ?? string.Empty;
+                    if (!string.IsNullOrWhiteSpace(ch) && !string.IsNullOrWhiteSpace(mnemonic))
+                    {
+                        mnemonicByChar.TryAdd(ch, mnemonic);
+                    }
+                }
+
+                if (mnemonicByChar.Count > 0)
+                {
+                    var missingItems = await db.KanjiItems
+                        .Where(k => k.Mnemonic == null || k.Mnemonic == "")
+                        .ToListAsync();
+
+                    int updatedMnemonics = 0;
+                    foreach (var item in missingItems)
+                    {
+                        if (mnemonicByChar.TryGetValue(item.Character, out var mnemonic))
+                        {
+                            item.Mnemonic = mnemonic;
+                            updatedMnemonics++;
+                            changed = true;
+                        }
+                    }
+
+                    if (updatedMnemonics > 0)
+                    {
+                        logger.LogInformation("Backfilled Mazii-style mnemonics for {Count} existing Kanji items from seed data.", updatedMnemonics);
+                    }
+                }
+            }
+
+            if (changed)
+            {
+                await db.SaveChangesAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Skipped non-fatal seed sync/backfill from {SeedPath}.", seedPath);
+        }
+    }
 
     private static string? ResolveSeedFilePath()
     {
@@ -984,6 +1357,7 @@ public class KanjiService(
             Character = item.Character,
             HanViet = item.HanViet,
             MeaningNote = item.MeaningNote,
+            Mnemonic = item.Mnemonic,
             DisplayOrder = item.DisplayOrder,
             IsLearned = item.IsLearned,
             WriteCount = item.WriteCount,
@@ -1173,6 +1547,7 @@ public class KanjiService(
             Kanji = item.Character,
             HanViet = item.HanViet,
             MeaningNote = item.MeaningNote,
+            CachNho = item.Mnemonic,
             AmOn = onReadings,
             AmKun = kunReadings
         };
@@ -1537,6 +1912,472 @@ public class KanjiService(
             int j = rng.Next(i + 1);
             (list[i], list[j]) = (list[j], list[i]);
         }
+    }
+
+    /// <summary>
+    /// Normalized canonical Japanese usage for a Kanji following authentic On'yomi / Kun'yomi rules:
+    /// 1) Standalone Kanji with Kun reading (e.g. 昼 -> ひる)
+    /// 2) Standalone Kanji with On reading (e.g. 肉 -> にく)
+    /// 3) Kanji + Okurigana Hiragana with Kun reading (e.g. 明るい -> あかるい)
+    /// 4) Multi-Kanji compound word with On reading (e.g. 曜日 -> ようび) or Kun compound (e.g. 夕方 -> ゆうがた)
+    /// </summary>
+    private sealed record CanonicalKanjiUsage(
+        string SurfaceForm,
+        string Reading,
+        string StandaloneReading,
+        string StandaloneRuleBadge,
+        string StandaloneRuleKind,
+        string MeaningOption,
+        string MeaningPlain,
+        string RuleBadge,
+        string RuleKind,
+        string SpeakText,
+        string ExplanationNote);
+
+    private static CanonicalKanjiUsage ResolveCanonicalUsage(KanjiItem item)
+    {
+        var kunReadings = item.Readings
+            .Where(r => r.ReadingType.Equals("Kun", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        var onReadings = item.Readings
+            .Where(r => r.ReadingType.Equals("On", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        var kunVocabs = kunReadings.SelectMany(r => r.Vocabularies).ToList();
+        var onVocabs = onReadings.SelectMany(r => r.Vocabularies).ToList();
+
+        // Compute the exact reading to display & speak when this Kanji stands alone (Kun preferred, else On)
+        string rawKunStandalone = CleanPrimaryKana(kunReadings.FirstOrDefault()?.Reading);
+        string rawOnStandalone = CleanPrimaryKana(onReadings.FirstOrDefault()?.Reading);
+        bool hasKunStandalone = !string.IsNullOrWhiteSpace(rawKunStandalone);
+        string standaloneReading = hasKunStandalone ? rawKunStandalone : rawOnStandalone;
+        string standaloneRuleKind = hasKunStandalone ? "Kun" : "On";
+        string standaloneRuleBadge = hasKunStandalone ? "Âm Kun • Đứng 1 mình" : "Âm On • Âm đọc gốc Hán";
+
+        // 1. Standalone Kanji read by Kun'yomi (e.g., 朝 -> あさ, 昼 -> ひる, 夜 -> よる)
+        var standaloneKun = kunVocabs.FirstOrDefault(v => string.Equals(v.Word, item.Character, StringComparison.Ordinal));
+        if (standaloneKun is not null)
+        {
+            string reading = CleanPrimaryKana(standaloneKun.Hiragana);
+            string meaning = standaloneKun.Meaning.Trim();
+            string onSummary = BuildOnCompoundSummary(onReadings);
+            return new CanonicalKanjiUsage(
+                SurfaceForm: standaloneKun.Word,
+                Reading: reading,
+                StandaloneReading: reading,
+                StandaloneRuleBadge: "Âm Kun • Đứng 1 mình",
+                StandaloneRuleKind: "Kun",
+                MeaningOption: $"{meaning} ({item.HanViet})",
+                MeaningPlain: meaning,
+                RuleBadge: "Âm Kun • Đứng 1 mình",
+                RuleKind: "Kun",
+                SpeakText: reading,
+                ExplanationNote: $"{item.Character} ({item.HanViet}) đứng 1 mình đọc theo Âm Kun là {reading} ({meaning})." + onSummary);
+        }
+
+        // 2. Standalone Kanji read by On'yomi (e.g., 肉 -> にく, 服 -> ふく, 楽 -> らく)
+        var standaloneOn = onVocabs.FirstOrDefault(v => string.Equals(v.Word, item.Character, StringComparison.Ordinal));
+        if (standaloneOn is not null)
+        {
+            string reading = CleanPrimaryKana(standaloneOn.Hiragana);
+            string meaning = standaloneOn.Meaning.Trim();
+            return new CanonicalKanjiUsage(
+                SurfaceForm: standaloneOn.Word,
+                Reading: reading,
+                StandaloneReading: reading,
+                StandaloneRuleBadge: "Âm On • Đứng 1 mình",
+                StandaloneRuleKind: "On",
+                MeaningOption: $"{meaning} ({item.HanViet})",
+                MeaningPlain: meaning,
+                RuleBadge: "Âm On • Đứng 1 mình",
+                RuleKind: "On",
+                SpeakText: reading,
+                ExplanationNote: $"{item.Character} ({item.HanViet}) đứng độc lập đọc theo Âm On là {reading} ({meaning}).");
+        }
+
+        // 3. Kanji + Okurigana Hiragana read by Kun'yomi (e.g., 明るい -> あかるい, 去る -> さる)
+        var okuriganaKun = kunVocabs.FirstOrDefault(v => IsOkuriganaKunWord(v.Word, item.Character));
+        if (okuriganaKun is not null)
+        {
+            string reading = CleanPrimaryKana(okuriganaKun.Hiragana);
+            string meaning = okuriganaKun.Meaning.Trim();
+            string onSummary = BuildOnCompoundSummary(onReadings);
+            return new CanonicalKanjiUsage(
+                SurfaceForm: okuriganaKun.Word,
+                Reading: reading,
+                StandaloneReading: reading,
+                StandaloneRuleBadge: "Âm Kun • Kèm Hiragana",
+                StandaloneRuleKind: "Kun",
+                MeaningOption: $"{meaning} ({item.HanViet})",
+                MeaningPlain: meaning,
+                RuleBadge: "Âm Kun • Kèm Hiragana",
+                RuleKind: "Kun",
+                SpeakText: reading,
+                ExplanationNote: $"{okuriganaKun.Word} có đuôi Hiragana (Okurigana) nên đọc theo Âm Kun là {reading} ({meaning})." + onSummary);
+        }
+
+        // 4. Compound word read by On'yomi (e.g., 曜日 -> ようび, 今度 -> こんど, 銀行 -> ぎんこう)
+        var compoundOn = onVocabs.FirstOrDefault(v => !v.Hiragana.Contains('/')) ?? onVocabs.FirstOrDefault();
+        if (compoundOn is not null)
+        {
+            string reading = CleanPrimaryKana(compoundOn.Hiragana);
+            string meaning = compoundOn.Meaning.Trim();
+            string onKana = CleanPrimaryKana(onReadings.FirstOrDefault()?.Reading ?? "");
+            return new CanonicalKanjiUsage(
+                SurfaceForm: compoundOn.Word,
+                Reading: reading,
+                StandaloneReading: standaloneReading,
+                StandaloneRuleBadge: standaloneRuleBadge,
+                StandaloneRuleKind: standaloneRuleKind,
+                MeaningOption: $"{meaning} ({item.HanViet})",
+                MeaningPlain: meaning,
+                RuleBadge: "Âm On • Từ ghép Hán tự",
+                RuleKind: "On",
+                SpeakText: reading,
+                ExplanationNote: $"{compoundOn.Word} là từ ghép Hán tự nên {item.Character} ({item.HanViet}) đọc theo Âm On ({onKana}) → {reading} ({meaning}).");
+        }
+
+        // 5. Pure Japanese compound word with Kun'yomi (e.g., 夕方 -> ゆうがた)
+        var compoundKun = kunVocabs.FirstOrDefault();
+        if (compoundKun is not null)
+        {
+            string reading = CleanPrimaryKana(compoundKun.Hiragana);
+            string meaning = compoundKun.Meaning.Trim();
+            return new CanonicalKanjiUsage(
+                SurfaceForm: compoundKun.Word,
+                Reading: reading,
+                StandaloneReading: standaloneReading,
+                StandaloneRuleBadge: standaloneRuleBadge,
+                StandaloneRuleKind: standaloneRuleKind,
+                MeaningOption: $"{meaning} ({item.HanViet})",
+                MeaningPlain: meaning,
+                RuleBadge: "Âm Kun • Từ ghép thuần Nhật",
+                RuleKind: "Kun",
+                SpeakText: reading,
+                ExplanationNote: $"{compoundKun.Word} đọc theo Âm Kun là {reading} ({meaning}).");
+        }
+
+        // 6. Fallback when custom user-entered Kanji has readings but no vocabulary entries yet
+        string chosenReading = !string.IsNullOrWhiteSpace(standaloneReading) ? standaloneReading : item.HanViet;
+        string plainMeaning = !string.IsNullOrWhiteSpace(item.MeaningNote) ? item.MeaningNote.Trim() : item.HanViet;
+
+        return new CanonicalKanjiUsage(
+            SurfaceForm: item.Character,
+            Reading: chosenReading,
+            StandaloneReading: chosenReading,
+            StandaloneRuleBadge: standaloneRuleBadge,
+            StandaloneRuleKind: standaloneRuleKind,
+            MeaningOption: string.IsNullOrWhiteSpace(item.MeaningNote) ? item.HanViet : $"{item.MeaningNote.Trim()} ({item.HanViet})",
+            MeaningPlain: plainMeaning,
+            RuleBadge: standaloneRuleBadge,
+            RuleKind: standaloneRuleKind,
+            SpeakText: chosenReading,
+            ExplanationNote: $"{item.Character} ({item.HanViet}) có cách đọc {(hasKunStandalone ? "Âm Kun" : "Âm On")}: {chosenReading}.");
+    }
+
+    /// <summary>
+    /// Checks whether a vocabulary word is a Kanji + Hiragana okurigana form (e.g. 明るい, 去る, 赤い) without other Kanji.
+    /// </summary>
+    private static bool IsOkuriganaKunWord(string word, string kanjiChar)
+    {
+        if (string.IsNullOrWhiteSpace(word) || !word.StartsWith(kanjiChar, StringComparison.Ordinal) || word.Length <= kanjiChar.Length)
+        {
+            return false;
+        }
+
+        string tail = word[kanjiChar.Length..];
+        bool hasHiragana = false;
+        foreach (char c in tail)
+        {
+            if (c >= '\u4E00' && c <= '\u9FFF') return false; // contains another Kanji -> compound word, not okurigana
+            if (c >= '\u3040' && c <= '\u309F') hasHiragana = true;
+        }
+        return hasHiragana;
+    }
+
+    /// <summary>
+    /// Removes slash variants and dictionary okurigana dots (e.g. "あか.るい" -> "あかるい", "あした / みょうにち" -> "あした").
+    /// </summary>
+    private static string CleanPrimaryKana(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return string.Empty;
+        string primary = raw.Split('/')[0].Trim();
+        return primary.Replace(".", string.Empty).Replace("-", string.Empty).Trim();
+    }
+
+    private static string BuildOnCompoundSummary(List<KanjiReading> onReadings)
+    {
+        var onReading = onReadings.FirstOrDefault();
+        if (onReading is null) return string.Empty;
+
+        string onKana = CleanPrimaryKana(onReading.Reading);
+        var compound = onReading.Vocabularies.FirstOrDefault(v => v.Word.Length >= 2 && !v.Hiragana.Contains('/'))
+                       ?? onReading.Vocabularies.FirstOrDefault();
+
+        return compound is not null
+            ? $" Khi ghép từ như {compound.Word} → đọc Âm On ({onKana}): {CleanPrimaryKana(compound.Hiragana)} ({compound.Meaning})."
+            : (!string.IsNullOrWhiteSpace(onKana) ? $" Khi ghép nhiều chữ Hán → đọc Âm On: {onKana}." : string.Empty);
+    }
+
+    private static string BuildWriteReadingsHint(KanjiItem item, CanonicalKanjiUsage usage)
+    {
+        var onKana = CleanPrimaryKana(item.Readings.FirstOrDefault(r => r.ReadingType.Equals("On", StringComparison.OrdinalIgnoreCase))?.Reading);
+        var parts = new List<string>();
+
+        if (usage.RuleKind == "Kun")
+        {
+            parts.Add($"Kun: {usage.SurfaceForm} ({usage.Reading})");
+            if (!string.IsNullOrWhiteSpace(onKana))
+            {
+                parts.Add($"On: {onKana}");
+            }
+        }
+        else
+        {
+            if (!string.IsNullOrWhiteSpace(onKana))
+            {
+                parts.Add($"On: {onKana}");
+            }
+            if (usage.SurfaceForm != item.Character)
+            {
+                parts.Add($"{usage.SurfaceForm} ({usage.Reading})");
+            }
+        }
+
+        return string.Join("  •  ", parts);
+    }
+
+    private static KanjiLessonStepDto BuildWriteStep(KanjiItem item, CanonicalKanjiUsage usage, bool isRecall)
+    {
+        // Always speak and display the exact standalone Kana reading when practicing a single Kanji
+        string spoken = !string.IsNullOrWhiteSpace(usage.StandaloneReading) ? usage.StandaloneReading : usage.Reading;
+
+        return new KanjiLessonStepDto
+        {
+            StepType = isRecall ? KanjiLessonStepType.WriteRecall : KanjiLessonStepType.WriteGuided,
+            KanjiItemId = item.Id,
+            KanjiCharacter = item.Character,
+            HanViet = item.HanViet,
+            Instruction = isRecall ? "Viết lại từ trí nhớ..." : "Viết từ này...",
+            PromptPrimary = item.HanViet,
+            PromptSecondary = spoken,
+            PromptTertiary = BuildWriteReadingsHint(item, usage),
+            SpeakText = spoken,
+            ReadingRuleBadge = usage.StandaloneRuleBadge,
+            ReadingRuleKind = usage.StandaloneRuleKind,
+            ExplanationNote = usage.ExplanationNote,
+            Mnemonic = item.Mnemonic
+        };
+    }
+
+    private static KanjiLessonStepDto BuildLessonReadingQuizStep(
+        KanjiItem item,
+        CanonicalKanjiUsage usage,
+        List<string> lessonReadings,
+        List<string> groupReadingPool,
+        int choiceCount,
+        Random rng)
+    {
+        var options = BuildOptionList(usage.Reading, lessonReadings, groupReadingPool, choiceCount, StringComparer.Ordinal, rng);
+
+        return new KanjiLessonStepDto
+        {
+            StepType = KanjiLessonStepType.QuizReading,
+            KanjiItemId = item.Id,
+            KanjiCharacter = item.Character,
+            HanViet = item.HanViet,
+            Instruction = "Cách đọc đúng là...",
+            PromptPrimary = usage.SurfaceForm,
+            PromptSecondary = null,
+            SpeakText = usage.Reading,
+            CorrectAnswer = usage.Reading,
+            Options = options,
+            ReadingRuleBadge = usage.RuleBadge,
+            ReadingRuleKind = usage.RuleKind,
+            ExplanationNote = usage.ExplanationNote,
+            Mnemonic = item.Mnemonic
+        };
+    }
+
+    /// <summary>
+    /// Builds a single-Kanji Hán Việt recognition step: displays only the single Kanji + its exact standalone reading,
+    /// speaks that exact standalone reading, and expects the Sino-Vietnamese reading (Hán Việt) as the answer.
+    /// </summary>
+    private static KanjiLessonStepDto BuildLessonHanVietQuizStep(
+        KanjiItem item,
+        CanonicalKanjiUsage usage,
+        List<string> lessonHanViets,
+        List<string> groupHanVietPool,
+        int choiceCount,
+        Random rng)
+    {
+        var options = BuildOptionList(item.HanViet, lessonHanViets, groupHanVietPool, choiceCount, StringComparer.OrdinalIgnoreCase, rng);
+        string standaloneKana = !string.IsNullOrWhiteSpace(usage.StandaloneReading) ? usage.StandaloneReading : usage.Reading;
+
+        return new KanjiLessonStepDto
+        {
+            StepType = KanjiLessonStepType.QuizMeaning,
+            KanjiItemId = item.Id,
+            KanjiCharacter = item.Character,
+            HanViet = item.HanViet,
+            Instruction = "Âm Hán Việt của chữ này...",
+            PromptPrimary = item.Character,
+            PromptSecondary = standaloneKana,
+            SpeakText = standaloneKana,
+            CorrectAnswer = item.HanViet,
+            Options = options,
+            ReadingRuleBadge = usage.StandaloneRuleBadge,
+            ReadingRuleKind = usage.StandaloneRuleKind,
+            ExplanationNote = $"{item.Character} có âm Hán Việt là {item.HanViet}, đọc khi đứng 1 mình là {standaloneKana}.",
+            Mnemonic = item.Mnemonic
+        };
+    }
+
+    /// <summary>
+    /// Builds a compound On-yomi contrast question so learners experience both standalone Kun and multi-Kanji On readings.
+    /// </summary>
+    private static KanjiLessonStepDto? BuildLessonCompoundStep(
+        KanjiItem item,
+        CanonicalKanjiUsage primaryUsage,
+        List<string> groupCompoundReadingPool,
+        List<string> groupVocabMeaningPool,
+        int choiceCount,
+        Random rng)
+    {
+        var onReadings = item.Readings
+            .Where(r => r.ReadingType.Equals("On", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        // Pick a multi-Kanji On compound that differs from the primary SurfaceForm (e.g., 朝食 for 朝, 昼食 for 昼, 説明 for 明)
+        var onCompound = onReadings
+            .SelectMany(r => r.Vocabularies)
+            .FirstOrDefault(v =>
+                v.Word.Length >= 2 &&
+                !string.Equals(v.Word, primaryUsage.SurfaceForm, StringComparison.Ordinal) &&
+                !v.Hiragana.Contains('/'))
+            ?? onReadings
+                .SelectMany(r => r.Vocabularies)
+                .FirstOrDefault(v =>
+                    v.Word.Length >= 2 &&
+                    !string.Equals(v.Word, primaryUsage.SurfaceForm, StringComparison.Ordinal));
+
+        if (onCompound is not null)
+        {
+            string cleanHira = CleanPrimaryKana(onCompound.Hiragana);
+            string onKana = CleanPrimaryKana(onReadings.FirstOrDefault()?.Reading);
+
+            // Alternate between asking the On-yomi reading of the 2-Kanji compound and its Vietnamese meaning
+            bool askReading = rng.Next(2) == 0 && groupCompoundReadingPool.Count >= 2;
+            if (askReading && !string.IsNullOrWhiteSpace(cleanHira))
+            {
+                var options = BuildOptionList(cleanHira, groupCompoundReadingPool, groupCompoundReadingPool, choiceCount, StringComparer.Ordinal, rng);
+                if (options.Count >= 2)
+                {
+                    return new KanjiLessonStepDto
+                    {
+                        StepType = KanjiLessonStepType.QuizVocab,
+                        KanjiItemId = item.Id,
+                        KanjiCharacter = item.Character,
+                        HanViet = item.HanViet,
+                        Instruction = "Từ ghép Hán tự đọc là...",
+                        PromptPrimary = onCompound.Word,
+                        PromptSecondary = onCompound.Meaning,
+                        SpeakText = cleanHira,
+                        CorrectAnswer = cleanHira,
+                        Options = options,
+                        ReadingRuleBadge = "Âm On • Ghép 2+ chữ Hán",
+                        ReadingRuleKind = "On",
+                        ExplanationNote = $"{onCompound.Word} ghép nhiều chữ Hán nên đọc theo Âm On ({onKana}): {cleanHira} ({onCompound.Meaning})."
+                    };
+                }
+            }
+
+            var meaningOptions = BuildOptionList(onCompound.Meaning, groupVocabMeaningPool, groupVocabMeaningPool, choiceCount, StringComparer.OrdinalIgnoreCase, rng);
+            if (meaningOptions.Count >= 2)
+            {
+                return new KanjiLessonStepDto
+                {
+                    StepType = KanjiLessonStepType.QuizVocab,
+                    KanjiItemId = item.Id,
+                    KanjiCharacter = item.Character,
+                    HanViet = item.HanViet,
+                    Instruction = "Nghĩa của từ ghép...",
+                    PromptPrimary = onCompound.Word,
+                    PromptSecondary = cleanHira,
+                    SpeakText = cleanHira,
+                    CorrectAnswer = onCompound.Meaning,
+                    Options = meaningOptions,
+                    ReadingRuleBadge = "Âm On • Ghép 2+ chữ Hán",
+                    ReadingRuleKind = "On",
+                    ExplanationNote = $"{onCompound.Word} ({cleanHira}) ghép theo Âm On ({onKana}), nghĩa là \"{onCompound.Meaning}\"."
+                };
+            }
+        }
+
+        // Fallback to any remaining distinct vocabulary word
+        var otherVocab = item.Readings
+            .SelectMany(r => r.Vocabularies)
+            .FirstOrDefault(v => !string.Equals(v.Word, primaryUsage.SurfaceForm, StringComparison.Ordinal));
+
+        if (otherVocab is null) return null;
+
+        var fallbackOptions = BuildOptionList(otherVocab.Meaning, groupVocabMeaningPool, groupVocabMeaningPool, choiceCount, StringComparer.OrdinalIgnoreCase, rng);
+        if (fallbackOptions.Count < 2) return null;
+
+        string fallbackHira = CleanPrimaryKana(otherVocab.Hiragana);
+        return new KanjiLessonStepDto
+        {
+            StepType = KanjiLessonStepType.QuizVocab,
+            KanjiItemId = item.Id,
+            KanjiCharacter = item.Character,
+            HanViet = item.HanViet,
+            Instruction = "Nghĩa của từ vựng...",
+            PromptPrimary = otherVocab.Word,
+            PromptSecondary = fallbackHira,
+            SpeakText = fallbackHira,
+            CorrectAnswer = otherVocab.Meaning,
+            Options = fallbackOptions,
+            ReadingRuleBadge = primaryUsage.RuleBadge,
+            ReadingRuleKind = primaryUsage.RuleKind,
+            ExplanationNote = $"{otherVocab.Word} ({fallbackHira}) = {otherVocab.Meaning}."
+        };
+    }
+
+    private static List<string> BuildOptionList(
+        string correct,
+        List<string> primaryPool,
+        List<string> fallbackPool,
+        int targetCount,
+        StringComparer comparer,
+        Random rng)
+    {
+        int neededDistractors = Math.Max(1, targetCount - 1);
+        var distractors = new List<string>();
+
+        foreach (var candidate in primaryPool.OrderBy(_ => rng.Next()))
+        {
+            if (distractors.Count >= neededDistractors) break;
+            if (!comparer.Equals(candidate, correct) && !distractors.Contains(candidate, comparer))
+            {
+                distractors.Add(candidate);
+            }
+        }
+
+        if (distractors.Count < neededDistractors)
+        {
+            foreach (var candidate in fallbackPool.OrderBy(_ => rng.Next()))
+            {
+                if (distractors.Count >= neededDistractors) break;
+                if (!comparer.Equals(candidate, correct) && !distractors.Contains(candidate, comparer))
+                {
+                    distractors.Add(candidate);
+                }
+            }
+        }
+
+        var options = new List<string>(distractors) { correct };
+        ShuffleList(options);
+        return options;
     }
 
     #endregion

@@ -63,6 +63,9 @@ builder.Services.AddScoped<IStudyService, StudyService>();
 builder.Services.AddScoped<IKanjiService, KanjiService>();
 builder.Services.AddHttpClient<IKanjiStrokeService, KanjiStrokeService>();
 
+// Standalone JLPT Practice & Mock Exam Module service
+builder.Services.AddScoped<IJlptService, JlptService>();
+
 // AI Infrastructure & Multi-channel Executors
 builder.Services.Configure<AiOptions>(builder.Configuration.GetSection(AiOptions.SectionName));
 builder.Services.PostConfigure<AiOptions>(options =>
@@ -186,6 +189,10 @@ using (var scope = app.Services.CreateScope())
     // Seed default Kanji N4 group from Data/Seed/kanji_n4.json if Kanji tables are empty
     var kanjiService = scope.ServiceProvider.GetRequiredService<IKanjiService>();
     await kanjiService.SeedDefaultN4IfEmptyAsync();
+
+    // Seed default 200-question JLPT N4 Kanji bank from Data/Seed/jlpt_n4_kanji_200.json if missing
+    var jlptService = scope.ServiceProvider.GetRequiredService<IJlptService>();
+    await jlptService.SeedDefaultJlptIfEmptyAsync();
 }
 
 #endregion

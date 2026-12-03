@@ -143,5 +143,19 @@ public interface IKanjiService
         KanjiQuizType quizType,
         int maxQuestions = 15);
 
+    /// <summary>
+    /// Divides a Kanji group into sequential lessons of fixed size (default 5 Kanji per lesson) preserving data order.
+    /// </summary>
+    Task<List<KanjiLessonSummaryDto>> GetLessonsForGroupAsync(int groupId, int lessonSize = 5);
+
+    /// <summary>
+    /// Builds an interleaved guided writing and recall step sequence for a specific sequential 5-Kanji lesson.
+    /// </summary>
+    Task<(List<KanjiItem> LessonItems, List<KanjiLessonStepDto> Steps)> BuildLessonSessionAsync(
+        int groupId,
+        int lessonNumber,
+        KanjiLessonMode mode = KanjiLessonMode.Full,
+        int lessonSize = 5);
+
     #endregion
 }

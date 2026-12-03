@@ -1,0 +1,106 @@
+.jlpt-sentence-view {
+    display: inline;
+    line-height: 2.15;
+    overflow-wrap: anywhere;
+}
+
+.jlpt-sentence-view.is-compact {
+    line-height: 2.0;
+}
+
+.jlpt-ruby {
+    ruby-position: over;
+    ruby-align: center;
+}
+
+.jlpt-ruby rt {
+    font-family: var(--kj-font-kanji);
+    font-size: 0.52em;
+    font-weight: 500;
+    color: var(--kj-text-secondary);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    user-select: none;
+}
+
+.jlpt-sentence-view.is-compact .jlpt-ruby rt {
+    font-size: 0.58em;
+}
+
+.jlpt-target-word {
+    color: var(--kj-accent);
+    font-weight: 700;
+    padding: 0.08rem 0.25rem;
+    border-bottom: 3px solid var(--kj-accent);
+    background: var(--kj-accent-soft);
+    border-radius: 6px 6px 2px 2px;
+}
+
+.jlpt-target-word-sm {
+    color: var(--kj-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    padding: 0 2px;
+}
+
+.jlpt-blank-slot {
+    display: inline-block;
+    min-width: 3.4em;
+    margin: 0 0.16em;
+    padding: 0.04rem 0.45rem;
+    border-radius: 8px;
+    border: 1.5px dashed #38BDF8;
+    background: rgba(56, 189, 248, 0.14);
+    color: #38BDF8;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    vertical-align: baseline;
+}
+
+.jlpt-blank-slot-sm {
+    display: inline-block;
+    min-width: 2.8em;
+    margin: 0 0.12em;
+    padding: 0 0.35rem;
+    border-radius: 6px;
+    border: 1px dashed #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+    color: #38BDF8;
+    font-weight: 700;
+}
+
+.jlpt-blank-filled {
+    display: inline-block;
+    margin: 0 0.16em;
+    padding: 0.04rem 0.5rem;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--kj-success);
+    background: rgba(34, 197, 94, 0.16);
+    color: #4ADE80;
+    font-weight: 700;
+}
+
+.jlpt-blank-filled-sm {
+    display: inline-block;
+    margin: 0 0.12em;
+    padding: 0 0.35rem;
+    border-radius: 6px;
+    border-bottom: 2px solid var(--kj-success);
+    background: rgba(34, 197, 94, 0.14);
+    color: #4ADE80;
+    font-weight: 700;
+}
+
+html[data-kanji-theme="light"] .jlpt-blank-slot,
+html[data-kanji-theme="light"] .jlpt-blank-slot-sm {
+    border-color: #0284C7;
+    background: rgba(2, 132, 199, 0.1);
+    color: #0369A1;
+}
+
+html[data-kanji-theme="light"] .jlpt-blank-filled,
+html[data-kanji-theme="light"] .jlpt-blank-filled-sm {
+    color: #15803D;
+}

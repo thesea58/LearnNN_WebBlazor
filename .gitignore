@@ -151,3 +151,6 @@ tools/
 .aider*
 .cursor/
 .devtunnel_id
+
+# Cloudflare CLI build output
+.cloudflare/

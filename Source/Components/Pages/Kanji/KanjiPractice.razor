@@ -129,6 +129,9 @@
                     </div>
                 </div>
 
+                <!-- Mazii-style Mnemonic Card -->
+                <KanjiMnemonicCard Mnemonic="@kanji.Mnemonic" />
+
                 <!-- On-yomi Readings -->
                 <div class="kj-card">
                     <div class="kj-section-head">
@@ -286,6 +289,16 @@
                         <span>Tự động đánh dấu <strong>Đã học</strong> khi ghi nhận lượt viết</span>
                     </label>
                 </div>
+
+                @if (!string.IsNullOrWhiteSpace(kanji.Mnemonic))
+                {
+                    <div class="kj-mobile-mnemonic-peek">
+                        <KanjiMnemonicCard Mnemonic="@kanji.Mnemonic"
+                                           Compact="true"
+                                           Collapsible="true"
+                                           ToggleLabel="Xem cách nhớ mặt chữ (Bộ thủ & Tượng hình)" />
+                    </div>
+                }
             </section>
             <!-- #endregion: Right Column -->
         </main>

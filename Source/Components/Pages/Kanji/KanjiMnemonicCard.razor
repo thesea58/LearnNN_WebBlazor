@@ -1,0 +1,161 @@
+@if (!string.IsNullOrWhiteSpace(Mnemonic))
+{
+    @if (Collapsible)
+    {
+        <div class="kj-mn-collapsible @(Compact ? "is-compact" : "")">
+            <button type="button"
+                    class="kj-mn-toggle"
+                    aria-expanded="@(isExpanded ? "true" : "false")"
+                    @onclick="ToggleExpanded">
+                <span class="kj-mn-toggle-left">
+                    <i class="bi bi-lightbulb-fill kj-mn-toggle-icon" aria-hidden="true"></i>
+                    <span>@ToggleLabel</span>
+                </span>
+                <i class="bi @(isExpanded ? "bi-chevron-up" : "bi-chevron-down")" aria-hidden="true"></i>
+            </button>
+
+            @if (isExpanded)
+            {
+                <div class="kj-mn-body kj-mn-collapse-content">
+                    @RenderMnemonicLines()
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="kj-mn-card @(Compact ? "is-compact" : "")">
+            <div class="kj-mn-head">
+                <span class="kj-mn-badge">
+                    <i class="bi bi-lightbulb-fill" aria-hidden="true"></i>
+                    <span>Cách nhớ mặt chữ</span>
+                </span>
+                <span class="kj-mn-subtitle">Bộ thủ &amp; Tượng hình</span>
+            </div>
+
+            <div class="kj-mn-body">
+                @RenderMnemonicLines()
+            </div>
+        </div>
+    }
+}
+
+@code {
+    #region Parameters
+
+    /// <summary>Mazii-style radical breakdown and visual mnemonic text for a Kanji character.</summary>
+    [Parameter]
+    public string? Mnemonic { get; set; }
+
+    /// <summary>Uses tighter spacing suitable for flashcards, lessons, and mobile writing views.</summary>
+    [Parameter]
+    public bool Compact { get; set; }
+
+    /// <summary>When true, renders collapsed behind a toggle button to preserve vertical screen space.</summary>
+    [Parameter]
+    public bool Collapsible { get; set; }
+
+    /// <summary>Label shown on the collapsible toggle button.</summary>
+    [Parameter]
+    public string ToggleLabel { get; set; } = "Mẹo nhớ mặt chữ (Bộ thủ & Tượng hình)";
+
+    #endregion
+
+    #region Private State
+
+    private bool isExpanded;
+    private string? lastMnemonic;
+
+    #endregion
+
+    #region Lifecycle & Helpers
+
+    protected override void OnParametersSet()
+    {
+        // Auto-collapse when navigating to a different Kanji character in collapsible mode
+        if (!string.Equals(lastMnemonic, Mnemonic, StringComparison.Ordinal))
+        {
+            lastMnemonic = Mnemonic;
+            isExpanded = false;
+        }
+    }
+
+    private void ToggleExpanded()
+    {
+        isExpanded = !isExpanded;
+    }
+
+    private RenderFragment RenderMnemonicLines() => __builder =>
+    {
+        var lines = ParseLines(Mnemonic);
+        for (int i = 0; i < lines.Count; i++)
+        {
+            var entry = lines[i];
+            <div @key="i" class="kj-mn-row @entry.RowClass">
+                @if (!string.IsNullOrEmpty(entry.Label))
+                {
+                    <div class="kj-mn-row-label">
+                        <i class="bi @entry.IconClass" aria-hidden="true"></i>
+                        <span>@entry.Label</span>
+                    </div>
+                    <p class="kj-mn-row-text">@entry.Body</p>
+                }
+                else
+                {
+                    <p class="kj-mn-row-text">@entry.Body</p>
+                }
+            </div>
+        }
+    };
+
+    private static List<MnemonicLine> ParseLines(string? text)
+    {
+        var result = new List<MnemonicLine>();
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return result;
+        }
+
+        var rawLines = text.Replace("\r\n", "\n").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        foreach (var line in rawLines)
+        {
+            int colonIdx = line.IndexOf(':');
+            if (colonIdx > 0 && colonIdx <= 40)
+            {
+                string label = line[..colonIdx].Trim();
+                string body = line[(colonIdx + 1)..].Trim();
+
+                if (!string.IsNullOrEmpty(body))
+                {
+                    string lower = label.ToLowerInvariant();
+                    string icon = lower switch
+                    {
+                        _ when lower.Contains("bộ thủ") => "bi-grid-1x2-fill",
+                        _ when lower.Contains("phân tích") || lower.Contains("chiết tự") => "bi-diagram-3-fill",
+                        _ when lower.Contains("mẹo") || lower.Contains("tượng hình") => "bi-stars",
+                        _ => "bi-bookmark-fill"
+                    };
+
+                    string rowClass = lower switch
+                    {
+                        _ when lower.Contains("bộ thủ") => "is-radical",
+                        _ when lower.Contains("phân tích") || lower.Contains("chiết tự") => "is-structure",
+                        _ when lower.Contains("mẹo") || lower.Contains("tượng hình") => "is-story",
+                        _ => string.Empty
+                    };
+
+                    result.Add(new MnemonicLine(label, body, icon, rowClass));
+                    continue;
+                }
+            }
+
+            result.Add(new MnemonicLine(string.Empty, line, "bi-lightbulb", string.Empty));
+        }
+
+        return result;
+    }
+
+    private sealed record MnemonicLine(string Label, string Body, string IconClass, string RowClass);
+
+    #endregion
+}

@@ -288,3 +288,23 @@
         font-size: 0.82rem;
     }
 }
+
+/* Mobile Landscape Compact Canvas & Controls (height <= 540px; never affects PC >= 1024x768) */
+@media (orientation: landscape) and (max-height: 540px) {
+    .kj-pad-wrapper {
+        gap: 0.45rem;
+        max-width: 100%;
+    }
+
+    .kj-canvas-stage {
+        width: min(100%, calc(100dvh - 175px), 235px);
+        max-width: 100%;
+        max-height: calc(100dvh - 175px);
+        margin: 0 auto;
+        border-radius: 14px;
+    }
+
+    .kj-pad-toolbar {
+        gap: 0.35rem;
+    }
+}

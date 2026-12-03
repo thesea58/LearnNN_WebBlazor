@@ -66,3 +66,27 @@
         transform: scale(0.92);
     }
 }
+
+
+/* Compact Bottom Navigation on Phone Landscape (height <= 540px; never affects PC >= 1024px) */
+@media (max-width: 1023.98px) and (orientation: landscape) and (max-height: 540px) {
+    .mobile-bottom-nav {
+        height: calc(3rem + env(safe-area-inset-bottom, 0px));
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    .mobile-bottom-nav ::deep .bottom-nav-item {
+        flex-direction: row;
+        gap: 0.35rem;
+    }
+
+    .mobile-bottom-nav ::deep .bottom-nav-icon {
+        font-size: 1.05rem;
+        margin-bottom: 0;
+    }
+
+    .mobile-bottom-nav ::deep .bottom-nav-label {
+        font-size: 0.74rem;
+    }
+}

@@ -106,3 +106,15 @@ main {
         padding-right: max(1rem, env(safe-area-inset-right, 0px));
     }
 }
+
+
+/* Compact Top Bar on Phone Landscape (height <= 540px; never affects PC >= 1024px) */
+@media (max-width: 1023.98px) and (orientation: landscape) and (max-height: 540px) {
+    .top-row {
+        height: 3rem;
+    }
+
+    main {
+        padding-bottom: calc(3.3rem + env(safe-area-inset-bottom, 0px));
+    }
+}

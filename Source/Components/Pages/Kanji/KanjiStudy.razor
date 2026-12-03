@@ -58,6 +58,23 @@
         {
             <!-- #region: Study Setup Screen -->
             <div class="kj-setup-wrap">
+                <a href="@(selectedGroupId > 0 ? $"/kanji/lessons?groupId={selectedGroupId}" : "/kanji/lessons")"
+                   class="kj-card d-flex align-items-center justify-content-between gap-3 text-decoration-none"
+                   style="border-color: color-mix(in srgb, var(--kj-accent) 45%, transparent); color: var(--kj-text);">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kj-mode-icon mb-0" style="background: var(--kj-accent-soft); color: var(--kj-accent); flex-shrink: 0;">
+                            <i class="bi bi-journal-check"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Học theo bài (5 chữ / bài)</div>
+                            <div class="small" style="color: var(--kj-text-secondary);">
+                                Chia nhóm theo đúng thứ tự dữ liệu, luyện viết theo nét xanh → đỏ &amp; trắc nghiệm ghi nhớ từng bước.
+                            </div>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-right fs-5" style="color: var(--kj-accent);"></i>
+                </a>
+
                 <div class="kj-card">
                     <h2 class="h6 fw-bold mb-3">
                         <i class="bi bi-sliders me-2" style="color: var(--kj-accent);"></i>Thiết lập phiên ôn tập
@@ -296,6 +313,13 @@
                                     </div>
                                 }
                             </div>
+
+                            @if (!string.IsNullOrWhiteSpace(CurrentCard.Mnemonic))
+                            {
+                                <div class="mt-2" @onclick:stopPropagation="true">
+                                    <KanjiMnemonicCard Mnemonic="@CurrentCard.Mnemonic" Compact="true" />
+                                </div>
+                            }
                         </div>
                     }
                 </div>
@@ -432,6 +456,13 @@
                             <span @key="clue" class="kj-drill-clue-chip">@clue</span>
                         }
                     </div>
+
+                    @if (drillRevealed && !string.IsNullOrWhiteSpace(CurrentCard.Mnemonic))
+                    {
+                        <div class="mt-3">
+                            <KanjiMnemonicCard Mnemonic="@CurrentCard.Mnemonic" Compact="true" />
+                        </div>
+                    }
                 </div>
 
                 <div class="kj-card">

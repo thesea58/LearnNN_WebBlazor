@@ -333,9 +333,22 @@ html[data-kanji-theme="light"] .kj-chip-mark-active {
     }
 
     .kj-group-picker {
-        max-width: 175px;
+        width: 100%;
+        min-width: 0;
+        max-width: 150px;
         font-size: 16px !important;
-        padding: 0.3rem 2rem 0.3rem 0.65rem;
+        padding: 0.3rem 1.75rem 0.3rem 0.55rem;
+        background-position: right 0.55rem center;
+    }
+
+    .kj-home-actions {
+        gap: 0.2rem;
+    }
+
+    .kj-home-actions .kj-icon-btn {
+        padding: 0;
+        min-width: 44px;
+        min-height: 44px;
     }
 
     .kj-grid-stage {
@@ -360,5 +373,34 @@ html[data-kanji-theme="light"] .kj-chip-mark-active {
 
     .kj-search-input {
         font-size: 16px !important;
+    }
+}
+
+/* Mobile Landscape Grid Density & Safe-Area (height <= 540px; never affects PC >= 1024x768) */
+@media (orientation: landscape) and (max-height: 540px) {
+    .kj-home-subbar {
+        padding: 0.35rem max(0.85rem, env(safe-area-inset-right, 0px)) 0.25rem max(0.85rem, env(safe-area-inset-left, 0px));
+    }
+
+    .kj-grid-stage {
+        padding: 0.25rem max(0.75rem, env(safe-area-inset-right, 0px)) calc(4.2rem + env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
+    }
+
+    .kj-kanji-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .kj-kanji-char {
+        font-size: 1.85rem;
+    }
+
+    .kj-bottom-search-bar {
+        padding: 0.35rem max(0.85rem, env(safe-area-inset-right, 0px)) max(0.4rem, env(safe-area-inset-bottom, 0px)) max(0.85rem, env(safe-area-inset-left, 0px));
+    }
+
+    .kj-search-input {
+        min-height: 42px;
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
     }
 }

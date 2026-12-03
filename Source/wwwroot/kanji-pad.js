@@ -5,6 +5,7 @@
  */
 
 const padInstances = new WeakMap();
+const guidedInstances = new WeakMap();
 const animTimers = new WeakMap();
 const swipeInstances = new WeakMap();
 const SETTINGS_KEY = 'learnnn_kanji_settings_v1';
@@ -550,4 +551,547 @@ export function destroySwipeNavigation(rootEl) {
     rootEl.removeEventListener('touchcancel', handlers.onTouchCancel);
     rootEl.removeEventListener('touchend', handlers.onTouchEnd);
     swipeInstances.delete(rootEl);
+}
+
+/* ==========================================================================
+   Guided Stroke-by-Stroke Tracing Engine (Green Start Dot -> Red End Dot)
+   ========================================================================== */
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/**
+ * Samples N evenly spaced points along an SVG path normalized into [0..1] viewBox space.
+ */
+function sampleSvgPath(pathData, viewBoxSize = 109, samples = 24) {
+    const tempSvg = document.createElementNS(SVG_NS, 'svg');
+    tempSvg.setAttribute('viewBox', `0 0 ${viewBoxSize} ${viewBoxSize}`);
+    tempSvg.style.position = 'absolute';
+    tempSvg.style.width = '0';
+    tempSvg.style.height = '0';
+    tempSvg.style.visibility = 'hidden';
+
+    const pathEl = document.createElementNS(SVG_NS, 'path');
+    pathEl.setAttribute('d', pathData);
+    tempSvg.appendChild(pathEl);
+    document.body.appendChild(tempSvg);
+
+    const totalLen = pathEl.getTotalLength();
+    const pts = [];
+    for (let i = 0; i < samples; i++) {
+        const dist = samples > 1 ? (totalLen * i) / (samples - 1) : 0;
+        const p = pathEl.getPointAtLength(dist);
+        pts.push({ x: p.x / viewBoxSize, y: p.y / viewBoxSize });
+    }
+
+    document.body.removeChild(tempSvg);
+    return {
+        pathData,
+        lengthNorm: totalLen / viewBoxSize,
+        pts,
+        start: pts[0],
+        end: pts[pts.length - 1]
+    };
+}
+
+function ptDist(a, b) {
+    const dx = a.x - b.x;
+    const dy = a.y - b.y;
+    return Math.hypot(dx, dy);
+}
+
+function polylineLength(pts) {
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) {
+        total += ptDist(pts[i - 1], pts[i]);
+    }
+    return total;
+}
+
+function resamplePolyline(pts, count = 16) {
+    if (!pts || pts.length === 0) return [];
+    if (pts.length === 1) return Array.from({ length: count }, () => pts[0]);
+
+    const total = polylineLength(pts);
+    if (total < 1e-6) return Array.from({ length: count }, () => pts[0]);
+
+    const step = total / (count - 1);
+    const out = [pts[0]];
+    let accum = 0;
+    let prev = pts[0];
+
+    for (let i = 1; i < pts.length && out.length < count; i++) {
+        let cur = pts[i];
+        let segLen = ptDist(prev, cur);
+        while (accum + segLen >= step && out.length < count) {
+            const ratio = (step - accum) / Math.max(segLen, 1e-6);
+            const nx = prev.x + ratio * (cur.x - prev.x);
+            const ny = prev.y + ratio * (cur.y - prev.y);
+            const np = { x: nx, y: ny };
+            out.push(np);
+            prev = np;
+            segLen = ptDist(prev, cur);
+            accum = 0;
+        }
+        accum += segLen;
+        prev = cur;
+    }
+
+    while (out.length < count) {
+        out.push(pts[pts.length - 1]);
+    }
+    return out;
+}
+
+/**
+ * Evaluates whether a drawn stroke reasonably matches the target KanjiVG stroke in position, direction, and shape.
+ */
+function evaluateStrokeMatch(userPts, refStroke) {
+    if (!userPts || userPts.length < 2 || !refStroke) return false;
+
+    const uStart = userPts[0];
+    const uEnd = userPts[userPts.length - 1];
+    const rStart = refStroke.start;
+    const rEnd = refStroke.end;
+
+    const dStart = ptDist(uStart, rStart);
+    const dEnd = ptDist(uEnd, rEnd);
+    const revStart = ptDist(uStart, rEnd);
+    const revEnd = ptDist(uEnd, rStart);
+
+    const userLen = polylineLength(userPts);
+    const refLen = refStroke.lengthNorm;
+
+    // Resample user stroke and measure average closest distance to reference stroke points
+    const sampledUser = resamplePolyline(userPts, 16);
+    let sumDev = 0;
+    for (const up of sampledUser) {
+        let minD = Infinity;
+        for (const rp of refStroke.pts) {
+            const d = ptDist(up, rp);
+            if (d < minD) minD = d;
+        }
+        sumDev += minD;
+    }
+    const meanDev = sumDev / sampledUser.length;
+
+    // Short strokes (dots / short ticks) allow looser endpoint tolerance
+    if (refLen < 0.14) {
+        return dStart <= 0.25 && dEnd <= 0.27 && meanDev <= 0.18 && userLen >= 0.015;
+    }
+
+    // Check forward direction against reversed drawing
+    const forwardErr = dStart + dEnd;
+    const reverseErr = revStart + revEnd;
+    if (forwardErr > reverseErr + 0.03) {
+        return false;
+    }
+
+    // Ensure user did not draw a tiny dot for a long stroke or wildly overshoot
+    if (userLen < refLen * 0.40 || userLen > refLen * 2.25) {
+        return false;
+    }
+
+    return dStart <= 0.23 && dEnd <= 0.25 && meanDev <= 0.155;
+}
+
+/**
+ * Initializes the guided stroke-by-stroke tracing canvas with green start dot, red end dot, and validation.
+ * @param {HTMLCanvasElement} canvas
+ * @param {string[]} pathDataList - KanjiVG SVG path d strings in stroke order.
+ * @param {{ hideGuide?: boolean, soundEnabled?: boolean, freeMode?: boolean, lightTheme?: boolean }} options
+ * @param {any} dotNetRef
+ */
+export function initGuidedPad(canvas, pathDataList, options = {}, dotNetRef = null) {
+    if (!canvas) return;
+    destroyGuidedPad(canvas);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const viewBoxSize = 109;
+    const padInset = 0.075; // Breathing margin around 109x109 KanjiVG box
+    const strokes = (pathDataList || []).map((d) => sampleSvgPath(d, viewBoxSize, 24));
+
+    const state = {
+        canvas,
+        ctx,
+        strokes,
+        viewBoxSize,
+        padInset,
+        currentIndex: 0,
+        missCountOnCurrent: 0,
+        revealHintOnCurrent: false,
+        hideGuide: !!options.hideGuide,
+        soundEnabled: options.soundEnabled !== false,
+        freeMode: !!options.freeMode || strokes.length === 0,
+        lightTheme: !!options.lightTheme,
+        dotNetRef,
+        drawing: false,
+        activePts: [],
+        freeStrokes: [],
+        flashWrongPts: null,
+        flashTimer: null,
+        animRaf: null,
+        animProgress: -1,
+        completed: false,
+        resizeObserver: null
+    };
+
+    const toStrokeSpace = (evt) => {
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(rect.width, 1);
+        const h = Math.max(rect.height, 1);
+        const scale = 1 - 2 * state.padInset;
+        return {
+            x: ((evt.clientX - rect.left) / w - state.padInset) / scale,
+            y: ((evt.clientY - rect.top) / h - state.padInset) / scale
+        };
+    };
+
+    const strokeToCanvas = (pt, w, h) => {
+        const scale = 1 - 2 * state.padInset;
+        return {
+            x: (state.padInset + pt.x * scale) * w,
+            y: (state.padInset + pt.y * scale) * h
+        };
+    };
+
+    const drawSvgPathOnCtx = (pathData, strokeStyle, lineWidthRatio, w, h, clipFraction = 1) => {
+        const scale = (1 - 2 * state.padInset) * (w / state.viewBoxSize);
+        const offsetX = state.padInset * w;
+        const offsetY = state.padInset * h;
+
+        ctx.save();
+        ctx.translate(offsetX, offsetY);
+        ctx.scale(scale, scale);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidthRatio;
+
+        if (clipFraction >= 0.999) {
+            const p2d = new Path2D(pathData);
+            ctx.stroke(p2d);
+        } else {
+            // Animate partial stroke using pre-sampled points for buttery 60fps progress
+            const strokeObj = state.strokes[state.currentIndex];
+            if (strokeObj && strokeObj.pts.length > 1) {
+                const maxIdx = Math.max(1, Math.floor(clipFraction * (strokeObj.pts.length - 1)));
+                ctx.beginPath();
+                ctx.moveTo(strokeObj.pts[0].x * state.viewBoxSize, strokeObj.pts[0].y * state.viewBoxSize);
+                for (let i = 1; i <= maxIdx; i++) {
+                    ctx.lineTo(strokeObj.pts[i].x * state.viewBoxSize, strokeObj.pts[i].y * state.viewBoxSize);
+                }
+                ctx.stroke();
+            }
+        }
+        ctx.restore();
+    };
+
+    const drawPolyline = (pts, strokeStyle, pxWidth, w, h) => {
+        if (!pts || pts.length === 0) return;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = strokeStyle;
+        ctx.fillStyle = strokeStyle;
+        ctx.lineWidth = pxWidth;
+
+        const first = strokeToCanvas(pts[0], w, h);
+        if (pts.length === 1) {
+            ctx.beginPath();
+            ctx.arc(first.x, first.y, pxWidth * 0.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            return;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(first.x, first.y);
+        for (let i = 1; i < pts.length - 1; i++) {
+            const cur = strokeToCanvas(pts[i], w, h);
+            const nxt = strokeToCanvas(pts[i + 1], w, h);
+            ctx.quadraticCurveTo(cur.x, cur.y, (cur.x + nxt.x) / 2, (cur.y + nxt.y) / 2);
+        }
+        const last = strokeToCanvas(pts[pts.length - 1], w, h);
+        ctx.lineTo(last.x, last.y);
+        ctx.stroke();
+        ctx.restore();
+    };
+
+    const render = () => {
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (w <= 0 || h <= 0) return;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const guideColor = state.lightTheme ? 'rgba(100, 116, 139, 0.36)' : '#6E7789';
+        const doneColor = state.lightTheme ? '#1E2430' : '#F1F5F9';
+        const activeInkColor = state.lightTheme ? '#D95338' : '#FFFFFF';
+        const animColor = '#5AA3E0';
+
+        // 1. Draw guide strokes (visible in guided mode, or for hinted current stroke in recall mode)
+        if (!state.freeMode) {
+            for (let i = state.currentIndex; i < state.strokes.length; i++) {
+                const shouldShow = !state.hideGuide || (i === state.currentIndex && state.revealHintOnCurrent);
+                if (shouldShow) {
+                    drawSvgPathOnCtx(state.strokes[i].pathData, guideColor, 7.6, w, h);
+                }
+            }
+
+            // 2. Draw completed strokes in crisp bright ink
+            for (let i = 0; i < state.currentIndex && i < state.strokes.length; i++) {
+                drawSvgPathOnCtx(state.strokes[i].pathData, doneColor, 7.8, w, h);
+            }
+
+            // 3. Draw animated blue play hint when triggered by blue Play button
+            if (state.animProgress >= 0 && state.currentIndex < state.strokes.length) {
+                drawSvgPathOnCtx(state.strokes[state.currentIndex].pathData, animColor, 8.2, w, h, state.animProgress);
+            }
+
+            // 4. Draw GREEN start dot and RED end dot on the current stroke (matching user's example images!)
+            if (!state.completed && state.currentIndex < state.strokes.length) {
+                const showDots = !state.hideGuide || state.revealHintOnCurrent;
+                if (showDots) {
+                    const cur = state.strokes[state.currentIndex];
+                    const sPt = strokeToCanvas(cur.start, w, h);
+                    const ePt = strokeToCanvas(cur.end, w, h);
+                    const dotR = Math.max(5.5, w * 0.022);
+
+                    // Red end dot first so if very short stroke, green start dot stays visible on top
+                    ctx.beginPath();
+                    ctx.arc(ePt.x, ePt.y, dotR, 0, Math.PI * 2);
+                    ctx.fillStyle = '#F02D3A';
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(sPt.x, sPt.y, dotR, 0, Math.PI * 2);
+                    ctx.fillStyle = '#1CE04D';
+                    ctx.fill();
+                }
+            }
+        } else {
+            // Free mode (offline fallback): render user's freehand strokes
+            for (const fs of state.freeStrokes) {
+                drawPolyline(fs, doneColor, Math.max(8, w * 0.045), w, h);
+            }
+        }
+
+        // 5. Render brief wrong-stroke red flash if any
+        if (state.flashWrongPts) {
+            drawPolyline(state.flashWrongPts, 'rgba(244, 63, 94, 0.85)', Math.max(8, w * 0.048), w, h);
+        }
+
+        // 6. Render currently active pointer stroke
+        if (state.activePts.length > 0) {
+            drawPolyline(state.activePts, activeInkColor, Math.max(9, w * 0.052), w, h);
+        }
+    };
+
+    const resizeCanvas = () => {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const tw = Math.round(rect.width * dpr);
+        const th = Math.round(rect.height * dpr);
+        if (canvas.width !== tw || canvas.height !== th) {
+            canvas.width = tw;
+            canvas.height = th;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        render();
+    };
+
+    const onPointerDown = (evt) => {
+        if (state.completed) return;
+        if (evt.button !== undefined && evt.button !== 0 && evt.pointerType === 'mouse') return;
+        evt.preventDefault();
+
+        if (canvas.setPointerCapture) {
+            try { canvas.setPointerCapture(evt.pointerId); } catch { }
+        }
+
+        // Cancel running stroke demo animation as soon as user starts drawing
+        if (state.animRaf) {
+            cancelAnimationFrame(state.animRaf);
+            state.animRaf = null;
+            state.animProgress = -1;
+        }
+
+        state.drawing = true;
+        state.activePts = [toStrokeSpace(evt)];
+        render();
+    };
+
+    const onPointerMove = (evt) => {
+        if (!state.drawing) return;
+        evt.preventDefault();
+
+        const pt = toStrokeSpace(evt);
+        const last = state.activePts[state.activePts.length - 1];
+        if (ptDist(pt, last) < 0.004) return;
+        state.activePts.push(pt);
+        render();
+    };
+
+    const onPointerUp = (evt) => {
+        if (!state.drawing) return;
+        if (evt && canvas.releasePointerCapture) {
+            try { canvas.releasePointerCapture(evt.pointerId); } catch { }
+        }
+
+        state.drawing = false;
+        const drawn = state.activePts;
+        state.activePts = [];
+
+        if (state.freeMode) {
+            if (drawn.length > 0) {
+                state.freeStrokes.push(drawn);
+                if (state.dotNetRef) {
+                    state.dotNetRef.invokeMethodAsync('OnFreeStrokeCountChanged', state.freeStrokes.length).catch(() => {});
+                }
+            }
+            render();
+            return;
+        }
+
+        if (state.currentIndex >= state.strokes.length) {
+            render();
+            return;
+        }
+
+        const targetStroke = state.strokes[state.currentIndex];
+        const matched = evaluateStrokeMatch(drawn, targetStroke);
+
+        if (matched) {
+            state.currentIndex++;
+            state.missCountOnCurrent = 0;
+            state.revealHintOnCurrent = false;
+            render();
+
+            if (state.currentIndex >= state.strokes.length) {
+                state.completed = true;
+                if (state.soundEnabled) playFeedbackTone('write');
+                if (state.dotNetRef) {
+                    state.dotNetRef.invokeMethodAsync('OnGuidedKanjiCompleted').catch(() => {});
+                }
+            } else {
+                if (state.soundEnabled) playFeedbackTone('tap');
+                if (state.dotNetRef) {
+                    state.dotNetRef.invokeMethodAsync('OnGuidedStrokeAccepted', state.currentIndex, state.strokes.length).catch(() => {});
+                }
+            }
+        } else {
+            state.missCountOnCurrent++;
+            if (state.hideGuide && state.missCountOnCurrent >= 2) {
+                state.revealHintOnCurrent = true;
+            }
+            if (state.soundEnabled) playFeedbackTone('error');
+
+            state.flashWrongPts = drawn;
+            render();
+
+            if (state.flashTimer) clearTimeout(state.flashTimer);
+            state.flashTimer = setTimeout(() => {
+                state.flashWrongPts = null;
+                render();
+            }, 260);
+
+            if (state.dotNetRef) {
+                state.dotNetRef.invokeMethodAsync('OnGuidedStrokeMissed', state.missCountOnCurrent, state.revealHintOnCurrent).catch(() => {});
+            }
+        }
+    };
+
+    canvas.addEventListener('pointerdown', onPointerDown, { passive: false });
+    canvas.addEventListener('pointermove', onPointerMove, { passive: false });
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
+
+    if (typeof ResizeObserver !== 'undefined') {
+        state.resizeObserver = new ResizeObserver(() => resizeCanvas());
+        state.resizeObserver.observe(canvas);
+    }
+
+    state.render = render;
+    state.handlers = { onPointerDown, onPointerMove, onPointerUp };
+    guidedInstances.set(canvas, state);
+    resizeCanvas();
+}
+
+/**
+ * Animates the current active stroke from green start dot to red end dot in sky-blue.
+ */
+export function playGuidedCurrentStroke(canvas) {
+    const state = guidedInstances.get(canvas);
+    if (!state || state.freeMode || state.completed || state.currentIndex >= state.strokes.length) return;
+
+    // Reveal the hint dots when user taps the Play help button in recall mode
+    state.revealHintOnCurrent = true;
+
+    if (state.animRaf) cancelAnimationFrame(state.animRaf);
+
+    const startTime = performance.now();
+    const duration = 560;
+
+    const tick = (now) => {
+        const t = Math.min(1, (now - startTime) / duration);
+        state.animProgress = t;
+        state.render();
+
+        if (t < 1) {
+            state.animRaf = requestAnimationFrame(tick);
+        } else {
+            setTimeout(() => {
+                state.animProgress = -1;
+                state.animRaf = null;
+                state.render();
+            }, 260);
+        }
+    };
+
+    state.animRaf = requestAnimationFrame(tick);
+}
+
+/**
+ * Clears freehand strokes or restarts guided tracing from stroke 1.
+ */
+export function resetGuidedPad(canvas) {
+    const state = guidedInstances.get(canvas);
+    if (!state) return;
+
+    state.currentIndex = 0;
+    state.missCountOnCurrent = 0;
+    state.revealHintOnCurrent = false;
+    state.completed = false;
+    state.activePts = [];
+    state.freeStrokes = [];
+    state.flashWrongPts = null;
+    state.animProgress = -1;
+    state.render();
+}
+
+/**
+ * Detaches all guided pad listeners, animation frames, and observers cleanly.
+ */
+export function destroyGuidedPad(canvas) {
+    const state = guidedInstances.get(canvas);
+    if (!state) return;
+
+    if (state.animRaf) cancelAnimationFrame(state.animRaf);
+    if (state.flashTimer) clearTimeout(state.flashTimer);
+
+    const { onPointerDown, onPointerMove, onPointerUp } = state.handlers || {};
+    if (onPointerDown) canvas.removeEventListener('pointerdown', onPointerDown);
+    if (onPointerMove) canvas.removeEventListener('pointermove', onPointerMove);
+    if (onPointerUp) {
+        canvas.removeEventListener('pointerup', onPointerUp);
+        canvas.removeEventListener('pointercancel', onPointerUp);
+    }
+
+    if (state.resizeObserver) state.resizeObserver.disconnect();
+    guidedInstances.delete(canvas);
 }
