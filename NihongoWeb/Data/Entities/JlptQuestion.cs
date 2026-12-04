@@ -67,6 +67,10 @@ public class JlptQuestion
     [MaxLength(600)]
     public string? OptionsKanjiJson { get; set; }
 
+    /// <summary>Optional JSON array of 4 Vietnamese translations for each answer option, revealed after answering (used in Mondai 3).</summary>
+    [MaxLength(1200)]
+    public string? OptionsMeaningViJson { get; set; }
+
     /// <summary>1-based index (1..4) of the correct option.</summary>
     public int CorrectOption { get; set; } = 1;
 

@@ -140,6 +140,9 @@ public class JlptQuestionItemDto
     /// <summary>Optional 4 Kanji option forms revealed strictly during explanation/review (e.g., Mondai 3).</summary>
     public List<string>? OptionsKanji { get; set; }
 
+    /// <summary>Optional 4 Vietnamese translations for the options, revealed after answering (e.g., Mondai 3).</summary>
+    public List<string>? OptionsMeaningVi { get; set; }
+
     /// <summary>1-based correct option index (1..4) matching <see cref="Options"/>.</summary>
     public int CorrectOption { get; set; }
 
@@ -183,6 +186,20 @@ public class JlptQuestionItemDto
     }
 
     /// <summary>
+    /// Returns the Vietnamese translation for the given 1-based option index when present.
+    /// </summary>
+    public string? GetOptionMeaningVi(int oneBasedOption)
+    {
+        if (OptionsMeaningVi is null || oneBasedOption < 1 || oneBasedOption > OptionsMeaningVi.Count)
+        {
+            return null;
+        }
+
+        string meaning = OptionsMeaningVi[oneBasedOption - 1];
+        return string.IsNullOrWhiteSpace(meaning) ? null : meaning;
+    }
+
+    /// <summary>
     /// Formats a 1-based option with its Kanji annotation in Japanese brackets when distinct (used strictly in post-answer explanations).
     /// </summary>
     public string FormatOptionWithKanji(int oneBasedOption)
@@ -198,7 +215,7 @@ public class JlptQuestionItemDto
     }
 
     /// <summary>
-    /// Randomizes the order of <see cref="Options"/> (and keeps <see cref="OptionsKanji"/> aligned)
+    /// Randomizes the order of <see cref="Options"/> (and keeps <see cref="OptionsKanji"/> and <see cref="OptionsMeaningVi"/> aligned)
     /// while updating <see cref="CorrectOption"/> to the new 1-based position so learners cannot memorize answer slots.
     /// </summary>
     public void ShuffleAnswerOptions()
@@ -222,10 +239,12 @@ public class JlptQuestionItemDto
             (perm[i], perm[j]) = (perm[j], perm[i]);
         }
 
-        // B. Apply the same permutation to Options and optional OptionsKanji, then remap CorrectOption
+        // B. Apply the same permutation to Options, optional OptionsKanji, and optional OptionsMeaningVi, then remap CorrectOption
         var shuffledOptions = new List<string>(count);
         bool hasAlignedKanji = OptionsKanji is not null && OptionsKanji.Count == count;
         var shuffledKanji = hasAlignedKanji ? new List<string>(count) : null;
+        bool hasAlignedMeanings = OptionsMeaningVi is not null && OptionsMeaningVi.Count == count;
+        var shuffledMeanings = hasAlignedMeanings ? new List<string>(count) : null;
         int originalCorrectZeroBased = CorrectOption - 1;
         int newCorrectOneBased = CorrectOption;
 
@@ -236,6 +255,10 @@ public class JlptQuestionItemDto
             if (shuffledKanji is not null)
             {
                 shuffledKanji.Add(OptionsKanji![oldIdx]);
+            }
+            if (shuffledMeanings is not null)
+            {
+                shuffledMeanings.Add(OptionsMeaningVi![oldIdx]);
             }
             if (oldIdx == originalCorrectZeroBased)
             {
@@ -248,6 +271,49 @@ public class JlptQuestionItemDto
         {
             OptionsKanji = shuffledKanji;
         }
+        if (shuffledMeanings is not null)
+        {
+            OptionsMeaningVi = shuffledMeanings;
+        }
         CorrectOption = newCorrectOneBased;
     }
+}
+
+/// <summary>
+/// Editable form model for updating a single JLPT question during practice, mock exam, or review.
+/// <para>VN: Mô hình biểu mẫu chỉnh sửa trực tiếp một câu hỏi JLPT trong lúc luyện tập, thi thử hoặc xem lại.</para>
+/// </summary>
+public class JlptQuestionEditModel
+{
+    public int Id { get; set; }
+    public int QuestionNumber { get; set; }
+    public int MondaiType { get; set; } = 1;
+    public string Sentence { get; set; } = string.Empty;
+    public string? SentenceFurigana { get; set; }
+    public string? SentenceTranslationVi { get; set; }
+    public string TargetText { get; set; } = string.Empty;
+
+    public string Option1 { get; set; } = string.Empty;
+    public string Option2 { get; set; } = string.Empty;
+    public string Option3 { get; set; } = string.Empty;
+    public string Option4 { get; set; } = string.Empty;
+
+    public string OptionKanji1 { get; set; } = string.Empty;
+    public string OptionKanji2 { get; set; } = string.Empty;
+    public string OptionKanji3 { get; set; } = string.Empty;
+    public string OptionKanji4 { get; set; } = string.Empty;
+
+    public string OptionMeaningVi1 { get; set; } = string.Empty;
+    public string OptionMeaningVi2 { get; set; } = string.Empty;
+    public string OptionMeaningVi3 { get; set; } = string.Empty;
+    public string OptionMeaningVi4 { get; set; } = string.Empty;
+
+    /// <summary>1-based index (1..4) of the correct option.</summary>
+    public int CorrectOption { get; set; } = 1;
+
+    public string KanjiWord { get; set; } = string.Empty;
+    public string Reading { get; set; } = string.Empty;
+    public string HanViet { get; set; } = string.Empty;
+    public string MeaningVi { get; set; } = string.Empty;
+    public string Explanation { get; set; } = string.Empty;
 }

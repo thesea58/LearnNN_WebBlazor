@@ -319,9 +319,15 @@ public class JlptService(
         var existingSet = state.ExamSets.FirstOrDefault(s => s.Code == setCode);
         if (existingSet is not null)
         {
-            int count = state.Questions.Count(q => q.JlptExamSetId == existingSet.Id);
-            if (count >= expectedCount)
+            var existingQuestions = state.Questions.Where(q => q.JlptExamSetId == existingSet.Id).ToList();
+            if (existingQuestions.Count >= expectedCount)
             {
+                // Backfill 4-option Vietnamese translations for existing IndexedDB users on Mondai 3 without overwriting custom edits
+                if (string.Equals(setCode, DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase)
+                    && existingQuestions.All(q => string.IsNullOrWhiteSpace(q.OptionsMeaningViJson)))
+                {
+                    await BackfillOptionMeaningsAsync(existingQuestions, seedUrl);
+                }
                 return;
             }
         }
@@ -343,6 +349,38 @@ public class JlptService(
         catch (Exception ex)
         {
             logger.LogError(ex, "Unexpected error while seeding JLPT dataset {SetCode} from {SeedUrl}.", setCode, seedUrl);
+        }
+    }
+
+    private async Task BackfillOptionMeaningsAsync(List<JlptQuestion> existingQuestions, string seedUrl)
+    {
+        try
+        {
+            string rawJson = await httpClient.GetStringAsync(seedUrl);
+            var payload = JsonSerializer.Deserialize<JlptExamSetJsonDto>(rawJson.Trim().TrimStart('\uFEFF'), ReadJsonOptions);
+            if (payload is null || payload.Questions.Count == 0) return;
+
+            var byNum = existingQuestions.ToDictionary(q => q.QuestionNumber);
+            int updated = 0;
+            foreach (var dto in payload.Questions)
+            {
+                if (dto.OptionsMeaningVi is not { Count: >= 4 }) continue;
+                if (byNum.TryGetValue(dto.Number, out var target) && string.IsNullOrWhiteSpace(target.OptionsMeaningViJson))
+                {
+                    target.OptionsMeaningViJson = SerializeOptionList(dto.OptionsMeaningVi);
+                    updated++;
+                }
+            }
+
+            if (updated > 0)
+            {
+                await SaveStateAsync();
+                logger.LogInformation("Backfilled 4-option Vietnamese translations for {Count} Mondai 3 questions.", updated);
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not backfill Mondai 3 option translations from {SeedUrl}.", seedUrl);
         }
     }
 
@@ -483,6 +521,98 @@ public class JlptService(
             .OrderBy(q => q.QuestionNumber)
             .Select(MapToDto)
             .ToList();
+    }
+
+    /// <inheritdoc />
+    public async Task<JlptQuestionItemDto?> GetQuestionByIdAsync(int questionId)
+    {
+        var state = await EnsureLoadedAsync();
+        var entity = state.Questions.FirstOrDefault(q => q.Id == questionId);
+        return entity is null ? null : MapToDto(entity);
+    }
+
+    /// <inheritdoc />
+    public async Task<(bool Success, string Message, JlptQuestionItemDto? UpdatedQuestion)> UpdateQuestionAsync(JlptQuestionEditModel model)
+    {
+        // A. Validate required fields before mutating persisted browser state
+        if (model is null || model.Id <= 0)
+        {
+            return (false, "Không xác định được câu hỏi cần chỉnh sửa.", null);
+        }
+
+        string sentence = (model.Sentence ?? string.Empty).Trim();
+        if (string.IsNullOrWhiteSpace(sentence))
+        {
+            return (false, "Nội dung câu hỏi tiếng Nhật không được để trống.", null);
+        }
+
+        string[] opts =
+        [
+            (model.Option1 ?? string.Empty).Trim(),
+            (model.Option2 ?? string.Empty).Trim(),
+            (model.Option3 ?? string.Empty).Trim(),
+            (model.Option4 ?? string.Empty).Trim()
+        ];
+
+        if (opts.Any(string.IsNullOrWhiteSpace))
+        {
+            return (false, "Cần nhập đầy đủ cả 4 đáp án lựa chọn.", null);
+        }
+
+        if (model.CorrectOption < 1 || model.CorrectOption > 4)
+        {
+            return (false, "Đáp án đúng phải nằm trong khoảng từ 1 đến 4.", null);
+        }
+
+        // B. Locate entity in state and apply updates while preserving learner progress
+        var state = await EnsureLoadedAsync();
+        var entity = state.Questions.FirstOrDefault(q => q.Id == model.Id);
+        if (entity is null)
+        {
+            return (false, "Không tìm thấy câu hỏi trong ngân hàng dữ liệu.", null);
+        }
+
+        entity.Sentence = sentence;
+        entity.SentenceFurigana = string.IsNullOrWhiteSpace(model.SentenceFurigana) ? null : model.SentenceFurigana.Trim();
+        entity.SentenceTranslationVi = string.IsNullOrWhiteSpace(model.SentenceTranslationVi) ? null : model.SentenceTranslationVi.Trim();
+        entity.TargetText = string.IsNullOrWhiteSpace(model.TargetText) ? entity.TargetText : model.TargetText.Trim();
+        entity.Option1 = opts[0];
+        entity.Option2 = opts[1];
+        entity.Option3 = opts[2];
+        entity.Option4 = opts[3];
+
+        var kanjiList = new List<string>
+        {
+            (model.OptionKanji1 ?? string.Empty).Trim(),
+            (model.OptionKanji2 ?? string.Empty).Trim(),
+            (model.OptionKanji3 ?? string.Empty).Trim(),
+            (model.OptionKanji4 ?? string.Empty).Trim()
+        };
+        entity.OptionsKanjiJson = kanjiList.Any(s => !string.IsNullOrWhiteSpace(s))
+            ? SerializeOptionList(kanjiList)
+            : null;
+
+        var meaningList = new List<string>
+        {
+            (model.OptionMeaningVi1 ?? string.Empty).Trim(),
+            (model.OptionMeaningVi2 ?? string.Empty).Trim(),
+            (model.OptionMeaningVi3 ?? string.Empty).Trim(),
+            (model.OptionMeaningVi4 ?? string.Empty).Trim()
+        };
+        entity.OptionsMeaningViJson = meaningList.Any(s => !string.IsNullOrWhiteSpace(s))
+            ? SerializeOptionList(meaningList)
+            : null;
+
+        entity.CorrectOption = model.CorrectOption;
+        entity.KanjiWord = (model.KanjiWord ?? string.Empty).Trim();
+        entity.Reading = (model.Reading ?? string.Empty).Trim();
+        entity.HanViet = (model.HanViet ?? string.Empty).Trim();
+        entity.MeaningVi = (model.MeaningVi ?? string.Empty).Trim();
+        entity.Explanation = (model.Explanation ?? string.Empty).Trim();
+
+        // C. Persist state to IndexedDB and return refreshed canonical DTO
+        await SaveStateAsync();
+        return (true, $"Đã cập nhật câu #{entity.QuestionNumber}.", MapToDto(entity));
     }
 
     #endregion
@@ -712,7 +842,8 @@ public class JlptService(
                     }
                     : dto.MondaiLabel.Trim();
                 string target = string.IsNullOrWhiteSpace(dto.Target) ? (dto.Kanji?.Trim() ?? string.Empty) : dto.Target.Trim();
-                string? optionsKanjiJson = SerializeOptionsKanji(dto.OptionsKanji);
+                string? optionsKanjiJson = SerializeOptionList(dto.OptionsKanji);
+                string? optionsMeaningViJson = SerializeOptionList(dto.OptionsMeaningVi);
 
                 if (existingByNum.TryGetValue(dto.Number, out var existing))
                 {
@@ -729,6 +860,7 @@ public class JlptService(
                     existing.Option3 = dto.Options[2].Trim();
                     existing.Option4 = dto.Options[3].Trim();
                     existing.OptionsKanjiJson = optionsKanjiJson;
+                    existing.OptionsMeaningViJson = optionsMeaningViJson;
                     existing.CorrectOption = dto.CorrectOption;
                     existing.KanjiWord = dto.Kanji?.Trim() ?? string.Empty;
                     existing.Reading = dto.Reading?.Trim() ?? string.Empty;
@@ -757,6 +889,7 @@ public class JlptService(
                         Option3 = dto.Options[2].Trim(),
                         Option4 = dto.Options[3].Trim(),
                         OptionsKanjiJson = optionsKanjiJson,
+                        OptionsMeaningViJson = optionsMeaningViJson,
                         CorrectOption = dto.CorrectOption,
                         KanjiWord = dto.Kanji?.Trim() ?? string.Empty,
                         Reading = dto.Reading?.Trim() ?? string.Empty,
@@ -843,7 +976,8 @@ public class JlptService(
                 SentenceTranslationVi = q.SentenceTranslationVi,
                 Target = q.TargetText,
                 Options = [q.Option1, q.Option2, q.Option3, q.Option4],
-                OptionsKanji = DeserializeOptionsKanji(q.OptionsKanjiJson),
+                OptionsKanji = DeserializeOptionList(q.OptionsKanjiJson),
+                OptionsMeaningVi = DeserializeOptionList(q.OptionsMeaningViJson),
                 CorrectOption = q.CorrectOption,
                 Kanji = q.KanjiWord,
                 Reading = q.Reading,
@@ -873,9 +1007,11 @@ public class JlptService(
 
     private static JlptQuestionItemDto MapToDto(JlptQuestion q)
     {
-        var optionsKanji = DeserializeOptionsKanji(q.OptionsKanjiJson);
+        var optionsKanji = DeserializeOptionList(q.OptionsKanjiJson);
+        var optionsMeaningVi = DeserializeOptionList(q.OptionsMeaningViJson);
         string kanjiOptionsSearch = optionsKanji is { Count: > 0 } ? string.Join(' ', optionsKanji) : string.Empty;
-        string rawIndex = $"{q.QuestionNumber} {q.Sentence} {q.SentenceTranslationVi} {q.TargetText} {q.KanjiWord} {q.Reading} {q.HanViet} {q.MeaningVi} {q.Explanation} {q.Option1} {q.Option2} {q.Option3} {q.Option4} {kanjiOptionsSearch}"
+        string meaningOptionsSearch = optionsMeaningVi is { Count: > 0 } ? string.Join(' ', optionsMeaningVi) : string.Empty;
+        string rawIndex = $"{q.QuestionNumber} {q.Sentence} {q.SentenceTranslationVi} {q.TargetText} {q.KanjiWord} {q.Reading} {q.HanViet} {q.MeaningVi} {q.Explanation} {q.Option1} {q.Option2} {q.Option3} {q.Option4} {kanjiOptionsSearch} {meaningOptionsSearch}"
             .ToLowerInvariant();
         string asciiIndex = KanjiService.RemoveVietnameseDiacritics(rawIndex);
 
@@ -894,6 +1030,7 @@ public class JlptService(
             TargetText = q.TargetText,
             Options = [q.Option1, q.Option2, q.Option3, q.Option4],
             OptionsKanji = optionsKanji,
+            OptionsMeaningVi = optionsMeaningVi,
             CorrectOption = q.CorrectOption,
             KanjiWord = q.KanjiWord,
             Reading = q.Reading,
@@ -909,14 +1046,14 @@ public class JlptService(
         };
     }
 
-    private static string? SerializeOptionsKanji(List<string>? optionsKanji)
+    private static string? SerializeOptionList(List<string>? items)
     {
-        if (optionsKanji is null || optionsKanji.Count < 4) return null;
-        var trimmed = optionsKanji.Take(4).Select(s => s?.Trim() ?? string.Empty).ToList();
+        if (items is null || items.Count < 4) return null;
+        var trimmed = items.Take(4).Select(s => s?.Trim() ?? string.Empty).ToList();
         return JsonSerializer.Serialize(trimmed, CompactJsonOptions);
     }
 
-    private static List<string>? DeserializeOptionsKanji(string? json)
+    private static List<string>? DeserializeOptionList(string? json)
     {
         if (string.IsNullOrWhiteSpace(json)) return null;
         try

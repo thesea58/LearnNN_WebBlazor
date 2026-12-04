@@ -712,13 +712,22 @@
                                             int optNum = i + 1;
                                             bool isCorrectOpt = bankShowAnswers && optNum == q.CorrectOption;
                                             string? revealedKanji = bankShowAnswers ? q.GetDistinctOptionKanji(optNum) : null;
+                                            string? revealedMeaning = bankShowAnswers ? q.GetOptionMeaningVi(optNum) : null;
                                             <div @key="optNum" class="jlpt-bank-opt @(isCorrectOpt ? "is-correct" : "")">
                                                 <span class="jlpt-opt-idx">@optNum</span>
-                                                <span class="kj-font-kanji">@q.Options[i]</span>
-                                                @if (!string.IsNullOrEmpty(revealedKanji))
-                                                {
-                                                    <span class="jlpt-opt-kanji-tag kj-font-kanji">@revealedKanji</span>
-                                                }
+                                                <div class="jlpt-bank-opt-body">
+                                                    <div class="jlpt-bank-opt-top">
+                                                        <span class="kj-font-kanji">@q.Options[i]</span>
+                                                        @if (!string.IsNullOrEmpty(revealedKanji))
+                                                        {
+                                                            <span class="jlpt-opt-kanji-tag kj-font-kanji">@revealedKanji</span>
+                                                        }
+                                                    </div>
+                                                    @if (!string.IsNullOrEmpty(revealedMeaning))
+                                                    {
+                                                        <div class="jlpt-opt-meaning-tag">@revealedMeaning</div>
+                                                    }
+                                                </div>
                                             </div>
                                         }
                                     </div>

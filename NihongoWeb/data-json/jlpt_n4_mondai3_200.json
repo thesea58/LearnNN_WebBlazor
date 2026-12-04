@@ -82,6 +82,12 @@
         "失礼",
         "お辞儀"
       ],
+      "options_meaning_vi": [
+        "lo lắng",
+        "kinh nghiệm, trải nghiệm",
+        "thất lễ, xin phép",
+        "cúi chào"
+      ],
       "correct_option": 1,
       "kanji": "心配",
       "reading": "しんぱい",
@@ -110,6 +116,12 @@
         "夢",
         "思い出",
         "世話"
+      ],
+      "options_meaning_vi": [
+        "phong cảnh",
+        "ước mơ",
+        "kỷ niệm",
+        "chăm sóc"
       ],
       "correct_option": 2,
       "kanji": "夢",
@@ -140,6 +152,12 @@
         "十分",
         "いつも"
       ],
+      "options_meaning_vi": [
+        "nhất định (lời mời / mong muốn)",
+        "thực sự",
+        "đầy đủ, đủ rồi",
+        "luôn luôn"
+      ],
       "correct_option": 1,
       "kanji": "ぜひ",
       "reading": "",
@@ -168,6 +186,12 @@
         "利用",
         "説明",
         "賛成"
+      ],
+      "options_meaning_vi": [
+        "chuẩn bị",
+        "sử dụng, tận dụng",
+        "giải thích",
+        "tán thành"
       ],
       "correct_option": 3,
       "kanji": "説明",
@@ -198,6 +222,12 @@
         "早い",
         "深い"
       ],
+      "options_meaning_vi": [
+        "nghiêm khắc",
+        "cứng",
+        "sớm",
+        "sâu"
+      ],
       "correct_option": 2,
       "kanji": "硬い",
       "reading": "かたい",
@@ -226,6 +256,12 @@
         "伝えました",
         "案内しました",
         "紹介しました"
+      ],
+      "options_meaning_vi": [
+        "rủ, mời",
+        "đã truyền đạt",
+        "đã hướng dẫn",
+        "đã giới thiệu"
       ],
       "correct_option": 1,
       "kanji": "誘う",
@@ -256,6 +292,12 @@
         "件",
         "センチ"
       ],
+      "options_meaning_vi": [
+        "gam (g)",
+        "số thứ tự",
+        "vụ việc, sự kiện",
+        "xăng-ti-mét (cm)"
+      ],
       "correct_option": 4,
       "kanji": "センチ",
       "reading": "cm",
@@ -284,6 +326,12 @@
         "数えて",
         "比べて",
         "払って"
+      ],
+      "options_meaning_vi": [
+        "dọn dẹp",
+        "đếm",
+        "so sánh",
+        "trả tiền, thanh toán"
       ],
       "correct_option": 3,
       "kanji": "比べる",
@@ -314,6 +362,12 @@
         "中止",
         "留守"
       ],
+      "options_meaning_vi": [
+        "nói dối",
+        "tự do",
+        "hủy bỏ, dừng lại",
+        "vắng nhà"
+      ],
       "correct_option": 4,
       "kanji": "留守",
       "reading": "るす",
@@ -342,6 +396,12 @@
         "捕まりません",
         "知りません",
         "触りません"
+      ],
+      "options_meaning_vi": [
+        "được tìm thấy",
+        "không bị bắt / không tóm được",
+        "không biết",
+        "không chạm vào"
       ],
       "correct_option": 1,
       "kanji": "見つかる",
@@ -372,6 +432,12 @@
         "出かけました",
         "降りました"
       ],
+      "options_meaning_vi": [
+        "đã chuyển nhà",
+        "chuyển (tàu/xe)",
+        "đã ra ngoài",
+        "đã xuống (xe/tàu)"
+      ],
       "correct_option": 2,
       "kanji": "乗り換える",
       "reading": "のりかえる",
@@ -400,6 +466,12 @@
         "チップ",
         "アルバイト",
         "メニュー"
+      ],
+      "options_meaning_vi": [
+        "dịch vụ, miễn phí tặng kèm",
+        "tiền boa (tip)",
+        "việc làm thêm",
+        "thực đơn (menu)"
       ],
       "correct_option": 4,
       "kanji": "メニュー",
@@ -430,6 +502,12 @@
         "研究",
         "卒業"
       ],
+      "options_meaning_vi": [
+        "ôn tập bài đã học",
+        "giáo dục",
+        "nghiên cứu",
+        "tốt nghiệp"
+      ],
       "correct_option": 4,
       "kanji": "卒業",
       "reading": "そつぎょう",
@@ -458,6 +536,12 @@
         "工事",
         "反対",
         "失敗"
+      ],
+      "options_meaning_vi": [
+        "hỏng hóc (máy móc)",
+        "thi công, công trình",
+        "phản đối, ngược lại",
+        "thất bại"
       ],
       "correct_option": 2,
       "kanji": "工事",
@@ -488,6 +572,12 @@
         "壊して",
         "折って"
       ],
+      "options_meaning_vi": [
+        "làm vỡ (đồ sành sứ/thủy tinh)",
+        "làm rách (giấy/vải)",
+        "làm hỏng, phá vỡ",
+        "bẻ gãy, gấp lại"
+      ],
       "correct_option": 1,
       "kanji": "割る",
       "reading": "わる",
@@ -516,6 +606,12 @@
         "コピー",
         "スタート",
         "サイン"
+      ],
+      "options_meaning_vi": [
+        "kiểm tra (check)",
+        "photocopy, sao chép",
+        "bắt đầu, xuất phát",
+        "chữ ký"
       ],
       "correct_option": 1,
       "kanji": "チェック",
@@ -546,6 +642,12 @@
         "質問",
         "意見"
       ],
+      "options_meaning_vi": [
+        "thảo luận, bàn bạc",
+        "tán thành",
+        "câu hỏi",
+        "ý kiến"
+      ],
       "correct_option": 4,
       "kanji": "意見",
       "reading": "いけん",
@@ -574,6 +676,12 @@
         "誘い",
         "案内",
         "準備"
+      ],
+      "options_meaning_vi": [
+        "đi đón",
+        "lời mời, lời rủ",
+        "hướng dẫn, dẫn lối",
+        "chuẩn bị"
       ],
       "correct_option": 1,
       "kanji": "迎え",
@@ -604,6 +712,12 @@
         "ふんで",
         "おして"
       ],
+      "options_meaning_vi": [
+        "nhai, cắn",
+        "làm hỏng",
+        "giẫm lên",
+        "ấn, đẩy"
+      ],
       "correct_option": 1,
       "kanji": "噛む",
       "reading": "かむ",
@@ -632,6 +746,12 @@
         "かけました",
         "送りました",
         "立てました"
+      ],
+      "options_meaning_vi": [
+        "trang trí, bày biện",
+        "đã treo / đeo / gọi",
+        "gửi đi",
+        "đã dựng lên, lập kế hoạch"
       ],
       "correct_option": 1,
       "kanji": "飾る",
@@ -662,6 +782,12 @@
         "決めました",
         "続けました"
       ],
+      "options_meaning_vi": [
+        "làm quen, quen với",
+        "đã nhớ, thuộc",
+        "đã quyết định",
+        "đã tiếp tục"
+      ],
       "correct_option": 1,
       "kanji": "慣れる",
       "reading": "なれる",
@@ -690,6 +816,12 @@
         "やんで",
         "消えて",
         "終わって"
+      ],
+      "options_meaning_vi": [
+        "dừng lại",
+        "tạnh (mưa/tuyết)",
+        "tắt, biến mất",
+        "kết thúc"
       ],
       "correct_option": 2,
       "kanji": "止む",
@@ -720,6 +852,12 @@
         "若い",
         "美しい"
       ],
+      "options_meaning_vi": [
+        "dễ thương",
+        "trầm tính, ít nói, ngoan ngoãn",
+        "trẻ",
+        "đẹp, mỹ lệ"
+      ],
       "correct_option": 2,
       "kanji": "おとなしい",
       "reading": "",
@@ -748,6 +886,12 @@
         "お願い",
         "見学",
         "見物"
+      ],
+      "options_meaning_vi": [
+        "thăm người ốm",
+        "nhờ vả, thỉnh cầu",
+        "tham quan học tập",
+        "ngắm cảnh, tham quan"
       ],
       "correct_option": 1,
       "kanji": "お見舞い",
@@ -778,6 +922,12 @@
         "受付",
         "約束"
       ],
+      "options_meaning_vi": [
+        "kế hoạch",
+        "đặt trước (vé/phòng/bàn)",
+        "quầy lễ tân, tiếp tân",
+        "cuộc hẹn, lời hứa"
+      ],
       "correct_option": 2,
       "kanji": "予約",
       "reading": "よやく",
@@ -806,6 +956,12 @@
         "親切に",
         "まじめに",
         "大事に"
+      ],
+      "options_meaning_vi": [
+        "chắc chắn, khỏe mạnh",
+        "ân cần, tốt bụng",
+        "nghiêm túc, chăm chỉ",
+        "trân trọng, giữ gìn cẩn thận"
       ],
       "correct_option": 3,
       "kanji": "まじめに",
@@ -836,6 +992,12 @@
         "こわして",
         "落として"
       ],
+      "options_meaning_vi": [
+        "nâng lên / tặng cho",
+        "làm mất, đánh mất",
+        "làm hỏng",
+        "làm rơi"
+      ],
       "correct_option": 4,
       "kanji": "落とす",
       "reading": "おとす",
@@ -864,6 +1026,12 @@
         "習慣",
         "経験",
         "興味"
+      ],
+      "options_meaning_vi": [
+        "dự định, lịch trình",
+        "phong tục, tập quán, thói quen",
+        "kinh nghiệm, trải nghiệm",
+        "hứng thú, quan tâm"
       ],
       "correct_option": 2,
       "kanji": "習慣",
@@ -894,6 +1062,12 @@
         "チャンス",
         "スイッチ"
       ],
+      "options_meaning_vi": [
+        "kiểm tra (check)",
+        "bắt đầu, xuất phát",
+        "cơ hội",
+        "công tắc"
+      ],
       "correct_option": 4,
       "kanji": "スイッチ",
       "reading": "switch",
@@ -922,6 +1096,12 @@
         "入りましょう",
         "払いましょう",
         "誘いましょう"
+      ],
+      "options_meaning_vi": [
+        "quyết định",
+        "hãy vào",
+        "hãy thanh toán",
+        "hãy rủ / mời"
       ],
       "correct_option": 1,
       "kanji": "決める",
@@ -952,6 +1132,12 @@
         "だめ",
         "心配"
       ],
+      "options_meaning_vi": [
+        "đáng tiếc, tiếc nuối",
+        "bất tiện",
+        "không được, hỏng",
+        "lo lắng"
+      ],
       "correct_option": 1,
       "kanji": "残念",
       "reading": "ざんねん",
@@ -980,6 +1166,12 @@
         "拾いました",
         "探しました",
         "忘れました"
+      ],
+      "options_meaning_vi": [
+        "đã nhìn, đã xem",
+        "đã nhặt được",
+        "tìm kiếm",
+        "đã quên"
       ],
       "correct_option": 3,
       "kanji": "探す",
@@ -1010,6 +1202,12 @@
         "心",
         "元気"
       ],
+      "options_meaning_vi": [
+        "tình trạng (sức khỏe)",
+        "cảm giác, tâm trạng",
+        "trái tim, tấm lòng",
+        "khỏe mạnh, năng lượng"
+      ],
       "correct_option": 2,
       "kanji": "気持ち",
       "reading": "きもち",
@@ -1038,6 +1236,12 @@
         "思い出",
         "お土産",
         "興味"
+      ],
+      "options_meaning_vi": [
+        "kinh nghiệm, trải nghiệm",
+        "kỷ niệm",
+        "quà lưu niệm",
+        "hứng thú, quan tâm"
       ],
       "correct_option": 1,
       "kanji": "経験",
@@ -1068,6 +1272,12 @@
         "閉めました",
         "やめました"
       ],
+      "options_meaning_vi": [
+        "đã đóng lại (sách/mắt)",
+        "đã vứt bỏ",
+        "đã đóng (cửa)",
+        "từ bỏ, dừng lại"
+      ],
       "correct_option": 4,
       "kanji": "辞める・止める",
       "reading": "やめる",
@@ -1096,6 +1306,12 @@
         "手伝って",
         "片付けて",
         "包んで"
+      ],
+      "options_meaning_vi": [
+        "vận chuyển, khuân vác",
+        "giúp đỡ",
+        "dọn dẹp",
+        "gói, bọc lại"
       ],
       "correct_option": 2,
       "kanji": "手伝う",
@@ -1126,6 +1342,12 @@
         "意見",
         "相談"
       ],
+      "options_meaning_vi": [
+        "liên lạc, thông báo",
+        "lý do",
+        "ý kiến",
+        "thảo luận, bàn bạc"
+      ],
       "correct_option": 2,
       "kanji": "理由",
       "reading": "りゆう",
@@ -1154,6 +1376,12 @@
         "遠慮",
         "注意",
         "反対"
+      ],
+      "options_meaning_vi": [
+        "thất lễ, xin phép",
+        "ngại ngần, khách sáo",
+        "chú ý, cẩn thận",
+        "phản đối, ngược lại"
       ],
       "correct_option": 2,
       "kanji": "遠慮",
@@ -1184,6 +1412,12 @@
         "出席",
         "出発"
       ],
+      "options_meaning_vi": [
+        "yên tâm",
+        "hướng dẫn, dẫn lối",
+        "tham dự, có mặt",
+        "xuất phát, khởi hành"
+      ],
       "correct_option": 2,
       "kanji": "案内",
       "reading": "あんない",
@@ -1212,6 +1446,12 @@
         "復習",
         "予習",
         "来週"
+      ],
+      "options_meaning_vi": [
+        "tuần trước",
+        "ôn tập bài đã học",
+        "chuẩn bị bài trước",
+        "tuần sau"
       ],
       "correct_option": 2,
       "kanji": "復習",
@@ -1242,6 +1482,12 @@
         "深い",
         "辛い"
       ],
+      "options_meaning_vi": [
+        "đắng",
+        "nông, cạn",
+        "sâu",
+        "cay"
+      ],
       "correct_option": 1,
       "kanji": "苦い",
       "reading": "にがい",
@@ -1270,6 +1516,12 @@
         "複雑に",
         "まじめに",
         "簡単"
+      ],
+      "options_meaning_vi": [
+        "đột ngột, bất ngờ",
+        "một cách phức tạp",
+        "nghiêm túc, chăm chỉ",
+        "đơn giản"
       ],
       "correct_option": 3,
       "kanji": "まじめに",
@@ -1300,6 +1552,12 @@
         "受付",
         "予定"
       ],
+      "options_meaning_vi": [
+        "vắng nhà",
+        "mối quan hệ, liên quan",
+        "quầy lễ tân, tiếp tân",
+        "dự định, lịch trình"
+      ],
       "correct_option": 4,
       "kanji": "予定",
       "reading": "よてい",
@@ -1328,6 +1586,12 @@
         "頼まないで",
         "集めないで",
         "取らないで"
+      ],
+      "options_meaning_vi": [
+        "đừng vứt",
+        "đừng nhờ",
+        "thu gom, tập hợp",
+        "đừng lấy / đừng chụp"
       ],
       "correct_option": 3,
       "kanji": "集める",
@@ -1358,6 +1622,12 @@
         "治って",
         "引いて"
       ],
+      "options_meaning_vi": [
+        "thổi (gió)",
+        "đóng lại, khóa chặt (vòi nước)",
+        "khỏi bệnh, lành vết thương",
+        "kéo, trừ đi"
+      ],
       "correct_option": 3,
       "kanji": "治る",
       "reading": "なおる",
@@ -1386,6 +1656,12 @@
         "カーテン",
         "テキスト",
         "スープ"
+      ],
+      "options_meaning_vi": [
+        "cà vạt",
+        "rèm cửa",
+        "sách giáo trình",
+        "súp, canh"
       ],
       "correct_option": 4,
       "kanji": "スープ",
@@ -1416,6 +1692,12 @@
         "気分",
         "天気"
       ],
+      "options_meaning_vi": [
+        "không khí",
+        "tình trạng (sức khỏe)",
+        "tâm trạng, cảm giác trong người",
+        "thời tiết"
+      ],
       "correct_option": 3,
       "kanji": "気分",
       "reading": "きぶん",
@@ -1444,6 +1726,12 @@
         "焼けて",
         "折れて",
         "揺れて"
+      ],
+      "options_meaning_vi": [
+        "bị vỡ (thủy tinh/sứ)",
+        "bị cháy, bị thiêu rụi",
+        "bị gãy",
+        "rung lắc"
       ],
       "correct_option": 2,
       "kanji": "焼ける",
@@ -1474,6 +1762,12 @@
         "ほめないで",
         "集めないで"
       ],
+      "options_meaning_vi": [
+        "đừng từ bỏ / đừng nghỉ",
+        "đừng quyết định",
+        "khen ngợi",
+        "thu gom, tập hợp"
+      ],
       "correct_option": 3,
       "kanji": "褒める",
       "reading": "ほめる",
@@ -1502,6 +1796,12 @@
         "寄って",
         "曲がって",
         "通って"
+      ],
+      "options_meaning_vi": [
+        "quay lại",
+        "ghé qua, tạt qua",
+        "rẽ, quẹo",
+        "đi qua"
       ],
       "correct_option": 2,
       "kanji": "寄る",
@@ -1532,6 +1832,12 @@
         "濡れて",
         "乾いて"
       ],
+      "options_meaning_vi": [
+        "lạnh (thời tiết)",
+        "khỏi bệnh, lành vết thương",
+        "bị ướt",
+        "khô ráo"
+      ],
       "correct_option": 4,
       "kanji": "乾く",
       "reading": "かわく",
@@ -1560,6 +1866,12 @@
         "大切に",
         "熱心に",
         "まっすぐ"
+      ],
+      "options_meaning_vi": [
+        "trân trọng, giữ gìn cẩn thận",
+        "trân trọng, nâng niu",
+        "nhiệt tình, miệt mài",
+        "đi thẳng, thẳng tắp"
       ],
       "correct_option": 3,
       "kanji": "熱心に",
@@ -1590,6 +1902,12 @@
         "心",
         "趣味"
       ],
+      "options_meaning_vi": [
+        "tâm trạng, cảm giác trong người",
+        "hứng thú, quan tâm",
+        "trái tim, tấm lòng",
+        "sở thích"
+      ],
       "correct_option": 2,
       "kanji": "興味",
       "reading": "きょうみ",
@@ -1618,6 +1936,12 @@
         "ルール",
         "案内",
         "説明"
+      ],
+      "options_meaning_vi": [
+        "ý tưởng (idea)",
+        "luật lệ, quy tắc",
+        "hướng dẫn, dẫn lối",
+        "giải thích"
       ],
       "correct_option": 2,
       "kanji": "ルール",
@@ -1648,6 +1972,12 @@
         "世話",
         "用意"
       ],
+      "options_meaning_vi": [
+        "cuộc hẹn, lời hứa",
+        "sử dụng, tận dụng",
+        "chăm sóc",
+        "chuẩn bị, sửa soạn"
+      ],
       "correct_option": 4,
       "kanji": "用意",
       "reading": "ようい",
@@ -1676,6 +2006,12 @@
         "挨拶して",
         "相談して",
         "返事して"
+      ],
+      "options_meaning_vi": [
+        "tán thành",
+        "chào hỏi",
+        "bàn bạc, trao đổi ý kiến",
+        "trả lời, hồi đáp"
       ],
       "correct_option": 3,
       "kanji": "相談する",
@@ -1706,6 +2042,12 @@
         "拾って",
         "迎えて"
       ],
+      "options_meaning_vi": [
+        "vận chuyển, khuân vác",
+        "truyền đạt",
+        "nhặt lên",
+        "đón tiếp"
+      ],
       "correct_option": 1,
       "kanji": "運ぶ",
       "reading": "はこぶ",
@@ -1734,6 +2076,12 @@
         "危険",
         "自由",
         "安全"
+      ],
+      "options_meaning_vi": [
+        "khá, đủ rồi",
+        "nguy hiểm",
+        "tự do",
+        "an toàn"
       ],
       "correct_option": 2,
       "kanji": "危険",
@@ -1764,6 +2112,12 @@
         "止めないで",
         "決めないで"
       ],
+      "options_meaning_vi": [
+        "đừng từ bỏ / đừng nghỉ",
+        "đừng đóng",
+        "dừng lại, đỗ (xe)",
+        "đừng quyết định"
+      ],
       "correct_option": 3,
       "kanji": "止める",
       "reading": "とめる",
@@ -1792,6 +2146,12 @@
         "社員",
         "店員",
         "お客様"
+      ],
+      "options_meaning_vi": [
+        "tiền bối, đàn anh/đàn chị",
+        "nhân viên công ty",
+        "nhân viên cửa hàng",
+        "quý khách hàng"
       ],
       "correct_option": 1,
       "kanji": "先輩",
@@ -1822,6 +2182,12 @@
         "スイッチ",
         "チェック"
       ],
+      "options_meaning_vi": [
+        "bắt đầu, xuất phát",
+        "khai trương, mở cửa",
+        "công tắc",
+        "kiểm tra (check)"
+      ],
       "correct_option": 4,
       "kanji": "チェック",
       "reading": "check",
@@ -1850,6 +2216,12 @@
         "案内",
         "連絡",
         "招待"
+      ],
+      "options_meaning_vi": [
+        "quầy lễ tân, tiếp tân",
+        "hướng dẫn tham quan, dẫn đường",
+        "liên lạc, thông báo",
+        "mời (dự tiệc/sự kiện)"
       ],
       "correct_option": 2,
       "kanji": "案内する",
@@ -1880,6 +2252,12 @@
         "謝りませんでした",
         "間に合いませんでした"
       ],
+      "options_meaning_vi": [
+        "đã không thể đi",
+        "đã xin lỗi",
+        "xin lỗi",
+        "đã không kịp giờ"
+      ],
       "correct_option": 3,
       "kanji": "謝る",
       "reading": "あやまる",
@@ -1908,6 +2286,12 @@
         "太って",
         "増えて",
         "残って"
+      ],
+      "options_meaning_vi": [
+        "đủ",
+        "béo lên, tăng cân",
+        "tăng lên",
+        "còn lại, thừa lại"
       ],
       "correct_option": 2,
       "kanji": "太る",
@@ -1938,6 +2322,12 @@
         "クラブ",
         "シーズン"
       ],
+      "options_meaning_vi": [
+        "ý tưởng (idea)",
+        "tin tức",
+        "câu lạc bộ",
+        "mùa (thể thao/du lịch)"
+      ],
       "correct_option": 1,
       "kanji": "アイデア",
       "reading": "idea",
@@ -1966,6 +2356,12 @@
         "かけました",
         "送りました",
         "投げました"
+      ],
+      "options_meaning_vi": [
+        "đã làm rơi",
+        "đã treo / đeo / gọi",
+        "gửi đi",
+        "đã ném"
       ],
       "correct_option": 3,
       "kanji": "送る",
@@ -1996,6 +2392,12 @@
         "聞こえます",
         "見えます"
       ],
+      "options_meaning_vi": [
+        "có (mùi / vị / âm thanh)",
+        "có (đồ vật/sự kiện)",
+        "nghe thấy",
+        "nhìn thấy"
+      ],
       "correct_option": 1,
       "kanji": "する",
       "reading": "",
@@ -2024,6 +2426,12 @@
         "切れました",
         "閉まりました",
         "治りました"
+      ],
+      "options_meaning_vi": [
+        "đã rơi / đã trượt",
+        "đã đứt / đã hết hạn",
+        "đã đóng lại",
+        "khỏi bệnh hoàn toàn"
       ],
       "correct_option": 4,
       "kanji": "治る",
@@ -2054,6 +2462,12 @@
         "あけて",
         "うけて"
       ],
+      "options_meaning_vi": [
+        "che (ô/dù)",
+        "ấn, đẩy",
+        "mở ra",
+        "nhận / dự thi"
+      ],
       "correct_option": 1,
       "kanji": "差す",
       "reading": "さす",
@@ -2082,6 +2496,12 @@
         "ひげ",
         "ゆび",
         "うで"
+      ],
+      "options_meaning_vi": [
+        "cổ họng",
+        "râu",
+        "ngón tay",
+        "cánh tay"
       ],
       "correct_option": 1,
       "kanji": "のど",
@@ -2112,6 +2532,12 @@
         "足りて",
         "回って"
       ],
+      "options_meaning_vi": [
+        "tập trung lại",
+        "đông đúc, tắc nghẽn",
+        "đủ",
+        "quay, đi vòng quanh"
+      ],
       "correct_option": 2,
       "kanji": "混む",
       "reading": "こむ",
@@ -2140,6 +2566,12 @@
         "習慣",
         "興味",
         "結果"
+      ],
+      "options_meaning_vi": [
+        "kinh nghiệm, trải nghiệm",
+        "phong tục, tập quán, thói quen",
+        "hứng thú, quan tâm",
+        "kết quả"
       ],
       "correct_option": 1,
       "kanji": "経験",
@@ -2170,6 +2602,12 @@
         "アンケート",
         "アルコール"
       ],
+      "options_meaning_vi": [
+        "buổi hòa nhạc",
+        "máy vi tính",
+        "khảo sát, điều tra ý kiến",
+        "cồn, đồ uống có cồn"
+      ],
       "correct_option": 3,
       "kanji": "アンケート",
       "reading": "",
@@ -2198,6 +2636,12 @@
         "貯金",
         "お釣り",
         "家賃"
+      ],
+      "options_meaning_vi": [
+        "chuyển khoản ngân hàng",
+        "tiền tiết kiệm",
+        "tiền thừa (tiền thối)",
+        "tiền thuê nhà"
       ],
       "correct_option": 4,
       "kanji": "家賃",
@@ -2228,6 +2672,12 @@
         "写って",
         "届いて"
       ],
+      "options_meaning_vi": [
+        "tốn (thời gian/tiền) / bị khóa",
+        "dính / bật sáng / đến nơi",
+        "lên hình, xuất hiện trong ảnh",
+        "được giao tới, gửi tới"
+      ],
       "correct_option": 3,
       "kanji": "写る",
       "reading": "うつる",
@@ -2256,6 +2706,12 @@
         "往復",
         "運転",
         "案内"
+      ],
+      "options_meaning_vi": [
+        "mở cửa hàng, khai trương",
+        "khứ hồi (hai chiều)",
+        "lái xe",
+        "hướng dẫn, dẫn lối"
       ],
       "correct_option": 2,
       "kanji": "往復",
@@ -2286,6 +2742,12 @@
         "捕まえて",
         "包んで"
       ],
+      "options_meaning_vi": [
+        "nhặt lên",
+        "dọn dẹp",
+        "bắt lấy, tóm lấy",
+        "gói, bọc lại"
+      ],
       "correct_option": 4,
       "kanji": "包む",
       "reading": "つつむ",
@@ -2314,6 +2776,12 @@
         "エプロン",
         "ペットボトル",
         "メニュー"
+      ],
+      "options_meaning_vi": [
+        "lò vi sóng",
+        "tạp dề",
+        "chai nhựa",
+        "thực đơn (menu)"
       ],
       "correct_option": 1,
       "kanji": "電子レンジ",
@@ -2344,6 +2812,12 @@
         "質問",
         "意見"
       ],
+      "options_meaning_vi": [
+        "thảo luận, bàn bạc",
+        "tán thành",
+        "câu hỏi",
+        "ý kiến"
+      ],
       "correct_option": 4,
       "kanji": "意見",
       "reading": "いけん",
@@ -2372,6 +2846,12 @@
         "動きました",
         "届きました",
         "寄りました"
+      ],
+      "options_meaning_vi": [
+        "đã đón tiếp",
+        "đã di chuyển, hoạt động",
+        "được giao đến, đến nơi",
+        "đã ghé qua"
       ],
       "correct_option": 3,
       "kanji": "届く",
@@ -2402,6 +2882,12 @@
         "進みました",
         "過ぎました"
       ],
+      "options_meaning_vi": [
+        "đã băng qua (đường/cầu)",
+        "đã đi qua",
+        "đã tiến lên",
+        "quá (giờ), trôi qua"
+      ],
       "correct_option": 4,
       "kanji": "過ぎる",
       "reading": "すぎる",
@@ -2430,6 +2916,12 @@
         "十分",
         "大事",
         "必要"
+      ],
+      "options_meaning_vi": [
+        "đầy, nhiều",
+        "đầy đủ, đủ rồi",
+        "quan trọng",
+        "cần thiết"
       ],
       "correct_option": 2,
       "kanji": "十分",
@@ -2460,6 +2952,12 @@
         "しかられました",
         "誘われました"
       ],
+      "options_meaning_vi": [
+        "được nhờ vả",
+        "được khen ngợi",
+        "bị mắng, bị la rầy",
+        "được rủ / mời"
+      ],
       "correct_option": 3,
       "kanji": "叱られる",
       "reading": "しかられる",
@@ -2488,6 +2986,12 @@
         "残って",
         "払って",
         "引き出して"
+      ],
+      "options_meaning_vi": [
+        "chuyển khoản",
+        "còn lại, thừa lại",
+        "trả tiền, thanh toán",
+        "rút tiền"
       ],
       "correct_option": 2,
       "kanji": "残る",
@@ -2518,6 +3022,12 @@
         "下がって",
         "倒れて"
       ],
+      "options_meaning_vi": [
+        "ngã, rơi xuống",
+        "tăng lên, đi lên",
+        "giảm xuống, đi xuống",
+        "bị đổ, ngã xuống"
+      ],
       "correct_option": 1,
       "kanji": "落ちる",
       "reading": "おちる",
@@ -2546,6 +3056,12 @@
         "規則",
         "興味",
         "気分"
+      ],
+      "options_meaning_vi": [
+        "cảm giác, tâm trạng",
+        "quy định, nội quy",
+        "hứng thú, quan tâm",
+        "tâm trạng, cảm giác trong người"
       ],
       "correct_option": 2,
       "kanji": "規則",
@@ -2576,6 +3092,12 @@
         "アルバイト",
         "レジ"
       ],
+      "options_meaning_vi": [
+        "dự định, lịch trình",
+        "chuẩn bị, sửa soạn",
+        "việc làm thêm",
+        "quầy thu ngân"
+      ],
       "correct_option": 3,
       "kanji": "アルバイト",
       "reading": "arbeit",
@@ -2604,6 +3126,12 @@
         "準備",
         "約束",
         "安心"
+      ],
+      "options_meaning_vi": [
+        "chuẩn bị, sửa soạn",
+        "chuẩn bị",
+        "cuộc hẹn, lời hứa",
+        "yên tâm"
       ],
       "correct_option": 3,
       "kanji": "約束",
@@ -2634,6 +3162,12 @@
         "預けて",
         "持って"
       ],
+      "options_meaning_vi": [
+        "giao nộp, gửi tới",
+        "gửi đi / tiễn đưa",
+        "gửi giữ (đồ/tiền)",
+        "cầm, mang theo"
+      ],
       "correct_option": 1,
       "kanji": "届ける",
       "reading": "とどける",
@@ -2662,6 +3196,12 @@
         "邪魔",
         "必要",
         "寂しい"
+      ],
+      "options_meaning_vi": [
+        "buồn ngủ",
+        "vướng víu, làm phiền",
+        "cần thiết",
+        "cô đơn, buồn tẻ"
       ],
       "correct_option": 4,
       "kanji": "寂しい",
@@ -2692,6 +3232,12 @@
         "複雑に",
         "残念に"
       ],
+      "options_meaning_vi": [
+        "thích hợp / qua loa",
+        "ân cần, tốt bụng",
+        "một cách phức tạp",
+        "đáng tiếc"
+      ],
       "correct_option": 2,
       "kanji": "親切に",
       "reading": "しんせつに",
@@ -2720,6 +3266,12 @@
         "ボタン",
         "アルコール",
         "ガソリン"
+      ],
+      "options_meaning_vi": [
+        "que diêm",
+        "nút bấm, cúc áo",
+        "cồn, đồ uống có cồn",
+        "xăng (gasoline)"
       ],
       "correct_option": 4,
       "kanji": "ガソリン",
@@ -2750,6 +3302,12 @@
         "返事",
         "連絡"
       ],
+      "options_meaning_vi": [
+        "câu hỏi",
+        "giới thiệu",
+        "câu trả lời, hồi âm",
+        "liên lạc, thông báo"
+      ],
       "correct_option": 4,
       "kanji": "連絡",
       "reading": "れんらく",
@@ -2778,6 +3336,12 @@
         "調べて",
         "頼んで",
         "探して"
+      ],
+      "options_meaning_vi": [
+        "đọc",
+        "tra cứu, tìm hiểu",
+        "nhờ vả, gọi món",
+        "tìm kiếm"
       ],
       "correct_option": 2,
       "kanji": "調べる",
@@ -2808,6 +3372,12 @@
         "集めないで",
         "始めないで"
       ],
+      "options_meaning_vi": [
+        "khen ngợi",
+        "đừng đóng",
+        "thu gom, tập hợp",
+        "bắt đầu"
+      ],
       "correct_option": 4,
       "kanji": "始める",
       "reading": "はじめる",
@@ -2836,6 +3406,12 @@
         "落ちて",
         "掛けて",
         "置いて"
+      ],
+      "options_meaning_vi": [
+        "hạ xuống, giảm xuống",
+        "ngã, rơi xuống",
+        "ngồi (vào ghế)",
+        "đặt, để"
       ],
       "correct_option": 3,
       "kanji": "掛ける",
@@ -2866,6 +3442,12 @@
         "簡単に",
         "急に"
       ],
+      "options_meaning_vi": [
+        "cố quá sức, miễn cưỡng",
+        "một cách phức tạp",
+        "đơn giản, dễ dàng",
+        "đột ngột, bất ngờ"
+      ],
       "correct_option": 3,
       "kanji": "簡単に",
       "reading": "かんたんに",
@@ -2894,6 +3476,12 @@
         "ガソリン",
         "チケット",
         "プレゼント"
+      ],
+      "options_meaning_vi": [
+        "cồn, đồ uống có cồn",
+        "xăng (gasoline)",
+        "vé",
+        "quà tặng"
       ],
       "correct_option": 4,
       "kanji": "プレゼント",
@@ -2924,6 +3512,12 @@
         "答えないで",
         "植えないで"
       ],
+      "options_meaning_vi": [
+        "đừng nhớ",
+        "đừng truyền đạt",
+        "đừng trả lời",
+        "trồng (cây/hoa)"
+      ],
       "correct_option": 4,
       "kanji": "植える",
       "reading": "うえる",
@@ -2952,6 +3546,12 @@
         "運動",
         "用意",
         "習慣"
+      ],
+      "options_meaning_vi": [
+        "chăm sóc",
+        "vận động, thể dục",
+        "chuẩn bị, sửa soạn",
+        "phong tục, tập quán, thói quen"
       ],
       "correct_option": 1,
       "kanji": "世話",
@@ -2982,6 +3582,12 @@
         "普通で",
         "二人で"
       ],
+      "options_meaning_vi": [
+        "bằng hai cái",
+        "trong hai ngày",
+        "bình thường",
+        "hai người cùng nhau"
+      ],
       "correct_option": 4,
       "kanji": "二人で",
       "reading": "ふたりで",
@@ -3010,6 +3616,12 @@
         "病気が出た",
         "けがをした",
         "熱がした"
+      ],
+      "options_meaning_vi": [
+        "bị cảm cúm",
+        "phát bệnh (sai cách dùng)",
+        "bị thương",
+        "bị sốt (sai trợ từ)"
       ],
       "correct_option": 1,
       "kanji": "風邪をひく",
@@ -3040,6 +3652,12 @@
         "服",
         "眼鏡"
       ],
+      "options_meaning_vi": [
+        "tiền",
+        "điện thoại",
+        "quần áo",
+        "kính mắt"
+      ],
       "correct_option": 2,
       "kanji": "電話",
       "reading": "でんわ",
@@ -3068,6 +3686,12 @@
         "切手",
         "葉書",
         "切符"
+      ],
+      "options_meaning_vi": [
+        "phong bì, bao thư",
+        "tem thư",
+        "bưu thiếp",
+        "vé (tàu/xe)"
       ],
       "correct_option": 1,
       "kanji": "封筒",
@@ -3098,6 +3722,12 @@
         "気分",
         "気持ち"
       ],
+      "options_meaning_vi": [
+        "tình trạng (sức khỏe)",
+        "chuẩn bị",
+        "tâm trạng, cảm giác trong người",
+        "cảm giác, tâm trạng"
+      ],
       "correct_option": 1,
       "kanji": "具合",
       "reading": "ぐあい",
@@ -3126,6 +3756,12 @@
         "天気",
         "中",
         "火"
+      ],
+      "options_meaning_vi": [
+        "đèn điện, điện",
+        "thời tiết",
+        "bên trong",
+        "lửa"
       ],
       "correct_option": 1,
       "kanji": "電気",
@@ -3156,6 +3792,12 @@
         "ストーブ",
         "暖房"
       ],
+      "options_meaning_vi": [
+        "áo khoác ngoài",
+        "bồn tắm, nhà tắm",
+        "lò sưởi",
+        "máy sưởi, hệ thống sưởi"
+      ],
       "correct_option": 2,
       "kanji": "お風呂",
       "reading": "おふろ",
@@ -3184,6 +3826,12 @@
         "切手",
         "切符",
         "お金"
+      ],
+      "options_meaning_vi": [
+        "phong bì, bao thư",
+        "tem thư",
+        "vé (tàu/xe)",
+        "tiền"
       ],
       "correct_option": 4,
       "kanji": "お金",
@@ -3214,6 +3862,12 @@
         "海",
         "公園"
       ],
+      "options_meaning_vi": [
+        "nhà ga",
+        "cây cầu",
+        "biển",
+        "công viên"
+      ],
       "correct_option": 2,
       "kanji": "橋",
       "reading": "はし",
@@ -3242,6 +3896,12 @@
         "予約",
         "名前",
         "お金"
+      ],
+      "options_meaning_vi": [
+        "vé (tàu/xe)",
+        "đặt trước (vé/phòng/bàn)",
+        "tên",
+        "tiền"
       ],
       "correct_option": 4,
       "kanji": "お金",
@@ -3272,6 +3932,12 @@
         "お酒",
         "沸かして"
       ],
+      "options_meaning_vi": [
+        "cơm, bữa ăn",
+        "cá",
+        "rượu",
+        "đun sôi (nước)"
+      ],
       "correct_option": 4,
       "kanji": "沸かす",
       "reading": "わかす",
@@ -3300,6 +3966,12 @@
         "ネクタイ",
         "バイト",
         "プール"
+      ],
+      "options_meaning_vi": [
+        "thể thao",
+        "cà vạt",
+        "việc làm thêm",
+        "hồ bơi"
       ],
       "correct_option": 1,
       "kanji": "スポーツ",
@@ -3330,6 +4002,12 @@
         "レストラン",
         "サンドイッチ"
       ],
+      "options_meaning_vi": [
+        "tòa nhà cao tầng",
+        "cốc, ly",
+        "nhà hàng",
+        "bánh mì kẹp (sandwich)"
+      ],
       "correct_option": 3,
       "kanji": "レストラン",
       "reading": "restaurant",
@@ -3358,6 +4036,12 @@
         "フォーク",
         "コップ",
         "ガラス"
+      ],
+      "options_meaning_vi": [
+        "dao (ăn)",
+        "nĩa (dĩa)",
+        "cốc, ly",
+        "kính, thủy tinh"
       ],
       "correct_option": 4,
       "kanji": "ガラス",
@@ -3388,6 +4072,12 @@
         "たばこ",
         "スプーン"
       ],
+      "options_meaning_vi": [
+        "bơ",
+        "cà phê",
+        "thuốc lá",
+        "thìa (muỗng)"
+      ],
       "correct_option": 2,
       "kanji": "コーヒー",
       "reading": "coffee",
@@ -3416,6 +4106,12 @@
         "テスト",
         "レコード",
         "ボールペン"
+      ],
+      "options_meaning_vi": [
+        "vở ghi chép",
+        "bài kiểm tra (test)",
+        "đĩa hát, kỷ lục",
+        "bút bi"
       ],
       "correct_option": 2,
       "kanji": "テスト",
@@ -3446,6 +4142,12 @@
         "コート",
         "スカート"
       ],
+      "options_meaning_vi": [
+        "chung cư nhỏ",
+        "trung tâm thương mại, bách hóa",
+        "áo khoác dài",
+        "chân váy"
+      ],
       "correct_option": 2,
       "kanji": "デパート",
       "reading": "department store",
@@ -3474,6 +4176,12 @@
         "ホテル",
         "ビル",
         "レストラン"
+      ],
+      "options_meaning_vi": [
+        "siêu thị",
+        "khách sạn",
+        "tòa nhà cao tầng",
+        "nhà hàng"
       ],
       "correct_option": 1,
       "kanji": "スーパー",
@@ -3504,6 +4212,12 @@
         "エレベーター",
         "カーテン"
       ],
+      "options_meaning_vi": [
+        "việc làm thêm",
+        "chung cư nhỏ",
+        "thang máy",
+        "rèm cửa"
+      ],
       "correct_option": 1,
       "kanji": "アルバイト",
       "reading": "arbeit",
@@ -3532,6 +4246,12 @@
         "ギター",
         "バイオリン",
         "ピアノ"
+      ],
+      "options_meaning_vi": [
+        "buổi hòa nhạc",
+        "đàn ghi-ta",
+        "đàn vi-ô-lông",
+        "đàn pi-a-nô"
       ],
       "correct_option": 1,
       "kanji": "コンサート",
@@ -3562,6 +4282,12 @@
         "スカート",
         "帽子"
       ],
+      "options_meaning_vi": [
+        "áo len",
+        "cà vạt",
+        "chân váy",
+        "mũ, nón"
+      ],
       "correct_option": 4,
       "kanji": "帽子",
       "reading": "ぼうし",
@@ -3590,6 +4316,12 @@
         "髪",
         "手",
         "顔"
+      ],
+      "options_meaning_vi": [
+        "răng",
+        "tóc",
+        "bàn tay, tay",
+        "khuôn mặt"
       ],
       "correct_option": 1,
       "kanji": "歯",
@@ -3620,6 +4352,12 @@
         "開きます",
         "聞きます"
       ],
+      "options_meaning_vi": [
+        "tìm kiếm, tra tìm",
+        "đọc",
+        "mở ra",
+        "nghe, hỏi"
+      ],
       "correct_option": 1,
       "kanji": "探す",
       "reading": "さがす",
@@ -3648,6 +4386,12 @@
         "さして",
         "持って",
         "つけて"
+      ],
+      "options_meaning_vi": [
+        "nâng lên / tặng cho",
+        "che (ô/dù)",
+        "cầm, mang theo",
+        "bật / gắn / chấm"
       ],
       "correct_option": 2,
       "kanji": "差す",
@@ -3678,6 +4422,12 @@
         "首",
         "声"
       ],
+      "options_meaning_vi": [
+        "bàn tay, tay",
+        "chân",
+        "cổ",
+        "giọng nói"
+      ],
       "correct_option": 1,
       "kanji": "手",
       "reading": "て",
@@ -3706,6 +4456,12 @@
         "思わない",
         "知らない",
         "分からない"
+      ],
+      "options_meaning_vi": [
+        "không gặp",
+        "không nghĩ",
+        "người lạ, người không quen biết",
+        "không hiểu, không biết"
       ],
       "correct_option": 3,
       "kanji": "知らない人",
@@ -3736,6 +4492,12 @@
         "行く",
         "間に合う"
       ],
+      "options_meaning_vi": [
+        "đến nơi",
+        "trễ, muộn",
+        "đi",
+        "kịp giờ"
+      ],
       "correct_option": 4,
       "kanji": "間に合う",
       "reading": "まにあう",
@@ -3764,6 +4526,12 @@
         "借りました",
         "貸しました",
         "書きました"
+      ],
+      "options_meaning_vi": [
+        "đã mua",
+        "mượn",
+        "đã cho mượn",
+        "đã viết"
       ],
       "correct_option": 2,
       "kanji": "借りる",
@@ -3794,6 +4562,12 @@
         "取りました",
         "つけました"
       ],
+      "options_meaning_vi": [
+        "mở (cửa/cửa sổ)",
+        "đã đóng (cửa)",
+        "đã lấy / đã chụp",
+        "đã bật / đã gắn"
+      ],
       "correct_option": 1,
       "kanji": "開ける",
       "reading": "あける",
@@ -3822,6 +4596,12 @@
         "お礼",
         "お見舞い",
         "お願い"
+      ],
+      "options_meaning_vi": [
+        "sự giúp đỡ, chăm sóc",
+        "lời cảm ơn",
+        "thăm người ốm",
+        "nhờ vả, thỉnh cầu"
       ],
       "correct_option": 1,
       "kanji": "お世話",
@@ -3852,6 +4632,12 @@
         "寒く",
         "暑く"
       ],
+      "options_meaning_vi": [
+        "ấm áp",
+        "mát mẻ",
+        "lạnh",
+        "nóng (thời tiết)"
+      ],
       "correct_option": 1,
       "kanji": "暖かい",
       "reading": "あたたかい",
@@ -3880,6 +4666,12 @@
         "難しい",
         "苦い",
         "汚い"
+      ],
+      "options_meaning_vi": [
+        "vui vẻ",
+        "khó",
+        "đắng",
+        "bẩn"
       ],
       "correct_option": 3,
       "kanji": "苦い",
@@ -3910,6 +4702,12 @@
         "忙しい",
         "多い"
       ],
+      "options_meaning_vi": [
+        "sáng sủa, vui tươi",
+        "thú vị, hay",
+        "bận rộn",
+        "nhiều"
+      ],
       "correct_option": 2,
       "kanji": "面白い",
       "reading": "おもしろい",
@@ -3938,6 +4736,12 @@
         "強くて",
         "丈夫で",
         "元気で"
+      ],
+      "options_meaning_vi": [
+        "yếu ớt",
+        "mạnh mẽ",
+        "bền, chắc chắn, khỏe",
+        "khỏe mạnh"
       ],
       "correct_option": 1,
       "kanji": "弱い",
@@ -3968,6 +4772,12 @@
         "不便な",
         "変な"
       ],
+      "options_meaning_vi": [
+        "tốt bụng, ân cần",
+        "lịch sự, cẩn thận",
+        "bất tiện",
+        "kỳ lạ"
+      ],
       "correct_option": 1,
       "kanji": "親切な",
       "reading": "しんせつな",
@@ -3996,6 +4806,12 @@
         "薄く",
         "寒く",
         "重く"
+      ],
+      "options_meaning_vi": [
+        "nóng (nhiệt độ vật)",
+        "loãng, mỏng, nhạt",
+        "lạnh",
+        "nặng"
       ],
       "correct_option": 2,
       "kanji": "薄い",
@@ -4026,6 +4842,12 @@
         "小さい",
         "太い"
       ],
+      "options_meaning_vi": [
+        "tròn",
+        "mảnh mai, thon nhỏ",
+        "nhỏ, bé",
+        "to, dày, mập"
+      ],
       "correct_option": 2,
       "kanji": "細い",
       "reading": "ほそい",
@@ -4054,6 +4876,12 @@
         "黒い",
         "明るい",
         "軽い"
+      ],
+      "options_meaning_vi": [
+        "tối tăm",
+        "đen",
+        "sáng sủa, vui tươi",
+        "nhẹ"
       ],
       "correct_option": 1,
       "kanji": "暗い",
@@ -4084,6 +4912,12 @@
         "どうも",
         "決して"
       ],
+      "options_meaning_vi": [
+        "nhất định (lời mời / mong muốn)",
+        "nhất định, chắc chắn (nguyên tắc/nghĩa vụ)",
+        "rất, cảm ơn / dường như",
+        "tuyệt đối không (+ phủ định)"
+      ],
       "correct_option": 2,
       "kanji": "必ず",
       "reading": "かならず",
@@ -4112,6 +4946,12 @@
         "なかなか",
         "もう",
         "さっき"
+      ],
+      "options_meaning_vi": [
+        "vẫn chưa (+ phủ định)",
+        "mãi mà không (+ phủ định)",
+        "đã ... rồi",
+        "lúc nãy, vừa mới"
       ],
       "correct_option": 1,
       "kanji": "まだ",
@@ -4142,6 +4982,12 @@
         "きっと",
         "どうぞ"
       ],
+      "options_meaning_vi": [
+        "rất, cảm ơn / dường như",
+        "lối này, phía này (lịch sự)",
+        "chắc chắn",
+        "xin mời"
+      ],
       "correct_option": 2,
       "kanji": "こちら",
       "reading": "",
@@ -4170,6 +5016,12 @@
         "たぶん",
         "やはり",
         "どうぞ"
+      ],
+      "options_meaning_vi": [
+        "rất, cảm ơn / dường như",
+        "có lẽ, chắc là",
+        "quả nhiên, đúng như dự đoán",
+        "xin mời"
       ],
       "correct_option": 2,
       "kanji": "たぶん",
@@ -4200,6 +5052,12 @@
         "きっと",
         "たぶん"
       ],
+      "options_meaning_vi": [
+        "tuyệt đối không (+ phủ định)",
+        "mãi mà không (+ phủ định)",
+        "chắc chắn",
+        "có lẽ, chắc là"
+      ],
       "correct_option": 2,
       "kanji": "なかなか",
       "reading": "",
@@ -4228,6 +5086,12 @@
         "きっと",
         "やっぱり",
         "なかなか"
+      ],
+      "options_meaning_vi": [
+        "có lẽ, chắc là",
+        "chắc chắn",
+        "quả nhiên, đúng như dự đoán",
+        "mãi mà không (+ phủ định)"
       ],
       "correct_option": 3,
       "kanji": "やっぱり",
@@ -4258,6 +5122,12 @@
         "とても",
         "ほとんど"
       ],
+      "options_meaning_vi": [
+        "tuyệt đối không (+ phủ định)",
+        "hoàn toàn không",
+        "rất",
+        "hầu như, gần như"
+      ],
       "correct_option": 1,
       "kanji": "決して",
       "reading": "けっして",
@@ -4286,6 +5156,12 @@
         "あまり",
         "もう",
         "なかなか"
+      ],
+      "options_meaning_vi": [
+        "hoàn toàn không",
+        "không ... lắm (+ phủ định)",
+        "đã ... rồi",
+        "mãi mà không (+ phủ định)"
       ],
       "correct_option": 3,
       "kanji": "もう",
@@ -4316,6 +5192,12 @@
         "よく",
         "ぜひ"
       ],
+      "options_meaning_vi": [
+        "không ... lắm (+ phủ định)",
+        "luôn luôn",
+        "thường xuyên / rõ ràng / giỏi",
+        "nhất định (lời mời / mong muốn)"
+      ],
       "correct_option": 1,
       "kanji": "あまり",
       "reading": "",
@@ -4344,6 +5226,12 @@
         "いつか",
         "いくら",
         "もっと"
+      ],
+      "options_meaning_vi": [
+        "nhất định (lời mời / mong muốn)",
+        "một lúc nào đó",
+        "cho dù ... bao nhiêu đi nữa",
+        "hơn nữa"
       ],
       "correct_option": 3,
       "kanji": "いくら",
@@ -4374,6 +5262,12 @@
         "ちょうど",
         "そろそろ"
       ],
+      "options_meaning_vi": [
+        "đã ... rồi",
+        "vẫn còn",
+        "vừa tròn, đúng vừa vặn",
+        "sắp sửa, đến lúc rồi"
+      ],
       "correct_option": 2,
       "kanji": "まだ",
       "reading": "",
@@ -4402,6 +5296,12 @@
         "すぐ",
         "やっと",
         "もう"
+      ],
+      "options_meaning_vi": [
+        "chắc chắn",
+        "ngay lập tức",
+        "cuối cùng thì cũng",
+        "đã ... rồi"
       ],
       "correct_option": 3,
       "kanji": "やっと",
@@ -4432,6 +5332,12 @@
         "最近",
         "先に"
       ],
+      "options_meaning_vi": [
+        "sau đó, để sau",
+        "từ bây giờ",
+        "gần đây",
+        "trước, đi trước"
+      ],
       "correct_option": 4,
       "kanji": "先に",
       "reading": "さきに",
@@ -4460,6 +5366,12 @@
         "ペン",
         "時計",
         "写真"
+      ],
+      "options_meaning_vi": [
+        "bức tranh",
+        "bút",
+        "đồng hồ",
+        "ảnh chụp"
       ],
       "correct_option": 1,
       "kanji": "絵",
@@ -4490,6 +5402,12 @@
         "コート",
         "帽子"
       ],
+      "options_meaning_vi": [
+        "xe đạp",
+        "con chó",
+        "áo khoác dài",
+        "mũ, nón"
+      ],
       "correct_option": 2,
       "kanji": "犬",
       "reading": "いぬ",
@@ -4518,6 +5436,12 @@
         "風",
         "火事",
         "空"
+      ],
+      "options_meaning_vi": [
+        "tuyết",
+        "gió",
+        "hỏa hoạn",
+        "bầu trời"
       ],
       "correct_option": 2,
       "kanji": "風",
@@ -4548,6 +5472,12 @@
         "草",
         "雨"
       ],
+      "options_meaning_vi": [
+        "nở (hoa)",
+        "mọc lên (cỏ/răng)",
+        "cỏ",
+        "mưa"
+      ],
       "correct_option": 1,
       "kanji": "咲く",
       "reading": "さく",
@@ -4576,6 +5506,12 @@
         "飲みたい",
         "ガソリン",
         "スポーツ"
+      ],
+      "options_meaning_vi": [
+        "không uống được",
+        "muốn uống",
+        "xăng (gasoline)",
+        "thể thao"
       ],
       "correct_option": 1,
       "kanji": "飲めない",
@@ -4606,6 +5542,12 @@
         "シャツ",
         "スカート"
       ],
+      "options_meaning_vi": [
+        "áo len",
+        "cà vạt",
+        "áo sơ mi",
+        "chân váy"
+      ],
       "correct_option": 2,
       "kanji": "ネクタイ",
       "reading": "",
@@ -4634,6 +5576,12 @@
         "降りて",
         "倒れて",
         "乗って"
+      ],
+      "options_meaning_vi": [
+        "ngã, rơi xuống",
+        "xuống (xe/cầu thang)",
+        "bị đổ, ngã xuống",
+        "lên (xe/tàu)"
       ],
       "correct_option": 1,
       "kanji": "落ちる",
@@ -4664,6 +5612,12 @@
         "描いて",
         "置いて"
       ],
+      "options_meaning_vi": [
+        "bật / gắn / chấm",
+        "treo (lên tường)",
+        "vẽ",
+        "đặt, để"
+      ],
       "correct_option": 2,
       "kanji": "掛ける",
       "reading": "かける",
@@ -4692,6 +5646,12 @@
         "入れます",
         "持ちます",
         "沸かします"
+      ],
+      "options_meaning_vi": [
+        "có (mùi / vị / âm thanh)",
+        "pha (trà / cà phê)",
+        "cầm, mang",
+        "đun sôi"
       ],
       "correct_option": 2,
       "kanji": "入れる",
@@ -4722,6 +5682,12 @@
         "走って",
         "勉強して"
       ],
+      "options_meaning_vi": [
+        "nghỉ ngơi",
+        "làm việc",
+        "chạy",
+        "học tập"
+      ],
       "correct_option": 1,
       "kanji": "休む",
       "reading": "やすむ",
@@ -4750,6 +5716,12 @@
         "にぎやか",
         "元気",
         "丈夫"
+      ],
+      "options_meaning_vi": [
+        "nhiều",
+        "náo nhiệt, sầm uất",
+        "khỏe mạnh, năng lượng",
+        "bền, chắc chắn, khỏe"
       ],
       "correct_option": 2,
       "kanji": "賑やか",
@@ -4780,6 +5752,12 @@
         "うるさい",
         "苦しい"
       ],
+      "options_meaning_vi": [
+        "đau buồn, buồn bã",
+        "đau",
+        "ồn ào",
+        "đau khổ, khó thở"
+      ],
       "correct_option": 1,
       "kanji": "悲しい",
       "reading": "かなしい",
@@ -4808,6 +5786,12 @@
         "混んで",
         "狭くて",
         "走って"
+      ],
+      "options_meaning_vi": [
+        "vắng vẻ, thông thoáng",
+        "đông đúc, tắc nghẽn",
+        "chật hẹp",
+        "chạy"
       ],
       "correct_option": 1,
       "kanji": "空く",
@@ -4838,6 +5822,12 @@
         "安全",
         "急ぎ"
       ],
+      "options_meaning_vi": [
+        "nhanh (tốc độ)",
+        "nguy hiểm",
+        "an toàn",
+        "vội vã, khẩn cấp"
+      ],
       "correct_option": 2,
       "kanji": "危険",
       "reading": "きけん",
@@ -4866,6 +5856,12 @@
         "低い",
         "狭い",
         "弱い"
+      ],
+      "options_meaning_vi": [
+        "ngắn",
+        "thấp (chiều cao)",
+        "chật, hẹp",
+        "yếu"
       ],
       "correct_option": 2,
       "kanji": "低い",
@@ -4896,6 +5892,12 @@
         "嫌い",
         "天気"
       ],
+      "options_meaning_vi": [
+        "bất tiện",
+        "điều kiện thuận tiện, lịch trình",
+        "ghét",
+        "thời tiết"
+      ],
       "correct_option": 2,
       "kanji": "都合",
       "reading": "つごう",
@@ -4924,6 +5926,12 @@
         "どうも",
         "ぜひ",
         "たぶん"
+      ],
+      "options_meaning_vi": [
+        "nếu như",
+        "rất, cảm ơn / dường như",
+        "nhất định (lời khuyên/mời)",
+        "có lẽ, chắc là"
       ],
       "correct_option": 3,
       "kanji": "ぜひ",
@@ -4954,6 +5962,12 @@
         "ちょうど",
         "たぶん"
       ],
+      "options_meaning_vi": [
+        "thông thường, phần lớn",
+        "hầu như, gần như",
+        "vừa tròn, đúng vừa vặn",
+        "có lẽ, chắc là"
+      ],
       "correct_option": 3,
       "kanji": "ちょうど",
       "reading": "",
@@ -4982,6 +5996,12 @@
         "らしい",
         "つもり",
         "そうに"
+      ],
+      "options_meaning_vi": [
+        "hệt như là ...",
+        "nghe nói là, có vẻ như",
+        "dự định",
+        "có vẻ như sắp"
       ],
       "correct_option": 1,
       "kanji": "まるで〜のように",
@@ -5012,6 +6032,12 @@
         "興味",
         "習慣"
       ],
+      "options_meaning_vi": [
+        "lịch trình dự kiến, kế hoạch",
+        "quy định, nội quy",
+        "hứng thú, quan tâm",
+        "phong tục, tập quán, thói quen"
+      ],
       "correct_option": 1,
       "kanji": "予定",
       "reading": "よてい",
@@ -5040,6 +6066,12 @@
         "ぜんぜん",
         "あまり",
         "かなり"
+      ],
+      "options_meaning_vi": [
+        "tuyệt đối không (+ phủ định)",
+        "hoàn toàn không",
+        "không ... lắm (+ phủ định)",
+        "khá là, tương đối"
       ],
       "correct_option": 4,
       "kanji": "かなり",
@@ -5070,6 +6102,12 @@
         "ぜひ",
         "必ず"
       ],
+      "options_meaning_vi": [
+        "nếu như",
+        "xin mời",
+        "nhất định (lời mời / mong muốn)",
+        "nhất định, luôn luôn"
+      ],
       "correct_option": 4,
       "kanji": "必ず",
       "reading": "かならず",
@@ -5098,6 +6136,12 @@
         "壊して",
         "捨てて",
         "しまって"
+      ],
+      "options_meaning_vi": [
+        "quên",
+        "làm hỏng, phá vỡ",
+        "vứt bỏ",
+        "cất giữ, thu dọn vào chỗ"
       ],
       "correct_option": 4,
       "kanji": "仕舞う",
@@ -5128,6 +6172,12 @@
         "落ちて",
         "止まって"
       ],
+      "options_meaning_vi": [
+        "bị đổ, ngã xuống",
+        "vội vã, khẩn trương",
+        "ngã, rơi xuống",
+        "dừng lại"
+      ],
       "correct_option": 2,
       "kanji": "急ぐ",
       "reading": "いそぐ",
@@ -5156,6 +6206,12 @@
         "苦い",
         "深い",
         "甘い"
+      ],
+      "options_meaning_vi": [
+        "chật chội (giày/áo)",
+        "đắng",
+        "sâu",
+        "ngọt"
       ],
       "correct_option": 1,
       "kanji": "きつい",
@@ -5186,6 +6242,12 @@
         "下手な",
         "不便な"
       ],
+      "options_meaning_vi": [
+        "tốt bụng, ân cần",
+        "nguy hiểm",
+        "kém, vụng về",
+        "bất tiện"
+      ],
       "correct_option": 1,
       "kanji": "親切な",
       "reading": "しんせつな",
@@ -5214,6 +6276,12 @@
         "まま",
         "ため",
         "はず"
+      ],
+      "options_meaning_vi": [
+        "dự định",
+        "giữ nguyên trạng thái",
+        "vì, để (mục đích/nguyên nhân)",
+        "chắc chắn là (phán đoán có căn cứ)"
       ],
       "correct_option": 4,
       "kanji": "はず",
@@ -5244,6 +6312,12 @@
         "困りました",
         "喜びました"
       ],
+      "options_meaning_vi": [
+        "đã hướng dẫn",
+        "đã tập trung lại",
+        "lúng túng, gặp khó khăn",
+        "đã vui mừng"
+      ],
       "correct_option": 3,
       "kanji": "困る",
       "reading": "こまる",
@@ -5272,6 +6346,12 @@
         "静か",
         "にぎやか",
         "寂しい"
+      ],
+      "options_meaning_vi": [
+        "rảnh rỗi",
+        "yên tĩnh",
+        "náo nhiệt, sầm uất",
+        "cô đơn, buồn tẻ"
       ],
       "correct_option": 3,
       "kanji": "賑やか",
@@ -5302,6 +6382,12 @@
         "忘れて",
         "落として"
       ],
+      "options_meaning_vi": [
+        "làm mất, đánh mất",
+        "làm rách (giấy/vải)",
+        "quên",
+        "làm rơi"
+      ],
       "correct_option": 1,
       "kanji": "無くす",
       "reading": "なくす",
@@ -5330,6 +6416,12 @@
         "やめて",
         "閉めて",
         "止めて"
+      ],
+      "options_meaning_vi": [
+        "cắt",
+        "dừng lại, bỏ",
+        "đóng lại, khóa chặt (vòi nước)",
+        "làm dừng lại, đỗ xe"
       ],
       "correct_option": 3,
       "kanji": "閉める",
@@ -5360,6 +6452,12 @@
         "浅い",
         "薄い"
       ],
+      "options_meaning_vi": [
+        "rộng rãi",
+        "dày dặn",
+        "nông, cạn",
+        "mỏng, nhạt"
+      ],
       "correct_option": 2,
       "kanji": "厚い",
       "reading": "あつい",
@@ -5388,6 +6486,12 @@
         "はっきりと",
         "ぼんやり",
         "ぎっしり"
+      ],
+      "options_meaning_vi": [
+        "lơ đãng, sơ ý quên",
+        "rõ ràng, rành mạch",
+        "mơ hồ, thất thần",
+        "chật ních, đầy ắp"
       ],
       "correct_option": 2,
       "kanji": "はっきりと",
@@ -5418,6 +6522,12 @@
         "親切",
         "残念"
       ],
+      "options_meaning_vi": [
+        "nguy hiểm",
+        "phức tạp",
+        "tốt bụng, ân cần",
+        "đáng tiếc, tiếc nuối"
+      ],
       "correct_option": 3,
       "kanji": "親切",
       "reading": "しんせつ",
@@ -5446,6 +6556,12 @@
         "無理",
         "自由",
         "簡単"
+      ],
+      "options_meaning_vi": [
+        "an toàn",
+        "quá sức, bất khả thi",
+        "tự do",
+        "đơn giản"
       ],
       "correct_option": 2,
       "kanji": "無理",
@@ -5476,6 +6592,12 @@
         "止まる",
         "渡る"
       ],
+      "options_meaning_vi": [
+        "đi qua",
+        "rẽ, quẹo (góc đường)",
+        "dừng lại",
+        "băng qua"
+      ],
       "correct_option": 2,
       "kanji": "曲がる",
       "reading": "まがる",
@@ -5504,6 +6626,12 @@
         "近く",
         "早く",
         "遠く"
+      ],
+      "options_meaning_vi": [
+        "muộn, chậm",
+        "gần",
+        "nhanh chóng, mau chóng",
+        "xa"
       ],
       "correct_option": 3,
       "kanji": "早く",
@@ -5534,6 +6662,12 @@
         "ゆっくり",
         "はっきり"
       ],
+      "options_meaning_vi": [
+        "hoàn toàn",
+        "vừa khít, chính xác",
+        "thong thả, từ tốn",
+        "rõ ràng"
+      ],
       "correct_option": 3,
       "kanji": "ゆっくり",
       "reading": "",
@@ -5562,6 +6696,12 @@
         "心配",
         "約束",
         "迷惑"
+      ],
+      "options_meaning_vi": [
+        "chăm sóc",
+        "lo lắng",
+        "cuộc hẹn, lời hứa",
+        "sự làm phiền, phiền phức"
       ],
       "correct_option": 4,
       "kanji": "迷惑",
@@ -5592,6 +6732,12 @@
         "調べて",
         "数えて"
       ],
+      "options_meaning_vi": [
+        "sửa chữa",
+        "đo (nhiệt độ/kích thước)",
+        "tra cứu, tìm hiểu",
+        "đếm"
+      ],
       "correct_option": 2,
       "kanji": "測る",
       "reading": "はかる",
@@ -5620,6 +6766,12 @@
         "明るい",
         "暗い",
         "広い"
+      ],
+      "options_meaning_vi": [
+        "nông, cạn",
+        "sáng sủa, vui tươi",
+        "tối, thiếu ánh sáng",
+        "rộng rãi"
       ],
       "correct_option": 3,
       "kanji": "暗い",
@@ -5650,6 +6802,12 @@
         "伝えない",
         "覚えない"
       ],
+      "options_meaning_vi": [
+        "quên",
+        "không làm mất",
+        "không truyền đạt",
+        "không nhớ"
+      ],
       "correct_option": 1,
       "kanji": "忘れる",
       "reading": "わすれる",
@@ -5678,6 +6836,12 @@
         "ぴかぴか",
         "ばらばら",
         "ぺらぺら"
+      ],
+      "options_meaning_vi": [
+        "dần dần, từng chút một",
+        "sáng bóng, lấp lánh",
+        "rời rạc, tung tóe",
+        "trôi chảy, lưu loát (ngoại ngữ)"
       ],
       "correct_option": 4,
       "kanji": "ぺらぺら",
@@ -5708,6 +6872,12 @@
         "丁寧",
         "親切"
       ],
+      "options_meaning_vi": [
+        "tiện lợi",
+        "lòe loẹt, sặc sỡ",
+        "lịch sự, tỉ mỉ",
+        "tốt bụng, ân cần"
+      ],
       "correct_option": 2,
       "kanji": "派手",
       "reading": "はで",
@@ -5736,6 +6906,12 @@
         "びしょびしょ",
         "からから",
         "さらさら"
+      ],
+      "options_meaning_vi": [
+        "đói cồn cào",
+        "ướt sũng",
+        "khô khốc, khát khô cổ",
+        "mượt mà, róc rách"
       ],
       "correct_option": 2,
       "kanji": "びしょびしょ",
@@ -5766,6 +6942,12 @@
         "チャンス",
         "サイン"
       ],
+      "options_meaning_vi": [
+        "photocopy, sao chép",
+        "bắt đầu, xuất phát",
+        "cơ hội",
+        "chữ ký"
+      ],
       "correct_option": 1,
       "kanji": "コピー",
       "reading": "photocopy",
@@ -5794,6 +6976,12 @@
         "声",
         "手",
         "気"
+      ],
+      "options_meaning_vi": [
+        "cơ thể, thể trạng",
+        "giọng nói",
+        "bàn tay, tay",
+        "tinh thần, tâm trí"
       ],
       "correct_option": 1,
       "kanji": "体",
@@ -5824,6 +7012,12 @@
         "卒業して",
         "出席して"
       ],
+      "options_meaning_vi": [
+        "đi muộn, trễ giờ",
+        "hướng dẫn",
+        "tốt nghiệp",
+        "tham dự"
+      ],
       "correct_option": 1,
       "kanji": "遅刻する",
       "reading": "ちこくする",
@@ -5852,6 +7046,12 @@
         "ぜんぜん",
         "ちょうど",
         "だんだん"
+      ],
+      "options_meaning_vi": [
+        "rất",
+        "hoàn toàn không",
+        "vừa tròn, đúng vừa vặn",
+        "dần dần, từng chút một"
       ],
       "correct_option": 4,
       "kanji": "だんだん",

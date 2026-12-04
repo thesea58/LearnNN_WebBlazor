@@ -31,6 +31,16 @@ public interface IJlptService
     /// </summary>
     Task<List<JlptQuestionItemDto>> GetAllQuestionsInSetAsync(int examSetId);
 
+    /// <summary>
+    /// Retrieves a single canonical (unshuffled) JLPT question by its identifier for editing.
+    /// </summary>
+    Task<JlptQuestionItemDto?> GetQuestionByIdAsync(int questionId);
+
+    /// <summary>
+    /// Updates an existing JLPT question's content, options, translations, and explanation while preserving learner progress.
+    /// </summary>
+    Task<(bool Success, string Message, JlptQuestionItemDto? UpdatedQuestion)> UpdateQuestionAsync(JlptQuestionEditModel model);
+
     #endregion
 
     #region Progress, Bookmarks & Session History

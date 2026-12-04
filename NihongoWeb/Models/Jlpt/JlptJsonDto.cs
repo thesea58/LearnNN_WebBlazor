@@ -125,6 +125,9 @@ public class JlptQuestionJsonDto
     [JsonPropertyName("options_kanji")]
     public List<string>? OptionsKanji { get; set; }
 
+    [JsonPropertyName("options_meaning_vi")]
+    public List<string>? OptionsMeaningVi { get; set; }
+
     [JsonPropertyName("correct_option")]
     public int CorrectOption { get; set; } = 1;
 

@@ -745,6 +745,21 @@ html[data-kanji-theme="light"] .jlpt-bank-opt.is-correct {
     color: #FFFFFF;
 }
 
+.jlpt-bank-opt-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+}
+
+.jlpt-bank-opt-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
 .jlpt-opt-kanji-tag {
     margin-left: auto;
     font-size: 0.82rem;
@@ -755,6 +770,19 @@ html[data-kanji-theme="light"] .jlpt-bank-opt.is-correct {
     padding: 0.08rem 0.42rem;
     border-radius: 6px;
     flex-shrink: 0;
+}
+
+.jlpt-opt-meaning-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--kj-text-secondary);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.jlpt-bank-opt.is-correct .jlpt-opt-meaning-tag {
+    color: inherit;
+    opacity: 0.9;
 }
 
 .jlpt-bank-opt.is-correct .jlpt-opt-kanji-tag {

@@ -48,6 +48,14 @@
 
                     <button type="button"
                             class="kj-icon-btn"
+                            aria-label="Chỉnh sửa câu hỏi hiện tại"
+                            title="Chỉnh sửa câu hỏi"
+                            @onclick="() => OpenEditModal(CurrentQuestion)">
+                        <i class="bi bi-pencil-square" style="color: var(--kj-text-secondary);"></i>
+                    </button>
+
+                    <button type="button"
+                            class="kj-icon-btn"
                             aria-label="@(CurrentQuestion.IsBookmarked ? "Bỏ đánh dấu sao câu hiện tại" : "Đánh dấu sao câu hiện tại để ôn lại")"
                             aria-pressed="@CurrentQuestion.IsBookmarked"
                             disabled="@isTogglingBookmark"
@@ -216,6 +224,13 @@
                                     <div class="d-flex align-items-center gap-1">
                                         <button type="button"
                                                 class="kj-icon-btn"
+                                                aria-label="Chỉnh sửa câu số @q.QuestionNumber"
+                                                title="Chỉnh sửa câu hỏi"
+                                                @onclick="() => OpenEditModal(q)">
+                                            <i class="bi bi-pencil-square" style="color: var(--kj-text-muted);"></i>
+                                        </button>
+                                        <button type="button"
+                                                class="kj-icon-btn"
                                                 aria-label="Nghe câu số @q.QuestionNumber"
                                                 @onclick="() => SpeakSentenceAsync(q, includeAnswer: true)">
                                             <i class="bi bi-volume-up-fill" style="color: var(--kj-accent);"></i>
@@ -261,6 +276,37 @@
                                         </span>
                                     }
                                 </div>
+
+                                @if (q.OptionsMeaningVi is { Count: > 0 })
+                                {
+                                    <div class="jlpt-review-options-grid mb-2">
+                                        @for (int i = 0; i < q.Options.Count; i++)
+                                        {
+                                            int optNum = i + 1;
+                                            bool isCorrectOpt = optNum == q.CorrectOption;
+                                            bool isWrongPicked = !isCorrectOpt && picked.HasValue && picked.Value == optNum;
+                                            string? optKanji = q.GetDistinctOptionKanji(optNum);
+                                            string? optMeaning = q.GetOptionMeaningVi(optNum);
+
+                                            <div @key="optNum" class="jlpt-review-opt-item @(isCorrectOpt ? "is-correct" : isWrongPicked ? "is-wrong" : "")">
+                                                <span class="jlpt-review-opt-idx">@optNum</span>
+                                                <div class="jlpt-review-opt-body">
+                                                    <div class="jlpt-review-opt-word kj-font-kanji">
+                                                        <span>@q.Options[i]</span>
+                                                        @if (!string.IsNullOrEmpty(optKanji))
+                                                        {
+                                                            <span class="jlpt-review-opt-kanji">@optKanji</span>
+                                                        }
+                                                    </div>
+                                                    @if (!string.IsNullOrEmpty(optMeaning))
+                                                    {
+                                                        <div class="jlpt-review-opt-meaning">@optMeaning</div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                }
 
                                 <div class="jlpt-review-meta">
                                     <div class="d-flex flex-wrap align-items-baseline gap-2 mb-1">
@@ -356,13 +402,14 @@
                                           ShowFurigana="@showFurigana" />
                     </div>
 
-                    <!-- 4 Multiple Choice Options (Pure Hiragana/Katakana in Mondai 3; Kanji revealed strictly upon explanation) -->
+                    <!-- 4 Multiple Choice Options (Pure Hiragana/Katakana in Mondai 3; Kanji & Vietnamese translations revealed strictly upon explanation) -->
                     <div class="jlpt-options-grid" role="group" aria-label="4 lựa chọn đáp án">
                         @for (int i = 0; i < CurrentQuestion.Options.Count; i++)
                         {
                             int optNum = i + 1;
                             string optText = CurrentQuestion.Options[i];
                             string? revealedKanji = revealNow ? CurrentQuestion.GetDistinctOptionKanji(optNum) : null;
+                            string? revealedMeaning = revealNow ? CurrentQuestion.GetOptionMeaningVi(optNum) : null;
                             string optClass = "jlpt-option-btn";
 
                             if (revealNow)
@@ -387,11 +434,17 @@
                                     disabled="@(revealNow || isSubmitting)"
                                     @onclick="() => SelectOptionAsync(optNum)">
                                 <span class="jlpt-opt-badge">@optNum</span>
-                                <span class="jlpt-opt-text @(CurrentQuestion.MondaiType == 2 ? "kj-font-kanji" : "")">
-                                    <span>@optText</span>
-                                    @if (!string.IsNullOrEmpty(revealedKanji))
+                                <span class="jlpt-opt-content">
+                                    <span class="jlpt-opt-text @(CurrentQuestion.MondaiType == 2 ? "kj-font-kanji" : "")">
+                                        <span>@optText</span>
+                                        @if (!string.IsNullOrEmpty(revealedKanji))
+                                        {
+                                            <span class="jlpt-opt-kanji-reveal kj-font-kanji">@revealedKanji</span>
+                                        }
+                                    </span>
+                                    @if (!string.IsNullOrEmpty(revealedMeaning))
                                     {
-                                        <span class="jlpt-opt-kanji-reveal kj-font-kanji">@revealedKanji</span>
+                                        <span class="jlpt-opt-meaning-reveal">@revealedMeaning</span>
                                     }
                                 </span>
                                 @if (revealNow && optNum == CurrentQuestion.CorrectOption)
@@ -627,7 +680,20 @@
             </div>
         </div>
     }
-    <!-- #endregion: Submit Exam Confirmation Modal -->
+    <!-- #region: Edit Question Modal -->
+    <JlptQuestionEditModal IsVisible="showEditModal"
+                           QuestionId="editingQuestionId"
+                           OnClose="CloseEditModal"
+                           OnSaved="HandleQuestionEdited" />
+    <!-- #endregion: Edit Question Modal -->
+
+    @if (!string.IsNullOrWhiteSpace(editToastMessage))
+    {
+        <div class="kj-toast kj-toast-success" role="status" aria-live="polite">
+            <i class="bi bi-check-circle-fill" style="color: var(--kj-success);" aria-hidden="true"></i>
+            <span>@editToastMessage</span>
+        </div>
+    }
 </div>
 
 @code {
@@ -677,6 +743,10 @@
     private bool sessionCompleted;
     private bool showNavigator;
     private bool showSubmitConfirm;
+    private bool showEditModal;
+    private int editingQuestionId;
+    private string? editToastMessage;
+    private CancellationTokenSource? toastCts;
     private bool showFurigana = true;
     private int reviewFilter; // 0 = All, 1 = Wrong, 2 = Correct
 
@@ -1133,6 +1203,82 @@
         }
     }
 
+    private void OpenEditModal(JlptQuestionItemDto question)
+    {
+        if (question is null) return;
+        editingQuestionId = question.Id;
+        showNavigator = false;
+        showSubmitConfirm = false;
+        showEditModal = true;
+
+        // Pause active timer while user edits question content
+        if (!sessionCompleted)
+        {
+            StopTimer();
+        }
+    }
+
+    private void CloseEditModal()
+    {
+        showEditModal = false;
+        if (!sessionCompleted && questions.Count > 0)
+        {
+            StartTimer();
+        }
+    }
+
+    private void HandleQuestionEdited(JlptQuestionItemDto updated)
+    {
+        int idx = questions.FindIndex(q => q.Id == updated.Id);
+        if (idx >= 0)
+        {
+            var previous = questions[idx];
+
+            // Preserve selected answer alignment if options were previously shuffled
+            if (selectedAnswers.TryGetValue(updated.Id, out int prevSelected)
+                && prevSelected >= 1
+                && prevSelected <= previous.Options.Count)
+            {
+                string prevText = previous.Options[prevSelected - 1];
+                int remappedIdx = updated.Options.FindIndex(o => string.Equals(o, prevText, StringComparison.Ordinal));
+                if (remappedIdx >= 0)
+                {
+                    selectedAnswers[updated.Id] = remappedIdx + 1;
+                }
+            }
+
+            questions[idx] = updated;
+        }
+
+        ShowEditToast($"Đã cập nhật câu #{updated.QuestionNumber}.");
+    }
+
+    private void ShowEditToast(string message)
+    {
+        toastCts?.Cancel();
+        toastCts?.Dispose();
+        toastCts = new CancellationTokenSource();
+        var token = toastCts.Token;
+
+        editToastMessage = message;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(2800, token);
+                await InvokeAsync(() =>
+                {
+                    editToastMessage = null;
+                    StateHasChanged();
+                });
+            }
+            catch (OperationCanceledException)
+            {
+                // Replaced by a newer toast or disposed
+            }
+        }, token);
+    }
+
     private static string GetMondaiBadgeClass(int mondaiType) => mondaiType switch
     {
         1 => "kj-badge-on",
@@ -1143,7 +1289,7 @@
 
     private async Task HandleKeyDownAsync(KeyboardEventArgs e)
     {
-        if (isLoading || sessionCompleted || showNavigator || showSubmitConfirm || CurrentQuestion is null)
+        if (isLoading || sessionCompleted || showNavigator || showSubmitConfirm || showEditModal || CurrentQuestion is null)
         {
             return;
         }
@@ -1196,6 +1342,9 @@
     public async ValueTask DisposeAsync()
     {
         StopTimer();
+        toastCts?.Cancel();
+        toastCts?.Dispose();
+        toastCts = null;
 
         if (jsModule is not null)
         {

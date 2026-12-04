@@ -1,0 +1,453 @@
+@inject IJlptService JlptService
+
+@if (IsVisible)
+{
+    <div class="kj-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jlptEditModalTitle">
+        <div class="kj-modal-dialog jlpt-edit-dialog">
+            <!-- #region: Sticky Modal Header -->
+            <div class="kj-modal-header">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                    <span class="jlpt-edit-badge">
+                        <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <h2 id="jlptEditModalTitle" class="h6 fw-bold mb-0 text-truncate">
+                            Chỉnh sửa câu #@formModel.QuestionNumber
+                        </h2>
+                        <small style="color: var(--kj-text-muted);">
+                            Mondai @formModel.MondaiType • Thay đổi được lưu trực tiếp vào trình duyệt
+                        </small>
+                    </div>
+                </div>
+                <button type="button"
+                        class="kj-icon-btn"
+                        disabled="@isSaving"
+                        aria-label="Đóng hộp thoại chỉnh sửa câu hỏi"
+                        @onclick="HandleCloseAsync">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <!-- #endregion: Sticky Modal Header -->
+
+            <!-- #region: Scrollable Edit Form Body -->
+            <div class="kj-modal-body">
+                @if (isLoadingQuestion)
+                {
+                    <div class="text-center py-4">
+                        <div class="spinner-border spinner-border-sm" style="color: var(--kj-accent);" role="status">
+                            <span class="visually-hidden">Đang tải dữ liệu câu hỏi...</span>
+                        </div>
+                        <p class="small mt-2 mb-0" style="color: var(--kj-text-secondary);">Đang tải dữ liệu câu hỏi...</p>
+                    </div>
+                }
+                else
+                {
+                    @if (!string.IsNullOrEmpty(errorMessage))
+                    {
+                        <div class="jlpt-edit-error" role="alert">
+                            <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                            <span>@errorMessage</span>
+                        </div>
+                    }
+
+                    <div class="jlpt-edit-stack">
+                        <!-- Sentence & Translation -->
+                        <div class="jlpt-edit-section">
+                            <div class="jlpt-edit-field">
+                                <label class="jlpt-edit-label" for="jlptEditSentence">Câu hỏi tiếng Nhật *</label>
+                                <textarea id="jlptEditSentence"
+                                          rows="2"
+                                          maxlength="500"
+                                          class="kj-textarea kj-font-kanji"
+                                          placeholder="VD: 佐藤さんがけがをしたと聞いて、みんな＿＿＿しました。"
+                                          @bind="formModel.Sentence"></textarea>
+                            </div>
+
+                            <div class="jlpt-edit-grid-2">
+                                <div class="jlpt-edit-field">
+                                    <label class="jlpt-edit-label" for="jlptEditTarget">Từ gạch chân / Chỗ trống</label>
+                                    <input id="jlptEditTarget"
+                                           type="text"
+                                           maxlength="100"
+                                           class="kj-input kj-font-kanji"
+                                           placeholder="VD: ＿＿＿ hoặc từ gạch chân"
+                                           @bind="formModel.TargetText" />
+                                </div>
+                                <div class="jlpt-edit-field">
+                                    <label class="jlpt-edit-label" for="jlptEditCorrect">Đáp án đúng *</label>
+                                    <select id="jlptEditCorrect" class="kj-select" @bind="formModel.CorrectOption">
+                                        <option value="1">Đáp án 1</option>
+                                        <option value="2">Đáp án 2</option>
+                                        <option value="3">Đáp án 3</option>
+                                        <option value="4">Đáp án 4</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="jlpt-edit-field">
+                                <label class="jlpt-edit-label" for="jlptEditFurigana">Furigana (tùy chọn — cú pháp {Kanji|hiragana})</label>
+                                <textarea id="jlptEditFurigana"
+                                          rows="2"
+                                          maxlength="1000"
+                                          class="kj-textarea kj-font-kanji"
+                                          placeholder="VD: {佐藤|さとう}さんがけがをしたと{聞|き}いて、みんな＿＿＿しました。"
+                                          @bind="formModel.SentenceFurigana"></textarea>
+                            </div>
+
+                            <div class="jlpt-edit-field">
+                                <label class="jlpt-edit-label" for="jlptEditTrans">Dịch câu tiếng Việt</label>
+                                <input id="jlptEditTrans"
+                                       type="text"
+                                       maxlength="600"
+                                       class="kj-input"
+                                       placeholder="Bản dịch tiếng Việt của cả câu..."
+                                       @bind="formModel.SentenceTranslationVi" />
+                            </div>
+                        </div>
+
+                        <!-- 4 Options Editor -->
+                        <div class="jlpt-edit-section">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                                <span class="jlpt-edit-section-title">4 lựa chọn đáp án *</span>
+                                @if (!showOptionExtras)
+                                {
+                                    <button type="button"
+                                            class="kj-chip jlpt-edit-mini-chip"
+                                            @onclick="() => showOptionExtras = true">
+                                        <i class="bi bi-translate" aria-hidden="true"></i>
+                                        <span>Sửa Kanji &amp; bản dịch 4 đáp án</span>
+                                    </button>
+                                }
+                            </div>
+
+                            <div class="jlpt-edit-options-list">
+                                @for (int i = 1; i <= 4; i++)
+                                {
+                                    int idx = i;
+                                    bool isCorrect = formModel.CorrectOption == idx;
+                                    <div @key="idx" class="jlpt-edit-opt-card @(isCorrect ? "is-correct" : "")">
+                                        <div class="jlpt-edit-opt-row">
+                                            <button type="button"
+                                                    class="jlpt-edit-opt-pick @(isCorrect ? "is-correct" : "")"
+                                                    title="Đặt đáp án @idx là đáp án đúng"
+                                                    aria-label="Đặt đáp án @idx là đáp án đúng"
+                                                    aria-pressed="@isCorrect"
+                                                    @onclick="() => formModel.CorrectOption = idx">
+                                                @idx
+                                            </button>
+                                            <input type="text"
+                                                   maxlength="150"
+                                                   class="kj-input kj-font-kanji"
+                                                   aria-label="Nội dung đáp án @idx"
+                                                   placeholder="Đáp án @idx..."
+                                                   value="@GetOptionValue(idx)"
+                                                   @onchange="(e) => SetOptionValue(idx, e.Value?.ToString())" />
+                                        </div>
+
+                                        @if (showOptionExtras)
+                                        {
+                                            <div class="jlpt-edit-opt-extras">
+                                                <input type="text"
+                                                       maxlength="120"
+                                                       class="kj-input kj-font-kanji"
+                                                       aria-label="Chữ Kanji đáp án @idx"
+                                                       placeholder="Kanji đáp án @idx (tùy chọn)"
+                                                       value="@GetOptionKanji(idx)"
+                                                       @onchange="(e) => SetOptionKanji(idx, e.Value?.ToString())" />
+                                                <input type="text"
+                                                       maxlength="200"
+                                                       class="kj-input"
+                                                       aria-label="Nghĩa tiếng Việt đáp án @idx"
+                                                       placeholder="Dịch tiếng Việt đáp án @idx"
+                                                       value="@GetOptionMeaning(idx)"
+                                                       @onchange="(e) => SetOptionMeaning(idx, e.Value?.ToString())" />
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Answer Metadata & Explanation -->
+                        <div class="jlpt-edit-section">
+                            <span class="jlpt-edit-section-title">Giải thích &amp; thông tin từ khóa</span>
+
+                            <div class="jlpt-edit-grid-3">
+                                <div class="jlpt-edit-field">
+                                    <label class="jlpt-edit-label" for="jlptEditKanji">Từ Kanji</label>
+                                    <input id="jlptEditKanji"
+                                           type="text"
+                                           maxlength="100"
+                                           class="kj-input kj-font-kanji"
+                                           placeholder="VD: 心配"
+                                           @bind="formModel.KanjiWord" />
+                                </div>
+                                <div class="jlpt-edit-field">
+                                    <label class="jlpt-edit-label" for="jlptEditReading">Cách đọc</label>
+                                    <input id="jlptEditReading"
+                                           type="text"
+                                           maxlength="150"
+                                           class="kj-input kj-font-kanji"
+                                           placeholder="VD: しんぱい"
+                                           @bind="formModel.Reading" />
+                                </div>
+                                <div class="jlpt-edit-field">
+                                    <label class="jlpt-edit-label" for="jlptEditHanViet">Hán Việt</label>
+                                    <input id="jlptEditHanViet"
+                                           type="text"
+                                           maxlength="120"
+                                           class="kj-input"
+                                           placeholder="VD: TÂM PHỐI"
+                                           @bind="formModel.HanViet" />
+                                </div>
+                            </div>
+
+                            <div class="jlpt-edit-field">
+                                <label class="jlpt-edit-label" for="jlptEditMeaning">Nghĩa từ khóa (tiếng Việt)</label>
+                                <input id="jlptEditMeaning"
+                                       type="text"
+                                       maxlength="300"
+                                       class="kj-input"
+                                       placeholder="Nghĩa tiếng Việt ngắn gọn..."
+                                       @bind="formModel.MeaningVi" />
+                            </div>
+
+                            <div class="jlpt-edit-field">
+                                <label class="jlpt-edit-label" for="jlptEditExplain">Giải thích / Mẹo tránh bẫy</label>
+                                <textarea id="jlptEditExplain"
+                                          rows="3"
+                                          maxlength="800"
+                                          class="kj-textarea"
+                                          placeholder="Giải thích ngữ cảnh, cách phân biệt đáp án nhiễu..."
+                                          @bind="formModel.Explanation"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <!-- #endregion: Scrollable Edit Form Body -->
+
+            <!-- #region: Sticky Modal Footer -->
+            <div class="kj-modal-footer">
+                <button type="button"
+                        class="kj-btn"
+                        disabled="@isSaving"
+                        @onclick="HandleCloseAsync">
+                    Hủy
+                </button>
+                <button type="button"
+                        class="kj-btn kj-btn-primary"
+                        disabled="@(isSaving || isLoadingQuestion)"
+                        @onclick="HandleSaveAsync">
+                    <i class="bi bi-check-lg" aria-hidden="true"></i>
+                    <span>@(isSaving ? "Đang lưu..." : "Lưu thay đổi")</span>
+                </button>
+            </div>
+            <!-- #endregion: Sticky Modal Footer -->
+        </div>
+    </div>
+}
+
+@code {
+    #region Parameters
+
+    /// <summary>Controls whether the edit modal is currently displayed.</summary>
+    [Parameter]
+    public bool IsVisible { get; set; }
+
+    /// <summary>Identifier of the JLPT question to load and edit.</summary>
+    [Parameter]
+    public int QuestionId { get; set; }
+
+    /// <summary>Invoked when the modal is dismissed without saving or after saving.</summary>
+    [Parameter]
+    public EventCallback OnClose { get; set; }
+
+    /// <summary>Invoked with the updated canonical DTO after a successful save to IndexedDB.</summary>
+    [Parameter]
+    public EventCallback<JlptQuestionItemDto> OnSaved { get; set; }
+
+    #endregion
+
+    #region Private State
+
+    private JlptQuestionEditModel formModel = new();
+    private int loadedQuestionId;
+    private bool wasVisible;
+    private bool isLoadingQuestion;
+    private bool isSaving;
+    private bool showOptionExtras;
+    private string? errorMessage;
+
+    #endregion
+
+    #region Lifecycle
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (IsVisible && (!wasVisible || loadedQuestionId != QuestionId))
+        {
+            wasVisible = true;
+            loadedQuestionId = QuestionId;
+            await LoadQuestionAsync();
+        }
+        else if (!IsVisible && wasVisible)
+        {
+            wasVisible = false;
+            errorMessage = null;
+        }
+    }
+
+    private async Task LoadQuestionAsync()
+    {
+        isLoadingQuestion = true;
+        errorMessage = null;
+        try
+        {
+            var dto = await JlptService.GetQuestionByIdAsync(QuestionId);
+            if (dto is null)
+            {
+                errorMessage = "Không tìm thấy câu hỏi cần chỉnh sửa.";
+                formModel = new JlptQuestionEditModel { Id = QuestionId };
+                return;
+            }
+
+            formModel = new JlptQuestionEditModel
+            {
+                Id = dto.Id,
+                QuestionNumber = dto.QuestionNumber,
+                MondaiType = dto.MondaiType,
+                Sentence = dto.Sentence,
+                SentenceFurigana = dto.SentenceFurigana,
+                SentenceTranslationVi = dto.SentenceTranslationVi,
+                TargetText = dto.TargetText,
+                Option1 = dto.Options.Count > 0 ? dto.Options[0] : string.Empty,
+                Option2 = dto.Options.Count > 1 ? dto.Options[1] : string.Empty,
+                Option3 = dto.Options.Count > 2 ? dto.Options[2] : string.Empty,
+                Option4 = dto.Options.Count > 3 ? dto.Options[3] : string.Empty,
+                OptionKanji1 = dto.OptionsKanji is { Count: > 0 } ? dto.OptionsKanji[0] : string.Empty,
+                OptionKanji2 = dto.OptionsKanji is { Count: > 1 } ? dto.OptionsKanji[1] : string.Empty,
+                OptionKanji3 = dto.OptionsKanji is { Count: > 2 } ? dto.OptionsKanji[2] : string.Empty,
+                OptionKanji4 = dto.OptionsKanji is { Count: > 3 } ? dto.OptionsKanji[3] : string.Empty,
+                OptionMeaningVi1 = dto.OptionsMeaningVi is { Count: > 0 } ? dto.OptionsMeaningVi[0] : string.Empty,
+                OptionMeaningVi2 = dto.OptionsMeaningVi is { Count: > 1 } ? dto.OptionsMeaningVi[1] : string.Empty,
+                OptionMeaningVi3 = dto.OptionsMeaningVi is { Count: > 2 } ? dto.OptionsMeaningVi[2] : string.Empty,
+                OptionMeaningVi4 = dto.OptionsMeaningVi is { Count: > 3 } ? dto.OptionsMeaningVi[3] : string.Empty,
+                CorrectOption = dto.CorrectOption,
+                KanjiWord = dto.KanjiWord,
+                Reading = dto.Reading,
+                HanViet = dto.HanViet,
+                MeaningVi = dto.MeaningVi,
+                Explanation = dto.Explanation
+            };
+
+            // Automatically expand Kanji & option translation fields for Mondai 3 or when already populated
+            showOptionExtras = dto.MondaiType == 3
+                || dto.OptionsKanji is { Count: > 0 }
+                || dto.OptionsMeaningVi is { Count: > 0 };
+        }
+        finally
+        {
+            isLoadingQuestion = false;
+        }
+    }
+
+    #endregion
+
+    #region Actions & Binding Helpers
+
+    private async Task HandleSaveAsync()
+    {
+        if (isSaving || isLoadingQuestion) return;
+        isSaving = true;
+        errorMessage = null;
+
+        try
+        {
+            var (success, message, updated) = await JlptService.UpdateQuestionAsync(formModel);
+            if (!success || updated is null)
+            {
+                errorMessage = message;
+                return;
+            }
+
+            await OnSaved.InvokeAsync(updated);
+            await OnClose.InvokeAsync();
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    private async Task HandleCloseAsync()
+    {
+        if (isSaving) return;
+        await OnClose.InvokeAsync();
+    }
+
+    private string GetOptionValue(int idx) => idx switch
+    {
+        1 => formModel.Option1,
+        2 => formModel.Option2,
+        3 => formModel.Option3,
+        4 => formModel.Option4,
+        _ => string.Empty
+    };
+
+    private void SetOptionValue(int idx, string? val)
+    {
+        string text = val ?? string.Empty;
+        switch (idx)
+        {
+            case 1: formModel.Option1 = text; break;
+            case 2: formModel.Option2 = text; break;
+            case 3: formModel.Option3 = text; break;
+            case 4: formModel.Option4 = text; break;
+        }
+    }
+
+    private string GetOptionKanji(int idx) => idx switch
+    {
+        1 => formModel.OptionKanji1,
+        2 => formModel.OptionKanji2,
+        3 => formModel.OptionKanji3,
+        4 => formModel.OptionKanji4,
+        _ => string.Empty
+    };
+
+    private void SetOptionKanji(int idx, string? val)
+    {
+        string text = val ?? string.Empty;
+        switch (idx)
+        {
+            case 1: formModel.OptionKanji1 = text; break;
+            case 2: formModel.OptionKanji2 = text; break;
+            case 3: formModel.OptionKanji3 = text; break;
+            case 4: formModel.OptionKanji4 = text; break;
+        }
+    }
+
+    private string GetOptionMeaning(int idx) => idx switch
+    {
+        1 => formModel.OptionMeaningVi1,
+        2 => formModel.OptionMeaningVi2,
+        3 => formModel.OptionMeaningVi3,
+        4 => formModel.OptionMeaningVi4,
+        _ => string.Empty
+    };
+
+    private void SetOptionMeaning(int idx, string? val)
+    {
+        string text = val ?? string.Empty;
+        switch (idx)
+        {
+            case 1: formModel.OptionMeaningVi1 = text; break;
+            case 2: formModel.OptionMeaningVi2 = text; break;
+            case 3: formModel.OptionMeaningVi3 = text; break;
+            case 4: formModel.OptionMeaningVi4 = text; break;
+        }
+    }
+
+    #endregion
+}

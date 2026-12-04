@@ -1,7 +1,7 @@
 // PWA Service Worker for NihongoWeb (Blazor WebAssembly static app on Cloudflare)
 // Uses network-first for HTML & Blazor boot JS so app updates & mobile reloads never stall on stale cache.
 
-const CACHE_NAME = 'nihongoweb-pwa-v3';
+const CACHE_NAME = 'nihongoweb-pwa-v4';
 
 self.addEventListener('install', () => {
     self.skipWaiting();
