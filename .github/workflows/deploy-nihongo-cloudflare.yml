@@ -1,0 +1,56 @@
+# Build and deploy NihongoWeb (Blazor WebAssembly .NET 10) to Cloudflare Workers Static Assets
+# Required GitHub repository secrets:
+#   - CLOUDFLARE_API_TOKEN  (Cloudflare API token with "Edit Cloudflare Workers" permissions)
+#   - CLOUDFLARE_ACCOUNT_ID (Cloudflare Account ID from dashboard URL / Workers overview)
+
+name: Deploy NihongoWeb to Cloudflare
+
+on:
+  push:
+    branches: [ "learnN4" ]
+    paths:
+      - "NihongoWeb/**"
+      - ".github/workflows/deploy-nihongo-cloudflare.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-nihongo-cloudflare
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build & Deploy NihongoWeb
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+      DOTNET_NOLOGO: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('NihongoWeb/NihongoWeb.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Publish NihongoWeb (Release)
+        working-directory: NihongoWeb
+        run: bash ./build-cloudflare.sh
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: NihongoWeb
+          command: deploy

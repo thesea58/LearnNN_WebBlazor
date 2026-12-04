@@ -52,17 +52,27 @@ Script sẽ build Blazor WebAssembly (Release) ra `NihongoWeb\publish\wwwroot`, 
 
 - **Hoặc Upload thủ công lên Cloudflare Pages**: Chạy `.\deploy-cloudflare.ps1`, sau đó vào [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Upload assets** → kéo thả thư mục `NihongoWeb\publish\wwwroot`.
 
-### Cách 2: Kết nối Git trực tiếp trên Cloudflare Workers Builds (Khuyên dùng cho CI/CD tự động mỗi lần push)
+### Cách 2: Tự động Build & Deploy qua GitHub Actions (Nhanh nhất, khuyên dùng)
 
-Dự án đã có sẵn `NihongoWeb/wrangler.jsonc` và `NihongoWeb/build-cloudflare.sh`. Trên Cloudflare Dashboard → **Workers & Pages** → Worker `nihongo-web` → **Settings** → **Builds**:
+Workflow đã cấu hình sẵn tại `.github/workflows/deploy-nihongo-cloudflare.yml` (tự chạy mỗi khi push lên nhánh `learnN4` có thay đổi trong `NihongoWeb/`):
+1. Tạo Cloudflare API Token tại [Cloudflare Profile → API Tokens](https://dash.cloudflare.com/profile/api-tokens) → dùng mẫu **Edit Cloudflare Workers**.
+2. Lấy **Account ID** trên Cloudflare Dashboard (**Workers & Pages** → thanh bên phải).
+3. Vào GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**, thêm 2 secret:
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
+4. Trên Cloudflare Dashboard → Worker `nihongo-web` → **Settings → Builds** → bật **Disable builds** (hoặc Disconnect Git) để không chạy build trùng 2 nơi.
+
+### Cách 3: Kết nối Git trực tiếp trên Cloudflare Workers Builds
+
+Dự án có sẵn `NihongoWeb/wrangler.jsonc` và `NihongoWeb/build-cloudflare.sh`. Trên Cloudflare Dashboard → **Workers & Pages** → Worker `nihongo-web` → **Settings** → **Builds**:
 - **Git repository**: `thesea58/LearnNN_WebBlazor`
 - **Production branch**: `learnN4`
 - **Root directory**: `/NihongoWeb` *(chú ý đúng chữ hoa/thường theo tên thư mục trong Git)*
 - **Build command**: `bash ./build-cloudflare.sh`
 - **Deploy command**: `npx wrangler deploy`
-- **Build watch paths** → **Include paths**: `NihongoWeb/**` *(hoặc `*`)*
+- **Build watch paths** → **Include paths**: `NihongoWeb/**`
 
-### Cách 3: Kết nối Git trực tiếp trên Cloudflare Pages
+### Cách 4: Kết nối Git trực tiếp trên Cloudflare Pages
 
 Khi tạo Cloudflare Pages project từ Git repository:
 - **Root directory**: `NihongoWeb`

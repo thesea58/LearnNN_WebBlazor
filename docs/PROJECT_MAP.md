@@ -23,7 +23,8 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │
 ├── 📁 .github/                             # 🚀 GitHub Workflows & CI/CD
 │   └── 📁 workflows/
-│       └── 📄 dotnet.yml                   #    Workflow build, test & publish Blazor Web App
+│       ├── 📄 dotnet.yml                   #    Workflow build, test & publish Blazor Web App
+│       └── 📄 deploy-nihongo-cloudflare.yml #   Workflow tự động build & deploy NihongoWeb lên Cloudflare Workers Static Assets
 │
 ├── 📁 CrawData/                            # 📦 Dữ liệu thô & script xử lý import (JSON, CSV, Python)
 │   ├── 📄 template_importData.csv          #    File mẫu CSV import dữ liệu cho web
@@ -471,6 +472,7 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 | 2026-12-03 | Tách web tĩnh Tiếng Nhật (`NihongoWeb/`) cho Cloudflare Pages | `[NEW] NihongoWeb/*`, `docs/PROJECT_MAP.md` | Tách toàn bộ 2 phân hệ Kanji (`/kanji/*`) và JLPT (`/jlpt/*`) sang project Blazor WebAssembly (.NET 10) độc lập tại `NihongoWeb/` (không ảnh hưởng `Source/`), thay SQLite bằng IndexedDB (`nihongo-db.js` + `BrowserDbStore`), đóng gói sẵn 3 file JSON N4 trong `data-json/` & `wwwroot/data-json/` (tự động nạp sẵn + tải/import lại), trang chủ `/` có Backup/Restore toàn bộ tiến độ, sẵn `_redirects`/`_headers`/`404.html` và script `deploy-cloudflare.ps1` |
 | 2026-12-04 | NihongoWeb – Chỉnh sửa câu hỏi JLPT & Dịch 4 đáp án Mondai 3 | `[NEW] NihongoWeb/Pages/Jlpt/JlptQuestionEditModal.razor`, `[NEW] NihongoWeb/Pages/Jlpt/JlptQuestionEditModal.razor.css`, `NihongoWeb/Pages/Jlpt/JlptPractice.razor`, `JlptPractice.razor.css`, `JlptHome.razor`, `JlptHome.razor.css`, `NihongoWeb/Data/Entities/JlptQuestion.cs`, `NihongoWeb/Models/Jlpt/*`, `NihongoWeb/Services/IJlptService.cs`, `JlptService.cs`, `NihongoWeb/wwwroot/data-json/jlpt_n4_mondai3_200.json`, `NihongoWeb/data-json/jlpt_n4_mondai3_200.json`, `NihongoWeb/wwwroot/service-worker.js`, `docs/PROJECT_MAP.md` | Bổ sung nút & modal chỉnh sửa trực tiếp câu hỏi trong lúc luyện tập, thi thử và màn hình tổng kết/xem lại (`JlptQuestionEditModal`, lưu IndexedDB, tạm dừng đồng hồ khi sửa, giữ tiến độ & mapping đáp án khi đảo vị trí); thêm trường `options_meaning_vi` cho toàn bộ 200 câu (800 đáp án) Mondai 3 kèm tự động backfill không ghi đè dữ liệu cũ, hiển thị bản dịch 4 đáp án sau khi trả lời, trong tổng kết và kho tra cứu, đồng thời nâng cache PWA lên `v4` |
 | 2026-12-04 | NihongoWeb – Cấu hình Cloudflare Workers Builds CI/CD | `[NEW] NihongoWeb/wrangler.jsonc`, `[NEW] NihongoWeb/build-cloudflare.sh`, `NihongoWeb/README.md`, `docs/PROJECT_MAP.md` | Bổ sung `wrangler.jsonc` (Workers Static Assets SPA routing trỏ tới `./publish/wwwroot`) và script Linux `build-cloudflare.sh` tự cài .NET 10 SDK và `dotnet publish -c Release` để Cloudflare Workers Builds tự động build & deploy mỗi khi push lên GitHub |
+| 2026-12-04 | NihongoWeb – GitHub Actions CI/CD & Tối ưu tốc độ deploy Cloudflare | `[NEW] .github/workflows/deploy-nihongo-cloudflare.yml`, `NihongoWeb/NihongoWeb.csproj`, `NihongoWeb/build-cloudflare.sh`, `NihongoWeb/wwwroot/lib/bootstrap/*`, `NihongoWeb/README.md`, `docs/PROJECT_MAP.md` | Chuyển CI/CD tự động sang GitHub Actions (`deploy-nihongo-cloudflare.yml`, cache NuGet, `cloudflare/wrangler-action@v3`), xóa 43 file Bootstrap thừa (chỉ giữ `bootstrap.min.css`), tắt MSBuild static pre-compression (`CompressionEnabled=false` vì Cloudflare CDN tự nén edge) và tắt telemetry/first-time setup để rút ngắn đáng kể thời gian build & upload |
 
 
 

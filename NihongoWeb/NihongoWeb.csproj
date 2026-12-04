@@ -6,6 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
     <RunAOTCompilation>false</RunAOTCompilation>
+    <!-- Cloudflare CDN compresses static assets (Brotli/Gzip) at edge; skip slow MSBuild pre-compression -->
+    <CompressionEnabled>false</CompressionEnabled>
   </PropertyGroup>
 
   <ItemGroup>

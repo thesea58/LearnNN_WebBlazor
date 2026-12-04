@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build script for Cloudflare Workers Builds (Linux container)
+# Build script for Cloudflare Workers Builds / GitHub Actions (Linux)
 # Installs .NET 10 SDK on demand and publishes NihongoWeb (Blazor WebAssembly) to ./publish/wwwroot
+
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+export DOTNET_NOLOGO=1
 
 if command -v dotnet >/dev/null 2>&1 && dotnet --version | grep -q '^10\.'; then
   echo "==> Using preinstalled .NET $(dotnet --version)"
@@ -21,7 +25,7 @@ fi
 echo "==> .NET SDK version: $(dotnet --version)"
 echo "==> Publishing NihongoWeb (Release)..."
 rm -rf publish
-dotnet publish NihongoWeb.csproj -c Release -o publish
+dotnet publish NihongoWeb.csproj -c Release -o publish -p:CompressionEnabled=false --nologo
 
 # Remove _redirects because Workers Static Assets uses not_found_handling: single-page-application
 rm -f publish/wwwroot/_redirects
