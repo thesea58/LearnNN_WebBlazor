@@ -347,6 +347,8 @@ html[data-kanji-theme="light"] .jlpt-kpi-box.is-warn .jlpt-kpi-num { color: #D97
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-bottom: 0.65rem;
 }
 

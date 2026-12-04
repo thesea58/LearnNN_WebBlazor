@@ -211,11 +211,20 @@
             {
                 <!-- #region: Quick Launch Mode Cards -->
                 <section aria-label="Chế độ luyện nhanh">
-                    <div class="jlpt-section-head">
+                    <div class="jlpt-section-head flex-wrap gap-2">
                         <h2 class="jlpt-section-title">
                             <i class="bi bi-play-circle-fill" style="color: var(--kj-accent);" aria-hidden="true"></i>
                             Bắt đầu nhanh
                         </h2>
+                        <button type="button"
+                                class="kj-chip @(settings.ShuffleJlptOptions ? "active" : "")"
+                                aria-pressed="@settings.ShuffleJlptOptions"
+                                aria-label="Bật hoặc tắt xáo trộn vị trí 4 đáp án JLPT"
+                                title="Xáo trộn ngẫu nhiên vị trí 4 đáp án 1–4 trong mỗi câu để tránh nhớ vẹt vị trí"
+                                @onclick="ToggleShuffleOptionsAsync">
+                            <i class="bi bi-shuffle" aria-hidden="true"></i>
+                            <span>@(settings.ShuffleJlptOptions ? "Đảo đáp án: Bật" : "Đảo đáp án: Tắt")</span>
+                        </button>
                     </div>
                     <div class="jlpt-quick-grid">
                         <a href="@BuildPracticeUrl(mode: "practice", limit: 20, filter: ActiveSet.UnansweredCount > 0 ? "unanswered" : "all", shuffle: true)"
@@ -433,13 +442,24 @@
 
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3 pt-3"
                          style="border-top: 1px solid var(--kj-border);">
-                        <button type="button"
-                                class="kj-chip @(customShuffle ? "active" : "")"
-                                aria-pressed="@customShuffle"
-                                @onclick="() => customShuffle = !customShuffle">
-                            <i class="bi bi-shuffle"></i>
-                            <span>@(customShuffle ? "Xáo trộn câu hỏi: Bật" : "Thứ tự gốc 1 → 200")</span>
-                        </button>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button"
+                                    class="kj-chip @(customShuffle ? "active" : "")"
+                                    aria-pressed="@customShuffle"
+                                    @onclick="() => customShuffle = !customShuffle">
+                                <i class="bi bi-shuffle" aria-hidden="true"></i>
+                                <span>@(customShuffle ? "Xáo trộn câu hỏi: Bật" : "Thứ tự gốc 1 → 200")</span>
+                            </button>
+
+                            <button type="button"
+                                    class="kj-chip @(settings.ShuffleJlptOptions ? "active" : "")"
+                                    aria-pressed="@settings.ShuffleJlptOptions"
+                                    aria-label="Bật hoặc tắt xáo trộn vị trí 4 đáp án cho phiên tùy chỉnh"
+                                    @onclick="ToggleShuffleOptionsAsync">
+                                <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+                                <span>@(settings.ShuffleJlptOptions ? "Xáo trộn đáp án: Bật" : "Đáp án theo thứ tự gốc")</span>
+                            </button>
+                        </div>
 
                         <div class="d-flex flex-wrap gap-2">
                             <button type="button" class="kj-btn kj-btn-primary" @onclick='() => LaunchCustom("practice")'>
@@ -1188,9 +1208,11 @@
         string mondai = "all",
         string filter = "all",
         int limit = 20,
-        bool shuffle = true)
+        bool shuffle = true,
+        bool? shuffleOptions = null)
     {
-        return $"/jlpt/practice?setId={selectedSetId}&mode={mode}&part={part}&mondai={mondai}&filter={filter}&limit={limit}&shuffle={(shuffle ? "true" : "false")}";
+        bool useShuffleOptions = shuffleOptions ?? settings.ShuffleJlptOptions;
+        return $"/jlpt/practice?setId={selectedSetId}&mode={mode}&part={part}&mondai={mondai}&filter={filter}&limit={limit}&shuffle={(shuffle ? "true" : "false")}&shuffleOptions={(useShuffleOptions ? "true" : "false")}";
     }
 
     private void LaunchCustom(string mode)
@@ -1356,6 +1378,16 @@
             string json = JsonSerializer.Serialize(settings);
             await jsModule.InvokeVoidAsync("saveSettings", json);
             await jsModule.InvokeVoidAsync("applyTheme", settings.LightTheme);
+        }
+    }
+
+    private async Task ToggleShuffleOptionsAsync()
+    {
+        settings.ShuffleJlptOptions = !settings.ShuffleJlptOptions;
+        if (jsModule is not null)
+        {
+            string json = JsonSerializer.Serialize(settings);
+            await jsModule.InvokeVoidAsync("saveSettings", json);
         }
     }
 

@@ -98,6 +98,9 @@ public class JlptSessionFilterOptions
     public JlptQuestionFilter QuestionFilter { get; set; } = JlptQuestionFilter.All;
     public int Limit { get; set; } = 20;
     public bool ShuffleQuestions { get; set; } = true;
+
+    /// <summary>When true, randomizes the 4 answer choices per question and updates CorrectOption accordingly.</summary>
+    public bool ShuffleOptions { get; set; } = true;
 }
 
 /// <summary>
@@ -192,5 +195,59 @@ public class JlptQuestionItemDto
         string baseText = Options[oneBasedOption - 1];
         string? kanjiForm = GetDistinctOptionKanji(oneBasedOption);
         return string.IsNullOrEmpty(kanjiForm) ? baseText : $"{baseText}（{kanjiForm}）";
+    }
+
+    /// <summary>
+    /// Randomizes the order of <see cref="Options"/> (and keeps <see cref="OptionsKanji"/> aligned)
+    /// while updating <see cref="CorrectOption"/> to the new 1-based position so learners cannot memorize answer slots.
+    /// </summary>
+    public void ShuffleAnswerOptions()
+    {
+        int count = Options.Count;
+        if (count <= 1 || CorrectOption < 1 || CorrectOption > count)
+        {
+            return;
+        }
+
+        // A. Build a random Fisher-Yates permutation of option indices
+        int[] perm = new int[count];
+        for (int i = 0; i < count; i++)
+        {
+            perm[i] = i;
+        }
+
+        for (int i = count - 1; i > 0; i--)
+        {
+            int j = Random.Shared.Next(i + 1);
+            (perm[i], perm[j]) = (perm[j], perm[i]);
+        }
+
+        // B. Apply the same permutation to Options and optional OptionsKanji, then remap CorrectOption
+        var shuffledOptions = new List<string>(count);
+        bool hasAlignedKanji = OptionsKanji is not null && OptionsKanji.Count == count;
+        var shuffledKanji = hasAlignedKanji ? new List<string>(count) : null;
+        int originalCorrectZeroBased = CorrectOption - 1;
+        int newCorrectOneBased = CorrectOption;
+
+        for (int newIdx = 0; newIdx < count; newIdx++)
+        {
+            int oldIdx = perm[newIdx];
+            shuffledOptions.Add(Options[oldIdx]);
+            if (shuffledKanji is not null)
+            {
+                shuffledKanji.Add(OptionsKanji![oldIdx]);
+            }
+            if (oldIdx == originalCorrectZeroBased)
+            {
+                newCorrectOneBased = newIdx + 1;
+            }
+        }
+
+        Options = shuffledOptions;
+        if (shuffledKanji is not null)
+        {
+            OptionsKanji = shuffledKanji;
+        }
+        CorrectOption = newCorrectOneBased;
     }
 }

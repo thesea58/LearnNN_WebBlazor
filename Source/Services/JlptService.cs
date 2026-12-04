@@ -247,6 +247,14 @@ public class JlptService(
             dtos = dtos.Take(options.Limit).ToList();
         }
 
+        if (options.ShuffleOptions)
+        {
+            foreach (var dto in dtos)
+            {
+                dto.ShuffleAnswerOptions();
+            }
+        }
+
         return dtos;
     }
 

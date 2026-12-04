@@ -658,6 +658,9 @@
     [SupplyParameterFromQuery(Name = "shuffle")]
     public bool? ShuffleParam { get; set; }
 
+    [SupplyParameterFromQuery(Name = "shuffleOptions")]
+    public bool? ShuffleOptionsParam { get; set; }
+
     #endregion
 
     #region Private State
@@ -696,6 +699,9 @@
         : (activeSetId > 0 ? $"/jlpt?setId={activeSetId}" : "/jlpt");
 
     private bool IsMondai3Session => questions.Count > 0 && questions.All(q => q.MondaiType == 3);
+
+    // Defaults to shuffling answer choices unless explicitly disabled (or legacy shuffle=false without shuffleOptions)
+    private bool IsShuffleOptionsEnabled => ShuffleOptionsParam ?? (ShuffleParam ?? true);
 
     private double ProgressPercent =>
         questions.Count > 0 ? Math.Round((double)(currentIndex + 1) * 100 / questions.Count, 1) : 0;
@@ -773,7 +779,7 @@
 
     protected override async Task OnParametersSetAsync()
     {
-        string currentKey = $"{SetIdParam}|{SetCodeParam}|{ModeParam}|{PartParam}|{MondaiParam}|{FilterParam}|{LimitParam}|{ShuffleParam}";
+        string currentKey = $"{SetIdParam}|{SetCodeParam}|{ModeParam}|{PartParam}|{MondaiParam}|{FilterParam}|{LimitParam}|{ShuffleParam}|{ShuffleOptionsParam}";
         if (!string.Equals(loadedQueryKey, currentKey, StringComparison.Ordinal))
         {
             loadedQueryKey = currentKey;
@@ -872,7 +878,8 @@
                     _ => JlptQuestionFilter.All
                 },
                 Limit = LimitParam ?? 20,
-                ShuffleQuestions = ShuffleParam ?? true
+                ShuffleQuestions = ShuffleParam ?? true,
+                ShuffleOptions = IsShuffleOptionsEnabled
             };
 
             questions = await JlptService.GetSessionQuestionsAsync(options);
@@ -1056,6 +1063,14 @@
         var wrongIds = WrongQuestionIds.ToHashSet();
         var retryDeck = questions.Where(q => wrongIds.Contains(q.Id)).ToList();
         if (retryDeck.Count == 0) return;
+
+        if (IsShuffleOptionsEnabled)
+        {
+            foreach (var q in retryDeck)
+            {
+                q.ShuffleAnswerOptions();
+            }
+        }
 
         questions = retryDeck;
         selectedAnswers.Clear();

@@ -131,6 +131,9 @@ public class KanjiUserSettingsModel
     public bool SoundEnabled { get; set; } = true;
     public bool ShowGhostByDefault { get; set; } = true;
     public bool ShowStrokeNumbersByDefault { get; set; } = true;
+
+    /// <summary>When true, randomizes the 4 answer choices in JLPT practice and mock exam sessions.</summary>
+    public bool ShuffleJlptOptions { get; set; } = true;
 }
 
 /// <summary>

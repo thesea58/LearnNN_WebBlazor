@@ -504,6 +504,112 @@ public class JlptModuleTests : PageTest
         });
     }
 
+    [Test]
+    public async Task JlptPractice_ShuffleOptions_TogglesPersistence_AndKeepsCorrectOptionAndKanjiAlignedAsync()
+    {
+        await Page.SetViewportSizeAsync(390, 844);
+        var errors = AttachErrorListeners(Page);
+
+        // A. Verify toggle is enabled by default on /jlpt and persists across reload
+        await BlazorTestHelper.NavigateAndStabilizeAsync(Page, "/jlpt", ".jlpt-hero-card");
+
+        var shuffleToggle = Page.GetByRole(AriaRole.Button, new() { Name = "Bật hoặc tắt xáo trộn vị trí 4 đáp án JLPT" });
+        await shuffleToggle.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+        Assert.That(await shuffleToggle.InnerTextAsync(), Does.Contain("Đảo đáp án: Bật"));
+
+        string? initialQuickHref = await Page.Locator(".jlpt-quick-grid a").First.GetAttributeAsync("href");
+        Assert.That(initialQuickHref, Does.Contain("shuffleOptions=true"));
+
+        await shuffleToggle.ClickAsync();
+        await Page.WaitForTimeoutAsync(200);
+        Assert.That(await shuffleToggle.InnerTextAsync(), Does.Contain("Đảo đáp án: Tắt"));
+        string? toggledOffHref = await Page.Locator(".jlpt-quick-grid a").First.GetAttributeAsync("href");
+        Assert.That(toggledOffHref, Does.Contain("shuffleOptions=false"));
+
+        // Reload to confirm localStorage persistence, then restore ON
+        await BlazorTestHelper.NavigateAndStabilizeAsync(Page, "/jlpt", ".jlpt-hero-card");
+        var toggleAfterReload = Page.GetByRole(AriaRole.Button, new() { Name = "Bật hoặc tắt xáo trộn vị trí 4 đáp án JLPT" });
+        Assert.That(await toggleAfterReload.InnerTextAsync(), Does.Contain("Đảo đáp án: Tắt"));
+        await toggleAfterReload.ClickAsync();
+        await Page.WaitForTimeoutAsync(200);
+        Assert.That(await toggleAfterReload.InnerTextAsync(), Does.Contain("Đảo đáp án: Bật"));
+
+        // B. Open Mondai 3 with shuffle=false&shuffleOptions=true: verify Q1 grades correctly regardless of slot & Kanji aligns per option
+        await BlazorTestHelper.NavigateAndStabilizeAsync(
+            Page,
+            "/jlpt/practice?mode=practice&mondai=3&part=1&limit=10&shuffle=false&shuffleOptions=true",
+            ".jlpt-sentence-stage");
+
+        var optionButtons = Page.Locator(".jlpt-option-btn");
+        Assert.That(await optionButtons.CountAsync(), Is.EqualTo(4));
+
+        // Click the button containing the true correct answer ("しんぱい") wherever it was shuffled
+        var correctBtn = optionButtons.Filter(new() { HasTextString = "しんぱい" });
+        await correctBtn.ClickAsync();
+        await Page.WaitForSelectorAsync(".jlpt-explain-box", new() { State = WaitForSelectorState.Visible });
+
+        string explainText = await Page.Locator(".jlpt-explain-box").InnerTextAsync();
+        Assert.That(explainText, Does.Contain("Chính xác!"), "Shuffled correct option must still grade as correct.");
+
+        // Confirm every shuffled option's revealed Kanji matches its own kana text 1-to-1
+        var expectedPairs = new Dictionary<string, string>
+        {
+            ["しんぱい"] = "心配",
+            ["けいけん"] = "経験",
+            ["しつれい"] = "失礼",
+            ["おじぎ"] = "お辞儀"
+        };
+
+        for (int i = 0; i < 4; i++)
+        {
+            string btnText = await optionButtons.Nth(i).InnerTextAsync();
+            var matched = expectedPairs.FirstOrDefault(kv => btnText.Contains(kv.Key, StringComparison.Ordinal));
+            Assert.That(matched.Key, Is.Not.Null, $"Unexpected option text: {btnText}");
+            Assert.That(btnText, Does.Contain(matched.Value),
+                $"Kanji reveal must stay aligned with its shuffled kana option '{matched.Key}'. Actual: {btnText}");
+        }
+
+        // C. Verify shuffling actually changes option order across a 10-question mock exam (P(all 10 unchanged) = (1/24)^10)
+        await BlazorTestHelper.NavigateAndStabilizeAsync(
+            Page,
+            "/jlpt/practice?mode=exam&part=1&limit=10&shuffle=false&shuffleOptions=false",
+            ".jlpt-sentence-stage");
+        var unshuffledOrders = new List<string>();
+        for (int qIdx = 0; qIdx < 10; qIdx++)
+        {
+            var texts = await Page.Locator(".jlpt-option-btn .jlpt-opt-text").AllInnerTextsAsync();
+            unshuffledOrders.Add(string.Join("|", texts.Select(t => t.Trim())));
+            if (qIdx < 9)
+            {
+                await Page.GetByRole(AriaRole.Button, new() { Name = "Tiếp" }).ClickAsync();
+                await Page.WaitForTimeoutAsync(80);
+            }
+        }
+
+        await BlazorTestHelper.NavigateAndStabilizeAsync(
+            Page,
+            "/jlpt/practice?mode=exam&part=1&limit=10&shuffle=false&shuffleOptions=true",
+            ".jlpt-sentence-stage");
+        int changedCount = 0;
+        for (int qIdx = 0; qIdx < 10; qIdx++)
+        {
+            var texts = await Page.Locator(".jlpt-option-btn .jlpt-opt-text").AllInnerTextsAsync();
+            string shuffledKey = string.Join("|", texts.Select(t => t.Trim()));
+            if (!string.Equals(shuffledKey, unshuffledOrders[qIdx], StringComparison.Ordinal))
+            {
+                changedCount++;
+            }
+            if (qIdx < 9)
+            {
+                await Page.GetByRole(AriaRole.Button, new() { Name = "Tiếp" }).ClickAsync();
+                await Page.WaitForTimeoutAsync(80);
+            }
+        }
+
+        Assert.That(changedCount, Is.GreaterThan(0), "With shuffleOptions=true, answer choice order must be randomized.");
+        Assert.That(errors, Is.Empty, $"Unexpected console errors: {string.Join(" | ", errors)}");
+    }
+
     #endregion
 
     #region WebKit Mobile Verification
