@@ -52,14 +52,21 @@ Script sẽ build Blazor WebAssembly (Release) ra `NihongoWeb\publish\wwwroot`, 
 
 - **Hoặc Upload thủ công lên Cloudflare Pages**: Chạy `.\deploy-cloudflare.ps1`, sau đó vào [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Upload assets** → kéo thả thư mục `NihongoWeb\publish\wwwroot`.
 
-### Cách 2: Kết nối Git trực tiếp trên Cloudflare Pages
+### Cách 2: Kết nối Git trực tiếp trên Cloudflare Workers Builds (Khuyên dùng cho CI/CD tự động mỗi lần push)
+
+Dự án đã có sẵn `NihongoWeb/wrangler.jsonc` và `NihongoWeb/build-cloudflare.sh`. Trên Cloudflare Dashboard → **Workers & Pages** → Worker `nihongo-web` → **Settings** → **Builds**:
+- **Git repository**: `thesea58/LearnNN_WebBlazor`
+- **Production branch**: `learnN4`
+- **Root directory**: `/NihongoWeb` *(chú ý đúng chữ hoa/thường theo tên thư mục trong Git)*
+- **Build command**: `bash ./build-cloudflare.sh`
+- **Deploy command**: `npx wrangler deploy`
+- **Build watch paths** → **Include paths**: `NihongoWeb/**` *(hoặc `*`)*
+
+### Cách 3: Kết nối Git trực tiếp trên Cloudflare Pages
 
 Khi tạo Cloudflare Pages project từ Git repository:
 - **Root directory**: `NihongoWeb`
-- **Build command**:
-  ```bash
-  curl -sSL https://dot.net/v1/dotnet-install.sh > dotnet-install.sh && chmod +x dotnet-install.sh && ./dotnet-install.sh -c 10.0 -InstallDir ./dotnet && ./dotnet/dotnet publish -c Release -o publish && cp publish/wwwroot/index.html publish/wwwroot/404.html
-  ```
+- **Build command**: `bash ./build-cloudflare.sh`
 - **Build output directory**: `publish/wwwroot`
 
 ---
