@@ -1,5 +1,6 @@
 @page "/"
 @layout KanjiLayout
+@using System.Reflection
 @using System.Text
 @using System.Text.Json
 @inject KanjiService KanjiSvc
@@ -15,7 +16,12 @@
         <div class="nh-brand">
             <div class="nh-brand-mark" aria-hidden="true">日</div>
             <div>
-                <h1 class="nh-title">NihongoWeb</h1>
+                <div class="nh-title-row">
+                    <h1 class="nh-title">NihongoWeb</h1>
+                    <span class="nh-version-badge" title="@AppVersionTooltip" aria-label="Phiên bản ứng dụng @AppVersionLabel">
+                        @AppVersionLabel
+                    </span>
+                </div>
                 <p class="nh-subtitle">Học Kanji & Luyện thi JLPT N4 • Web tĩnh lưu tiến độ ngay trên trình duyệt</p>
             </div>
         </div>
@@ -299,6 +305,10 @@
 </div>
 
 @code {
+    private static readonly (string Label, string Tooltip) AppVersionInfo = ResolveAppVersionInfo();
+    private static string AppVersionLabel => AppVersionInfo.Label;
+    private static string AppVersionTooltip => AppVersionInfo.Tooltip;
+
     private bool isLoading = true;
     private bool isBusy;
     private bool lightTheme;
@@ -308,6 +318,50 @@
     private string? statusMessage;
     private bool statusIsError;
     private string? backupInlineStatus;
+
+    private static (string Label, string Tooltip) ResolveAppVersionInfo()
+    {
+        var assembly = typeof(Home).Assembly;
+        string raw = assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+            ?.InformationalVersion
+            ?? assembly.GetName().Version?.ToString(3)
+            ?? "1.4.0";
+
+        string baseVersion = raw;
+        string? shortSha = null;
+        int plusIndex = raw.IndexOf('+', StringComparison.Ordinal);
+        if (plusIndex >= 0)
+        {
+            baseVersion = raw[..plusIndex];
+            string revision = raw[(plusIndex + 1)..].Trim();
+            if (!string.IsNullOrEmpty(revision))
+            {
+                shortSha = revision.Length > 7 ? revision[..7] : revision;
+            }
+        }
+
+        string? buildTimeUtc = assembly
+            .GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(a => string.Equals(a.Key, "BuildTimeUtc", StringComparison.Ordinal))
+            ?.Value;
+
+        string label = string.IsNullOrEmpty(shortSha)
+            ? $"v{baseVersion}"
+            : $"v{baseVersion} · {shortSha}";
+
+        string tooltip = $"Phiên bản v{baseVersion}";
+        if (!string.IsNullOrEmpty(shortSha))
+        {
+            tooltip += $" (commit {shortSha})";
+        }
+        if (!string.IsNullOrWhiteSpace(buildTimeUtc))
+        {
+            tooltip += $" • Build {buildTimeUtc}";
+        }
+
+        return (label, tooltip);
+    }
     private bool backupInlineError;
 
     private int totalKanji;
