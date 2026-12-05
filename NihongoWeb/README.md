@@ -9,15 +9,19 @@ Toàn bộ dữ liệu bài học và tiến độ học tập (đã học, số
 ## 1. Tính năng đi kèm
 
 - **Học Kanji (`/kanji`)**: Lưới 563 chữ Kanji N4, tìm kiếm không dấu, bài học tuần tự 5 chữ/bài (`/kanji/lessons`), tập viết nét theo chuẩn KanjiVG (`/kanji/practice/{id}`), cách nhớ Mazii, Flashcard / Trắc nghiệm / Viết từ trí nhớ (`/kanji/study`), quản lý nhóm & Import/Export JSON (`/kanji/manage`).
-- **Luyện thi JLPT N4 (`/jlpt` & `/jlpt/mondai3`)**:
+- **Luyện thi JLPT N4 (`/jlpt`, `/jlpt/mondai3`, `/jlpt/mondai4`, `/jlpt/mondai5`)**:
   - 200 câu Kanji JLPT N4 (120 Mondai 1 + 80 Mondai 2) chia 4 phần.
   - 200 câu Từ vựng Mondai 3 JLPT N4 (文脈規定) chuẩn đề thi thật.
+  - 150 câu Đồng nghĩa Mondai 4 JLPT N4 (言い換え類義) chia 4 phần.
+  - 150 câu Cách dùng từ Mondai 5 JLPT N4 (用法) chia 3 phần.
   - Có Furigana, dịch nghĩa câu, mẹo Sensei Minchan, chế độ Luyện tập tức thì & Thi thử bấm giờ, lưu bookmark và lịch sử phiên thi.
 - **Kho dữ liệu JSON có sẵn (`data-json/`)**:
   - `data-json/kanji_n4.json` — 563 chữ Kanji N4 + 2.205 từ vựng ghép.
   - `data-json/jlpt_n4_kanji_200.json` — 200 câu Kanji JLPT N4.
   - `data-json/jlpt_n4_mondai3_200.json` — 200 câu Từ vựng Mondai 3 JLPT N4.
-  - Cả 3 bộ dữ liệu được **tự động nạp sẵn** ngay lần đầu mở web, đồng thời có nút **Tải JSON** và **Nạp lại** ngay trên trang chủ (`/`).
+  - `data-json/jlpt_n4_mondai4_150.json` — 150 câu Đồng nghĩa Mondai 4 JLPT N4.
+  - `data-json/jlpt_n4_mondai5_150.json` — 150 câu Cách dùng từ Mondai 5 JLPT N4.
+  - Cả 5 bộ dữ liệu được **tự động nạp sẵn** ngay lần đầu mở web, đồng thời có nút **Tải JSON** và **Nạp lại** ngay trên trang chủ (`/`).
 
 ---
 

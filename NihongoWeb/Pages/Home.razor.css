@@ -112,6 +112,8 @@
 .nh-pill-blue { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
 .nh-pill-teal { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
 .nh-pill-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+.nh-pill-emerald { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+.nh-pill-violet { background: rgba(139, 92, 246, 0.16); color: #a78bfa; }
 
 .nh-stat-badge {
     font-size: 0.82rem;
@@ -149,6 +151,8 @@
 .nh-fill-blue { background: linear-gradient(90deg, #2563eb, #60a5fa); }
 .nh-fill-teal { background: linear-gradient(90deg, #0d9488, #2dd4bf); }
 .nh-fill-amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.nh-fill-emerald { background: linear-gradient(90deg, #059669, #34d399); }
+.nh-fill-violet { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
 
 .nh-card-actions {
     display: flex;

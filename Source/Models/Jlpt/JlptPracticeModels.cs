@@ -24,15 +24,17 @@ public enum JlptQuestionFilter
 }
 
 /// <summary>
-/// Filter criteria for JLPT Mondai sections (Mondai 1, 2, or 3).
-/// <para>VN: Bộ lọc dạng đề Mondai của bài thi JLPT (Mondai 1, 2 hoặc 3).</para>
+/// Filter criteria for JLPT Mondai sections (Mondai 1 through 5).
+/// <para>VN: Bộ lọc dạng đề Mondai của bài thi JLPT (Mondai 1 đến 5).</para>
 /// </summary>
 public enum JlptMondaiFilter
 {
     All = 0,
     Mondai1 = 1,
     Mondai2 = 2,
-    Mondai3 = 3
+    Mondai3 = 3,
+    Mondai4 = 4,
+    Mondai5 = 5
 }
 
 /// <summary>
@@ -63,7 +65,12 @@ public class JlptExamSetSummaryDto
     public bool HasMondai1 => Parts.Any(p => p.Mondai1Count > 0);
     public bool HasMondai2 => Parts.Any(p => p.Mondai2Count > 0);
     public bool HasMondai3 => Parts.Any(p => p.Mondai3Count > 0);
-    public bool IsMondai3Only => HasMondai3 && !HasMondai1 && !HasMondai2;
+    public bool HasMondai4 => Parts.Any(p => p.Mondai4Count > 0);
+    public bool HasMondai5 => Parts.Any(p => p.Mondai5Count > 0);
+    public bool IsMondai3Only => HasMondai3 && !HasMondai1 && !HasMondai2 && !HasMondai4 && !HasMondai5;
+    public bool IsMondai4Only => HasMondai4 && !HasMondai1 && !HasMondai2 && !HasMondai3 && !HasMondai5;
+    public bool IsMondai5Only => HasMondai5 && !HasMondai1 && !HasMondai2 && !HasMondai3 && !HasMondai4;
+    public bool IsSingleMondaiSet => IsMondai3Only || IsMondai4Only || IsMondai5Only;
 }
 
 /// <summary>
@@ -83,6 +90,8 @@ public class JlptPartSummaryDto
     public int Mondai1Count { get; set; }
     public int Mondai2Count { get; set; }
     public int Mondai3Count { get; set; }
+    public int Mondai4Count { get; set; }
+    public int Mondai5Count { get; set; }
     public double MasteredPercent => TotalQuestions > 0 ? Math.Round((double)MasteredCount * 100 / TotalQuestions, 1) : 0;
 }
 

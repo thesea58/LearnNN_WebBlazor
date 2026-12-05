@@ -84,6 +84,12 @@ public class JlptPartJsonDto
 
     [JsonPropertyName("mondai_3_count")]
     public int Mondai3Count { get; set; }
+
+    [JsonPropertyName("mondai_4_count")]
+    public int Mondai4Count { get; set; }
+
+    [JsonPropertyName("mondai_5_count")]
+    public int Mondai5Count { get; set; }
 }
 
 /// <summary>

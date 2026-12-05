@@ -41,7 +41,13 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │       ├── 📄 jlpt_n4_kanji_200.json       #    Bộ 200 câu trắc nghiệm Kanji JLPT N4 (120 Mondai 1 + 80 Mondai 2) đã chuẩn hóa JSON
 │       ├── 📄 tong-on-200-cau-tu-vung-mondai3-jlpt-n4.docx # Tài liệu gốc 200 câu Từ vựng Mondai 3 JLPT N4 (文脈規定)
 │       ├── 📄 convert_jlpt_mondai3_docx_to_json.py # Script Python chuyển đổi 200 câu Mondai 3 sang JSON (đáp án thuần Hiragana/Katakana + Kanji khi giải thích)
-│       └── 📄 jlpt_n4_mondai3_200.json     #    Bộ 200 câu Từ vựng Mondai 3 JLPT N4 (4 phần, 800 đáp án thuần Hiragana/Katakana, Furigana & giải thích Kanji)
+│       ├── 📄 jlpt_n4_mondai3_200.json     #    Bộ 200 câu Từ vựng Mondai 3 JLPT N4 (4 phần, 800 đáp án thuần Hiragana/Katakana, Furigana & giải thích Kanji)
+│       ├── 📄 tong-on-150-cau-dong-nghia-mondai4-jlpt-n4.docx # Tài liệu gốc 150 câu Đồng nghĩa Mondai 4 JLPT N4 (言い換え類義)
+│       ├── 📄 convert_jlpt_mondai4_docx_to_json.py # Script Python chuyển đổi 150 câu Mondai 4 sang JSON chuẩn hóa
+│       ├── 📄 jlpt_n4_mondai4_150.json     #    Bộ 150 câu Đồng nghĩa Mondai 4 JLPT N4 (4 phần, từ khóa gạch chân, câu tương đương & phân tích bẫy)
+│       ├── 📄 tong-on-150-cau-cach-dung-tu-mondai5-jlpt-n4.docx # Tài liệu gốc 150 câu Cách dùng từ Mondai 5 JLPT N4 (用法)
+│       ├── 📄 convert_jlpt_mondai5_docx_to_json.py # Script Python chuyển đổi 150 câu Mondai 5 sang JSON chuẩn hóa
+│       └── 📄 jlpt_n4_mondai5_150.json     #    Bộ 150 câu Cách dùng từ Mondai 5 JLPT N4 (3 phần, collocations, dịch câu đúng & sửa lỗi câu bẫy)
 │
 ├── 📁 docs/                                # 📚 Tài liệu dự án
 │   ├── 📄 PROJECT_MAP.md                   # ★ BẢN ĐỒ KIẾN TRÚC (file này)
@@ -100,7 +106,9 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 │   │   └── 📁 Seed/                        #    Dữ liệu khởi tạo chuẩn đóng gói kèm app
 │   │       ├── 📄 kanji_n4.json            #    563 chữ Kanji N4 mở rộng + 2.205 từ vựng ghép theo âm On/Kun (nạp & đồng bộ tự động)
 │   │       ├── 📄 jlpt_n4_kanji_200.json   #    200 câu Kanji JLPT N4 (4 phần, 120 Mondai 1 + 80 Mondai 2) nạp tự động khi khởi động
-│   │       └── 📄 jlpt_n4_mondai3_200.json #    200 câu Từ vựng Mondai 3 JLPT N4 (4 phần, đáp án Hiragana/Katakana, Kanji chỉ hiện khi giải thích)
+│   │       ├── 📄 jlpt_n4_mondai3_200.json #    200 câu Từ vựng Mondai 3 JLPT N4 (4 phần, đáp án Hiragana/Katakana, Kanji chỉ hiện khi giải thích)
+│   │       ├── 📄 jlpt_n4_mondai4_150.json #    150 câu Đồng nghĩa Mondai 4 JLPT N4 (4 phần, từ khóa gạch chân & phân tích bẫy)
+│   │       └── 📄 jlpt_n4_mondai5_150.json #    150 câu Cách dùng từ Mondai 5 JLPT N4 (3 phần, dịch câu đúng & phân tích bẫy)
 │   │
 │   ├── 📁 Models/                          # 📦 ViewModels / DTOs
 │   │   ├── 📄 AlertType.cs                 #    Enum: Kiểu thông báo (Success, Warning, Error, Info)
@@ -473,6 +481,7 @@ LearnNN_WebBlazor/                          # 🏠 Repository root
 | 2026-12-04 | NihongoWeb – Chỉnh sửa câu hỏi JLPT & Dịch 4 đáp án Mondai 3 | `[NEW] NihongoWeb/Pages/Jlpt/JlptQuestionEditModal.razor`, `[NEW] NihongoWeb/Pages/Jlpt/JlptQuestionEditModal.razor.css`, `NihongoWeb/Pages/Jlpt/JlptPractice.razor`, `JlptPractice.razor.css`, `JlptHome.razor`, `JlptHome.razor.css`, `NihongoWeb/Data/Entities/JlptQuestion.cs`, `NihongoWeb/Models/Jlpt/*`, `NihongoWeb/Services/IJlptService.cs`, `JlptService.cs`, `NihongoWeb/wwwroot/data-json/jlpt_n4_mondai3_200.json`, `NihongoWeb/data-json/jlpt_n4_mondai3_200.json`, `NihongoWeb/wwwroot/service-worker.js`, `docs/PROJECT_MAP.md` | Bổ sung nút & modal chỉnh sửa trực tiếp câu hỏi trong lúc luyện tập, thi thử và màn hình tổng kết/xem lại (`JlptQuestionEditModal`, lưu IndexedDB, tạm dừng đồng hồ khi sửa, giữ tiến độ & mapping đáp án khi đảo vị trí); thêm trường `options_meaning_vi` cho toàn bộ 200 câu (800 đáp án) Mondai 3 kèm tự động backfill không ghi đè dữ liệu cũ, hiển thị bản dịch 4 đáp án sau khi trả lời, trong tổng kết và kho tra cứu, đồng thời nâng cache PWA lên `v4` |
 | 2026-12-04 | NihongoWeb – Cấu hình Cloudflare Workers Builds CI/CD | `[NEW] NihongoWeb/wrangler.jsonc`, `[NEW] NihongoWeb/build-cloudflare.sh`, `NihongoWeb/README.md`, `docs/PROJECT_MAP.md` | Bổ sung `wrangler.jsonc` (Workers Static Assets SPA routing trỏ tới `./publish/wwwroot`) và script Linux `build-cloudflare.sh` tự cài .NET 10 SDK và `dotnet publish -c Release` để Cloudflare Workers Builds tự động build & deploy mỗi khi push lên GitHub |
 | 2026-12-04 | NihongoWeb – GitHub Actions CI/CD & Tối ưu tốc độ deploy Cloudflare | `[NEW] .github/workflows/deploy-nihongo-cloudflare.yml`, `NihongoWeb/NihongoWeb.csproj`, `NihongoWeb/build-cloudflare.sh`, `NihongoWeb/wwwroot/lib/bootstrap/*`, `NihongoWeb/README.md`, `docs/PROJECT_MAP.md` | Chuyển CI/CD tự động sang GitHub Actions (`deploy-nihongo-cloudflare.yml`, cache NuGet, `cloudflare/wrangler-action@v3`), xóa 43 file Bootstrap thừa (chỉ giữ `bootstrap.min.css`), tắt MSBuild static pre-compression (`CompressionEnabled=false` vì Cloudflare CDN tự nén edge) và tắt telemetry/first-time setup để rút ngắn đáng kể thời gian build & upload |
+| 2026-12-04 | JLPT N4 Mondai 4 (問題4) & Mondai 5 (問題5) | `[NEW] CrawData/nihongo/convert_jlpt_mondai4_docx_to_json.py`, `[NEW] CrawData/nihongo/convert_jlpt_mondai5_docx_to_json.py`, `[NEW] CrawData/nihongo/jlpt_n4_mondai4_150.json`, `[NEW] CrawData/nihongo/jlpt_n4_mondai5_150.json`, `[NEW] Source/Data/Seed/jlpt_n4_mondai4_150.json`, `[NEW] Source/Data/Seed/jlpt_n4_mondai5_150.json`, `[NEW] NihongoWeb/data-json/jlpt_n4_mondai4_150.json`, `[NEW] NihongoWeb/data-json/jlpt_n4_mondai5_150.json`, `[NEW] NihongoWeb/wwwroot/data-json/jlpt_n4_mondai4_150.json`, `[NEW] NihongoWeb/wwwroot/data-json/jlpt_n4_mondai5_150.json`, `Source/Models/Jlpt/*`, `Source/Services/JlptService.cs`, `Source/LearnNN_WebBlazor.csproj`, `Source/Components/Pages/Home.razor`, `Source/Components/Pages/Jlpt/*`, `Source/wwwroot/kanji.css`, `NihongoWeb/Models/Jlpt/*`, `NihongoWeb/Services/JlptService.cs`, `NihongoWeb/Pages/Home.razor*`, `NihongoWeb/Pages/Jlpt/*`, `NihongoWeb/wwwroot/kanji.css`, `NihongoWeb/wwwroot/service-worker.js`, `docs/PROJECT_MAP.md` | Chuyển đổi 2 bộ đề 150 câu Đồng nghĩa Mondai 4 & 150 câu Cách dùng từ Mondai 5 từ DOCX sang JSON chuẩn hóa (cân bằng phân bố đáp án ở các phần cuối), tự động seed trên cả LearnNN (`Source/`) và `NihongoWeb/`, thêm 2 nút **問題4** (`/jlpt/mondai4`) và **問題5** (`/jlpt/mondai5`) trên Trang chủ và thanh chuyển nhanh `JlptHome`, hỗ trợ hiển thị 4 lựa chọn dạng 1 cột cho câu dài trên `JlptPractice`, nâng PWA cache lên `v5` |
 
 
 

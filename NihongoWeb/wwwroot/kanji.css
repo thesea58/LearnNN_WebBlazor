@@ -356,6 +356,38 @@ html[data-kanji-theme="light"] .jlpt-badge-m3 {
     color: #0369A1;
 }
 
+.jlpt-badge-m4 {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.16);
+    color: #34D399;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+html[data-kanji-theme="light"] .jlpt-badge-m4 {
+    background: rgba(5, 150, 105, 0.12);
+    color: #047857;
+}
+
+.jlpt-badge-m5 {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    background: rgba(139, 92, 246, 0.16);
+    color: #A78BFA;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+html[data-kanji-theme="light"] .jlpt-badge-m5 {
+    background: rgba(124, 58, 237, 0.12);
+    color: #6D28D9;
+}
+
 /* Modal Backdrop & Ergonomic Sticky Sheet */
 .kj-modal-backdrop {
     position: fixed;

@@ -125,7 +125,7 @@
                     <div class="jlpt-score-verdict mb-3">
                         @if (ScorePercent >= 85)
                         {
-                            <span><i class="bi bi-stars me-1"></i> @(IsMondai3Session ? "Xuất sắc! Bạn nắm rất chắc từ vựng và ngữ cảnh Mondai 3 N4." : "Xuất sắc! Bạn nắm rất chắc mặt chữ và bẫy Kanji N4.")</span>
+                            <span><i class="bi bi-stars me-1"></i> @VictorySummaryMessage</span>
                         }
                         else if (ScorePercent >= 60)
                         {
@@ -157,6 +157,20 @@
                             <div class="jlpt-breakdown-chip">
                                 <span class="jlpt-badge-m3" style="font-size: 0.74rem;">Mondai 3</span>
                                 <strong>@Mondai3Correct / @Mondai3Total</strong>
+                            </div>
+                        }
+                        @if (Mondai4Total > 0)
+                        {
+                            <div class="jlpt-breakdown-chip">
+                                <span class="jlpt-badge-m4" style="font-size: 0.74rem;">Mondai 4</span>
+                                <strong>@Mondai4Correct / @Mondai4Total</strong>
+                            </div>
+                        }
+                        @if (Mondai5Total > 0)
+                        {
+                            <div class="jlpt-breakdown-chip">
+                                <span class="jlpt-badge-m5" style="font-size: 0.74rem;">Mondai 5</span>
+                                <strong>@Mondai5Correct / @Mondai5Total</strong>
                             </div>
                         }
                         <div class="jlpt-breakdown-chip">
@@ -389,6 +403,8 @@
                             1 => "Chọn cách đọc Hiragana đúng cho phần gạch chân:",
                             2 => "Chọn chữ Hán đúng cho phần gạch chân:",
                             3 => "Chọn từ thích hợp nhất (Hiragana / Katakana) để điền vào chỗ trống:",
+                            4 => "Chọn câu có ý nghĩa gần giống nhất với câu đã cho:",
+                            5 => "Chọn câu sử dụng từ cho trước đúng ngữ cảnh và tự nhiên nhất:",
                             _ => "Chọn đáp án đúng nhất:"
                         })
                     </div>
@@ -403,7 +419,7 @@
                     </div>
 
                     <!-- 4 Multiple Choice Options (Pure Hiragana/Katakana in Mondai 3; Kanji & Vietnamese translations revealed strictly upon explanation) -->
-                    <div class="jlpt-options-grid" role="group" aria-label="4 lựa chọn đáp án">
+                    <div class="jlpt-options-grid @(CurrentQuestion.MondaiType is 4 or 5 ? "is-single-col" : "")" role="group" aria-label="4 lựa chọn đáp án">
                         @for (int i = 0; i < CurrentQuestion.Options.Count; i++)
                         {
                             int optNum = i + 1;
@@ -763,11 +779,25 @@
     private JlptQuestionItemDto? CurrentQuestion =>
         currentIndex >= 0 && currentIndex < questions.Count ? questions[currentIndex] : null;
 
-    private string BackToHubUrl => IsMondai3Session
-        ? "/jlpt/mondai3"
-        : (activeSetId > 0 ? $"/jlpt?setId={activeSetId}" : "/jlpt");
+    private string BackToHubUrl => IsMondai5Session
+        ? "/jlpt/mondai5"
+        : IsMondai4Session
+            ? "/jlpt/mondai4"
+            : IsMondai3Session
+                ? "/jlpt/mondai3"
+                : (activeSetId > 0 ? $"/jlpt?setId={activeSetId}" : "/jlpt");
 
     private bool IsMondai3Session => questions.Count > 0 && questions.All(q => q.MondaiType == 3);
+    private bool IsMondai4Session => questions.Count > 0 && questions.All(q => q.MondaiType == 4);
+    private bool IsMondai5Session => questions.Count > 0 && questions.All(q => q.MondaiType == 5);
+
+    private string VictorySummaryMessage => IsMondai5Session
+        ? "Xuất sắc! Bạn nắm rất chắc cách dùng từ và collocations Mondai 5 N4."
+        : IsMondai4Session
+            ? "Xuất sắc! Bạn nắm rất chắc từ đồng nghĩa và cách diễn đạt tương đương Mondai 4 N4."
+            : IsMondai3Session
+                ? "Xuất sắc! Bạn nắm rất chắc từ vựng và ngữ cảnh Mondai 3 N4."
+                : "Xuất sắc! Bạn nắm rất chắc mặt chữ và bẫy Kanji N4.";
 
     // Defaults to shuffling answer choices unless explicitly disabled (or legacy shuffle=false without shuffleOptions)
     private bool IsShuffleOptionsEnabled => ShuffleOptionsParam ?? (ShuffleParam ?? true);
@@ -799,6 +829,14 @@
     private int Mondai3Total => questions.Count(q => q.MondaiType == 3);
     private int Mondai3Correct => questions.Count(q =>
         q.MondaiType == 3 && selectedAnswers.TryGetValue(q.Id, out int pick) && pick == q.CorrectOption);
+
+    private int Mondai4Total => questions.Count(q => q.MondaiType == 4);
+    private int Mondai4Correct => questions.Count(q =>
+        q.MondaiType == 4 && selectedAnswers.TryGetValue(q.Id, out int pick) && pick == q.CorrectOption);
+
+    private int Mondai5Total => questions.Count(q => q.MondaiType == 5);
+    private int Mondai5Correct => questions.Count(q =>
+        q.MondaiType == 5 && selectedAnswers.TryGetValue(q.Id, out int pick) && pick == q.CorrectOption);
 
     private List<int> WrongQuestionIds => questions
         .Where(q => !selectedAnswers.TryGetValue(q.Id, out int pick) || pick != q.CorrectOption)
@@ -832,6 +870,8 @@
             if (MondaiParam == "1") chunks.Add("Mondai 1");
             else if (MondaiParam == "2") chunks.Add("Mondai 2");
             else if (MondaiParam == "3" || IsMondai3Session) chunks.Add("Mondai 3");
+            else if (MondaiParam == "4" || IsMondai4Session) chunks.Add("Mondai 4");
+            else if (MondaiParam == "5" || IsMondai5Session) chunks.Add("Mondai 5");
 
             if (FilterParam == "wrong") chunks.Add("Câu làm sai");
             else if (FilterParam == "bookmarked") chunks.Add("Câu đánh dấu");
@@ -913,6 +953,14 @@
                 {
                     activeSetId = sets.FirstOrDefault(s => s.HasMondai3)?.Id ?? 0;
                 }
+                else if (MondaiParam == "4")
+                {
+                    activeSetId = sets.FirstOrDefault(s => s.HasMondai4)?.Id ?? 0;
+                }
+                else if (MondaiParam == "5")
+                {
+                    activeSetId = sets.FirstOrDefault(s => s.HasMondai5)?.Id ?? 0;
+                }
 
                 if (activeSetId <= 0)
                 {
@@ -936,6 +984,8 @@
                     "1" => JlptMondaiFilter.Mondai1,
                     "2" => JlptMondaiFilter.Mondai2,
                     "3" => JlptMondaiFilter.Mondai3,
+                    "4" => JlptMondaiFilter.Mondai4,
+                    "5" => JlptMondaiFilter.Mondai5,
                     _ => JlptMondaiFilter.All
                 },
                 QuestionFilter = FilterParam?.ToLowerInvariant() switch
@@ -1188,6 +1238,12 @@
         {
             spoken = spoken.Replace("＿＿＿", includeAnswer ? q.CorrectOptionText : "、", StringComparison.Ordinal);
         }
+        else if (q.MondaiType == 5)
+        {
+            spoken = includeAnswer && !string.IsNullOrWhiteSpace(q.CorrectOptionText)
+                ? q.CorrectOptionText
+                : (!string.IsNullOrWhiteSpace(q.Reading) ? q.Reading : q.TargetText);
+        }
         await jsModule.InvokeVoidAsync("speakJapanese", spoken);
     }
 
@@ -1284,6 +1340,8 @@
         1 => "kj-badge-on",
         2 => "kj-badge-kun",
         3 => "jlpt-badge-m3",
+        4 => "jlpt-badge-m4",
+        5 => "jlpt-badge-m5",
         _ => "kj-badge-on"
     };
 

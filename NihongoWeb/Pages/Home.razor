@@ -49,7 +49,7 @@
             <div class="spinner-border text-primary mb-3" role="status"></div>
             <div class="fw-semibold">Đang khởi tạo & nạp sẵn dữ liệu Tiếng Nhật N4...</div>
             <div style="color: var(--kj-text-secondary); font-size: 0.88rem; margin-top: 0.25rem;">
-                Lần đầu mở trang sẽ tự động nạp 563 chữ Kanji và 400 câu JLPT vào IndexedDB.
+                Lần đầu mở trang sẽ tự động nạp 563 chữ Kanji và 700 câu JLPT vào IndexedDB.
             </div>
         </div>
     }
@@ -125,6 +125,46 @@
                     </a>
                 </div>
             </div>
+
+            <!-- JLPT Mondai 4 150 Module -->
+            <div class="kj-card nh-module-card nh-card-mondai4">
+                <div class="nh-card-top">
+                    <span class="nh-pill nh-pill-emerald">JLPT N4 • Mondai 4 (言い換え類義)</span>
+                    <span class="nh-stat-badge">@(mondai4Set?.MasteredCount ?? 0) / @(mondai4Set?.TotalQuestions ?? 150) câu</span>
+                </div>
+                <h2 class="nh-card-title">Tìm câu đồng nghĩa (150 câu)</h2>
+                <p class="nh-card-desc">
+                    150 câu tìm câu đồng nghĩa Mondai 4 chia 4 phần, có từ khóa gạch chân, câu tương đương và phân tích bẫy chi tiết từ Minchan Sensei.
+                </p>
+                <div class="nh-progress-bar" aria-label="Tiến độ JLPT Mondai 4">
+                    <div class="nh-progress-fill nh-fill-emerald" style="width: @JlptMondai4Percent%"></div>
+                </div>
+                <div class="nh-card-actions">
+                    <a href="/jlpt/mondai4" class="kj-btn kj-btn-primary">
+                        <i class="bi bi-arrow-left-right"></i> Luyện Mondai 4
+                    </a>
+                </div>
+            </div>
+
+            <!-- JLPT Mondai 5 150 Module -->
+            <div class="kj-card nh-module-card nh-card-mondai5">
+                <div class="nh-card-top">
+                    <span class="nh-pill nh-pill-violet">JLPT N4 • Mondai 5 (用法)</span>
+                    <span class="nh-stat-badge">@(mondai5Set?.MasteredCount ?? 0) / @(mondai5Set?.TotalQuestions ?? 150) câu</span>
+                </div>
+                <h2 class="nh-card-title">Cách dùng từ trong câu (150 câu)</h2>
+                <p class="nh-card-desc">
+                    150 câu cách dùng từ Mondai 5 chia 3 phần, nắm trọn collocations, phạm vi ngữ cảnh, dịch nghĩa câu đúng và sửa lỗi sai cho 3 câu bẫy.
+                </p>
+                <div class="nh-progress-bar" aria-label="Tiến độ JLPT Mondai 5">
+                    <div class="nh-progress-fill nh-fill-violet" style="width: @JlptMondai5Percent%"></div>
+                </div>
+                <div class="nh-card-actions">
+                    <a href="/jlpt/mondai5" class="kj-btn kj-btn-primary">
+                        <i class="bi bi-chat-square-text-fill"></i> Luyện Mondai 5
+                    </a>
+                </div>
+            </div>
         </section>
 
         <!-- Bundled JSON Datasets + Progress Backup -->
@@ -181,6 +221,36 @@
                                 <i class="bi bi-download"></i> Tải
                             </a>
                             <button type="button" class="kj-btn kj-btn-sm" disabled="@isBusy" @onclick='() => ReimportBundledJlptAsync("data-json/jlpt_n4_mondai3_200.json", "JLPT N4 Mondai 3 200 câu")'>
+                                <i class="bi bi-arrow-repeat"></i> Nạp lại
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="nh-json-row">
+                        <div>
+                            <div class="nh-json-name">jlpt_n4_mondai4_150.json</div>
+                            <div class="nh-json-meta">150 câu Đồng nghĩa Mondai 4 JLPT N4 (言い換え類義)</div>
+                        </div>
+                        <div class="nh-json-btns">
+                            <a href="data-json/jlpt_n4_mondai4_150.json" download="jlpt_n4_mondai4_150.json" class="kj-btn kj-btn-sm">
+                                <i class="bi bi-download"></i> Tải
+                            </a>
+                            <button type="button" class="kj-btn kj-btn-sm" disabled="@isBusy" @onclick='() => ReimportBundledJlptAsync("data-json/jlpt_n4_mondai4_150.json", "JLPT N4 Mondai 4 150 câu")'>
+                                <i class="bi bi-arrow-repeat"></i> Nạp lại
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="nh-json-row">
+                        <div>
+                            <div class="nh-json-name">jlpt_n4_mondai5_150.json</div>
+                            <div class="nh-json-meta">150 câu Cách dùng từ Mondai 5 JLPT N4 (用法)</div>
+                        </div>
+                        <div class="nh-json-btns">
+                            <a href="data-json/jlpt_n4_mondai5_150.json" download="jlpt_n4_mondai5_150.json" class="kj-btn kj-btn-sm">
+                                <i class="bi bi-download"></i> Tải
+                            </a>
+                            <button type="button" class="kj-btn kj-btn-sm" disabled="@isBusy" @onclick='() => ReimportBundledJlptAsync("data-json/jlpt_n4_mondai5_150.json", "JLPT N4 Mondai 5 150 câu")'>
                                 <i class="bi bi-arrow-repeat"></i> Nạp lại
                             </button>
                         </div>
@@ -245,12 +315,16 @@
     private int totalVocab;
     private JlptExamSetSummaryDto? kanjiSet;
     private JlptExamSetSummaryDto? mondai3Set;
+    private JlptExamSetSummaryDto? mondai4Set;
+    private JlptExamSetSummaryDto? mondai5Set;
 
     private IJSObjectReference? jsModule;
 
     private int KanjiPercent => totalKanji > 0 ? (int)Math.Round(learnedKanji * 100.0 / totalKanji) : 0;
     private int JlptKanjiPercent => kanjiSet is { TotalQuestions: > 0 } ? (int)Math.Round(kanjiSet.MasteredCount * 100.0 / kanjiSet.TotalQuestions) : 0;
     private int JlptMondai3Percent => mondai3Set is { TotalQuestions: > 0 } ? (int)Math.Round(mondai3Set.MasteredCount * 100.0 / mondai3Set.TotalQuestions) : 0;
+    private int JlptMondai4Percent => mondai4Set is { TotalQuestions: > 0 } ? (int)Math.Round(mondai4Set.MasteredCount * 100.0 / mondai4Set.TotalQuestions) : 0;
+    private int JlptMondai5Percent => mondai5Set is { TotalQuestions: > 0 } ? (int)Math.Round(mondai5Set.MasteredCount * 100.0 / mondai5Set.TotalQuestions) : 0;
 
     protected override async Task OnInitializedAsync()
     {
@@ -322,6 +396,8 @@
             kanjiSet = sets.FirstOrDefault(s => string.Equals(s.Code, JlptService.DefaultN4KanjiSetCode, StringComparison.OrdinalIgnoreCase))
                        ?? sets.FirstOrDefault();
             mondai3Set = sets.FirstOrDefault(s => string.Equals(s.Code, JlptService.DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase));
+            mondai4Set = sets.FirstOrDefault(s => string.Equals(s.Code, JlptService.DefaultN4Mondai4SetCode, StringComparison.OrdinalIgnoreCase));
+            mondai5Set = sets.FirstOrDefault(s => string.Equals(s.Code, JlptService.DefaultN4Mondai5SetCode, StringComparison.OrdinalIgnoreCase));
         }
         finally
         {
@@ -546,8 +622,8 @@
             else
             {
                 await LoadDashboardAsync();
-                int jlptDone = (kanjiSet?.MasteredCount ?? 0) + (mondai3Set?.MasteredCount ?? 0);
-                int jlptTotal = (kanjiSet?.TotalQuestions ?? 0) + (mondai3Set?.TotalQuestions ?? 0);
+                int jlptDone = (kanjiSet?.MasteredCount ?? 0) + (mondai3Set?.MasteredCount ?? 0) + (mondai4Set?.MasteredCount ?? 0) + (mondai5Set?.MasteredCount ?? 0);
+                int jlptTotal = (kanjiSet?.TotalQuestions ?? 0) + (mondai3Set?.TotalQuestions ?? 0) + (mondai4Set?.TotalQuestions ?? 0) + (mondai5Set?.TotalQuestions ?? 0);
                 string msg = $"Khôi phục & lưu IndexedDB thành công! Kanji: {learnedKanji}/{totalKanji} chữ đã học • JLPT: {jlptDone}/{jlptTotal} câu đúng.";
                 if (errors.Count > 0)
                 {

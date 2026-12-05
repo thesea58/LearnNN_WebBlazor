@@ -139,6 +139,10 @@
     gap: 0.65rem;
 }
 
+.jlpt-options-grid.is-single-col {
+    grid-template-columns: 1fr;
+}
+
 .jlpt-option-btn {
     min-height: 56px;
     padding: 0.75rem 0.95rem;

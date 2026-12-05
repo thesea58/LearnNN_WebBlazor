@@ -119,6 +119,28 @@ html[data-kanji-theme="light"] .jlpt-switcher-btn.active.is-m3 {
     border-color: #0284C7;
 }
 
+.jlpt-switcher-btn.active.is-m4 {
+    background: color-mix(in srgb, #10B981 16%, var(--kj-surface));
+    border-color: #10B981;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+}
+
+html[data-kanji-theme="light"] .jlpt-switcher-btn.active.is-m4 {
+    background: rgba(5, 150, 105, 0.09);
+    border-color: #059669;
+}
+
+.jlpt-switcher-btn.active.is-m5 {
+    background: color-mix(in srgb, #8B5CF6 16%, var(--kj-surface));
+    border-color: #8B5CF6;
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.35);
+}
+
+html[data-kanji-theme="light"] .jlpt-switcher-btn.active.is-m5 {
+    background: rgba(124, 58, 237, 0.09);
+    border-color: #7C3AED;
+}
+
 @media (hover: hover) and (pointer: fine) {
     .jlpt-switcher-btn:hover {
         background: var(--kj-surface-hover);
@@ -162,6 +184,18 @@ html[data-kanji-theme="light"] .jlpt-switcher-btn.active.is-m3 {
     color: #FFFFFF;
 }
 
+.jlpt-switcher-btn.active.is-m4 .jlpt-switcher-count {
+    background: #059669;
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
+.jlpt-switcher-btn.active.is-m5 .jlpt-switcher-count {
+    background: #7C3AED;
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
 .jlpt-switcher-sub {
     font-size: 0.78rem;
     color: var(--kj-text-secondary);
@@ -180,6 +214,14 @@ html[data-kanji-theme="light"] .jlpt-switcher-btn.active.is-m3 {
 
 .jlpt-hero-card.is-m3 {
     background: linear-gradient(145deg, var(--kj-surface) 0%, color-mix(in srgb, var(--kj-surface) 86%, #0284C7) 100%);
+}
+
+.jlpt-hero-card.is-m4 {
+    background: linear-gradient(145deg, var(--kj-surface) 0%, color-mix(in srgb, var(--kj-surface) 86%, #059669) 100%);
+}
+
+.jlpt-hero-card.is-m5 {
+    background: linear-gradient(145deg, var(--kj-surface) 0%, color-mix(in srgb, var(--kj-surface) 86%, #7C3AED) 100%);
 }
 
 .jlpt-hero-badges {
@@ -205,6 +247,14 @@ html[data-kanji-theme="light"] .jlpt-switcher-btn.active.is-m3 {
 
 .jlpt-level-pill.is-m3 {
     background: #0284C7;
+}
+
+.jlpt-level-pill.is-m4 {
+    background: #059669;
+}
+
+.jlpt-level-pill.is-m5 {
+    background: #7C3AED;
 }
 
 .jlpt-cat-pill {

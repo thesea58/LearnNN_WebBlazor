@@ -1,5 +1,7 @@
 @page "/jlpt"
 @page "/jlpt/mondai3"
+@page "/jlpt/mondai4"
+@page "/jlpt/mondai5"
 @layout KanjiLayout
 @rendermode InteractiveServer
 @using System.Text
@@ -9,7 +11,7 @@
 @inject IJSRuntime JS
 @implements IAsyncDisposable
 
-<PageTitle>@(IsMondai3Active ? "Luyện thi JLPT N4 — 問題3 (Từ vựng)" : "Luyện thi JLPT N4 — 問題1+2 (Kanji)") - LearnNN</PageTitle>
+<PageTitle>@ActivePageTitle - LearnNN</PageTitle>
 
 <div class="jlpt-home-root">
     <!-- #region: Sticky Minimalist Top Bar -->
@@ -36,7 +38,7 @@
                 else
                 {
                     <div class="jlpt-brand-title">
-                        <span class="jlpt-level-pill @(IsMondai3Active ? "is-m3" : "")">@(ActiveSet?.Level ?? "N4")</span>
+                        <span class="jlpt-level-pill @ActiveThemeModifier">@(ActiveSet?.Level ?? "N4")</span>
                         <span class="jlpt-brand-text">Luyện JLPT</span>
                     </div>
                 }
@@ -90,10 +92,10 @@
         }
         else
         {
-            <!-- #region: Mondai 1+2 / Mondai 3 Quick Switcher -->
-            @if (Mondai12Set is not null || Mondai3Set is not null)
+            <!-- #region: Mondai 1+2 / 3 / 4 / 5 Quick Switcher -->
+            @if (Mondai12Set is not null || Mondai3Set is not null || Mondai4Set is not null || Mondai5Set is not null)
             {
-                <nav class="jlpt-mondai-switcher" aria-label="Chuyển đổi bộ đề JLPT giữa 問題1+2 và 問題3">
+                <nav class="jlpt-mondai-switcher" aria-label="Chuyển đổi bộ đề JLPT giữa 問題1+2, 問題3, 問題4 và 問題5">
                     @if (Mondai12Set is not null)
                     {
                         bool isActive12 = ActiveSet.Id == Mondai12Set.Id;
@@ -122,15 +124,43 @@
                             <span class="jlpt-switcher-sub">Từ vựng • Điền từ theo ngữ cảnh</span>
                         </a>
                     }
+                    @if (Mondai4Set is not null)
+                    {
+                        bool isActive4 = ActiveSet.Id == Mondai4Set.Id;
+                        <a href="/jlpt/mondai4"
+                           class="jlpt-switcher-btn @(isActive4 ? "active is-m4" : "")"
+                           aria-current="@(isActive4 ? "page" : null)"
+                           aria-label="Chuyển sang bộ đề 問題4 (Đồng nghĩa 150 câu)">
+                            <div class="jlpt-switcher-head">
+                                <span class="jlpt-switcher-title kj-font-kanji">問題4</span>
+                                <span class="jlpt-switcher-count">@Mondai4Set.MasteredCount/@Mondai4Set.TotalQuestions</span>
+                            </div>
+                            <span class="jlpt-switcher-sub">Đồng nghĩa • Tìm câu tương đương</span>
+                        </a>
+                    }
+                    @if (Mondai5Set is not null)
+                    {
+                        bool isActive5 = ActiveSet.Id == Mondai5Set.Id;
+                        <a href="/jlpt/mondai5"
+                           class="jlpt-switcher-btn @(isActive5 ? "active is-m5" : "")"
+                           aria-current="@(isActive5 ? "page" : null)"
+                           aria-label="Chuyển sang bộ đề 問題5 (Cách dùng từ 150 câu)">
+                            <div class="jlpt-switcher-head">
+                                <span class="jlpt-switcher-title kj-font-kanji">問題5</span>
+                                <span class="jlpt-switcher-count">@Mondai5Set.MasteredCount/@Mondai5Set.TotalQuestions</span>
+                            </div>
+                            <span class="jlpt-switcher-sub">Cách dùng từ • Chọn câu tự nhiên</span>
+                        </a>
+                    }
                 </nav>
             }
-            <!-- #endregion: Mondai 1+2 / Mondai 3 Quick Switcher -->
+            <!-- #endregion: Mondai 1+2 / 3 / 4 / 5 Quick Switcher -->
 
             <!-- #region: Hero Overview & KPI Strip -->
-            <section class="kj-card jlpt-hero-card @(IsMondai3Active ? "is-m3" : "")" aria-label="Tổng quan tiến độ bộ đề JLPT">
+            <section class="kj-card jlpt-hero-card @ActiveThemeModifier" aria-label="Tổng quan tiến độ bộ đề JLPT">
                 <div class="jlpt-hero-head">
                     <div class="jlpt-hero-badges">
-                        <span class="jlpt-level-pill @(IsMondai3Active ? "is-m3" : "")">JLPT @ActiveSet.Level</span>
+                        <span class="jlpt-level-pill @ActiveThemeModifier">JLPT @ActiveSet.Level</span>
                         <span class="jlpt-cat-pill">@ActiveSet.Category</span>
                         @if (!string.IsNullOrWhiteSpace(ActiveSet.SourceName))
                         {
@@ -233,11 +263,7 @@
                                 <i class="bi bi-lightning-charge-fill"></i>
                             </div>
                             <div class="jlpt-mode-title">Luyện tập tức thì (20 câu)</div>
-                            <div class="jlpt-mode-desc">
-                                @(IsMondai3Active
-                                    ? "Chấm ngay từng câu (đáp án Hiragana/Katakana), xem Kanji, nghĩa từ vựng, dịch câu & mẹo bẫy ngữ cảnh."
-                                    : "Chấm ngay từng câu, xem Hán Việt, nghĩa tiếng Việt, mẹo bẫy Sensei Minchan và nghe đọc tiếng Nhật.")
-                            </div>
+                            <div class="jlpt-mode-desc">@QuickPracticeDescription</div>
                             <span class="jlpt-mode-cta">Luyện ngay <i class="bi bi-arrow-right"></i></span>
                         </a>
 
@@ -261,11 +287,7 @@
                                     <i class="bi bi-exclamation-octagon-fill"></i>
                                 </div>
                                 <div class="jlpt-mode-title">Ôn câu làm sai (@ActiveSet.WrongCount câu)</div>
-                                <div class="jlpt-mode-desc">
-                                    @(IsMondai3Active
-                                        ? "Tập trung luyện lại chính xác những câu từ vựng từng nhầm ngữ cảnh hoặc cụm từ cố định."
-                                        : "Tập trung luyện lại chính xác những câu từng mắc bẫy trường âm, âm ngắt hoặc nhầm bộ thủ.")
-                                </div>
+                                <div class="jlpt-mode-desc">@WrongReviewDescription</div>
                                 <span class="jlpt-mode-cta" style="color: #F87171;">Sửa lỗi ngay <i class="bi bi-arrow-right"></i></span>
                             </a>
                         }
@@ -321,7 +343,7 @@
                         <div class="jlpt-section-head">
                             <h2 class="jlpt-section-title">
                                 <i class="bi bi-collection-fill" style="color: var(--kj-on);" aria-hidden="true"></i>
-                                @(IsMondai3Active ? $"Luyện theo từng Phần ({ActiveSet.Parts.Count} phần • {ActiveSet.TotalQuestions} câu)" : "Luyện theo từng Phần (50 câu / phần)")
+                                @(ActiveSet.IsSingleMondaiSet ? $"Luyện theo từng Phần ({ActiveSet.Parts.Count} phần • {ActiveSet.TotalQuestions} câu)" : "Luyện theo từng Phần (50 câu / phần)")
                             </h2>
                         </div>
                         <div class="jlpt-parts-grid">
@@ -343,6 +365,14 @@
                                                 @if (part.Mondai3Count > 0)
                                                 {
                                                     <span class="jlpt-badge-m3" style="font-size: 0.76rem; padding: 0.15rem 0.5rem;">Mondai 3: @part.Mondai3Count câu</span>
+                                                }
+                                                @if (part.Mondai4Count > 0)
+                                                {
+                                                    <span class="jlpt-badge-m4" style="font-size: 0.76rem; padding: 0.15rem 0.5rem;">Mondai 4: @part.Mondai4Count câu</span>
+                                                }
+                                                @if (part.Mondai5Count > 0)
+                                                {
+                                                    <span class="jlpt-badge-m5" style="font-size: 0.76rem; padding: 0.15rem 0.5rem;">Mondai 5: @part.Mondai5Count câu</span>
                                                 }
                                                 @if (part.WrongCount > 0)
                                                 {
@@ -405,6 +435,18 @@
                             {
                                 <select id="customMondaiSelect" class="kj-select" @bind="customMondai">
                                     <option value="all">Mondai 3: Điền từ theo ngữ cảnh (@ActiveSet.TotalQuestions câu)</option>
+                                </select>
+                            }
+                            else if (ActiveSet.IsMondai4Only)
+                            {
+                                <select id="customMondaiSelect" class="kj-select" @bind="customMondai">
+                                    <option value="all">Mondai 4: Tìm câu đồng nghĩa (@ActiveSet.TotalQuestions câu)</option>
+                                </select>
+                            }
+                            else if (ActiveSet.IsMondai5Only)
+                            {
+                                <select id="customMondaiSelect" class="kj-select" @bind="customMondai">
+                                    <option value="all">Mondai 5: Cách dùng từ (@ActiveSet.TotalQuestions câu)</option>
                                 </select>
                             }
                             else
@@ -574,7 +616,7 @@
                                 <input type="search"
                                        inputmode="search"
                                        class="kj-input jlpt-search-input"
-                                       placeholder="@(IsMondai3Active ? "Tìm từ vựng, Hiragana, Katakana, Kanji, nghĩa tiếng Việt hoặc số câu..." : "Tìm Kanji, Hiragana, Hán Việt, nghĩa tiếng Việt hoặc số câu...")"
+                                       placeholder="@(ActiveSet.IsSingleMondaiSet ? "Tìm từ vựng, Hiragana, Katakana, Kanji, nghĩa tiếng Việt hoặc số câu..." : "Tìm Kanji, Hiragana, Hán Việt, nghĩa tiếng Việt hoặc số câu...")"
                                        aria-label="Tìm kiếm trong kho câu hỏi JLPT"
                                        value="@bankSearch"
                                        @oninput="HandleBankSearchInput" />
@@ -621,7 +663,7 @@
                                 }
                             </div>
                             <div class="jlpt-filter-group">
-                                @if (!ActiveSet.IsMondai3Only)
+                                @if (!ActiveSet.IsSingleMondaiSet)
                                 {
                                     <button type="button" class="kj-chip @(bankMondaiFilter == 0 ? "active" : "")" @onclick="() => SetBankMondai(0)">M1 + M2</button>
                                     <button type="button" class="kj-chip @(bankMondaiFilter == 1 ? "active" : "")" @onclick="() => SetBankMondai(1)">Mondai 1</button>
@@ -974,10 +1016,38 @@
     private JlptExamSetSummaryDto? ActiveSet => examSets.FirstOrDefault(s => s.Id == selectedSetId);
     private JlptExamSetSummaryDto? Mondai12Set => examSets.FirstOrDefault(s => string.Equals(s.Code, Services.JlptService.DefaultN4KanjiSetCode, StringComparison.OrdinalIgnoreCase));
     private JlptExamSetSummaryDto? Mondai3Set => examSets.FirstOrDefault(s => string.Equals(s.Code, Services.JlptService.DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase));
+    private JlptExamSetSummaryDto? Mondai4Set => examSets.FirstOrDefault(s => string.Equals(s.Code, Services.JlptService.DefaultN4Mondai4SetCode, StringComparison.OrdinalIgnoreCase));
+    private JlptExamSetSummaryDto? Mondai5Set => examSets.FirstOrDefault(s => string.Equals(s.Code, Services.JlptService.DefaultN4Mondai5SetCode, StringComparison.OrdinalIgnoreCase));
     private bool IsMondai3Active => ActiveSet?.IsMondai3Only == true || string.Equals(ActiveSet?.Code, Services.JlptService.DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase);
+    private bool IsMondai4Active => ActiveSet?.IsMondai4Only == true || string.Equals(ActiveSet?.Code, Services.JlptService.DefaultN4Mondai4SetCode, StringComparison.OrdinalIgnoreCase);
+    private bool IsMondai5Active => ActiveSet?.IsMondai5Only == true || string.Equals(ActiveSet?.Code, Services.JlptService.DefaultN4Mondai5SetCode, StringComparison.OrdinalIgnoreCase);
+    private string ActiveThemeModifier => IsMondai5Active ? "is-m5" : IsMondai4Active ? "is-m4" : IsMondai3Active ? "is-m3" : string.Empty;
+    private string ActivePageTitle => IsMondai5Active
+        ? "Luyện thi JLPT N4 — 問題5 (Cách dùng từ)"
+        : IsMondai4Active
+            ? "Luyện thi JLPT N4 — 問題4 (Đồng nghĩa)"
+            : IsMondai3Active
+                ? "Luyện thi JLPT N4 — 問題3 (Từ vựng)"
+                : "Luyện thi JLPT N4 — 問題1+2 (Kanji)";
+    private string QuickPracticeDescription => IsMondai5Active
+        ? "Chấm ngay từng câu, xem nghĩa từ khóa, dịch câu đúng, phân tích collocations & lỗi sai của 3 câu bẫy."
+        : IsMondai4Active
+            ? "Chấm ngay từng câu, xem từ khóa gạch chân, câu đồng nghĩa tương đương và phân tích bẫy Minchan Sensei."
+            : IsMondai3Active
+                ? "Chấm ngay từng câu (đáp án Hiragana/Katakana), xem Kanji, nghĩa từ vựng, dịch câu & mẹo bẫy ngữ cảnh."
+                : "Chấm ngay từng câu, xem Hán Việt, nghĩa tiếng Việt, mẹo bẫy Sensei Minchan và nghe đọc tiếng Nhật.";
+    private string WrongReviewDescription => IsMondai5Active
+        ? "Tập trung luyện lại chính xác những câu cách dùng từ từng nhầm đối tượng áp dụng hoặc cụm từ cố định."
+        : IsMondai4Active
+            ? "Tập trung luyện lại chính xác những câu đồng nghĩa từng nhầm phủ định trái nghĩa hoặc đảo chiều chủ ngữ."
+            : IsMondai3Active
+                ? "Tập trung luyện lại chính xác những câu từ vựng từng nhầm ngữ cảnh hoặc cụm từ cố định."
+                : "Tập trung luyện lại chính xác những câu từng mắc bẫy trường âm, âm ngắt hoặc nhầm bộ thủ.";
     private bool HasExtraCustomSets => examSets.Any(s =>
         !string.Equals(s.Code, Services.JlptService.DefaultN4KanjiSetCode, StringComparison.OrdinalIgnoreCase) &&
-        !string.Equals(s.Code, Services.JlptService.DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase));
+        !string.Equals(s.Code, Services.JlptService.DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase) &&
+        !string.Equals(s.Code, Services.JlptService.DefaultN4Mondai4SetCode, StringComparison.OrdinalIgnoreCase) &&
+        !string.Equals(s.Code, Services.JlptService.DefaultN4Mondai5SetCode, StringComparison.OrdinalIgnoreCase));
 
     private List<JlptQuestionItemDto> FilteredBankQuestions
     {
@@ -1111,6 +1181,18 @@
             {
                 resolvedSetId = examSets
                     .FirstOrDefault(s => string.Equals(s.Code, Services.JlptService.DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase))
+                    ?.Id ?? 0;
+            }
+            else if (string.Equals(relativePath, "jlpt/mondai4", StringComparison.OrdinalIgnoreCase))
+            {
+                resolvedSetId = examSets
+                    .FirstOrDefault(s => string.Equals(s.Code, Services.JlptService.DefaultN4Mondai4SetCode, StringComparison.OrdinalIgnoreCase))
+                    ?.Id ?? 0;
+            }
+            else if (string.Equals(relativePath, "jlpt/mondai5", StringComparison.OrdinalIgnoreCase))
+            {
+                resolvedSetId = examSets
+                    .FirstOrDefault(s => string.Equals(s.Code, Services.JlptService.DefaultN4Mondai5SetCode, StringComparison.OrdinalIgnoreCase))
                     ?.Id ?? 0;
             }
             else if (string.Equals(relativePath, "jlpt", StringComparison.OrdinalIgnoreCase))
@@ -1399,6 +1481,12 @@
         {
             spoken = spoken.Replace("＿＿＿", includeAnswer ? q.CorrectOptionText : "、", StringComparison.Ordinal);
         }
+        else if (q.MondaiType == 5)
+        {
+            spoken = includeAnswer && !string.IsNullOrWhiteSpace(q.CorrectOptionText)
+                ? q.CorrectOptionText
+                : (!string.IsNullOrWhiteSpace(q.Reading) ? q.Reading : q.TargetText);
+        }
         await jsModule.InvokeVoidAsync("speakJapanese", spoken);
     }
 
@@ -1407,6 +1495,8 @@
         1 => "kj-badge-on",
         2 => "kj-badge-kun",
         3 => "jlpt-badge-m3",
+        4 => "jlpt-badge-m4",
+        5 => "jlpt-badge-m5",
         _ => "kj-badge-on"
     };
 

@@ -21,10 +21,14 @@ public class JlptService(
 
     public const string DefaultN4KanjiSetCode = "jlpt-n4-kanji-200";
     public const string DefaultN4Mondai3SetCode = "jlpt-n4-mondai3-200";
+    public const string DefaultN4Mondai4SetCode = "jlpt-n4-mondai4-150";
+    public const string DefaultN4Mondai5SetCode = "jlpt-n4-mondai5-150";
 
     private const string StorageKey = "jlpt_state_v1";
     private const string DefaultN4SeedUrl = "data-json/jlpt_n4_kanji_200.json";
     private const string DefaultN4Mondai3SeedUrl = "data-json/jlpt_n4_mondai3_200.json";
+    private const string DefaultN4Mondai4SeedUrl = "data-json/jlpt_n4_mondai4_150.json";
+    private const string DefaultN4Mondai5SeedUrl = "data-json/jlpt_n4_mondai5_150.json";
 
     private static readonly JsonSerializerOptions ReadJsonOptions = new()
     {
@@ -310,6 +314,8 @@ public class JlptService(
     {
         await SeedBundledExamSetAsync(DefaultN4KanjiSetCode, DefaultN4SeedUrl, expectedCount: 200);
         await SeedBundledExamSetAsync(DefaultN4Mondai3SetCode, DefaultN4Mondai3SeedUrl, expectedCount: 200);
+        await SeedBundledExamSetAsync(DefaultN4Mondai4SetCode, DefaultN4Mondai4SeedUrl, expectedCount: 150);
+        await SeedBundledExamSetAsync(DefaultN4Mondai5SetCode, DefaultN4Mondai5SeedUrl, expectedCount: 150);
     }
 
     private async Task SeedBundledExamSetAsync(string setCode, string seedUrl, int expectedCount)
@@ -429,7 +435,9 @@ public class JlptService(
                         WrongCount = ordered.Count(x => x.LastAnswerCorrect == false),
                         Mondai1Count = ordered.Count(x => x.MondaiType == 1),
                         Mondai2Count = ordered.Count(x => x.MondaiType == 2),
-                        Mondai3Count = ordered.Count(x => x.MondaiType == 3)
+                        Mondai3Count = ordered.Count(x => x.MondaiType == 3),
+                        Mondai4Count = ordered.Count(x => x.MondaiType == 4),
+                        Mondai5Count = ordered.Count(x => x.MondaiType == 5)
                     };
                 })
                 .ToList();
@@ -473,6 +481,8 @@ public class JlptService(
             JlptMondaiFilter.Mondai1 => query.Where(q => q.MondaiType == 1),
             JlptMondaiFilter.Mondai2 => query.Where(q => q.MondaiType == 2),
             JlptMondaiFilter.Mondai3 => query.Where(q => q.MondaiType == 3),
+            JlptMondaiFilter.Mondai4 => query.Where(q => q.MondaiType == 4),
+            JlptMondaiFilter.Mondai5 => query.Where(q => q.MondaiType == 5),
             _ => query
         };
 
@@ -838,6 +848,8 @@ public class JlptService(
                         1 => "Mondai 1: Cách đọc Kanji",
                         2 => "Mondai 2: Chọn chữ Hán",
                         3 => "Mondai 3: Điền từ theo ngữ cảnh",
+                        4 => "Mondai 4: Tìm câu đồng nghĩa",
+                        5 => "Mondai 5: Cách dùng từ",
                         _ => $"Mondai {mondai}"
                     }
                     : dto.MondaiLabel.Trim();
@@ -949,7 +961,9 @@ public class JlptService(
                 TotalQuestions = g.Count(),
                 Mondai1Count = g.Count(x => x.MondaiType == 1),
                 Mondai2Count = g.Count(x => x.MondaiType == 2),
-                Mondai3Count = g.Count(x => x.MondaiType == 3)
+                Mondai3Count = g.Count(x => x.MondaiType == 3),
+                Mondai4Count = g.Count(x => x.MondaiType == 4),
+                Mondai5Count = g.Count(x => x.MondaiType == 5)
             })
             .ToList();
 
