@@ -293,7 +293,7 @@
 
                                 @if (q.OptionsMeaningVi is { Count: > 0 })
                                 {
-                                    <div class="jlpt-review-options-grid mb-2">
+                                    <div class="jlpt-review-options-grid @(q.MondaiType is 4 or 5 ? "is-single-col" : "") mb-2">
                                         @for (int i = 0; i < q.Options.Count; i++)
                                         {
                                             int optNum = i + 1;

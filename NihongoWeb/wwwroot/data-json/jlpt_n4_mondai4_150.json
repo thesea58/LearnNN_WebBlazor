@@ -84,6 +84,12 @@
         "友達に会うところです",
         "友達と話すところです"
       ],
+      "options_meaning_vi": [
+        "Là nơi mua sách",
+        "Là nơi mượn sách",
+        "Là nơi gặp bạn bè",
+        "Là nơi trò chuyện với bạn bè"
+      ],
       "correct_option": 2,
       "kanji_word": "図書館",
       "reading": "としょかん",
@@ -106,6 +112,12 @@
         "だれにも話さないでください",
         "みんなに聞いてください",
         "だれも知りたがっています"
+      ],
+      "options_meaning_vi": [
+        "Hãy kể cho mọi người",
+        "Đừng kể cho bất kỳ ai",
+        "Hãy hỏi mọi người",
+        "Ai cũng muốn biết"
       ],
       "correct_option": 2,
       "kanji_word": "秘密",
@@ -130,6 +142,12 @@
         "歌っていました",
         "笑っていました"
       ],
+      "options_meaning_vi": [
+        "Đã đang nghỉ ngơi",
+        "Đã đang chơi",
+        "Đã đang hát",
+        "Đã đang cười"
+      ],
       "correct_option": 4,
       "kanji_word": "にこにこ",
       "reading": "にこにこ",
@@ -152,6 +170,12 @@
         "まだ結婚していません",
         "一人で住んでいます",
         "働いていません"
+      ],
+      "options_meaning_vi": [
+        "Đã kết hôn",
+        "Vẫn chưa kết hôn",
+        "Đang sống một mình",
+        "Không làm việc"
       ],
       "correct_option": 2,
       "kanji_word": "独身",
@@ -176,6 +200,12 @@
         "汚くないです",
         "冷たくないです"
       ],
+      "options_meaning_vi": [
+        "Không đắng",
+        "Không cứng",
+        "Không bẩn",
+        "Không lạnh"
+      ],
       "correct_option": 2,
       "kanji_word": "柔らかい",
       "reading": "やわらかい",
@@ -198,6 +228,12 @@
         "ヨーロッパで知られています",
         "ヨーロッパで乗られています",
         "ヨーロッパで買われました"
+      ],
+      "options_meaning_vi": [
+        "Được sản xuất ở châu Âu",
+        "Được biết đến ở châu Âu",
+        "Được đi/lái ở châu Âu",
+        "Được mua ở châu Âu"
       ],
       "correct_option": 1,
       "kanji_word": "ヨーロッパの車",
@@ -222,6 +258,12 @@
         "大きいです",
         "小さいです"
       ],
+      "options_meaning_vi": [
+        "Đẹp",
+        "Xấu / Bẩn",
+        "To",
+        "Nhỏ"
+      ],
       "correct_option": 4,
       "kanji_word": "細かい",
       "reading": "こまかい",
@@ -244,6 +286,12 @@
         "甘いです",
         "つめたいです",
         "辛いです"
+      ],
+      "options_meaning_vi": [
+        "Nóng",
+        "Ngọt",
+        "Lạnh (khi uống/chạm)",
+        "Cay"
       ],
       "correct_option": 3,
       "kanji_word": "冷たい",
@@ -268,6 +316,12 @@
         "私は山田さんに「買い物に行ってください」と言いました。",
         "私は山田さんに「今日から買い物に行きます」と言いました。"
       ],
+      "options_meaning_vi": [
+        "Tôi nói với Yamada: \"Hôm nay tôi không đi mua sắm được.\"",
+        "Tôi nói với Yamada: \"Cùng đi mua sắm nhé?\"",
+        "Tôi nói với Yamada: \"Hãy đi mua sắm đi.\"",
+        "Tôi nói với Yamada: \"Từ hôm nay tôi sẽ đi mua sắm.\""
+      ],
       "correct_option": 2,
       "kanji_word": "誘う",
       "reading": "さそう",
@@ -290,6 +344,12 @@
         "きれいです",
         "汚いです",
         "新しいです"
+      ],
+      "options_meaning_vi": [
+        "Cũ",
+        "Sạch / Đẹp",
+        "Bẩn",
+        "Mới"
       ],
       "correct_option": 3,
       "kanji_word": "汚れている",
@@ -314,6 +374,12 @@
         "ルールがたくさんあります",
         "アルバイトがたくさんあります"
       ],
+      "options_meaning_vi": [
+        "Có rất nhiều cơ hội",
+        "Có rất nhiều ý tưởng",
+        "Có rất nhiều quy tắc / luật lệ",
+        "Có rất nhiều việc làm thêm"
+      ],
       "correct_option": 3,
       "kanji_word": "規則",
       "reading": "きそく",
@@ -336,6 +402,12 @@
         "きのうの話は有名でした",
         "きのうの話は本当ではありませんでした",
         "きのうの話は有名ではありませんでした"
+      ],
+      "options_meaning_vi": [
+        "Câu chuyện hôm qua là thật",
+        "Câu chuyện hôm qua rất nổi tiếng",
+        "Câu chuyện hôm qua không phải là thật",
+        "Câu chuyện hôm qua không nổi tiếng"
       ],
       "correct_option": 3,
       "kanji_word": "嘘",
@@ -360,6 +432,12 @@
         "新しいカメラがほしいです",
         "ノートとペンがほしいです"
       ],
+      "options_meaning_vi": [
+        "Tôi muốn có quần áo mới",
+        "Tôi muốn có bàn và giường",
+        "Tôi muốn có máy ảnh mới",
+        "Tôi muốn có vở và bút"
+      ],
       "correct_option": 2,
       "kanji_word": "家具",
       "reading": "かぐ",
@@ -382,6 +460,12 @@
         "あの店はお客が少ないです",
         "あの店は品物が多いです",
         "あの店はお客が多いです"
+      ],
+      "options_meaning_vi": [
+        "Cửa hàng kia ít hàng hóa",
+        "Cửa hàng kia ít khách",
+        "Cửa hàng kia nhiều hàng hóa",
+        "Cửa hàng kia đông khách"
       ],
       "correct_option": 2,
       "kanji_word": "空いている",
@@ -406,6 +490,12 @@
         "彼女は歌が嫌いです",
         "彼女は歌が上手です"
       ],
+      "options_meaning_vi": [
+        "Cô ấy hát dở",
+        "Cô ấy thích hát",
+        "Cô ấy ghét hát",
+        "Cô ấy hát hay / giỏi"
+      ],
       "correct_option": 4,
       "kanji_word": "上手い",
       "reading": "うまい",
@@ -428,6 +518,12 @@
         "バスが着きました",
         "バスが出ました",
         "バスが曲がりました"
+      ],
+      "options_meaning_vi": [
+        "Xe buýt đã dừng lại",
+        "Xe buýt đã đến nơi",
+        "Xe buýt đã rời bến / xuất phát",
+        "Xe buýt đã rẽ"
       ],
       "correct_option": 3,
       "kanji_word": "出発する",
@@ -452,6 +548,12 @@
         "もっときれいに書いてください",
         "もっと太く書いてください"
       ],
+      "options_meaning_vi": [
+        "Hãy viết to hơn nữa",
+        "Hãy viết đơn giản hơn nữa",
+        "Hãy viết đẹp / nắn nót hơn nữa",
+        "Hãy viết nét đậm hơn nữa"
+      ],
       "correct_option": 3,
       "kanji_word": "丁寧に",
       "reading": "ていねいに",
@@ -474,6 +576,12 @@
         "山田さんはあそこで休んでいます",
         "山田さんはあそこで遊んでいます",
         "山田さんはあそこで働いています"
+      ],
+      "options_meaning_vi": [
+        "Yamada đang đợi ở đằng kia",
+        "Yamada đang nghỉ ở đằng kia",
+        "Yamada đang chơi ở đằng kia",
+        "Yamada đang làm việc ở đằng kia"
       ],
       "correct_option": 4,
       "kanji_word": "アルバイトをしている",
@@ -498,6 +606,12 @@
         "おもしろいです",
         "かわいいです"
       ],
+      "options_meaning_vi": [
+        "Đẹp",
+        "Trẻ",
+        "Thú vị / Hài hước",
+        "Dễ thương"
+      ],
       "correct_option": 1,
       "kanji_word": "美しい",
       "reading": "うつくしい",
@@ -520,6 +634,12 @@
         "強くないです",
         "熱いです",
         "強くないです"
+      ],
+      "options_meaning_vi": [
+        "Không nóng",
+        "Không mạnh",
+        "Nóng",
+        "Không mạnh"
       ],
       "correct_option": 1,
       "kanji_word": "温い",
@@ -544,6 +664,12 @@
         "便利なことです",
         "丈夫なことです"
       ],
+      "options_meaning_vi": [
+        "Là việc nổi tiếng",
+        "Là việc quan trọng",
+        "Là việc tiện lợi",
+        "Là việc bền chắc / khỏe mạnh"
+      ],
       "correct_option": 2,
       "kanji_word": "大事",
       "reading": "だいじ",
@@ -566,6 +692,12 @@
         "ここで写真を撮ってはいけません",
         "ここで飲み物を飲んではいけません",
         "ここでたばこを吸ってはいけません"
+      ],
+      "options_meaning_vi": [
+        "Không được rẽ phải ở đây",
+        "Không được chụp ảnh ở đây",
+        "Không được uống đồ uống ở đây",
+        "Không được hút thuốc ở đây"
       ],
       "correct_option": 4,
       "kanji_word": "禁煙",
@@ -590,6 +722,12 @@
         "きのう、母に買い物を頼まれました",
         "きのう、母におこられました"
       ],
+      "options_meaning_vi": [
+        "Hôm qua tôi bị mẹ cười",
+        "Hôm qua tôi được mẹ khen",
+        "Hôm qua tôi được mẹ nhờ đi mua sắm",
+        "Hôm qua tôi bị mẹ mắng / giận"
+      ],
       "correct_option": 4,
       "kanji_word": "叱られる",
       "reading": "しかられる",
@@ -612,6 +750,12 @@
         "車を止めるところです",
         "車を作るところです",
         "車を洗うところです"
+      ],
+      "options_meaning_vi": [
+        "Là nơi thuê xe ô tô",
+        "Là nơi đỗ xe ô tô",
+        "Là nơi chế tạo / sản xuất xe ô tô",
+        "Là nơi rửa xe ô tô"
       ],
       "correct_option": 3,
       "kanji_word": "生産する",
@@ -636,6 +780,12 @@
         "きのう、遅く起きました",
         "きのう、早く起きました"
       ],
+      "options_meaning_vi": [
+        "Hôm qua tôi ngủ muộn",
+        "Hôm qua tôi ngủ sớm",
+        "Hôm qua tôi dậy muộn",
+        "Hôm qua tôi dậy sớm"
+      ],
       "correct_option": 3,
       "kanji_word": "寝坊する",
       "reading": "ねぼうする",
@@ -658,6 +808,12 @@
         "おととい京都へ行きました",
         "去年京都へ行きました",
         "おととし京都へ行きました"
+      ],
+      "options_meaning_vi": [
+        "Hôm qua tôi đã đi Kyoto",
+        "Hôm kia tôi đã đi Kyoto",
+        "Năm ngoái tôi đã đi Kyoto",
+        "Năm kia (2 năm trước) tôi đã đi Kyoto"
       ],
       "correct_option": 4,
       "kanji_word": "２年前",
@@ -682,6 +838,12 @@
         "怒りました",
         "おどろきました"
       ],
+      "options_meaning_vi": [
+        "Đã cười",
+        "Đã gặp khó khăn / lúng túng",
+        "Đã tức giận",
+        "Đã ngạc nhiên / giật mình"
+      ],
       "correct_option": 4,
       "kanji_word": "びっくりする",
       "reading": "びっくりする",
@@ -704,6 +866,12 @@
         "泳ぐのが好きです",
         "食べるのが好きです",
         "本を読むのが好きです"
+      ],
+      "options_meaning_vi": [
+        "Thích chạy bộ",
+        "Thích bơi lội",
+        "Thích ăn uống",
+        "Thích đọc sách"
       ],
       "correct_option": 2,
       "kanji_word": "水泳",
@@ -728,6 +896,12 @@
         "家事をしていません",
         "スポーツをしていません"
       ],
+      "options_meaning_vi": [
+        "Không đọc sách",
+        "Không nghỉ ngơi",
+        "Không làm việc nhà",
+        "Không chơi thể thao"
+      ],
       "correct_option": 4,
       "kanji_word": "運動",
       "reading": "うんどう",
@@ -750,6 +924,12 @@
         "返事しました",
         "お願いしました",
         "紹介しました"
+      ],
+      "options_meaning_vi": [
+        "Đã liên lạc",
+        "Đã trả lời",
+        "Đã nhờ vả / thỉnh cầu",
+        "Đã giới thiệu"
       ],
       "correct_option": 3,
       "kanji_word": "頼む",
@@ -774,6 +954,12 @@
         "食べ物を買うところはここから遠いです",
         "切符を買うところはここから遠いです"
       ],
+      "options_meaning_vi": [
+        "Nơi lên máy bay cách xa đây",
+        "Nơi lên tàu thủy cách xa đây",
+        "Nơi mua đồ ăn cách xa đây",
+        "Nơi mua vé cách xa đây"
+      ],
       "correct_option": 1,
       "kanji_word": "空港",
       "reading": "くうこう",
@@ -796,6 +982,12 @@
         "朝から細かい雨が降っています",
         "朝から雨が静かに降っています",
         "朝から強い雨が降っています"
+      ],
+      "options_meaning_vi": [
+        "Từ sáng trời đang mưa lạnh",
+        "Từ sáng trời đang mưa phùn / mưa nhỏ",
+        "Từ sáng trời đang mưa êm ả",
+        "Từ sáng trời đang mưa to / nặng hạt"
       ],
       "correct_option": 4,
       "kanji_word": "ざあざあ",
@@ -820,6 +1012,12 @@
         "他の国から米を買っています",
         "他の国に米をあげています"
       ],
+      "options_meaning_vi": [
+        "Đang bán gạo cho nước khác",
+        "Đang nhận (miễn phí) gạo từ nước khác",
+        "Đang mua gạo từ nước khác",
+        "Đang tặng gạo cho nước khác"
+      ],
       "correct_option": 3,
       "kanji_word": "輸入する",
       "reading": "ゆにゅうする",
@@ -842,6 +1040,12 @@
         "先生は田中さんに「よくできましたね」と言いました。",
         "先生は田中さんに「少し休みましょう」と言いました。",
         "先生は田中さんに「大変でしたね」と言いました。"
+      ],
+      "options_meaning_vi": [
+        "Thầy nói với Tanaka: \"Hãy chú ý nhé.\"",
+        "Thầy nói với Tanaka: \"Em làm tốt lắm.\"",
+        "Thầy nói với Tanaka: \"Chúng ta nghỉ một chút nhé.\"",
+        "Thầy nói với Tanaka: \"Vất vả quá nhỉ.\""
       ],
       "correct_option": 2,
       "kanji_word": "褒められる",
@@ -866,6 +1070,12 @@
         "薄く切ってください",
         "丸く切ってください"
       ],
+      "options_meaning_vi": [
+        "Hãy cắt ngắn",
+        "Hãy cắt nhỏ",
+        "Hãy cắt mỏng",
+        "Hãy cắt tròn"
+      ],
       "correct_option": 2,
       "kanji_word": "細かく",
       "reading": "こまかく",
@@ -888,6 +1098,12 @@
         "二番目の娘です",
         "一番目の娘です",
         "二番目の息子です"
+      ],
+      "options_meaning_vi": [
+        "Là con trai cả (thứ nhất)",
+        "Là con gái thứ hai",
+        "Là con gái cả (thứ nhất)",
+        "Là con trai thứ hai"
       ],
       "correct_option": 3,
       "kanji_word": "長女",
@@ -912,6 +1128,12 @@
         "何が好きですか",
         "何が嫌いですか"
       ],
+      "options_meaning_vi": [
+        "Có thể làm gì?",
+        "Cần cái gì?",
+        "Thích cái gì?",
+        "Ghét cái gì?"
+      ],
       "correct_option": 2,
       "kanji_word": "必要",
       "reading": "ひつよう",
@@ -934,6 +1156,12 @@
         "先生に意見を聞きました",
         "先生と話しました",
         "先生の意見に賛成しました"
+      ],
+      "options_meaning_vi": [
+        "Đã gặp thầy/cô",
+        "Đã hỏi ý kiến thầy/cô",
+        "Đã nói chuyện / trao đổi với thầy/cô",
+        "Đã tán thành ý kiến của thầy/cô"
       ],
       "correct_option": 3,
       "kanji_word": "相談する",
@@ -958,6 +1186,12 @@
         "さびしいです",
         "危ないです"
       ],
+      "options_meaning_vi": [
+        "Náo nhiệt / Đông vui",
+        "Tiện lợi",
+        "Vắng vẻ / Buồn tẻ",
+        "Nguy hiểm"
+      ],
       "correct_option": 4,
       "kanji_word": "危険",
       "reading": "きけん",
@@ -980,6 +1214,12 @@
         "寝ています",
         "家にいません",
         "料理しています"
+      ],
+      "options_meaning_vi": [
+        "Đang bận",
+        "Đang ngủ",
+        "Không có ở nhà",
+        "Đang nấu ăn"
       ],
       "correct_option": 3,
       "kanji_word": "留守",
@@ -1004,6 +1244,12 @@
         "壊れました",
         "なりました"
       ],
+      "options_meaning_vi": [
+        "Đã sửa xong / khỏi",
+        "Đã tăng lên",
+        "Đã bị hỏng",
+        "Đã reo / kêu (hoặc đã trở thành)"
+      ],
       "correct_option": 3,
       "kanji_word": "故障する",
       "reading": "こしょうする",
@@ -1026,6 +1272,12 @@
         "体がよくないです",
         "耳がよくないです",
         "気持ちがよくないです"
+      ],
+      "options_meaning_vi": [
+        "Vị không ngon",
+        "Cơ thể không tốt",
+        "Tai không tốt",
+        "Tâm trạng / cảm giác không khỏe"
       ],
       "correct_option": 4,
       "kanji_word": "気分",
@@ -1050,6 +1302,12 @@
         "もらいました",
         "あげました"
       ],
+      "options_meaning_vi": [
+        "Đã mượn",
+        "Đã mua",
+        "Đã nhận",
+        "Đã đưa / cho"
+      ],
       "correct_option": 4,
       "kanji_word": "渡す",
       "reading": "わたす",
@@ -1072,6 +1330,12 @@
         "冷たくなりました",
         "少なくなりました",
         "ぬるくなりました"
+      ],
+      "options_meaning_vi": [
+        "Đã trở nên nóng",
+        "Đã trở nên nguội lạnh",
+        "Đã trở nên ít đi",
+        "Đã trở nên âm ấm / nguội bớt"
       ],
       "correct_option": 2,
       "kanji_word": "冷える",
@@ -1096,6 +1360,12 @@
         "友達は私に「こんにちは」と言いました。",
         "友達は私に「ありがとう」と言いました。"
       ],
+      "options_meaning_vi": [
+        "Bạn tôi nói với tôi: \"Xin lỗi.\"",
+        "Bạn tôi nói với tôi: \"Hãy cố gắng lên nhé.\"",
+        "Bạn tôi nói với tôi: \"Xin chào.\"",
+        "Bạn tôi nói với tôi: \"Cảm ơn.\""
+      ],
       "correct_option": 1,
       "kanji_word": "謝る",
       "reading": "あやまる",
@@ -1118,6 +1388,12 @@
         "外国から果物を買っています",
         "果物を取っています",
         "果物を捨てています"
+      ],
+      "options_meaning_vi": [
+        "Đang bán trái cây sang nước ngoài",
+        "Đang mua trái cây từ nước ngoài",
+        "Đang hái / lấy trái cây",
+        "Đang vứt bỏ trái cây"
       ],
       "correct_option": 1,
       "kanji_word": "輸出する",
@@ -1142,6 +1418,12 @@
         "どこかへ行くのがやさしいです",
         "どこかへ行くのが危ないです"
       ],
+      "options_meaning_vi": [
+        "Đi đâu đó rất vất vả / khó khăn",
+        "Đi đâu đó rất đơn giản",
+        "Đi đâu đó rất dễ dàng",
+        "Đi đâu đó rất nguy hiểm"
+      ],
       "correct_option": 1,
       "kanji_word": "不便",
       "reading": "ふべん",
@@ -1164,6 +1446,12 @@
         "すずしい天気でした",
         "悪い天気でした",
         "いい天気でした"
+      ],
+      "options_meaning_vi": [
+        "Thời tiết ấm áp",
+        "Thời tiết mát mẻ",
+        "Thời tiết xấu",
+        "Thời tiết đẹp"
       ],
       "correct_option": 3,
       "kanji_word": "ひどい天気",
@@ -1188,6 +1476,12 @@
         "車に注意してください",
         "車を待ってください"
       ],
+      "options_meaning_vi": [
+        "Hãy lên xe",
+        "Hãy nhận ra xe",
+        "Hãy chú ý / cẩn thận xe cộ",
+        "Hãy đợi xe"
+      ],
       "correct_option": 3,
       "kanji_word": "気をつける",
       "reading": "気をつける",
@@ -1210,6 +1504,12 @@
         "部長は健さんに「お大事に」と言いました。",
         "部長は健さんに「ゆっくり行ってください」と言いました。",
         "部長は健さんに「早く帰ってください」と言いました。"
+      ],
+      "options_meaning_vi": [
+        "Trưởng phòng nói với Ken: \"Cảm ơn cậu.\"",
+        "Trưởng phòng nói với Ken: \"Hãy giữ gìn sức khỏe nhé.\"",
+        "Trưởng phòng nói với Ken: \"Hãy đi thong thả nhé.\"",
+        "Trưởng phòng nói với Ken: \"Hãy về sớm nhé.\""
       ],
       "correct_option": 1,
       "kanji_word": "お礼",
@@ -1234,6 +1534,12 @@
         "試験ができませんでした",
         "試験がよくできました"
       ],
+      "options_meaning_vi": [
+        "Kỳ thi đã không khó",
+        "Kỳ thi đã đơn giản",
+        "Đã không làm được bài thi",
+        "Đã làm bài thi rất tốt"
+      ],
       "correct_option": 3,
       "kanji_word": "失敗する",
       "reading": "しっぱいする",
@@ -1256,6 +1562,12 @@
         "休んだ給料を教えてください",
         "どうして休んだか教えてください",
         "いつ休んだか教えてください"
+      ],
+      "options_meaning_vi": [
+        "Hãy cho biết bao nhiêu người đã nghỉ",
+        "Hãy cho biết tiền lương bị nghỉ",
+        "Hãy cho biết tại sao lại nghỉ",
+        "Hãy cho biết đã nghỉ khi nào"
       ],
       "correct_option": 3,
       "kanji_word": "理由",
@@ -1280,6 +1592,12 @@
         "本田さんはここで結婚しました",
         "本田さんの兄弟はこの人です"
       ],
+      "options_meaning_vi": [
+        "Anh Honda đang sống ở đây",
+        "Anh Honda đang làm việc ở đây",
+        "Anh Honda đã kết hôn ở đây",
+        "Anh em của Honda là người này"
+      ],
       "correct_option": 1,
       "kanji_word": "家",
       "reading": "いえ",
@@ -1302,6 +1620,12 @@
         "調べました",
         "きれいにしました",
         "見ました"
+      ],
+      "options_meaning_vi": [
+        "Đã trở nên bẩn",
+        "Đã kiểm tra / tra cứu",
+        "Đã dọn cho gọn gàng, sạch sẽ",
+        "Đã xem / nhìn"
       ],
       "correct_option": 3,
       "kanji_word": "片付ける",
@@ -1326,6 +1650,12 @@
         "林さんはリンさんに「分かりません」と言いました。",
         "林さんはリンさんに「失礼します」と言いました。"
       ],
+      "options_meaning_vi": [
+        "Hayashi nói với Linh: \"Chúng ta dậy sớm nhé.\"",
+        "Hayashi nói với Linh: \"Hãy đến nhà tôi chơi nhé.\"",
+        "Hayashi nói với Linh: \"Tôi không hiểu.\"",
+        "Hayashi nói với Linh: \"Tôi xin phép.\""
+      ],
       "correct_option": 2,
       "kanji_word": "招待する",
       "reading": "しょうたいする",
@@ -1348,6 +1678,12 @@
         "かたづけています",
         "食べています",
         "見ています"
+      ],
+      "options_meaning_vi": [
+        "Đang chuẩn bị",
+        "Đang dọn dẹp",
+        "Đang ăn",
+        "Đang xem"
       ],
       "correct_option": 1,
       "kanji_word": "用意",
@@ -1372,6 +1708,12 @@
         "にぎやかになりました",
         "うるさくなりました"
       ],
+      "options_meaning_vi": [
+        "Đã trở nên nguy hiểm",
+        "Đã trở nên tiện lợi",
+        "Đã trở nên náo nhiệt",
+        "Đã trở nên ồn ào"
+      ],
       "correct_option": 1,
       "kanji_word": "危険",
       "reading": "きけん",
@@ -1394,6 +1736,12 @@
         "簡単に書けましたね",
         "上手に書けましたね",
         "だいたい書けましたね"
+      ],
+      "options_meaning_vi": [
+        "Viết được nhiều quá nhỉ",
+        "Viết đơn giản quá nhỉ",
+        "Viết giỏi / hay quá nhỉ",
+        "Viết được đại khái rồi nhỉ"
       ],
       "correct_option": 3,
       "kanji_word": "素晴らしい",
@@ -1418,6 +1766,12 @@
         "病院を出ました",
         "学校を出ました"
       ],
+      "options_meaning_vi": [
+        "Đã vào trường (nhập học)",
+        "Đã vào bệnh viện (nhập viện)",
+        "Đã ra khỏi bệnh viện (xuất viện)",
+        "Đã ra khỏi trường (tốt nghiệp)"
+      ],
       "correct_option": 2,
       "kanji_word": "入院する",
       "reading": "にゅういんする",
@@ -1440,6 +1794,12 @@
         "町田さんはアリさんに「すぐ行きます」と言いました。",
         "町田さんはアリさんに「上手ですね」と言いました。",
         "町田さんはアリさんに「さようなら」と言いました。"
+      ],
+      "options_meaning_vi": [
+        "Machida nói với Ari: \"Chào buổi sáng.\"",
+        "Machida nói với Ari: \"Tôi đến ngay.\"",
+        "Machida nói với Ari: \"Bạn giỏi quá nhỉ.\"",
+        "Machida nói với Ari: \"Tạm biệt.\""
       ],
       "correct_option": 1,
       "kanji_word": "挨拶する",
@@ -1464,6 +1824,12 @@
         "迎えに来ました",
         "休みました"
       ],
+      "options_meaning_vi": [
+        "Đã ra trường / tốt nghiệp",
+        "Đã vào trường / nhập học",
+        "Đã đến đón",
+        "Đã nghỉ"
+      ],
       "correct_option": 2,
       "kanji_word": "入学する",
       "reading": "にゅうがくする",
@@ -1486,6 +1852,12 @@
         "主人です",
         "祖父です",
         "祖母です"
+      ],
+      "options_meaning_vi": [
+        "Là vợ tôi",
+        "Là chồng tôi (cách gọi khiêm nhường)",
+        "Là ông tôi",
+        "Là bà tôi"
       ],
       "correct_option": 2,
       "kanji_word": "夫",
@@ -1510,6 +1882,12 @@
         "行きます",
         "出ます"
       ],
+      "options_meaning_vi": [
+        "Có / Được tổ chức",
+        "Kết thúc",
+        "Đi",
+        "Ra / Tham dự"
+      ],
       "correct_option": 1,
       "kanji_word": "行われる",
       "reading": "おこなわれる",
@@ -1532,6 +1910,12 @@
         "探しました",
         "休みました",
         "出かけました"
+      ],
+      "options_meaning_vi": [
+        "Đã quay về",
+        "Đã tìm kiếm",
+        "Đã nghỉ ngơi",
+        "Đã đi ra ngoài"
       ],
       "correct_option": 1,
       "kanji_word": "戻る",
@@ -1556,6 +1940,12 @@
         "父は弟に「がんばってください」と言いました。",
         "父は弟に「遊びに来てください」と言いました。"
       ],
+      "options_meaning_vi": [
+        "Bố nói với em trai: \"Không được chơi game.\"",
+        "Bố nói với em trai: \"Bố cho con quà này.\"",
+        "Bố nói với em trai: \"Hãy cố gắng lên nhé.\"",
+        "Bố nói với em trai: \"Hãy đến chơi nhé.\""
+      ],
       "correct_option": 1,
       "kanji_word": "注意される",
       "reading": "ちゅういされる",
@@ -1578,6 +1968,12 @@
         "送りました",
         "かたづけました",
         "調べました"
+      ],
+      "options_meaning_vi": [
+        "Đã xếp hàng / bày ra",
+        "Đã gửi đi",
+        "Đã dọn dẹp",
+        "Đã kiểm tra / xem xét"
       ],
       "correct_option": 4,
       "kanji_word": "チェックする",
@@ -1602,6 +1998,12 @@
         "あります",
         "大切です"
       ],
+      "options_meaning_vi": [
+        "Cần (thiết)",
+        "Không có",
+        "Có",
+        "Quan trọng"
+      ],
       "correct_option": 1,
       "kanji_word": "必要",
       "reading": "ひつよう",
@@ -1624,6 +2026,12 @@
         "きれいな音です",
         "おかしい音です",
         "明るい音です"
+      ],
+      "options_meaning_vi": [
+        "Là âm thanh tuyệt vời",
+        "Là âm thanh hay / trong trẻo",
+        "Là âm thanh kỳ lạ / bất thường",
+        "Là âm thanh tươi sáng"
       ],
       "correct_option": 3,
       "kanji_word": "変な",
@@ -1648,6 +2056,12 @@
         "知らせました",
         "始めました"
       ],
+      "options_meaning_vi": [
+        "Đã học lại thêm một lần nữa",
+        "Đã học trước (soạn bài trước)",
+        "Đã thông báo",
+        "Đã bắt đầu"
+      ],
       "correct_option": 1,
       "kanji_word": "復習する",
       "reading": "ふくしゅうする",
@@ -1670,6 +2084,12 @@
         "母は息子に「大丈夫ですか」と言いました。",
         "母は息子に「ただいま」と言いました。",
         "母は息子に「おかえりなさい」と言いました。"
+      ],
+      "options_meaning_vi": [
+        "Mẹ nói với con trai: \"Xin lỗi.\"",
+        "Mẹ nói với con trai: \"Con có sao không?\"",
+        "Mẹ nói với con trai: \"Mẹ về rồi đây.\"",
+        "Mẹ nói với con trai: \"Mừng con về nhà.\""
       ],
       "correct_option": 2,
       "kanji_word": "心配する",
@@ -1694,6 +2114,12 @@
         "知りました",
         "覚えました"
       ],
+      "options_meaning_vi": [
+        "Đã hỏi / nghe",
+        "Đã chỉ / hướng dẫn",
+        "Đã biết",
+        "Đã nhớ"
+      ],
       "correct_option": 2,
       "kanji_word": "案内する",
       "reading": "あんないする",
@@ -1716,6 +2142,12 @@
         "お客が多いです",
         "席がありません",
         "席が多いです"
+      ],
+      "options_meaning_vi": [
+        "Ít hành khách",
+        "Đông hành khách",
+        "Không có chỗ ngồi",
+        "Có nhiều ghế ngồi"
       ],
       "correct_option": 1,
       "kanji_word": "空いている",
@@ -1740,6 +2172,12 @@
         "汚いです",
         "珍しいです"
       ],
+      "options_meaning_vi": [
+        "Nổi tiếng",
+        "Đẹp",
+        "Bẩn / Xấu",
+        "Hiếm có / Lạ"
+      ],
       "correct_option": 2,
       "kanji_word": "見事",
       "reading": "みごと",
@@ -1762,6 +2200,12 @@
         "直しています",
         "作っています",
         "使っています"
+      ],
+      "options_meaning_vi": [
+        "Đang chạy",
+        "Đang sửa chữa",
+        "Đang sản xuất / chế tạo",
+        "Đang sử dụng"
       ],
       "correct_option": 3,
       "kanji_word": "生産する",
@@ -1786,6 +2230,12 @@
         "友達は私に「ここへはどうやって行きますか」と言いました。",
         "友達は私に「待ってください」と言いました。"
       ],
+      "options_meaning_vi": [
+        "Bạn nói với tôi: \"Cùng đi xem phim nhé?\"",
+        "Bạn nói với tôi: \"Tôi đến nhà bạn được không?\"",
+        "Bạn nói với tôi: \"Đến chỗ này đi bằng cách nào vậy?\"",
+        "Bạn nói với tôi: \"Hãy đợi tôi nhé.\""
+      ],
       "correct_option": 3,
       "kanji_word": "道をたずねる",
       "reading": "みちをたずねる",
@@ -1808,6 +2258,12 @@
         "病院に泊まります",
         "出かけます",
         "病院へ行きます"
+      ],
+      "options_meaning_vi": [
+        "Từ bệnh viện trở về nhà",
+        "Ở lại qua đêm tại bệnh viện",
+        "Đi ra ngoài",
+        "Đi đến bệnh viện"
       ],
       "correct_option": 1,
       "kanji_word": "退院する",
@@ -1832,6 +2288,12 @@
         "小さくなりました",
         "細くなりました"
       ],
+      "options_meaning_vi": [
+        "Đã trở nên nhẹ hơn",
+        "Đã trở nên nặng hơn (tăng cân)",
+        "Đã trở nên nhỏ lại",
+        "Đã trở nên thon gầy hơn"
+      ],
       "correct_option": 2,
       "kanji_word": "太る",
       "reading": "ふとる",
@@ -1854,6 +2316,12 @@
         "正しくないです",
         "変わりません",
         "買いません"
+      ],
+      "options_meaning_vi": [
+        "Không bị sai / Chính xác",
+        "Không đúng",
+        "Không thay đổi",
+        "Không mua"
       ],
       "correct_option": 1,
       "kanji_word": "確か",
@@ -1878,6 +2346,12 @@
         "料理を作った後で",
         "買い物に行った後で"
       ],
+      "options_meaning_vi": [
+        "Sau khi ăn cơm",
+        "Trước khi ăn cơm",
+        "Sau khi nấu ăn",
+        "Sau khi đi mua sắm"
+      ],
       "correct_option": 1,
       "kanji_word": "食事",
       "reading": "しょくじ",
@@ -1900,6 +2374,12 @@
         "村崎さんは「行きます」と言いました。",
         "村崎さんは「こちらはミゲルさんです」と言いました。",
         "村崎さんは「ここで待ってください」と言いました。"
+      ],
+      "options_meaning_vi": [
+        "Murasaki nói: \"Hãy đến nhé.\"",
+        "Murasaki nói: \"Tôi sẽ đi.\"",
+        "Murasaki nói: \"Đây là anh Miguel.\"",
+        "Murasaki nói: \"Hãy đợi ở đây nhé.\""
       ],
       "correct_option": 3,
       "kanji_word": "紹介する",
@@ -1924,6 +2404,12 @@
         "遊びに行きませんでした",
         "早く帰りました"
       ],
+      "options_meaning_vi": [
+        "Đã ở lại một đêm",
+        "Đang sống luôn ở đó",
+        "Đã không đi chơi",
+        "Đã về sớm"
+      ],
       "correct_option": 1,
       "kanji_word": "泊まる",
       "reading": "とまる",
@@ -1946,6 +2432,12 @@
         "きれいになりました",
         "暗くなりました",
         "短くなりました"
+      ],
+      "options_meaning_vi": [
+        "Đã trở nên sáng",
+        "Đã trở nên sạch / đẹp",
+        "Đã trở nên tối",
+        "Đã trở nên ngắn lại"
       ],
       "correct_option": 1,
       "kanji_word": "電気をつける",
@@ -1970,6 +2462,12 @@
         "続けました",
         "やめました"
       ],
+      "options_meaning_vi": [
+        "Đã không bắt đầu",
+        "Đã bị trễ / muộn",
+        "Đã tiếp tục",
+        "Đã dừng / nghỉ"
+      ],
       "correct_option": 2,
       "kanji_word": "間に合わない",
       "reading": "まにあわない",
@@ -1992,6 +2490,12 @@
         "予約",
         "用意",
         "世話"
+      ],
+      "options_meaning_vi": [
+        "Kế hoạch",
+        "Đặt trước",
+        "Chuẩn bị sẵn sàng",
+        "Chăm sóc / Giúp đỡ"
       ],
       "correct_option": 3,
       "kanji_word": "準備",
@@ -2016,6 +2520,12 @@
         "誘われました",
         "頼まれました"
       ],
+      "options_meaning_vi": [
+        "Bị mắng / rầy la",
+        "Được khen",
+        "Được mời / rủ",
+        "Được nhờ vả"
+      ],
       "correct_option": 1,
       "kanji_word": "怒られる",
       "reading": "おこられる",
@@ -2038,6 +2548,12 @@
         "本を借りるところです",
         "友達に会うところです",
         "友達と話すところです"
+      ],
+      "options_meaning_vi": [
+        "Là nơi mua sách",
+        "Là nơi mượn sách",
+        "Là nơi gặp bạn bè",
+        "Là nơi trò chuyện với bạn bè"
       ],
       "correct_option": 2,
       "kanji_word": "図書館",
@@ -2062,6 +2578,12 @@
         "たばこを吸うところです",
         "コーヒーなどを飲むところです"
       ],
+      "options_meaning_vi": [
+        "Là nơi xem tranh",
+        "Là nơi tập thể dục",
+        "Là nơi hút thuốc",
+        "Là nơi uống cà phê và các đồ uống khác"
+      ],
       "correct_option": 4,
       "kanji_word": "喫茶店",
       "reading": "きっさてん",
@@ -2084,6 +2606,12 @@
         "髪を切るところです",
         "絵を見るところです",
         "薬を売るところです"
+      ],
+      "options_meaning_vi": [
+        "Là nơi đến khi bị bệnh",
+        "Là nơi cắt tóc",
+        "Là nơi xem tranh",
+        "Là nơi bán thuốc"
       ],
       "correct_option": 1,
       "kanji_word": "病院",
@@ -2108,6 +2636,12 @@
         "車を止めるところです",
         "電車に乗るところです"
       ],
+      "options_meaning_vi": [
+        "Là nơi lên tàu thủy",
+        "Là nơi lên máy bay",
+        "Là nơi đỗ xe ô tô",
+        "Là nơi lên tàu điện"
+      ],
       "correct_option": 3,
       "kanji_word": "駐車場",
       "reading": "ちゅうしゃじょう",
@@ -2130,6 +2664,12 @@
         "バスに乗るところです",
         "タクシーに乗るところです",
         "飛行機に乗るところです"
+      ],
+      "options_meaning_vi": [
+        "Là nơi lên tàu điện",
+        "Là nơi lên xe buýt",
+        "Là nơi lên taxi",
+        "Là nơi lên máy bay"
       ],
       "correct_option": 4,
       "kanji_word": "空港",
@@ -2154,6 +2694,12 @@
         "母の兄の家へ行きます",
         "母の弟の家へ行きます"
       ],
+      "options_meaning_vi": [
+        "Đến nhà anh trai của bố (bác trai)",
+        "Đến nhà chị gái của bố (bác gái / cô)",
+        "Đến nhà anh trai của mẹ (bác trai / cậu)",
+        "Đến nhà em trai của mẹ (cậu)"
+      ],
       "correct_option": 2,
       "kanji_word": "叔母 / 伯母",
       "reading": "おば",
@@ -2176,6 +2722,12 @@
         "聞きましたか",
         "行きましたか",
         "会いましたか"
+      ],
+      "options_meaning_vi": [
+        "Có biết không?",
+        "Đã nghe / hỏi chưa?",
+        "Đã đi chưa?",
+        "Đã gặp chưa?"
       ],
       "correct_option": 1,
       "kanji_word": "ご存じ",
@@ -2200,6 +2752,12 @@
         "ほめられました",
         "しかられました"
       ],
+      "options_meaning_vi": [
+        "Đã trao đổi / bàn bạc",
+        "Đã gặp mặt",
+        "Đã được khen",
+        "Đã bị mắng"
+      ],
       "correct_option": 2,
       "kanji_word": "お目にかかる",
       "reading": "おめにかかる",
@@ -2222,6 +2780,12 @@
         "スミスさんは田中さんに英語をもらっています",
         "田中さんはスミスさんに英語を習っています",
         "田中さんはスミスさんに英語を教えています"
+      ],
+      "options_meaning_vi": [
+        "Smith đang học tiếng Anh từ Tanaka",
+        "Smith đang nhận tiếng Anh từ Tanaka",
+        "Tanaka đang học tiếng Anh từ Smith",
+        "Tanaka đang dạy tiếng Anh cho Smith"
       ],
       "correct_option": 3,
       "kanji_word": "教える ⇄ 習う",
@@ -2246,6 +2810,12 @@
         "おめでとうと言いました",
         "さようならと言いました"
       ],
+      "options_meaning_vi": [
+        "Đã nói \"Xin lỗi\"",
+        "Đã nói \"Cảm ơn\"",
+        "Đã nói \"Chúc mừng\"",
+        "Đã nói \"Tạm biệt\""
+      ],
       "correct_option": 1,
       "kanji_word": "謝る",
       "reading": "あやまる",
@@ -2268,6 +2838,12 @@
         "おめでとうと言いました",
         "おはようと言いました",
         "どうぞと言いました"
+      ],
+      "options_meaning_vi": [
+        "Đã nói \"Xin lỗi / Làm phiền\"",
+        "Đã nói \"Chúc mừng\"",
+        "Đã nói \"Chào buổi sáng\"",
+        "Đã nói \"Xin mời\""
       ],
       "correct_option": 3,
       "kanji_word": "挨拶",
@@ -2292,6 +2868,12 @@
         "お見舞いを言いました",
         "あやまりました"
       ],
+      "options_meaning_vi": [
+        "Đã nói lời cảm ơn",
+        "Đã nói lời chúc mừng",
+        "Đã nói lời thăm hỏi (người bệnh)",
+        "Đã xin lỗi"
+      ],
       "correct_option": 2,
       "kanji_word": "おめでとう",
       "reading": "おめでとう",
@@ -2314,6 +2896,12 @@
         "あいさつしてください",
         "お礼を言ってください",
         "注意してください"
+      ],
+      "options_meaning_vi": [
+        "Hãy xin lỗi",
+        "Hãy chào hỏi",
+        "Hãy nói lời cảm ơn",
+        "Hãy chú ý / cẩn thận"
       ],
       "correct_option": 4,
       "kanji_word": "気をつける",
@@ -2338,6 +2926,12 @@
         "しばらく会っていませんでした",
         "初めて会いました"
       ],
+      "options_meaning_vi": [
+        "Đã gặp mỗi ngày",
+        "Đã gặp hôm kia",
+        "Đã một thời gian không gặp",
+        "Đã gặp lần đầu tiên"
+      ],
       "correct_option": 3,
       "kanji_word": "久しぶりに",
       "reading": "ひさしぶりに",
@@ -2360,6 +2954,12 @@
         "お礼を言いました",
         "あやまりました",
         "ほめました"
+      ],
+      "options_meaning_vi": [
+        "Đã phàn nàn",
+        "Đã nói lời cảm ơn",
+        "Đã xin lỗi",
+        "Đã khen ngợi"
       ],
       "correct_option": 4,
       "kanji_word": "褒める",
@@ -2384,6 +2984,12 @@
         "「ただいま」と言いました",
         "「お先に失礼します」と言いました"
       ],
+      "options_meaning_vi": [
+        "Đã nói \"Tôi đi đây\"",
+        "Đã nói \"Xin phép ăn cơm\"",
+        "Đã nói \"Tôi đã về\"",
+        "Đã nói \"Tôi xin phép về trước\""
+      ],
       "correct_option": 4,
       "kanji_word": "会社を出る挨拶",
       "reading": "会社を出る挨拶",
@@ -2406,6 +3012,12 @@
         "合格しました",
         "不合格でした",
         "いい点を取りました"
+      ],
+      "options_meaning_vi": [
+        "Đã không đi",
+        "Đã thi đỗ",
+        "Đã thi trượt (không đạt)",
+        "Đã đạt điểm cao"
       ],
       "correct_option": 3,
       "kanji_word": "落ちる",
@@ -2430,6 +3042,12 @@
         "店員です",
         "図書館員です"
       ],
+      "options_meaning_vi": [
+        "Là bác sĩ",
+        "Là sinh viên",
+        "Là nhân viên cửa hàng",
+        "Là nhân viên thư viện"
+      ],
       "correct_option": 2,
       "kanji_word": "通っている",
       "reading": "かよっている",
@@ -2452,6 +3070,12 @@
         "次の勉強をしました",
         "一人で勉強しました",
         "宿題をしました"
+      ],
+      "options_meaning_vi": [
+        "Đã học lại điều vừa học thêm một lần nữa",
+        "Đã học bài tiếp theo (soạn bài trước)",
+        "Đã tự học một mình",
+        "Đã làm bài tập về nhà"
       ],
       "correct_option": 1,
       "kanji_word": "復習",
@@ -2476,6 +3100,12 @@
         "大学を休みました",
         "大学を出ました"
       ],
+      "options_meaning_vi": [
+        "Đã vào đại học",
+        "Đã bỏ học đại học",
+        "Đã nghỉ học đại học",
+        "Đã ra trường (tốt nghiệp đại học)"
+      ],
       "correct_option": 4,
       "kanji_word": "卒業する",
       "reading": "そつぎょうする",
@@ -2498,6 +3128,12 @@
         "危ないです",
         "危なくないです",
         "丈夫ではありません"
+      ],
+      "options_meaning_vi": [
+        "Nguy hiểm",
+        "Nguy hiểm / Không an toàn",
+        "Không nguy hiểm",
+        "Không bền chắc / Không khỏe"
       ],
       "correct_option": 3,
       "kanji_word": "安全",
@@ -2522,6 +3158,12 @@
         "あまりありません",
         "ぜんぜんありません"
       ],
+      "options_meaning_vi": [
+        "Có rất nhiều",
+        "Có đầy đủ",
+        "Không có nhiều (thiếu / ít)",
+        "Hoàn toàn không có"
+      ],
       "correct_option": 3,
       "kanji_word": "足りない",
       "reading": "たりない",
@@ -2544,6 +3186,12 @@
         "体を洗いました",
         "車を洗いました",
         "服を洗いました"
+      ],
+      "options_meaning_vi": [
+        "Đã rửa mặt",
+        "Đã tắm rửa cơ thể",
+        "Đã rửa xe",
+        "Đã giặt quần áo"
       ],
       "correct_option": 4,
       "kanji_word": "洗濯する",
@@ -2568,6 +3216,12 @@
         "寒くなりました",
         "悪くなりました"
       ],
+      "options_meaning_vi": [
+        "Đã trở nên ấm áp",
+        "Đã trở nên mát mẻ",
+        "Đã trở nên lạnh",
+        "Đã trở nên xấu đi"
+      ],
       "correct_option": 3,
       "kanji_word": "冷える",
       "reading": "ひえる",
@@ -2590,6 +3244,12 @@
         "喜びました",
         "悲しみました",
         "泣きました"
+      ],
+      "options_meaning_vi": [
+        "Đã giật mình / ngạc nhiên",
+        "Đã vui mừng",
+        "Đã buồn bã",
+        "Đã khóc"
       ],
       "correct_option": 1,
       "kanji_word": "驚く",
@@ -2614,6 +3274,12 @@
         "あの帽子は大きいと聞きました",
         "たぶんあの帽子は大きいでしょう"
       ],
+      "options_meaning_vi": [
+        "Cái mũ kia đã từng to",
+        "To hơn cái mũ kia",
+        "Nghe nói cái mũ kia to",
+        "Có lẽ cái mũ kia to"
+      ],
       "correct_option": 4,
       "kanji_word": "様態",
       "reading": "〜そうだ",
@@ -2636,6 +3302,12 @@
         "だいぶ増えました",
         "少し減りました",
         "だいぶ減りました"
+      ],
+      "options_meaning_vi": [
+        "Đã tăng lên một chút",
+        "Đã tăng lên khá nhiều",
+        "Đã giảm đi một chút",
+        "Đã giảm đi khá nhiều"
       ],
       "correct_option": 2,
       "kanji_word": "ずいぶん",
@@ -2660,6 +3332,12 @@
         "ぜひ早く来てください",
         "ゆっくり来てください"
       ],
+      "options_meaning_vi": [
+        "Hãy đến sớm hết mức có thể",
+        "Nhất định phải đến sớm",
+        "Nhất định (rất mong) hãy đến sớm",
+        "Hãy đến thong thả"
+      ],
       "correct_option": 1,
       "kanji_word": "できるだけ",
       "reading": "できるだけ",
@@ -2682,6 +3360,12 @@
         "何度も読めば、分かります",
         "読まなければ、分かりません",
         "読んでも、分かります"
+      ],
+      "options_meaning_vi": [
+        "Đã đọc nhiều lần nhưng vẫn không hiểu",
+        "Nếu đọc nhiều lần thì sẽ hiểu",
+        "Nếu không đọc thì không hiểu",
+        "Dù đọc vẫn hiểu"
       ],
       "correct_option": 1,
       "kanji_word": "何度〜ても",
@@ -2706,6 +3390,12 @@
         "ぜんぜんいません",
         "あまりいません"
       ],
+      "options_meaning_vi": [
+        "Chỉ có 1 người",
+        "Có một ít",
+        "Hoàn toàn không có ai",
+        "Không có nhiều lắm"
+      ],
       "correct_option": 3,
       "kanji_word": "一人も〜ない",
       "reading": "一人も〜ない",
@@ -2728,6 +3418,12 @@
         "きのうの夜、山田さんが来ました",
         "おとといの夜、山田さんが来ました",
         "今夜、山田さんが来ました"
+      ],
+      "options_meaning_vi": [
+        "Trưa hôm qua anh Yamada đã đến",
+        "Tối hôm qua anh Yamada đã đến",
+        "Tối hôm kia anh Yamada đã đến",
+        "Tối nay anh Yamada đã đến"
       ],
       "correct_option": 2,
       "kanji_word": "昨夜",
@@ -2752,6 +3448,12 @@
         "もうすぐ食べ終わります",
         "まだ食べ終わっていません"
       ],
+      "options_meaning_vi": [
+        "Đã ăn xong từ rất lâu rồi",
+        "Vừa mới ăn xong tức thì",
+        "Sắp ăn xong rồi",
+        "Vẫn chưa ăn xong"
+      ],
       "correct_option": 2,
       "kanji_word": "ちょうど今",
       "reading": "ちょうど今",
@@ -2774,6 +3476,12 @@
         "うまくいきました",
         "始まりました",
         "終わりました"
+      ],
+      "options_meaning_vi": [
+        "Đã không suôn sẻ / không thành công",
+        "Đã suôn sẻ / thành công",
+        "Đã bắt đầu",
+        "Đã kết thúc"
       ],
       "correct_option": 1,
       "kanji_word": "失敗する",
@@ -2798,6 +3506,12 @@
         "かざりなさい",
         "置きなさい"
       ],
+      "options_meaning_vi": [
+        "Hãy dọn cho gọn gàng, sạch sẽ",
+        "Hãy lau chùi",
+        "Hãy trang trí",
+        "Hãy đặt / để lên"
+      ],
       "correct_option": 1,
       "kanji_word": "かたづける",
       "reading": "かたづける",
@@ -2820,6 +3534,12 @@
         "なかなか来ません",
         "人がたくさん乗っています",
         "人があまり乗っていません"
+      ],
+      "options_meaning_vi": [
+        "Đi ngay lập tức",
+        "Mãi không đến",
+        "Có rất nhiều người đang đi trên xe",
+        "Không có nhiều người đi trên xe (vắng khách)"
       ],
       "correct_option": 4,
       "kanji_word": "空いている",
@@ -2844,6 +3564,12 @@
         "友達を手伝いませんでした",
         "引越しをしませんでした"
       ],
+      "options_meaning_vi": [
+        "Tôi đã giúp bạn chuyển nhà",
+        "Tôi đã được bạn giúp chuyển nhà",
+        "Tôi đã không giúp bạn",
+        "Đã không chuyển nhà"
+      ],
       "correct_option": 1,
       "kanji_word": "手伝う",
       "reading": "てつだう",
@@ -2866,6 +3592,12 @@
         "入院しています",
         "退院しました",
         "お見舞いに行きました"
+      ],
+      "options_meaning_vi": [
+        "Đang làm việc ở bệnh viện",
+        "Đang nằm viện (nhập viện)",
+        "Đã xuất viện",
+        "Đã đi thăm bệnh"
       ],
       "correct_option": 1,
       "kanji_word": "勤める",
@@ -2890,6 +3622,12 @@
         "ほとんど食べるものがありません",
         "ぜんぜん食べるものがありません"
       ],
+      "options_meaning_vi": [
+        "Có thứ gì đó để ăn",
+        "Có một ít đồ để ăn",
+        "Hầu như không có gì để ăn",
+        "Hoàn toàn không có gì để ăn"
+      ],
       "correct_option": 4,
       "kanji_word": "何も〜ない",
       "reading": "何も〜ない",
@@ -2912,6 +3650,12 @@
         "終わりました",
         "行きました",
         "行いました"
+      ],
+      "options_meaning_vi": [
+        "Đã được mời / gọi",
+        "Đã kết thúc",
+        "Đã đi",
+        "Đã tổ chức / tiến hành"
       ],
       "correct_option": 4,
       "kanji_word": "開く",
@@ -2936,6 +3680,12 @@
         "切符をなくしました",
         "時間に遅れて、電車に乗れませんでした"
       ],
+      "options_meaning_vi": [
+        "Tàu điện đã bị trễ",
+        "Tàu điện đã rất đông",
+        "Đã làm mất vé",
+        "Vì trễ giờ nên không lên được tàu điện"
+      ],
       "correct_option": 4,
       "kanji_word": "間に合わない",
       "reading": "まにあわない",
@@ -2958,6 +3708,12 @@
         "帰りました",
         "届きました",
         "出ました"
+      ],
+      "options_meaning_vi": [
+        "Đã đến nơi",
+        "Đã về",
+        "Đã được giao tới",
+        "Đã rời bến / xuất phát"
       ],
       "correct_option": 4,
       "kanji_word": "出発する",
@@ -2982,6 +3738,12 @@
         "父と母が日本へ来ます",
         "弟と妹が日本へ来ます"
       ],
+      "options_meaning_vi": [
+        "Ông và bà sẽ sang Nhật",
+        "Anh trai và chị gái sẽ sang Nhật",
+        "Bố và mẹ sẽ sang Nhật",
+        "Em trai và em gái sẽ sang Nhật"
+      ],
       "correct_option": 3,
       "kanji_word": "両親",
       "reading": "りょうしん",
@@ -3004,6 +3766,12 @@
         "きょうの朝、地震がありました",
         "きのうの昼、地震がありました",
         "きょうの昼、地震がありました"
+      ],
+      "options_meaning_vi": [
+        "Sáng hôm qua có động đất",
+        "Sáng hôm nay có động đất",
+        "Trưa hôm qua có động đất",
+        "Trưa hôm nay có động đất"
       ],
       "correct_option": 2,
       "kanji_word": "今朝",
@@ -3028,6 +3796,12 @@
         "話したくありません",
         "話せません"
       ],
+      "options_meaning_vi": [
+        "Hoàn toàn không nói",
+        "Chỉ thỉnh thoảng mới nói",
+        "Không muốn nói",
+        "Không thể nói"
+      ],
       "correct_option": 2,
       "kanji_word": "あまり〜ない",
       "reading": "あまり〜ない",
@@ -3050,6 +3824,12 @@
         "帰国する予定です",
         "たぶん帰国しません",
         "帰国したくありません"
+      ],
+      "options_meaning_vi": [
+        "Nhất định sẽ về nước",
+        "Dự định sẽ về nước",
+        "Có lẽ sẽ không về nước",
+        "Không muốn về nước"
       ],
       "correct_option": 2,
       "kanji_word": "〜つもり",
@@ -3074,6 +3854,12 @@
         "日本の会社で働く予定です",
         "日本の会社で働いたことがあります"
       ],
+      "options_meaning_vi": [
+        "Chưa từng làm việc ở công ty Nhật",
+        "Không muốn làm việc ở công ty Nhật",
+        "Dự định làm việc ở công ty Nhật",
+        "Đã từng làm việc ở công ty Nhật"
+      ],
       "correct_option": 1,
       "kanji_word": "経験",
       "reading": "けいけん",
@@ -3096,6 +3882,12 @@
         "少なくなりました",
         "多すぎます",
         "少なすぎます"
+      ],
+      "options_meaning_vi": [
+        "Đã trở nên nhiều hơn",
+        "Đã trở nên ít hơn",
+        "Quá nhiều",
+        "Quá ít"
       ],
       "correct_option": 1,
       "kanji_word": "増える",
@@ -3120,6 +3912,12 @@
         "どうしていいか分かりませんでした",
         "困りました"
       ],
+      "options_meaning_vi": [
+        "Đã trở nên lo lắng",
+        "Đã hết lo lắng",
+        "Đã không biết phải làm thế nào",
+        "Đã gặp khó khăn / bối rối"
+      ],
       "correct_option": 2,
       "kanji_word": "安心する",
       "reading": "あんしんする",
@@ -3142,6 +3940,12 @@
         "教えました",
         "話し合いました",
         "説明しました"
+      ],
+      "options_meaning_vi": [
+        "Đã nói",
+        "Đã dạy / chỉ bảo",
+        "Đã bàn bạc / thảo luận cùng nhau",
+        "Đã giải thích"
       ],
       "correct_option": 3,
       "kanji_word": "相談する",
@@ -3166,6 +3970,12 @@
         "来てほしいです",
         "そろそろ来るでしょう"
       ],
+      "options_meaning_vi": [
+        "Đã đi mất rồi",
+        "Sẽ không đến",
+        "Muốn xe đến",
+        "Chắc sắp đến rồi"
+      ],
       "correct_option": 4,
       "kanji_word": "〜はずだ",
       "reading": "〜はずだ",
@@ -3188,6 +3998,12 @@
         "足りません",
         "足りなくてもいいです",
         "たぶん足りないでしょう"
+      ],
+      "options_meaning_vi": [
+        "Có đầy đủ",
+        "Không đủ (chắc chắn thiếu)",
+        "Không đủ cũng không sao",
+        "Có lẽ sẽ không đủ"
       ],
       "correct_option": 4,
       "kanji_word": "〜かもしれない",
@@ -3212,6 +4028,12 @@
         "忙しいと言っていました",
         "便利そうです"
       ],
+      "options_meaning_vi": [
+        "Trông có vẻ rảnh rỗi",
+        "Không bận",
+        "Anh ấy đã nói là đang bận",
+        "Trông có vẻ tiện lợi"
+      ],
       "correct_option": 3,
       "kanji_word": "都合が悪い",
       "reading": "つごうがわるい",
@@ -3234,6 +4056,12 @@
         "お願いしようと思っています",
         "しなければならないと思っています",
         "してもいいと思っています"
+      ],
+      "options_meaning_vi": [
+        "Đang định làm giúp anh ấy",
+        "Đang định nhờ anh ấy",
+        "Đang nghĩ là phải làm",
+        "Đang nghĩ là làm cũng được"
       ],
       "correct_option": 2,
       "kanji_word": "頼む",
@@ -3258,6 +4086,12 @@
         "話します",
         "呼びます"
       ],
+      "options_meaning_vi": [
+        "Đến thăm (khiêm nhường ngữ)",
+        "Nghe / Hỏi",
+        "Nói chuyện",
+        "Gọi / Mời"
+      ],
       "correct_option": 1,
       "kanji_word": "お邪魔する",
       "reading": "おじゃまする",
@@ -3280,6 +4114,12 @@
         "先生は私に「注意してください」と言いました。",
         "先生は私に「早く起きなさい」と言いました。",
         "先生は私に「静かにしなさい」と言いました。"
+      ],
+      "options_meaning_vi": [
+        "Thầy nói với tôi: \"Em làm tốt lắm.\"",
+        "Thầy nói với tôi: \"Hãy chú ý nhé.\"",
+        "Thầy nói với tôi: \"Hãy dậy sớm đi.\"",
+        "Thầy nói với tôi: \"Hãy giữ trật tự.\""
       ],
       "correct_option": 1,
       "kanji_word": "褒められる",
@@ -3304,6 +4144,12 @@
         "引きました",
         "忘れました"
       ],
+      "options_meaning_vi": [
+        "Đã nhớ / học thuộc",
+        "Đã đọc",
+        "Đã tra (từ điển)",
+        "Đã quên"
+      ],
       "correct_option": 3,
       "kanji_word": "辞書を調べる / 引く",
       "reading": "辞書を調べる / 引く",
@@ -3326,6 +4172,12 @@
         "狭くないです",
         "汚くないです",
         "寒くないです"
+      ],
+      "options_meaning_vi": [
+        "Không tối",
+        "Không chật / hẹp",
+        "Không bẩn",
+        "Không lạnh"
       ],
       "correct_option": 2,
       "kanji_word": "広い",
@@ -3350,6 +4202,12 @@
         "頼みました",
         "捨てました"
       ],
+      "options_meaning_vi": [
+        "Đã mang đi",
+        "Đã nhặt lên",
+        "Đã nhờ vả",
+        "Đã vứt bỏ"
+      ],
       "correct_option": 1,
       "kanji_word": "運ぶ",
       "reading": "はこぶ",
@@ -3372,6 +4230,12 @@
         "時間通りに来ませんでした",
         "止まりませんでした",
         "動きませんでした"
+      ],
+      "options_meaning_vi": [
+        "Đã đến sớm hơn giờ quy định",
+        "Đã không đến đúng giờ",
+        "Đã không dừng lại",
+        "Đã không di chuyển / hoạt động"
       ],
       "correct_option": 2,
       "kanji_word": "遅れる",
@@ -3396,6 +4260,12 @@
         "お金がありません",
         "体の調子が悪いです"
       ],
+      "options_meaning_vi": [
+        "Có thời gian (rảnh / thuận tiện)",
+        "Bận rộn",
+        "Không có tiền",
+        "Sức khỏe không tốt"
+      ],
       "correct_option": 1,
       "kanji_word": "都合がいい",
       "reading": "つごうがいい",
@@ -3418,6 +4288,12 @@
         "おいしくないです",
         "甘くないです",
         "苦くないです"
+      ],
+      "options_meaning_vi": [
+        "Không cay",
+        "Không ngon",
+        "Không ngọt",
+        "Không đắng"
       ],
       "correct_option": 2,
       "kanji_word": "まずい",
@@ -3442,6 +4318,12 @@
         "駐車してはいけません",
         "修理してはいけません"
       ],
+      "options_meaning_vi": [
+        "Không được lái xe",
+        "Không được rửa xe",
+        "Không được đỗ xe",
+        "Không được sửa xe"
+      ],
       "correct_option": 3,
       "kanji_word": "車を止める",
       "reading": "車を止める",
@@ -3464,6 +4346,12 @@
         "言いました",
         "話しました",
         "聞きました"
+      ],
+      "options_meaning_vi": [
+        "Đã dạy / chỉ bảo",
+        "Đã nói",
+        "Đã trò chuyện",
+        "Đã hỏi"
       ],
       "correct_option": 4,
       "kanji_word": "質問する",
@@ -3488,6 +4376,12 @@
         "やさしい人です",
         "にぎやかな人です"
       ],
+      "options_meaning_vi": [
+        "Là người nghiêm khắc",
+        "Là người nghiêm túc / chăm chỉ",
+        "Là người tốt bụng / hiền hậu",
+        "Là người sôi nổi / vui vẻ"
+      ],
       "correct_option": 3,
       "kanji_word": "親切",
       "reading": "しんせつ",
@@ -3510,6 +4404,12 @@
         "始まりました",
         "続けました",
         "できました"
+      ],
+      "options_meaning_vi": [
+        "Đã quên",
+        "Đã bắt đầu",
+        "Đã tiếp tục",
+        "Đã làm xong / hoàn thành"
       ],
       "correct_option": 4,
       "kanji_word": "終わる",

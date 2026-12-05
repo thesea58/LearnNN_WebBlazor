@@ -328,11 +328,12 @@ public class JlptService(
             var existingQuestions = state.Questions.Where(q => q.JlptExamSetId == existingSet.Id).ToList();
             if (existingQuestions.Count >= expectedCount)
             {
-                // Backfill 4-option Vietnamese translations for existing IndexedDB users on Mondai 3 without overwriting custom edits
-                if (string.Equals(setCode, DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase)
+                // Backfill 4-option Vietnamese translations for existing IndexedDB users on Mondai 3 & 4 without overwriting custom edits
+                if ((string.Equals(setCode, DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase)
+                     || string.Equals(setCode, DefaultN4Mondai4SetCode, StringComparison.OrdinalIgnoreCase))
                     && existingQuestions.All(q => string.IsNullOrWhiteSpace(q.OptionsMeaningViJson)))
                 {
-                    await BackfillOptionMeaningsAsync(existingQuestions, seedUrl);
+                    await BackfillOptionMeaningsAsync(existingQuestions, seedUrl, setCode);
                 }
                 return;
             }
@@ -358,11 +359,14 @@ public class JlptService(
         }
     }
 
-    private async Task BackfillOptionMeaningsAsync(List<JlptQuestion> existingQuestions, string seedUrl)
+    private async Task BackfillOptionMeaningsAsync(List<JlptQuestion> existingQuestions, string seedUrl, string setCode)
     {
         try
         {
-            string rawJson = await httpClient.GetStringAsync(seedUrl);
+            string cacheBustedUrl = seedUrl.Contains('?', StringComparison.Ordinal)
+                ? $"{seedUrl}&v=2"
+                : $"{seedUrl}?v=2";
+            string rawJson = await httpClient.GetStringAsync(cacheBustedUrl);
             var payload = JsonSerializer.Deserialize<JlptExamSetJsonDto>(rawJson.Trim().TrimStart('\uFEFF'), ReadJsonOptions);
             if (payload is null || payload.Questions.Count == 0) return;
 
@@ -381,12 +385,12 @@ public class JlptService(
             if (updated > 0)
             {
                 await SaveStateAsync();
-                logger.LogInformation("Backfilled 4-option Vietnamese translations for {Count} Mondai 3 questions.", updated);
+                logger.LogInformation("Backfilled 4-option Vietnamese translations for {Count} questions in {SetCode}.", updated, setCode);
             }
         }
         catch (Exception ex)
         {
-            logger.LogWarning(ex, "Could not backfill Mondai 3 option translations from {SeedUrl}.", seedUrl);
+            logger.LogWarning(ex, "Could not backfill option translations for {SetCode} from {SeedUrl}.", setCode, seedUrl);
         }
     }
 

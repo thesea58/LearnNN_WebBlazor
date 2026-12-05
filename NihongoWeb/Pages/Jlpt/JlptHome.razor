@@ -748,7 +748,7 @@
                                                           Compact="true" />
                                     </div>
 
-                                    <div class="jlpt-bank-options">
+                                    <div class="jlpt-bank-options @(q.MondaiType is 4 or 5 ? "is-sentence-grid" : "")">
                                         @for (int i = 0; i < q.Options.Count; i++)
                                         {
                                             int optNum = i + 1;

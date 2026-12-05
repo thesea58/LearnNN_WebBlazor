@@ -752,6 +752,10 @@ html[data-kanji-theme="light"] .jlpt-status-pill.is-wrong { color: #B91C1C; }
     gap: 0.45rem;
 }
 
+.jlpt-bank-options.is-sentence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .jlpt-bank-opt {
     display: flex;
     align-items: center;
@@ -894,6 +898,10 @@ html[data-kanji-theme="light"] .jlpt-bank-opt.is-correct {
 
     .jlpt-bank-options {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jlpt-bank-options.is-sentence-grid {
+        grid-template-columns: 1fr;
     }
 
     .jlpt-tab-btn {
