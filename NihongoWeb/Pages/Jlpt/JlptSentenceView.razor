@@ -11,17 +11,23 @@
         {
             <text>@seg.BaseText</text>
         }
-    }@if (!string.IsNullOrEmpty(parsed.Target))
+    }@if (parsed.TargetSegments.Count > 0)
     {
         if (IsBlankTarget)
         {
             if (!string.IsNullOrWhiteSpace(FilledBlankText))
             {<span class="@(Compact ? "jlpt-blank-filled-sm" : "jlpt-blank-filled")">@FilledBlankText</span>}
             else
-            {<span class="@(Compact ? "jlpt-blank-slot-sm" : "jlpt-blank-slot")" aria-label="chỗ trống cần điền">@parsed.Target</span>}
+            {<span class="@(Compact ? "jlpt-blank-slot-sm" : "jlpt-blank-slot")" aria-label="chỗ trống cần điền">@parsed.TargetPlainText</span>}
         }
         else
-        {<span class="@(Compact ? "jlpt-target-word-sm" : "jlpt-target-word")">@parsed.Target</span>}
+        {<span class="@(Compact ? "jlpt-target-word-sm" : "jlpt-target-word")">@foreach (var seg in parsed.TargetSegments)
+            {
+                if (ShowFurigana && !string.IsNullOrEmpty(seg.Reading))
+                {<ruby @key="seg.Key" class="jlpt-ruby">@seg.BaseText<rt>@seg.Reading</rt></ruby>}
+                else
+                {<text>@seg.BaseText</text>}
+            }</span>}
     }@foreach (var seg in parsed.AfterSegments)
     {
         if (ShowFurigana && !string.IsNullOrEmpty(seg.Reading))
@@ -42,15 +48,15 @@
     [Parameter, EditorRequired]
     public string Sentence { get; set; } = string.Empty;
 
-    /// <summary>Optional ruby-annotated sentence using {Kanji|hiragana} syntax strictly for non-target words.</summary>
+    /// <summary>Optional ruby-annotated sentence using {Kanji|hiragana} syntax.</summary>
     [Parameter]
     public string? SentenceFurigana { get; set; }
 
-    /// <summary>Exact underlined target substring being tested (never displays furigana).</summary>
+    /// <summary>Exact underlined target substring being tested.</summary>
     [Parameter, EditorRequired]
     public string TargetText { get; set; } = string.Empty;
 
-    /// <summary>Controls whether Hiragana furigana appears above non-target Kanji words.</summary>
+    /// <summary>Controls whether Hiragana furigana appears above annotated Kanji words.</summary>
     [Parameter]
     public bool ShowFurigana { get; set; } = true;
 
@@ -62,7 +68,7 @@
     [Parameter]
     public string? FilledBlankText { get; set; }
 
-    private bool IsBlankTarget => string.Equals(parsed.Target, "＿＿＿", StringComparison.Ordinal);
+    private bool IsBlankTarget => string.Equals(parsed.TargetPlainText, "＿＿＿", StringComparison.Ordinal);
 
     #endregion
 
@@ -74,10 +80,11 @@
 
     private readonly record struct ParsedSentence(
         List<SentenceSegment> BeforeSegments,
-        string Target,
+        List<SentenceSegment> TargetSegments,
+        string TargetPlainText,
         List<SentenceSegment> AfterSegments);
 
-    private ParsedSentence parsed = new([], string.Empty, []);
+    private ParsedSentence parsed = new([], [], string.Empty, []);
 
     protected override void OnParametersSet()
     {
@@ -89,38 +96,91 @@
         string safeSentence = sentence ?? string.Empty;
         string safeTarget = target ?? string.Empty;
 
-        // A. Prefer furigana-annotated text when available and target sits cleanly outside ruby braces
-        string source = safeSentence;
-        int targetIndex = -1;
-
+        // A. Fast path: target sits cleanly outside ruby braces (Mondai 1/2/3 & kana-only targets)
         if (!string.IsNullOrWhiteSpace(sentenceFurigana) && !string.IsNullOrEmpty(safeTarget))
         {
             int idxInAnnotated = FindTargetOutsideBraces(sentenceFurigana, safeTarget);
             if (idxInAnnotated >= 0)
             {
-                source = sentenceFurigana;
-                targetIndex = idxInAnnotated;
+                string before = sentenceFurigana[..idxInAnnotated];
+                string after = sentenceFurigana[(idxInAnnotated + safeTarget.Length)..];
+                var beforeSegs = ParseSegments(before, 0);
+                var targetSegs = new List<SentenceSegment> { new(beforeSegs.Count + 50, safeTarget, null) };
+                var afterSegs = ParseSegments(after, beforeSegs.Count + 100);
+                return new ParsedSentence(beforeSegs, targetSegs, safeTarget, afterSegs);
+            }
+
+            // B. Target contains ruby markup (e.g., Mondai 4 underlined Kanji with full furigana):
+            //    split parsed segments across the plain-text target span so furigana renders inside the highlight.
+            var allSegs = ParseSegments(sentenceFurigana, 0);
+            string plain = string.Concat(allSegs.Select(s => s.BaseText));
+            int plainStart = plain.IndexOf(safeTarget, StringComparison.Ordinal);
+            if (plainStart >= 0)
+            {
+                int plainEnd = plainStart + safeTarget.Length;
+                var beforeSegs = new List<SentenceSegment>();
+                var targetSegs = new List<SentenceSegment>();
+                var afterSegs = new List<SentenceSegment>();
+                int pos = 0;
+                int key = 0;
+
+                foreach (var seg in allSegs)
+                {
+                    int segStart = pos;
+                    int segEnd = pos + seg.BaseText.Length;
+                    pos = segEnd;
+
+                    if (segEnd <= plainStart)
+                    {
+                        beforeSegs.Add(seg with { Key = key++ });
+                    }
+                    else if (segStart >= plainEnd)
+                    {
+                        afterSegs.Add(seg with { Key = key++ });
+                    }
+                    else if (segStart >= plainStart && segEnd <= plainEnd)
+                    {
+                        targetSegs.Add(seg with { Key = key++ });
+                    }
+                    else
+                    {
+                        // Segment straddles target boundary; split plain characters without partial ruby reading
+                        if (segStart < plainStart)
+                        {
+                            beforeSegs.Add(new SentenceSegment(key++, seg.BaseText[..(plainStart - segStart)], null));
+                        }
+                        int midStart = Math.Max(segStart, plainStart) - segStart;
+                        int midEnd = Math.Min(segEnd, plainEnd) - segStart;
+                        if (midEnd > midStart)
+                        {
+                            targetSegs.Add(new SentenceSegment(key++, seg.BaseText[midStart..midEnd], null));
+                        }
+                        if (segEnd > plainEnd)
+                        {
+                            afterSegs.Add(new SentenceSegment(key++, seg.BaseText[(plainEnd - segStart)..], null));
+                        }
+                    }
+                }
+
+                return new ParsedSentence(beforeSegs, targetSegs, safeTarget, afterSegs);
             }
         }
 
-        if (targetIndex < 0 && !string.IsNullOrEmpty(safeTarget))
-        {
-            source = safeSentence;
-            targetIndex = safeSentence.IndexOf(safeTarget, StringComparison.Ordinal);
-        }
+        // C. Fallback to plain sentence when furigana is absent or target is not found in annotated form
+        int targetIndex = string.IsNullOrEmpty(safeTarget)
+            ? -1
+            : safeSentence.IndexOf(safeTarget, StringComparison.Ordinal);
 
-        // B. Split around target so the tested word NEVER receives furigana markup
         if (targetIndex < 0 || string.IsNullOrEmpty(safeTarget))
         {
-            return new ParsedSentence(ParseSegments(source, 0), string.Empty, []);
+            string fallbackSource = !string.IsNullOrWhiteSpace(sentenceFurigana) ? sentenceFurigana : safeSentence;
+            return new ParsedSentence(ParseSegments(fallbackSource, 0), [], string.Empty, []);
         }
 
-        string before = source[..targetIndex];
-        string after = source[(targetIndex + safeTarget.Length)..];
-
-        var beforeSegs = ParseSegments(before, 0);
-        var afterSegs = ParseSegments(after, beforeSegs.Count + 100);
-        return new ParsedSentence(beforeSegs, safeTarget, afterSegs);
+        var plainBefore = ParseSegments(safeSentence[..targetIndex], 0);
+        var plainTarget = new List<SentenceSegment> { new(plainBefore.Count + 50, safeTarget, null) };
+        var plainAfter = ParseSegments(safeSentence[(targetIndex + safeTarget.Length)..], plainBefore.Count + 100);
+        return new ParsedSentence(plainBefore, plainTarget, safeTarget, plainAfter);
     }
 
     private static int FindTargetOutsideBraces(string annotated, string target)

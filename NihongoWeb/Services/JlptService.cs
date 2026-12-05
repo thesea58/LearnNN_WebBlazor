@@ -328,12 +328,30 @@ public class JlptService(
             var existingQuestions = state.Questions.Where(q => q.JlptExamSetId == existingSet.Id).ToList();
             if (existingQuestions.Count >= expectedCount)
             {
-                // Backfill 4-option Vietnamese translations for existing IndexedDB users on Mondai 3 & 4 without overwriting custom edits
-                if ((string.Equals(setCode, DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase)
+                // Backfill bundled enrichments (4-option translations, Mondai 4 prompt translations & full furigana)
+                // for existing IndexedDB users without overwriting custom user edits.
+                bool needsOptionMeanings =
+                    (string.Equals(setCode, DefaultN4Mondai3SetCode, StringComparison.OrdinalIgnoreCase)
                      || string.Equals(setCode, DefaultN4Mondai4SetCode, StringComparison.OrdinalIgnoreCase))
-                    && existingQuestions.All(q => string.IsNullOrWhiteSpace(q.OptionsMeaningViJson)))
+                    && existingQuestions.All(q => string.IsNullOrWhiteSpace(q.OptionsMeaningViJson));
+
+                bool needsMondai4PromptAndFurigana =
+                    string.Equals(setCode, DefaultN4Mondai4SetCode, StringComparison.OrdinalIgnoreCase)
+                    && (existingQuestions.Any(q =>
+                            string.IsNullOrWhiteSpace(q.SentenceTranslationVi)
+                            || q.SentenceTranslationVi.StartsWith("Tương đương:", StringComparison.Ordinal))
+                        || existingQuestions.All(q =>
+                            string.IsNullOrWhiteSpace(q.SentenceFurigana)
+                            || !q.SentenceFurigana.Contains('{', StringComparison.Ordinal)));
+
+                if (needsOptionMeanings || needsMondai4PromptAndFurigana)
                 {
-                    await BackfillOptionMeaningsAsync(existingQuestions, seedUrl, setCode);
+                    await BackfillBundledEnrichmentAsync(
+                        existingQuestions,
+                        seedUrl,
+                        setCode,
+                        backfillOptions: needsOptionMeanings,
+                        backfillPromptAndFurigana: needsMondai4PromptAndFurigana);
                 }
                 return;
             }
@@ -359,13 +377,18 @@ public class JlptService(
         }
     }
 
-    private async Task BackfillOptionMeaningsAsync(List<JlptQuestion> existingQuestions, string seedUrl, string setCode)
+    private async Task BackfillBundledEnrichmentAsync(
+        List<JlptQuestion> existingQuestions,
+        string seedUrl,
+        string setCode,
+        bool backfillOptions,
+        bool backfillPromptAndFurigana)
     {
         try
         {
             string cacheBustedUrl = seedUrl.Contains('?', StringComparison.Ordinal)
-                ? $"{seedUrl}&v=2"
-                : $"{seedUrl}?v=2";
+                ? $"{seedUrl}&v=3"
+                : $"{seedUrl}?v=3";
             string rawJson = await httpClient.GetStringAsync(cacheBustedUrl);
             var payload = JsonSerializer.Deserialize<JlptExamSetJsonDto>(rawJson.Trim().TrimStart('\uFEFF'), ReadJsonOptions);
             if (payload is null || payload.Questions.Count == 0) return;
@@ -374,23 +397,49 @@ public class JlptService(
             int updated = 0;
             foreach (var dto in payload.Questions)
             {
-                if (dto.OptionsMeaningVi is not { Count: >= 4 }) continue;
-                if (byNum.TryGetValue(dto.Number, out var target) && string.IsNullOrWhiteSpace(target.OptionsMeaningViJson))
+                if (!byNum.TryGetValue(dto.Number, out var target)) continue;
+                bool touched = false;
+
+                if (backfillOptions
+                    && dto.OptionsMeaningVi is { Count: >= 4 }
+                    && string.IsNullOrWhiteSpace(target.OptionsMeaningViJson))
                 {
                     target.OptionsMeaningViJson = SerializeOptionList(dto.OptionsMeaningVi);
-                    updated++;
+                    touched = true;
                 }
+
+                if (backfillPromptAndFurigana)
+                {
+                    if (!string.IsNullOrWhiteSpace(dto.SentenceTranslationVi)
+                        && (string.IsNullOrWhiteSpace(target.SentenceTranslationVi)
+                            || target.SentenceTranslationVi.StartsWith("Tương đương:", StringComparison.Ordinal)))
+                    {
+                        target.SentenceTranslationVi = dto.SentenceTranslationVi.Trim();
+                        touched = true;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(dto.SentenceFurigana)
+                        && dto.SentenceFurigana.Contains('{', StringComparison.Ordinal)
+                        && (string.IsNullOrWhiteSpace(target.SentenceFurigana)
+                            || !target.SentenceFurigana.Contains('{', StringComparison.Ordinal)))
+                    {
+                        target.SentenceFurigana = dto.SentenceFurigana.Trim();
+                        touched = true;
+                    }
+                }
+
+                if (touched) updated++;
             }
 
             if (updated > 0)
             {
                 await SaveStateAsync();
-                logger.LogInformation("Backfilled 4-option Vietnamese translations for {Count} questions in {SetCode}.", updated, setCode);
+                logger.LogInformation("Backfilled bundled enrichments for {Count} questions in {SetCode}.", updated, setCode);
             }
         }
         catch (Exception ex)
         {
-            logger.LogWarning(ex, "Could not backfill option translations for {SetCode} from {SeedUrl}.", setCode, seedUrl);
+            logger.LogWarning(ex, "Could not backfill bundled enrichments for {SetCode} from {SeedUrl}.", setCode, seedUrl);
         }
     }
 

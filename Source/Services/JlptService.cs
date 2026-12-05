@@ -101,6 +101,7 @@ public class JlptService(
                 MissingEnrichment = s.Questions.Any(q =>
                     q.SentenceFurigana == null || q.SentenceFurigana == "" ||
                     q.SentenceTranslationVi == null || q.SentenceTranslationVi == "" ||
+                    q.SentenceTranslationVi.StartsWith("Tương đương:") ||
                     (requireOptionsKanji && (q.OptionsKanjiJson == null || q.OptionsKanjiJson == "")))
             })
             .FirstOrDefaultAsync();

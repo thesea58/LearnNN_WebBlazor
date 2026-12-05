@@ -45,6 +45,13 @@
     padding: 0 2px;
 }
 
+.jlpt-target-word .jlpt-ruby rt,
+.jlpt-target-word-sm .jlpt-ruby rt {
+    color: var(--kj-accent);
+    opacity: 0.85;
+    font-weight: 600;
+}
+
 .jlpt-blank-slot {
     display: inline-block;
     min-width: 3.4em;
